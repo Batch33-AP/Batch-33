@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#070d14">
+<link rel="icon" href="data:,">
+<title>Batch 33 · مدرب امتحان بايثون</title>
+<style>
+:root{color-scheme:dark;--bg:#0f191e;--card:#16242b;--ink:#dce7eb;--mute:#93a8b0;--line:#2a3e47;--main:#4fc1cb;--on-main:#062528;--soft:#1c3a42;--ok:#63d394;--okbg:#14301f;--bad:#ff8f85;--badbg:#3b1d1a;--warnbg:#33290f;--warnline:#8a6d1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.7}
+main{max-width:640px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+h1{font-size:1.45rem;margin:0 0 8px;line-height:1.5}h2{font-size:1.15rem;margin:0 0 12px;line-height:1.7}
+h1:focus,h2:focus{outline:none}
+p{margin:8px 0}.mute{color:var(--mute);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;overflow-wrap:anywhere}
+button{font:inherit;min-height:48px;min-width:48px;border-radius:12px;border:1px solid var(--main);background:var(--card);color:var(--main);padding:8px 16px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span,summary:focus-visible{outline:3px solid #e09b16;outline-offset:2px}
+button.primary{background:var(--main);color:var(--on-main);font-weight:700}
+button:disabled{opacity:.4;cursor:default}
+.stack{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.row{display:flex;gap:10px;margin-top:12px}.row>button{flex:1}
+label.check{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--line);padding:6px 0;cursor:pointer}
+label.check:last-child{border-bottom:0}
+label.check input{width:22px;height:22px;accent-color:var(--main);flex:none}
+.chips{display:flex;gap:8px}.chips button{flex:1}
+[aria-pressed="true"]{background:var(--main);color:var(--on-main)}
+.opt{display:block;width:100%;text-align:right;margin-top:10px;color:var(--ink);border-color:var(--line)}
+.opt[aria-pressed="true"]{background:var(--soft);color:var(--ink);border:2px solid var(--main);font-weight:700}
+.opt[aria-pressed="true"]::before{content:"● ";color:var(--main)}
+progress{width:100%;height:10px;accent-color:var(--main)}
+details{margin-top:16px}summary{min-height:48px;display:flex;align-items:center;cursor:pointer;color:var(--main)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px}
+.grid button{padding:0}.grid .done{background:var(--soft)}.grid [aria-current="true"]{border-width:3px;font-weight:700}
+.score{font-size:2.4rem;font-weight:700;color:var(--main);text-align:center;line-height:1.4}
+table{width:100%;border-collapse:collapse}td+td{white-space:nowrap;width:1%}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right}
+.ans{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:8px}
+.ans.good{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.ans.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+label.check.sub{padding-inline-start:34px;min-height:44px}label.check.lec span{font-weight:700}.lecbox{padding:8px 16px}.lecbox .n{color:var(--mute);font-size:.85rem;font-weight:400}
+.en{direction:ltr;text-align:left;unicode-bidi:isolate}.opt.en{text-align:left}.ans .tag{display:block;text-align:right}.ans .en{display:block}
+
+.code{direction:ltr;text-align:left;unicode-bidi:isolate;background:#0a1216;border:1px solid #22343c;color:#e6edf3;border-radius:12px;padding:12px 14px;margin:10px 0;font:14.5px/1.65 var(--mono);white-space:pre;overflow-x:auto;tab-size:4;-webkit-overflow-scrolling:touch}
+.code .kw{color:#ff7b72}.code .st{color:#a5d6ff}.code .nu{color:#79c0ff}.code .cm{color:#8b949e;font-style:italic}.code .bi{color:#d2a8ff}.code .fn{color:#ffa657}
+.mono{direction:ltr;text-align:left!important;unicode-bidi:isolate;font-family:var(--mono);white-space:pre-wrap;font-size:15px}
+.opt.mono[aria-pressed="true"]::before{content:"● "}
+.ans .mono{display:block}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.flag{min-height:40px;padding:4px 12px;font-size:.9rem;border-color:var(--line);color:var(--mute)}
+.flag[aria-pressed="true"]{background:var(--warnbg);border-color:#d4a21b;color:#ffd37a}
+.grid .flagged{box-shadow:inset 0 -4px 0 #d4a21b}
+.timer{font-family:var(--mono);font-weight:700;color:var(--main)}.timer.low{color:var(--bad)}
+.link{display:block;text-align:center;text-decoration:none;border:1px dashed var(--main);border-radius:12px;padding:12px;color:var(--main);font-weight:700}
+.ref h3{margin:18px 0 4px;color:var(--main)}.ref .card{break-inside:avoid}
+#ref-tabs{gap:6px}#ref-tabs button{min-width:36px;padding:4px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}.ovbox{background:var(--card);border-radius:14px;padding:16px;max-width:420px;width:100%}
+.small{font-size:.85rem}.chips.wrap{flex-wrap:wrap}.chips.wrap button{flex:1 0 auto;min-width:48px;padding:4px 10px}.chips button{white-space:nowrap}.dl{display:block;text-align:center;text-decoration:none;padding:12px;border-radius:12px;border:1px solid var(--main);color:var(--main);font-weight:700}
+.note{background:var(--warnbg);border-inline-start:4px solid #d4a21b;border-radius:8px;padding:6px 10px}
+@media print{html,body,body.dark{background:#fff!important;background-image:none!important;color-scheme:light!important}article.card{break-inside:avoid}:root{--bg:#fff;--card:#fff;--ink:#000;--mute:#444;--line:#bbb;--main:#0f5c66;--ok:#176b37;--okbg:#e5f4ea;--warnbg:#fff6df}body{background:#fff;color:#000}.stack,.row,.chips,button,details,progress,.noprint{display:none!important}.card{border-color:#bbb}.code{background:#f4f4f4;color:#000;white-space:pre-wrap}.code span{color:#000!important}}
+
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:86px;padding:10px 6px;border-color:var(--line);color:var(--ink);font-weight:700;font-size:.95rem;line-height:1.4}
+.tile .ic{font-size:1.6rem}
+.hero-card{background:linear-gradient(135deg,#1c3a42,#16242b)}
+.opt.right{background:var(--okbg);border:2px solid var(--ok);color:var(--ok);font-weight:700}
+.opt.wrongc{background:var(--badbg);border:2px solid var(--bad);color:var(--bad)}
+.opt:disabled{opacity:1}
+.fb{border-radius:12px;padding:12px 14px;margin:12px 0;border:1px solid}
+.fb.good{background:var(--okbg);border-color:var(--ok)}.fb.bad{background:var(--badbg);border-color:var(--bad)}
+.fb>strong{display:block;margin-bottom:4px}.fb.good>strong{color:var(--ok)}.fb.bad>strong{color:var(--bad)}
+.code.out{background:#0c2116;color:#b8f5c9;margin:6px 0}
+.stmt{font-size:1.1rem;line-height:1.9}
+.row .tf-yes{border-color:var(--ok);color:var(--ok);font-weight:700}.row .tf-no{border-color:var(--bad);color:var(--bad);font-weight:700}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cats .opt{margin-top:0;text-align:center}
+.picked{margin:4px 0;padding-inline-start:22px}.picked li{margin:4px 0}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.trow:last-child{border-bottom:0}.trow.sub>span:first-child{flex:1}
+button.mini{min-height:36px;padding:2px 12px;font-size:.88rem;flex:none}
+.lv{font-size:.78rem;border-radius:999px;padding:2px 10px;white-space:nowrap;flex:none}
+.lv-new{background:#22343c;color:var(--mute)}.lv-good{background:var(--okbg);color:var(--ok)}.lv-mid{background:var(--warnbg);color:#ffd37a}.lv-bad{background:var(--badbg);color:var(--bad)}
+.flash{text-align:center;min-height:170px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.flash .front{font-size:1.25rem;font-weight:700;text-align:center!important}
+.flash .backside{font-size:1.05rem;color:var(--main);font-weight:700}
+.date{font:inherit;min-height:48px;width:100%;margin:8px 0;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);color-scheme:dark}
+.book{color:var(--bad)}.real{color:var(--ok)}.lbl{font-weight:700}
+.tip{background:var(--warnbg);border-color:var(--warnline)}
+.warn{background:var(--warnbg);border:1px solid var(--warnline);border-radius:12px;padding:10px 14px}
+
+/* ---------- welcome screen ---------- */
+body.dark{background:#070d14;color:#d7e6ee;background-image:linear-gradient(rgba(56,209,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(56,209,255,.06) 1px,transparent 1px);background-size:32px 32px}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.3;pointer-events:none;display:none}
+body.dark #fx{display:block}
+body.dark main{position:relative;z-index:1}
+:root{--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.hero{display:flex;flex-direction:column;gap:14px;padding-top:8px}
+.hero>*{animation:up .6s both}
+.hero>:nth-child(2){animation-delay:.08s}.hero>:nth-child(3){animation-delay:.16s}.hero>:nth-child(4){animation-delay:.24s}
+.hero>:nth-child(5){animation-delay:.32s}.hero>:nth-child(6){animation-delay:.4s}.hero>:nth-child(7){animation-delay:.48s}.hero>:nth-child(8){animation-delay:.56s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.chip{align-self:center;display:inline-flex;align-items:center;gap:10px;border:1px solid #1f7f8c;color:#8ff3ff;background:rgba(15,92,102,.3);border-radius:999px;padding:4px 16px;font-size:.95rem}
+.dot{width:9px;height:9px;border-radius:50%;background:#37f2a0;box-shadow:0 0 10px #37f2a0;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+.hero h1{margin:0;text-align:center;line-height:1.15}
+.batch{display:block;direction:ltr;font-family:var(--mono);font-weight:800;font-size:clamp(2.8rem,17vw,5rem);background:linear-gradient(90deg,#37f2a0,#38d1ff 55%,#9a8bff);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative;letter-spacing:-1px}
+.batch::before,.batch::after{content:attr(data-text);position:absolute;inset:0;-webkit-text-fill-color:currentColor;background:none;opacity:0;pointer-events:none}
+.batch::before{color:#38d1ff;animation:glitchA 6s infinite}
+.batch::after{color:#ff5fa2;animation:glitchB 6s infinite}
+@keyframes glitchA{0%,92%,100%{opacity:0;transform:none}93%{opacity:.8;transform:translate(-3px,1px);clip-path:inset(10% 0 55% 0)}96%{opacity:.8;transform:translate(2px,-1px);clip-path:inset(60% 0 8% 0)}}
+@keyframes glitchB{0%,92%,100%{opacity:0;transform:none}94%{opacity:.7;transform:translate(3px,0);clip-path:inset(50% 0 20% 0)}97%{opacity:.7;transform:translate(-2px,1px);clip-path:inset(5% 0 70% 0)}}
+.subtitle{display:block;direction:ltr;font-family:var(--mono);font-size:1.15rem;color:#8fb3c2;margin-top:4px;letter-spacing:.3em}
+.tagline{text-align:center;color:#a9c3cf;margin:0}
+.term{direction:ltr;text-align:left;background:rgba(5,12,19,.88);border:1px solid #1d3d4b;border-radius:14px;overflow:hidden;box-shadow:0 0 28px rgba(56,209,255,.1)}
+.term-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid #1d3d4b;font-family:var(--mono);font-size:.78rem;color:#6f8f9d}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:#2a4452}.term-bar i:first-child{background:#ff5f6d}.term-bar i:nth-child(2){background:#ffbd4a}.term-bar i:nth-child(3){background:#37f2a0}
+.term-bar span{margin-left:auto}
+.term pre{margin:0;padding:14px;font-family:var(--mono);font-size:.84rem;line-height:1.75;min-height:10.6em;color:#bfe9d5;white-space:pre-wrap}
+.term pre span{display:block}.term .cmd{color:#38d1ff}.term .ok{color:#37f2a0}.term .go-line{color:#ffd166}
+.term pre .caret,.caret{display:inline-block;width:.6em;height:1.05em;background:#37f2a0;vertical-align:-3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:rgba(9,22,33,.82);border:1px solid #1d3d4b;border-radius:12px;padding:12px 6px;text-align:center}
+.stat-n{font-family:var(--mono);font-size:1.9rem;font-weight:700;color:#38d1ff;line-height:1.3}
+.stat-l{font-size:.82rem;color:#9bb5c1;line-height:1.5}
+.panel{background:rgba(9,22,33,.84);border:1px solid #1d3d4b;border-radius:14px;padding:16px}
+.panel h2{margin:0 0 6px;font-size:1.05rem;color:#e8f6fb}
+.panel p{color:#b3cbd6;margin:6px 0}
+.panel .k{font-family:var(--mono);color:#37f2a0;font-size:.8rem;letter-spacing:.08em;direction:ltr;text-align:right;display:block;margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tags span{font-size:.85rem;border:1px solid #24596a;color:#9fe6f3;background:rgba(56,209,255,.08);border-radius:8px;padding:2px 10px}
+.tags span::before{content:"#";color:#37f2a0;margin-inline-end:2px}
+button.go{background:#37f2a0;border-color:#37f2a0;color:#04210f;font-weight:800;font-size:1.05rem;box-shadow:0 0 22px rgba(55,242,160,.35);animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 34px rgba(55,242,160,.6)}}
+.foot{font-size:.85rem;color:#8aa5b2;text-align:center;margin:0}
+body.dark :focus-visible{outline-color:#ffd166}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main id="app"><noscript>هذا التطبيق يحتاج إلى تفعيل JavaScript.</noscript></main>
+<script id="bank" type="application/json">[{"id":"P01-Q001","subject":"البرمجة بلغة بايثون","axis":1,"topic":"لغات البرمجة ومميزات بايثون","question":"لماذا توصف بايثون بأنها لغة متعددة النماذج (Multi-paradigm)؟","options":["لأنها تسمح بالبرمجة الإجرائية والكائنية التوجه (OOP) والوظيفية، أو بمزيج منها","لأنها تعمل على أنظمة تشغيل متعددة مثل Windows وLinux وMac دون أي تعديل في الشفرة المكتوبة","لأنها تدعم أنواع بيانات متعددة مثل int وstr وfloat وlist داخل البرنامج نفسه","لأنها تُترجم إلى لغة الآلة ولغة التجميع معاً"],"correctAnswer":0,"explanation":"تعدد النماذج يعني تعدد أساليب البرمجة: الإجرائية (Procedural) والكائنية (OOP) والوظيفية (Functional)، ولا تجبرك بايثون على أسلوب واحد. أما العمل على عدة أنظمة فهو المحمولية (Portability).","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 4","sourceType":"lecture"},{"id":"P01-Q002","subject":"البرمجة بلغة بايثون","axis":1,"topic":"لغات البرمجة ومميزات بايثون","question":"أيٌّ مما يلي من أمثلة اللغات منخفضة المستوى كما في الكتاب؟","options":["لغة ++C ولغة Java وPascal","لغة الآلة ولغة التجميع","لغة Python ولغة Ruby","لغة SQL ولغة HTML ولغة CSS"],"correctAnswer":1,"explanation":"يذكر الكتاب لغة الآلة (0 و1) ولغة التجميع (Assembly) مثالين للغات منخفضة المستوى، وهي مرتبطة بنوع واحد من الأجهزة. أما ++C وJava فمثالان للغات عالية المستوى.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 5","sourceType":"lecture"},{"id":"P01-Q003","subject":"البرمجة بلغة بايثون","axis":1,"topic":"لغات البرمجة ومميزات بايثون","question":"ماذا تعني خاصية المحمولية (Portability) في بايثون؟","options":["إمكانية حفظ البرنامج على ذاكرة فلاش ونقله بين الأجهزة يدوياً دون الحاجة إلى إنترنت","إسناد قيمة واحدة لعدة متغيرات في سطر واحد مثل a=b=c=10","تشغيل البرنامج على منصات مثل Windows وLinux وMac دون تغيير الشفرة","إمكانية تشغيل البرنامج دون مترجم"],"correctAnswer":2,"explanation":"المحمولية العالية تعني أن الشفرة نفسها تعمل على عدة منصات (Windows وLinux وMacintosh وUnix) دون تعديل.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 5","sourceType":"lecture"},{"id":"P01-Q004","subject":"البرمجة بلغة بايثون","axis":1,"topic":"لغات البرمجة ومميزات بايثون","question":"أيٌّ مما يلي ذكره الكتاب ضمن مميزات لغة بايثون؟","options":["إلزام المبرمج بالإعلان عن نوع كل متغير قبل استخدامه","قابلية الإسناد المتعدد مثل a=b=c=23","العمل على نوع واحد فقط من الحواسيب","الحاجة إلى استدعاء مكتبة رياضية لإجراء الجمع والطرح"],"correctAnswer":1,"explanation":"من المميزات المذكورة: سهولة التعلم، والوضوح، والمحمولية، ومرونة المتغيرات، والمصدر المفتوح، وإجراء العمليات الحسابية دون استدعاء مكتبات، وقابلية الإسناد المتعدد a=b=c=23.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 6","sourceType":"lecture"},{"id":"P01-Q005","subject":"البرمجة بلغة بايثون","axis":1,"topic":"لغات البرمجة ومميزات بايثون","question":"أيٌّ مما يلي ليس من مجالات تطبيقات بايثون التي ذكرها الكتاب؟","options":["برمجة واجهات المستخدم الرسومية (GUI)","تصميم الدوائر الإلكترونية","برمجة قواعد البيانات والتعامل معها","تطوير الألعاب"],"correctAnswer":1,"explanation":"يعدد الكتاب من مجالات بايثون: الإنترنت، وواجهات المستخدم الرسومية، وقواعد البيانات، والبرمجة الموزعة، والشبكات، والويب، والوسائط المتعددة، وتطوير الألعاب. ولم يذكر تصميم الدوائر الإلكترونية.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 6","sourceType":"lecture"},{"id":"P01-Q006","subject":"البرمجة بلغة بايثون","axis":2,"topic":"الكلمات المحجوزة والتعليقات والامتدادات","question":"ما الشفرة التي يستخدمها الكتاب لعرض الكلمات المحجوزة في بايثون؟","options":["import keyword ثم print(keyword.kwlist)","import sys ثم print(sys.keywords)","help(reserved)","import os ثم print(os.kwlist())"],"correctAnswer":0,"explanation":"الكلمات المحجوزة (Keywords) لا يجوز استخدامها أسماءً للمتغيرات، وتُعرض بالقائمة kwlist من الوحدة keyword.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 7","sourceType":"lecture"},{"id":"P01-Q007","subject":"البرمجة بلغة بايثون","axis":2,"topic":"الكلمات المحجوزة والتعليقات والامتدادات","question":"ما الرمز المستخدم لكتابة تعليق في سطر واحد في بايثون؟","options":["//","/* */","#","--"],"correctAnswer":2,"explanation":"تستخدم بايثون العلامة # للتعليق، وتتجاهل كل ما بعدها في السطر نفسه. أما // في بايثون فهي معامل القسمة الصحيحة.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 7","sourceType":"lecture"},{"id":"P01-Q008","subject":"البرمجة بلغة بايثون","axis":2,"topic":"الكلمات المحجوزة والتعليقات والامتدادات","question":"ما الامتداد الأساسي لملف شفرة بايثون المصدري؟","options":[".pt",".py",".pyth",".exe"],"correctAnswer":1,"explanation":"ملف بايثون المصدري يُحفظ بالامتداد .py، ويذكر الكتاب أيضاً .pyc و.pyo، وهي ملفات مترجمة تنتجها بايثون.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 6","sourceType":"lecture"},{"id":"P01-Q009","subject":"البرمجة بلغة بايثون","axis":3,"topic":"المتغيرات وأنواع البيانات والتحويل","question":"أيٌّ من الأسماء التالية اسم متغير صحيح في بايثون؟","options":["student_no","2student","student no","class"],"correctAnswer":0,"explanation":"اسم المتغير يبدأ بحرف، ولا يحتوي فراغات (يُستبدل الفراغ بالشرطة السفلية _)، ولا يكون كلمة محجوزة مثل class. لذلك الاسم الصحيح هو student_no.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 8","sourceType":"lecture"},{"id":"P01-Q010","subject":"البرمجة بلغة بايثون","axis":3,"topic":"المتغيرات وأنواع البيانات والتحويل","question":"ما ناتج الشفرة التالية؟","options":["10 10","5 10","5 5","خطأ: NameError"],"correctAnswer":1,"explanation":"أسماء المتغيرات حساسة لحالة الأحرف، فالمتغير A يختلف عن a، ولكل منهما قيمته.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 8","sourceType":"lecture","code":"a = 5\nA = 10\nprint(a, A)","mono":true},{"id":"P01-Q011","subject":"البرمجة بلغة بايثون","axis":3,"topic":"المتغيرات وأنواع البيانات والتحويل","question":"ما ناتج الشفرة التالية؟","options":["4","3","3.5","خطأ: ValueError"],"correctAnswer":1,"explanation":"الدالة int() تحذف الجزء العشري ولا تقرّب، فتصبح 3.5 هي 3.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 9","sourceType":"lecture","code":"y = int(3.5)\nprint(y)","mono":true},{"id":"P01-Q012","subject":"البرمجة بلغة بايثون","axis":3,"topic":"المتغيرات وأنواع البيانات والتحويل","question":"ما ناتج الشفرة التالية؟","options":["4.0","4","'4'","خطأ: TypeError"],"correctAnswer":0,"explanation":"الدالة float() تحوّل النص \"4\" إلى عدد عشري، فيُطبع 4.0.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 9","sourceType":"lecture","code":"z = float(\"4\")\nprint(z)","mono":true},{"id":"P01-Q013","subject":"البرمجة بلغة بايثون","axis":3,"topic":"المتغيرات وأنواع البيانات والتحويل","question":"ما ناتج الشفرة التالية؟","options":["\u003cclass 'float'>","\u003cclass 'int'>","\u003cclass 'str'>","\u003cclass 'double'>"],"correctAnswer":0,"explanation":"نوع المتغير يتحدد بالقيمة المسندة إليه، و4.7 عدد عشري من النوع float. ولا يوجد في بايثون نوع اسمه double.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 9","sourceType":"lecture","code":"c = 4.7\nprint(type(c))","mono":true},{"id":"P01-Q014","subject":"البرمجة بلغة بايثون","axis":3,"topic":"المتغيرات وأنواع البيانات والتحويل","question":"ما ناتج الشفرة التالية؟","options":["('green', 'black', 'red')","green","green black red","خطأ: ValueError"],"correctAnswer":2,"explanation":"يسمى هذا تفريغ القيم (Unpacking): كل عنصر من المصفوفة يُسند إلى متغير بالترتيب، فتُطبع القيم الثلاث بينها مسافات.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 10","sourceType":"lecture","code":"color = (\"green\", \"black\", \"red\")\na, b, c = color\nprint(a, b, c)","mono":true},{"id":"P01-Q015","subject":"البرمجة بلغة بايثون","axis":3,"topic":"المتغيرات وأنواع البيانات والتحويل","question":"كيف تتعامل بايثون مع القيمة عند إسنادها إلى متغير، كما يشرح الكتاب؟","options":["تنسخ القيمة داخل اسم المتغير نفسه، فيصبح الاسم هو القيمة","تحجز مساحة ثابتة في الذاكرة حسب نوع يعلنه المبرمج مسبقاً قبل الإسناد","تنشئ كائناً في الذاكرة يحمل القيمة، والمتغير مرجع يشير إليه","تخزن القيمة في ملف مؤقت على القرص"],"correctAnswer":2,"explanation":"كل قيمة في بايثون كائن (Object)، والمتغير مجرد مرجع (Reference) يشير إلى مكان الكائن في الذاكرة.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 4","sourceType":"lecture"},{"id":"P01-Q016","subject":"البرمجة بلغة بايثون","axis":4,"topic":"المعاملات","question":"ما ناتج الشفرة التالية؟","options":["3","3.4","2","4"],"correctAnswer":0,"explanation":"المعامل //= يقسم قسمة صحيحة ثم يسند الناتج: 17 // 5 = 3، ويُهمل الكسر.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 10","sourceType":"lecture","code":"x = 17\nx //= 5\nprint(x)","mono":true},{"id":"P01-Q017","subject":"البرمجة بلغة بايثون","axis":4,"topic":"المعاملات","question":"ما ناتج الشفرة التالية؟","options":["3","3.4","0","2"],"correctAnswer":3,"explanation":"المعامل % يعطي باقي القسمة: 17 مقسومة على 5 تساوي 3 والباقي 2.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 10","sourceType":"lecture","code":"x = 17\nx %= 5\nprint(x)","mono":true},{"id":"P01-Q018","subject":"البرمجة بلغة بايثون","axis":4,"topic":"المعاملات","question":"ما ناتج الشفرة التالية؟","options":["6","8","9","5"],"correctAnswer":1,"explanation":"المعامل ** للأس، فالعبارة x **= 3 تعني x = x ** 3 = 2 × 2 × 2 = 8.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 10","sourceType":"lecture","code":"x = 2\nx **= 3\nprint(x)","mono":true},{"id":"P01-Q019","subject":"البرمجة بلغة بايثون","axis":4,"topic":"المعاملات","question":"ما ناتج الشفرة التالية؟","options":["False True","True True","True False","False False"],"correctAnswer":2,"explanation":"معاملا البحث in وnot in يتحققان من وجود قيمة داخل هيكل بيانات. العنصر 3 موجود في القائمة فالأول True، وهو موجود فعلاً فـ not in تعطي False.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 12","sourceType":"lecture","code":"y = [1, 3, 5]\nprint(3 in y, 3 not in y)","mono":true},{"id":"P01-Q020","subject":"البرمجة بلغة بايثون","axis":4,"topic":"المعاملات","question":"ما ناتج الشفرة التالية؟","options":["True False","False True","True True","False False"],"correctAnswer":1,"explanation":"مع and يجب أن يتحقق الشرطان معاً، وهنا y > 11 خاطئ فالنتيجة False. ومع or يكفي تحقق شرط واحد، وx \u003c 4 صحيح فالنتيجة True.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 11","sourceType":"lecture","code":"x, y = 3, 10\nprint(x \u003c 4 and y > 11, x \u003c 4 or y > 11)","mono":true},{"id":"P01-Q021","subject":"البرمجة بلغة بايثون","axis":5,"topic":"الإدخال والإخراج","question":"ما الدالة المستخدمة لأخذ قيمة من المستخدم عبر لوحة المفاتيح؟","options":["input()","print()","get()","read()"],"correctAnswer":0,"explanation":"الدالة input() تعرض رسالة وتنتظر إدخال المستخدم، وتعيد ما كتبه نصاً (str).","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 13","sourceType":"lecture"},{"id":"P01-Q022","subject":"البرمجة بلغة بايثون","axis":5,"topic":"الإدخال والإخراج","question":"ما نتيجة تنفيذ الشفرة التالية؟","options":["Age: 20","Age: age","خطأ: TypeError","Age: \"20\""],"correctAnswer":2,"explanation":"يحذر الكتاب من أنه لا يمكن دمج نص مع رقم بالعلامة +، فيظهر خطأ TypeError. والحل تحويل الرقم بـ str(age) أو الفصل بفاصلة داخل print.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 13","sourceType":"lecture","code":"age = 20\nprint(\"Age: \" + age)","mono":true},{"id":"P01-Q023","subject":"البرمجة بلغة بايثون","axis":5,"topic":"الإدخال والإخراج","question":"ما ناتج الشفرة التالية المكتوبة في سطر واحد؟","options":["x","\"kaita\"","خطأ: SyntaxError","kaita"],"correctAnswer":3,"explanation":"يمكن كتابة أكثر من تعليمة في سطر واحد بشرط الفصل بينها بفاصلة منقوطة (;).","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 13","sourceType":"lecture","code":"x = \"kaita\"; print(x)","mono":true},{"id":"P02-Q001","subject":"البرمجة بلغة بايثون","axis":1,"topic":"الجمل الشرطية (if, elif, else)","question":"ما ناتج الشفرة التالية؟","options":["not well","x equal to y","I am doubtful","لا يُطبع شيء"],"correctAnswer":1,"explanation":"الشرط الأول x != y خاطئ لأن القيمتين متساويتان (15)، فتنتقل بايثون إلى elif، وشرطها x == y صحيح فتُنفَّذ تعليمتها ويُتجاهل else.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 15","sourceType":"lecture","code":"x = y = 15\nif x != y:\n    print(\"not well\")\nelif x == y:\n    print(\"x equal to y\")\nelse:\n    print(\"I am doubtful\")","mono":true},{"id":"P02-Q002","subject":"البرمجة بلغة بايثون","axis":1,"topic":"الجمل الشرطية (if, elif, else)","question":"ما ناتج الشفرة التالية؟","options":["12","2.0","32","not confirm"],"correctAnswer":2,"explanation":"الوسيط \"*\" يطابق الفرع الرابع، فيُطبع حاصل الضرب 8 × 4 = 32.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 17","sourceType":"lecture","code":"x, y = 8, 4\ndef math1(n):\n    if n == \"+\":\n        print(x + y)\n    elif n == \"-\":\n        print(x - y)\n    elif n == \"/\":\n        print(x / y)\n    elif n == \"*\":\n        print(x * y)\n    else:\n        print(\"not confirm\")\nmath1(\"*\")","mono":true},{"id":"P02-Q003","subject":"البرمجة بلغة بايثون","axis":1,"topic":"الجمل الشرطية (if, elif, else)","question":"ما ناتج الشفرة التالية؟","options":["3 2","5 0","2 3","1 4"],"correctAnswer":2,"explanation":"الحلقة تمر على كل حرف: الحرفان الكبيران P وY يزيدان uppercase إلى 2، والأحرف الصغيرة y وo وn تزيد lowercase إلى 3.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 16","sourceType":"lecture","code":"word = \"PyYon\"\nupper = 0\nlower = 0\nfor i in word:\n    if i.isupper():\n        upper += 1\n    if i.islower():\n        lower += 1\nprint(upper, lower)","mono":true},{"id":"P02-Q004","subject":"البرمجة بلغة بايثون","axis":1,"topic":"الجمل الشرطية (if, elif, else)","question":"متى تُنفَّذ تعليمات else في البنية if ... elif ... else؟","options":["عندما يكون شرط if صحيحاً","دائماً بعد تنفيذ تعليمات if، سواء كان الشرط صحيحاً أم خاطئاً","عندما يكون شرط elif صحيحاً وشرط if خاطئاً","عندما تكون شروط if وelif جميعها خاطئة"],"correctAnswer":3,"explanation":"تُختبر الشروط بالترتيب، ويُنفَّذ أول فرع صحيح فقط. أما else فتُنفَّذ إذا لم يتحقق أي شرط قبلها.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 16","sourceType":"lecture"},{"id":"P02-Q005","subject":"البرمجة بلغة بايثون","axis":1,"topic":"الجمل الشرطية (if, elif, else)","question":"ما ناتج الشفرة التالية؟","options":["no","yes no","خطأ: SyntaxError","yes"],"correctAnswer":3,"explanation":"هذا هو الشكل المختصر للشرط في سطر واحد (التعبير الشرطي): تُعاد القيمة الأولى إذا تحقق الشرط، وإلا تُعاد قيمة else. وهنا 10 \u003c 20 صحيح.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 15","sourceType":"lecture","code":"x, y = 10, 20\nprint(\"yes\") if x \u003c y else print(\"no\")","mono":true},{"id":"P02-Q006","subject":"البرمجة بلغة بايثون","axis":2,"topic":"المعاملات المنطقية (and, or, not)","question":"ما ناتج الشفرة التالية؟","options":["False","لا يُطبع شيء","خطأ: SyntaxError","Right"],"correctAnswer":3,"explanation":"الشرط x \u003c y أي 10 \u003c 5 خاطئ، والمعامل not يعكسه فيصبح صحيحاً، فتُنفَّذ الطباعة.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 18","sourceType":"lecture","code":"x, y = 10, 5\nif not (x \u003c y):\n    print(\"Right\")","mono":true},{"id":"P02-Q007","subject":"البرمجة بلغة بايثون","axis":2,"topic":"المعاملات المنطقية (and, or, not)","question":"ما ناتج الشفرة التالية؟","options":["لا يُطبع شيء","False","خطأ: SyntaxError","Right"],"correctAnswer":3,"explanation":"مع or يكفي أن يتحقق شرط واحد. الشرط x > y أي 10 > 5 صحيح، فتُنفَّذ الطباعة حتى لو كان الشرطان الآخران خاطئين.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 18","sourceType":"lecture","code":"x, y, z = 10, 5, 20\nif x > y or y > z or x > z:\n    print(\"Right\")","mono":true},{"id":"P02-Q008","subject":"البرمجة بلغة بايثون","axis":2,"topic":"المعاملات المنطقية (and, or, not)","question":"ما ناتج الشفرة التالية؟","options":["False","True","None","20"],"correctAnswer":0,"explanation":"مع and يجب أن تتحقق الشروط كلها. الشرطان x > y وz > x صحيحان، لكن y > z أي 5 > 20 خاطئ، فالنتيجة False.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 18","sourceType":"lecture","code":"x, y, z = 10, 5, 20\nprint(x > y and z > x and y > z)","mono":true},{"id":"P02-Q009","subject":"البرمجة بلغة بايثون","axis":2,"topic":"المعاملات المنطقية (and, or, not)","question":"ما الفرق بين المعامل == والمعامل is في بايثون؟","options":["لا فرق بينهما، فكلاهما يقارن القيم ويعيد True أو False بالطريقة نفسها تماماً","is يقارن القيم، و== يقارن مواقع الذاكرة","== يقارن القيم، وis يتحقق من أن المتغيرين يشيران إلى الكائن نفسه في الذاكرة","is تُستخدم لمقارنة النصوص فقط، أما == فتُستخدم لمقارنة الأرقام فقط"],"correctAnswer":2,"explanation":"يصف الكتاب is بأنها ترجع True \"إذا كان المتغيران متساويين\". والأدق أن is تتحقق من التطابق في الهوية (الكائن نفسه)، بينما == تقارن القيم. لذلك يُفضَّل == لمقارنة القيم.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 7","sourceType":"lecture"},{"id":"P02-Q010","subject":"البرمجة بلغة بايثون","axis":3,"topic":"الحلقة while","question":"كم رقماً تطبع الشفرة التالية؟","options":["8","9","10","حلقة لا نهائية"],"correctAnswer":0,"explanation":"تبدأ i من 1 وتُطبع ما دامت أقل من 9، أي الأرقام من 1 إلى 8، وعددها 8 أرقام.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 19","sourceType":"lecture","code":"i = 1\nwhile i \u003c 9:\n    print(i)\n    i = i + 1"},{"id":"P02-Q011","subject":"البرمجة بلغة بايثون","axis":3,"topic":"الحلقة while","question":"ما ناتج الشفرة التالية؟","options":["5 4 3 2 1","5 4 3 2 1 0","4 3 2 1 0","1 2 3 4 5"],"correctAnswer":0,"explanation":"الطباعة تأتي قبل الإنقاص، والحلقة تتوقف عندما تصبح n تساوي 0 لأن الشرط n > 0 لم يعد صحيحاً، فلا يُطبع الصفر.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 19","sourceType":"lecture","code":"n = 5\nwhile n > 0:\n    print(n, end=\" \")\n    n = n - 1","mono":true},{"id":"P02-Q012","subject":"البرمجة بلغة بايثون","axis":3,"topic":"الحلقة while","question":"لماذا تُعد الحلقة التالية حلقة لا نهائية؟","options":["لأن الحلقة while لا تقبل شرطاً يقارن متغيراً بالصفر مثل n > 0","لأن print داخل الحلقة تمنع بايثون من تحديث قيمة المتغير n تلقائياً","لأن قيمة n لا تتغير داخل الحلقة فيبقى الشرط صحيحاً دائماً","لأن n تبدأ بقيمة موجبة"],"correctAnswer":2,"explanation":"شرط الحلقة اللانهائية أنه لم تُحدَّد لها نهاية متوقعة: لا توجد زيادة أو إنقاص لـ n، فيبقى n > 0 صحيحاً إلى الأبد.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 20","sourceType":"lecture","code":"n = 5\nwhile n > 0:\n    print(\"ali\")"},{"id":"P02-Q013","subject":"البرمجة بلغة بايثون","axis":3,"topic":"الحلقة while","question":"ما ناتج الشفرة التالية؟","options":["1 2 3","0 1 2","0 1 2 3","1 2 3 4"],"correctAnswer":0,"explanation":"الزيادة تأتي أولاً ثم الطباعة، فأول قيمة تُطبع هي 1. وعندما تصبح a تساوي 3 يتوقف الشرط a \u003c 3، لكن 3 تكون قد طُبعت.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 20","sourceType":"lecture","code":"a = 0\nwhile a \u003c 3:\n    a = a + 1\n    print(a, end=\" \")","mono":true},{"id":"P02-Q014","subject":"البرمجة بلغة بايثون","axis":3,"topic":"الحلقة while","question":"ما الذي يجعل حلقة while هي المناسبة في لعبة التخمين في الكتاب؟","options":["عدد المحاولات غير معروف مسبقاً ويعتمد على مدخلات المستخدم","أنها أسرع دائماً من for في كل البرامج التي تحتوي على أرقام عشوائية","أن الحلقة for لا يمكنها استخدام الدالة input() داخل جسمها","أن الأرقام العشوائية لا تعمل مع for"],"correctAnswer":0,"explanation":"تُستخدم while عندما لا نعرف عدد مرات التكرار، فالحلقة تستمر ما دام التخمين خاطئاً. أما for فتناسب عدداً معروفاً من التكرارات.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 21","sourceType":"lecture"},{"id":"P02-Q015","subject":"البرمجة بلغة بايثون","axis":4,"topic":"الحلقة for مع range()","question":"ما ناتج الشفرة التالية؟","options":["1 3 5 7 9","2 4 6 8","1 2 3 4 5 6 7 8","1 3 5 7"],"correctAnswer":3,"explanation":"range(start, end, step) تبدأ من 1 وتقفز بخطوة 2، ولا تشمل النهاية 9.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 23","sourceType":"lecture","code":"for i in range(1, 9, 2):\n    print(i, end=\" \")","mono":true},{"id":"P02-Q016","subject":"البرمجة بلغة بايثون","axis":4,"topic":"الحلقة for مع range()","question":"ما ناتج الشفرة التالية؟","options":["6 5 4 3 2 1 0","5 4 3 2 1 0","6 5 4 3 2 1","لا يُطبع شيء"],"correctAnswer":2,"explanation":"الخطوة السالبة -1 تجعل العد تنازلياً من 6، والنهاية 0 غير مشمولة.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 25","sourceType":"lecture","code":"for i in range(6, 0, -1):\n    print(i, end=\" \")","mono":true},{"id":"P02-Q017","subject":"البرمجة بلغة بايثون","axis":4,"topic":"الحلقة for مع range()","question":"ما ناتج الشفرة التالية؟","options":["1 2 3 4","0 1 2 3","0 1 2 3 4","4"],"correctAnswer":1,"explanation":"عند تمرير قيمة واحدة إلى range() تبدأ السلسلة من 0 وتنتهي قبل القيمة المحددة.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 23","sourceType":"lecture","code":"for i in range(4):\n    print(i, end=\" \")","mono":true},{"id":"P02-Q018","subject":"البرمجة بلغة بايثون","axis":4,"topic":"الحلقة for مع range()","question":"ما القيمة الأخيرة التي تطبعها الشفرة التالية؟","options":["24","120","720","15"],"correctAnswer":1,"explanation":"الشفرة تحسب مضروب العدد 5 تدريجياً: 1، 2، 6، 24، 120. وتطبع النتيجة في كل دورة لأن print داخل الحلقة.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 24","sourceType":"lecture","code":"num = 5\nfact = 1\nfor i in range(1, num + 1):\n    fact = fact * i\n    print(fact)"},{"id":"P02-Q019","subject":"البرمجة بلغة بايثون","axis":4,"topic":"الحلقة for مع range()","question":"ما ناتج الشفرة التالية؟","options":["5 10 15 20 25","15","3 6 9 12 15 18 21 24","5 10 20 25"],"correctAnswer":3,"explanation":"تطبع الشفرة الأعداد القابلة للقسمة على 5 وغير القابلة للقسمة على 3، لذلك يُستبعد 15.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 24","sourceType":"lecture","code":"for i in range(1, 30):\n    if i % 5 == 0 and i % 3 != 0:\n        print(i, end=\" \")","mono":true},{"id":"P02-Q020","subject":"البرمجة بلغة بايثون","axis":4,"topic":"الحلقة for مع range()","question":"ما ناتج الشفرة التالية؟","options":["***\n**\n*","***","*\n**\n***","*\n**\n***\n****"],"correctAnswer":2,"explanation":"الحلقة الداخلية تطبع i+1 من النجوم في كل سطر، وprint() الفارغة تنقل إلى سطر جديد، فيتكون مثلث.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 23","sourceType":"lecture","code":"for i in range(3):\n    for j in range(i + 1):\n        print(\"*\", end=\"\")\n    print()","mono":true},{"id":"P02-Q021","subject":"البرمجة بلغة بايثون","axis":5,"topic":"العبارات (break, continue, pass)","question":"ما ناتج الشفرة التالية؟","options":["P y t h","P y t o n","h","P y t"],"correctAnswer":3,"explanation":"عند الوصول إلى الحرف h تُنفَّذ break فتنتهي الحلقة كلها قبل طباعة h.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 25","sourceType":"lecture","code":"for alpha in \"Python\":\n    if alpha == \"h\":\n        break\n    print(alpha, end=\" \")","mono":true},{"id":"P02-Q022","subject":"البرمجة بلغة بايثون","axis":5,"topic":"العبارات (break, continue, pass)","question":"ما ناتج الشفرة التالية؟","options":["P y t","P y t h o n","h","P y t o n"],"correctAnswer":3,"explanation":"continue تتخطى بقية الدورة الحالية فقط (لا يُطبع h)، ثم تستمر الحلقة مع الحروف التالية.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 26","sourceType":"lecture","code":"for alpha in \"Python\":\n    if alpha == \"h\":\n        continue\n    print(alpha, end=\" \")","mono":true},{"id":"P02-Q023","subject":"البرمجة بلغة بايثون","axis":5,"topic":"العبارات (break, continue, pass)","question":"ما وظيفة العبارة pass في بايثون؟","options":["تخرج من الحلقة فوراً وينتقل التنفيذ إلى أول تعليمة بعدها","عبارة لا تنفذ شيئاً (null operation)، وتُستخدم حيث تتطلب البنية وجود تعليمة","تتخطى بقية الدورة الحالية وتنتقل مباشرة إلى الدورة التالية من الحلقة نفسها","تعيد القيمة None وتنهي الدالة التي تحتوي الحلقة"],"correctAnswer":1,"explanation":"pass لا تفعل شيئاً، وتُستخدم مثلاً في صنف أو دالة أو شرط فارغ لتجنب خطأ. بينما تخرج break من الحلقة، وتتخطى continue الدورة الحالية.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 27","sourceType":"lecture"},{"id":"P02-Q024","subject":"البرمجة بلغة بايثون","axis":5,"topic":"العبارات (break, continue, pass)","question":"ماذا تفعل العبارة break داخل حلقة تكرارية؟","options":["تنهي الحلقة كلها وينتقل التنفيذ إلى ما بعدها","تعيد التنفيذ إلى بداية الحلقة لتبدأ دورة جديدة من أولها","تتخطى الدورة الحالية فقط ثم تكمل الحلقة بقية دوراتها","توقف البرنامج كاملاً"],"correctAnswer":0,"explanation":"تنبيه: يذكر الكتاب في أحد المواضع أن break تنهي الحلقة \"والعودة إلى بداية الحلقة\"، والصحيح أنها تخرج من الحلقة وينتقل التنفيذ إلى ما بعدها، كما في أمثلة الكتاب نفسها.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 25","sourceType":"lecture"},{"id":"P02-Q025","subject":"البرمجة بلغة بايثون","axis":5,"topic":"العبارات (break, continue, pass)","question":"ما ناتج الشفرة التالية؟","options":["0 1 2 3","0 1","0 1 3","3"],"correctAnswer":2,"explanation":"عندما تكون i تساوي 2 يُنفَّذ فرع if وفيه pass التي لا تفعل شيئاً، فلا يُطبع 2، وتستمر الحلقة بشكل طبيعي.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 27","sourceType":"lecture","code":"for i in range(4):\n    if i == 2:\n        pass\n    else:\n        print(i, end=\" \")","mono":true},{"id":"P02-Q026","subject":"البرمجة بلغة بايثون","axis":6,"topic":"الاختيارات المتعددة match","question":"ما ناتج الشفرة التالية؟","options":["second","Two","unknown","first"],"correctAnswer":0,"explanation":"القيمة 2 تطابق case 2 فتُعاد \"second\". تنبيه: يكتب الكتاب في تعليق المثال أن الناتج 'Two'، والصحيح 'second'.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 29","sourceType":"lecture","code":"def match_value(x):\n    match x:\n        case 1:\n            return \"first\"\n        case 2:\n            return \"second\"\n        case _:\n            return \"unknown\"\nprint(match_value(2))","mono":true},{"id":"P02-Q027","subject":"البرمجة بلغة بايثون","axis":6,"topic":"الاختيارات المتعددة match","question":"ماذا تعني case _ في عبارة match؟","options":["الحالة الافتراضية التي تعالج كل القيم التي لم تطابق الحالات السابقة","حالة تطابق النص الفارغ فقط، ولا تُنفَّذ إذا وصلت قيمة غير فارغة","حالة تطابق الشرطة السفلية _ عندما تُمرَّر حرفاً نصياً إلى المتغير المختبَر","إنهاء عبارة match"],"correctAnswer":0,"explanation":"الرمز _ يطابق أي قيمة، لذلك تُكتب case _ في النهاية لتعالج كل القيم غير المطابقة، مثل else في الشروط.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 28","sourceType":"lecture"},{"id":"P02-Q028","subject":"البرمجة بلغة بايثون","axis":6,"topic":"الاختيارات المتعددة match","question":"ما ناتج الشفرة التالية؟","options":["Khartoum State","Unknown City","Red Sea","Port Sudan"],"correctAnswer":2,"explanation":"العلامة | داخل case تعني \"أو\"، فالحالة الأولى تطابق Sawakin أو Port Sudan.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 29","sourceType":"lecture","code":"def city_name(city):\n    match city:\n        case \"Sawakin\" | \"Port Sudan\":\n            print(\"Red Sea\")\n        case \"Khartoum\" | \"Bahry\":\n            print(\"Khartoum State\")\n        case _:\n            print(\"Unknown City\")\ncity_name(\"Port Sudan\")","mono":true},{"id":"P03-Q001","subject":"البرمجة بلغة بايثون","axis":1,"topic":"المجموعة set","question":"ما الطريقة الصحيحة لإنشاء مجموعة (set) فارغة في بايثون؟","options":["s = {} (أقواس معقوفة فارغة)","s = \" \"","s = []","s = set()"],"correctAnswer":3,"explanation":"تنبيه: يذكر الكتاب أن {} و\" \" تنشئان مجموعة فارغة، والصحيح أن {} تنشئ قاموساً فارغاً (dict)، و\" \" تنشئ نصاً (str). الطريقة الوحيدة لإنشاء مجموعة فارغة هي set().","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 32","sourceType":"lecture"},{"id":"P03-Q002","subject":"البرمجة بلغة بايثون","axis":1,"topic":"المجموعة set","question":"ما ناتج الشفرة التالية؟","options":["4","2","خطأ: ValueError","3"],"correctAnswer":3,"explanation":"المجموعة لا تقبل التكرار، فتحتفظ بنسخة واحدة من \"doola\" ويصبح عدد العناصر 3.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 33","sourceType":"lecture","code":"s = {\"manno\", \"doola\", \"chara\", \"doola\"}\nprint(len(s))","mono":true},{"id":"P03-Q003","subject":"البرمجة بلغة بايثون","axis":1,"topic":"المجموعة set","question":"ما نتيجة تنفيذ الشفرة التالية؟","options":["خطأ: TypeError","{'africa', 'doola'}","{'manno', 'africa'}","None"],"correctAnswer":0,"explanation":"عناصر المجموعة غير مرقمة (بلا فهارس)، فلا يمكن الوصول إليها أو تعديلها بموقع، ويظهر الخطأ TypeError: 'set' object does not support item assignment.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 38","sourceType":"lecture","code":"set1 = {\"manno\", \"doola\"}\nset1[1] = \"africa\"","mono":true},{"id":"P03-Q004","subject":"البرمجة بلغة بايثون","axis":1,"topic":"المجموعة set","question":"ما ناتج الشفرة التالية؟","options":["[3]","[1, 2, 3, 4, 5]","[1, 2, 4, 5]","[1, 2]"],"correctAnswer":1,"explanation":"المعامل | يؤدي عمل union()، فيجمع عناصر المجموعتين دون تكرار. استُخدمت sorted() لعرض الناتج مرتباً في قائمة.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 36","sourceType":"lecture","code":"a = {1, 2, 3}\nb = {3, 4, 5}\nprint(sorted(a | b))","mono":true},{"id":"P03-Q005","subject":"البرمجة بلغة بايثون","axis":1,"topic":"المجموعة set","question":"ما ناتج الشفرة التالية؟","options":["[1, 2, 3, 4, 5]","[1, 2, 4, 5]","[]","[3]"],"correctAnswer":3,"explanation":"المعامل & يؤدي عمل intersection()، فيعيد العناصر المشتركة بين المجموعتين فقط.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 36","sourceType":"lecture","code":"a = {1, 2, 3}\nb = {3, 4, 5}\nprint(sorted(a & b))","mono":true},{"id":"P03-Q006","subject":"البرمجة بلغة بايثون","axis":1,"topic":"المجموعة set","question":"ما ناتج الشفرة التالية؟","options":["[5]","[1, 2, 3, 4, 5, 6, 7]","[1, 2, 3, 4, 6, 7]","[6, 7]"],"correctAnswer":2,"explanation":"symmetric_difference() أو المعامل ^ يعيد عناصر المجموعتين معاً باستثناء العناصر المشتركة، وهنا العنصر المشترك 5.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 37","sourceType":"lecture","code":"set1 = {1, 2, 3, 4, 5}\nset2 = {5, 6, 7}\nprint(sorted(set1 ^ set2))","mono":true},{"id":"P03-Q007","subject":"البرمجة بلغة بايثون","axis":1,"topic":"المجموعة set","question":"ما ناتج الشفرة التالية؟","options":["[2, 3]","[1, 2, 3]","[1]","[]"],"correctAnswer":1,"explanation":"intersection() تعيد مجموعة جديدة ولا تعدّل المجموعة الأصلية، فتبقى a كما هي. تنبيه: يذكر الكتاب أن intersection() \"تعدل المجموعة الأصلية\"، وهذا غير صحيح. الدالة التي تعدّل الأصل هي intersection_update().","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 36","sourceType":"lecture","code":"a = {1, 2, 3}\nb = {2, 3, 4}\na.intersection(b)\nprint(sorted(a))","mono":true},{"id":"P03-Q008","subject":"البرمجة بلغة بايثون","axis":1,"topic":"المجموعة set","question":"ما الفرق بين remove() وdiscard() في المجموعات؟","options":["discard() تحذف كل عناصر المجموعة دفعة واحدة، بينما remove() تحذف عنصراً واحداً فقط","remove() تحذف آخر عنصر أُضيف إلى المجموعة، بينما discard() تحذف أول عنصر أُضيف إليها","لا فرق بينهما إطلاقاً","remove() تُظهر خطأ إذا لم يكن العنصر موجوداً، بينما discard() لا تُظهر خطأ"],"correctAnswer":3,"explanation":"كلتاهما تحذف عنصراً محدداً، لكن remove() تُظهر الخطأ KeyError إذا كان العنصر غير موجود (كما ذكر الكتاب)، أما discard() فلا تفعل شيئاً في هذه الحالة.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 39","sourceType":"lecture"},{"id":"P03-Q009","subject":"البرمجة بلغة بايثون","axis":1,"topic":"المجموعة set","question":"ماذا تفعل الدالة pop() عند استدعائها على مجموعة (set)؟","options":["تحذف آخر عنصر أُضيف إلى المجموعة دائماً، مثل القائمة","تحذف أول عنصر أُضيف إلى المجموعة وتعيده دائماً","تحذف عنصراً غير محدد وتعيده، لأن المجموعة غير مرتبة","تحذف جميع العناصر"],"correctAnswer":2,"explanation":"تنبيه: يذكر الكتاب أن pop() تحذف \"العنصر الأخير من المجموعة\"، والصحيح أن المجموعة غير مرتبة وليس فيها أول أو آخر، فتحذف pop() عنصراً غير محدد وتعيده.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 38","sourceType":"lecture"},{"id":"P03-Q010","subject":"البرمجة بلغة بايثون","axis":2,"topic":"الفهرسة والتقطيع","question":"ما ناتج الشفرة التالية؟","options":["bofa","of","bof","fan"],"correctAnswer":2,"explanation":"التقطيع [:3] يبدأ من أول عنصر (الموقع 0) وينتهي قبل الموقع 3، أي الأحرف في المواقع 0 و1 و2.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 34","sourceType":"lecture","code":"title = \"bofanabofana\"\nprint(title[:3])","mono":true},{"id":"P03-Q011","subject":"البرمجة بلغة بايثون","axis":2,"topic":"الفهرسة والتقطيع","question":"ما ناتج الشفرة التالية؟","options":["a","bofanabofan","bofanabofana","ofanabofana"],"correctAnswer":1,"explanation":"الفهرس -1 يشير إلى العنصر الأخير، والتقطيع [:-1] يأخذ كل شيء من البداية حتى ما قبل العنصر الأخير.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 34","sourceType":"lecture","code":"title = \"bofanabofana\"\nprint(title[:-1])","mono":true},{"id":"P03-Q012","subject":"البرمجة بلغة بايثون","axis":2,"topic":"الفهرسة والتقطيع","question":"ما ناتج الشفرة التالية؟","options":["'f'","'' (نص فارغ)","'fa'","خطأ: IndexError"],"correctAnswer":1,"explanation":"عندما تتساوى البداية والنهاية في التقطيع تكون النتيجة خالية من العناصر.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 34","sourceType":"lecture","code":"title = \"bofanabofana\"\nprint(repr(title[2:2]))"},{"id":"P03-Q013","subject":"البرمجة بلغة بايثون","axis":2,"topic":"الفهرسة والتقطيع","question":"ما ناتج الشفرة التالية؟","options":["[1, 3, 5, 7]","[2, 4, 6, 8]","[2, 4, 6]","[1, 3, 5, 7, 9]"],"correctAnswer":1,"explanation":"التقطيع [start:end:step] يبدأ من الموقع 1 (العنصر 2) ويقفز بخطوة 2، وينتهي قبل الموقع 8.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 53","sourceType":"lecture","code":"x = [1, 2, 3, 4, 5, 6, 7, 8, 9]\nprint(x[1:8:2])","mono":true},{"id":"P03-Q014","subject":"البرمجة بلغة بايثون","axis":2,"topic":"الفهرسة والتقطيع","question":"ما ناتج الشفرة التالية؟","options":["['c', 'd', 'e']","['c', 'd', 'e', 'f']","['d', 'e', 'f']","['b', 'c', 'd']"],"correctAnswer":0,"explanation":"الفهرس -4 هو العنصر 'c' (مشمول)، و-1 هو العنصر الأخير 'f' (غير مشمول).","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 54","sourceType":"lecture","code":"list2 = [\"a\", \"b\", \"c\", \"d\", \"e\", \"f\"]\nprint(list2[-4:-1])","mono":true},{"id":"P03-Q015","subject":"البرمجة بلغة بايثون","axis":2,"topic":"الفهرسة والتقطيع","question":"ما ناتج الشفرة التالية؟","options":["[9, 4, 7]","[7, 4, 9]","[4, 9, 7]","[9, 7, 4]"],"correctAnswer":1,"explanation":"الخطوة -1 مع ترك البداية والنهاية فارغتين تعكس ترتيب المواقع، ولا ترتب القيم تنازلياً.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 47","sourceType":"lecture","code":"lst = [9, 4, 7]\nprint(lst[::-1])","mono":true},{"id":"P03-Q016","subject":"البرمجة بلغة بايثون","axis":2,"topic":"الفهرسة والتقطيع","question":"ما ناتج الشفرة التالية؟","options":["kofana","kbfana","خطأ: TypeError","kfana"],"correctAnswer":3,"explanation":"النص لا يُعدَّل مباشرة، لكن يمكن إنشاء نص جديد: title[2:] تعطي \"fana\"، ثم يُضاف \"k\" في بدايتها.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 38","sourceType":"lecture","code":"title = \"bofana\"\ntitle2 = \"k\" + title[2:]\nprint(title2)","mono":true},{"id":"P03-Q017","subject":"البرمجة بلغة بايثون","axis":3,"topic":"القائمة list","question":"ما ناتج الشفرة التالية؟","options":["['a', 'b', 1, 2]","['a', 'b', [1, 2]]","[1, 2, 'a', 'b']","['a', 'b']"],"correctAnswer":0,"explanation":"extend() تضيف عناصر القائمة الثانية واحداً واحداً إلى نهاية الأولى.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 49","sourceType":"lecture","code":"list1 = [\"a\", \"b\"]\nlist2 = [1, 2]\nlist1.extend(list2)\nprint(list1)","mono":true},{"id":"P03-Q018","subject":"البرمجة بلغة بايثون","axis":3,"topic":"القائمة list","question":"ما ناتج الشفرة التالية؟","options":["['a', 'b', 1, 2]","[1, 2, 'a', 'b']","['a', 'b', [1, 2]]","خطأ: TypeError"],"correctAnswer":2,"explanation":"append() تضيف عنصراً واحداً فقط إلى نهاية القائمة، فإذا كان العنصر قائمة أُضيفت كاملة عنصراً واحداً متداخلاً، على عكس extend().","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 48","sourceType":"lecture","code":"list1 = [\"a\", \"b\"]\nlist1.append([1, 2])\nprint(list1)","mono":true},{"id":"P03-Q019","subject":"البرمجة بلغة بايثون","axis":3,"topic":"القائمة list","question":"ما ناتج الشفرة التالية؟","options":["['Ahmed', 'Ayman', 'Tahir', 'Gina']","['Ahmed', 'Tahir', 'Gina', 'Ayman']","['Ahmed', 'Tahir', 'Ayman', 'Gina']","['Ayman', 'Ahmed', 'Tahir', 'Gina']"],"correctAnswer":2,"explanation":"insert(idx, item) تضع العنصر في الموقع المحدد، والموقع 2 هو الثالث لأن العد يبدأ من 0.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 48","sourceType":"lecture","code":"students = [\"Ahmed\", \"Tahir\", \"Gina\"]\nstudents.insert(2, \"Ayman\")\nprint(students)","mono":true},{"id":"P03-Q020","subject":"البرمجة بلغة بايثون","axis":3,"topic":"القائمة list","question":"ما ناتج الشفرة التالية؟","options":["Toyota ['Nissan', 'Suzuki']","Nissan ['Toyota', 'Suzuki']","Suzuki ['Toyota', 'Nissan']","1 ['Toyota', 'Suzuki']"],"correctAnswer":1,"explanation":"pop(1) تحذف العنصر في الموقع 1 وتعيده، وهو \"Nissan\"، ويبقى في القائمة عنصران.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 51","sourceType":"lecture","code":"car = [\"Toyota\", \"Nissan\", \"Suzuki\"]\nx = car.pop(1)\nprint(x, car)","mono":true},{"id":"P03-Q021","subject":"البرمجة بلغة بايثون","axis":3,"topic":"القائمة list","question":"ما ناتج الشفرة التالية؟","options":["['Toyota', 'Nissan', 'Suzuki']","['Kawazaki', 'Yamaha']","['Yamaha']","['Suzuki', 'Kawazaki', 'Yamaha']"],"correctAnswer":1,"explanation":"del car[:3] يحذف العناصر من البداية حتى الموقع 3 (غير مشمول)، أي العناصر الثلاثة الأولى.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 50","sourceType":"lecture","code":"car = [\"Toyota\", \"Nissan\", \"Suzuki\", \"Kawazaki\", \"Yamaha\"]\ndel car[:3]\nprint(car)","mono":true},{"id":"P03-Q022","subject":"البرمجة بلغة بايثون","axis":3,"topic":"القائمة list","question":"ما ناتج الشفرة التالية؟","options":["[9, 6, 3, 2]","[2, 3, 6, 9]","[6, 3, 2, 9]","[9, 2, 3, 6]"],"correctAnswer":0,"explanation":"sort(reverse=True) ترتب عناصر القائمة تنازلياً، وتعدّل القائمة نفسها.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 46","sourceType":"lecture","code":"lst = [9, 2, 3, 6]\nlst.sort(reverse=True)\nprint(lst)","mono":true},{"id":"P03-Q023","subject":"البرمجة بلغة بايثون","axis":3,"topic":"القائمة list","question":"ما ناتج الشفرة التالية؟","options":["[1, 2, 1, 2]","[2, 4]","[1, 2, 2]","خطأ: TypeError"],"correctAnswer":0,"explanation":"ضرب القائمة في عدد يكرر عناصرها بالترتيب عدداً من المرات، ولا يضرب القيم نفسها.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 50","sourceType":"lecture","code":"print([1, 2] * 2)","mono":true},{"id":"P03-Q024","subject":"البرمجة بلغة بايثون","axis":3,"topic":"القائمة list","question":"ما ناتج الشفرة التالية؟","options":["['red']","['red', 'blue']","['blue']","خطأ: NameError"],"correctAnswer":1,"explanation":"العبارة list2 = list1 لا تنسخ القائمة، بل تجعل الاسمين يشيران إلى القائمة نفسها، فأي تعديل عبر list2 يظهر في list1. تنبيه: يعرضها الكتاب طريقةً للنسخ، والنسخ الحقيقي يكون بـ copy() أو list() أو [:].","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 55","sourceType":"lecture","code":"list1 = [\"red\"]\nlist2 = list1\nlist2.append(\"blue\")\nprint(list1)","mono":true},{"id":"P03-Q025","subject":"البرمجة بلغة بايثون","axis":3,"topic":"القائمة list","question":"ما ناتج الشفرة التالية؟","options":["[1, 2]","[1, 2, 3]","[3]","خطأ: AttributeError"],"correctAnswer":0,"explanation":"copy() تنشئ قائمة جديدة مستقلة، فالإضافة إلى list2 لا تؤثر في list1.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 55","sourceType":"lecture","code":"list1 = [1, 2]\nlist2 = list1.copy()\nlist2.append(3)\nprint(list1)","mono":true},{"id":"P03-Q026","subject":"البرمجة بلغة بايثون","axis":3,"topic":"القائمة list","question":"ما ناتج الشفرة التالية؟","options":["['yousuf', 'yasir']","['ali', 'mussa', 'yasir']","[]","['ali', 'mussa']"],"correctAnswer":3,"explanation":"هذه طريقة إنشاء قائمة في سطر واحد (List comprehension)، وتختار الأسماء التي لا تحتوي على الحرف y.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 44","sourceType":"lecture","code":"list1 = [\"ali\", \"mussa\", \"yousuf\", \"yasir\"]\nlist2 = [x for x in list1 if \"y\" not in x]\nprint(list2)","mono":true},{"id":"P03-Q027","subject":"البرمجة بلغة بايثون","axis":4,"topic":"المصفوفة tuple","question":"أيٌّ مما يلي ينشئ مصفوفة (tuple) تحتوي على عنصر واحد؟","options":["t = (\"habib\") بلا فاصلة","t = [\"habib\"]","t = (\"habib\",)","t = {\"habib\"}"],"correctAnswer":2,"explanation":"لإنشاء مصفوفة بعنصر واحد يجب وضع فاصلة بعد العنصر، وإلا تعدّها بايثون مجرد نص بين قوسين.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 56","sourceType":"lecture"},{"id":"P03-Q028","subject":"البرمجة بلغة بايثون","axis":4,"topic":"المصفوفة tuple","question":"ما ناتج الشفرة التالية؟","options":["1","0","2","3"],"correctAnswer":2,"explanation":"count() تحسب عدد مرات تكرار العنصر، والقيمة \"ali\" تتكرر مرتين.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 59","sourceType":"lecture","code":"names = (\"ali\", \"dula\", \"habani\", \"ali\")\nprint(names.count(\"ali\"))","mono":true},{"id":"P03-Q029","subject":"البرمجة بلغة بايثون","axis":4,"topic":"المصفوفة tuple","question":"ما ناتج الشفرة التالية؟","options":["('dula', 'hasoon', 'ali')","dula","['dula', 'hasoon', 'ali']","خطأ: ValueError"],"correctAnswer":2,"explanation":"النجمة (*) تجمع كل القيم المتبقية في قائمة: b يأخذ الأول وd يأخذ الأخير وc يأخذ ما بينهما.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 60","sourceType":"lecture","code":"tuple1 = (\"hamid\", \"dula\", \"hasoon\", \"ali\", \"shihab\")\n(b, *c, d) = tuple1\nprint(c)","mono":true},{"id":"P03-Q030","subject":"البرمجة بلغة بايثون","axis":4,"topic":"المصفوفة tuple","question":"ما ناتج الشفرة التالية؟","options":["(2, 4)","((1, 2), (1, 2))","خطأ: TypeError","(1, 2, 1, 2)"],"correctAnswer":3,"explanation":"المعامل * يكرر عناصر المصفوفة عدد المرات المحدد، تماماً كما في القوائم.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 60","sourceType":"lecture","code":"t = (1, 2)\nprint(t * 2)","mono":true},{"id":"P03-Q031","subject":"البرمجة بلغة بايثون","axis":4,"topic":"المصفوفة tuple","question":"ما الذي يميز المصفوفة (tuple) عن القائمة (list)؟","options":["المصفوفة غير مرتبة ويتغير ترتيب عناصرها في كل مرة، بينما القائمة مرتبة","المصفوفة غير قابلة للتغيير بعد إنشائها، بينما القائمة قابلة للتعديل","المصفوفة لا تقبل القيم المكررة","المصفوفة تحتوي نوعاً واحداً فقط من البيانات، بينما تقبل القائمة أنواعاً مختلفة"],"correctAnswer":1,"explanation":"كلتاهما مرتبة وتقبل التكرار وأنواعاً مختلفة من البيانات، والفرق الأساسي أن عناصر المصفوفة ثابتة لا تُعدَّل بعد الإنشاء.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 56","sourceType":"lecture"},{"id":"P03-Q032","subject":"البرمجة بلغة بايثون","axis":4,"topic":"المصفوفة tuple","question":"ما ناتج الشفرة التالية؟","options":["(('a', 'b'), (1, 2))","['a', 'b', 1, 2]","خطأ: TypeError","('a', 'b', 1, 2)"],"correctAnswer":3,"explanation":"المعامل + يدمج مصفوفتين في مصفوفة جديدة تحتوي عناصرهما بالترتيب.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 60","sourceType":"lecture","code":"names1 = (\"a\", \"b\")\nnumber1 = (1, 2)\nprint(names1 + number1)","mono":true},{"id":"P03-Q033","subject":"البرمجة بلغة بايثون","axis":5,"topic":"القاموس dict","question":"ما ناتج الشفرة التالية؟","options":["{'ali': '124', 'manno': 'habani'}","{'ali': '123', 'manno': 'habani'}","{'ali': '123', 'manno': 'habani', 'ali': '124'}","خطأ: KeyError"],"correctAnswer":0,"explanation":"مفاتيح القاموس فريدة، فإذا تكرر المفتاح احتُفظ بآخر قيمة له وتُجاهلت الأولى.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 63","sourceType":"lecture","code":"dic1 = {\"ali\": \"123\", \"manno\": \"habani\", \"ali\": \"124\"}\nprint(dic1)","mono":true},{"id":"P03-Q034","subject":"البرمجة بلغة بايثون","axis":5,"topic":"القاموس dict","question":"ما ناتج الشفرة التالية؟","options":["25 25","age 25","25 age","خطأ: KeyError"],"correctAnswer":0,"explanation":"get(\"age\") والأقواس [\"age\"] كلاهما يعيد القيمة المرتبطة بالمفتاح age.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 62","sourceType":"lecture","code":"dic2 = dict(name=\"ali\", country=\"africa\", age=25)\nprint(dic2.get(\"age\"), dic2[\"age\"])","mono":true},{"id":"P03-Q035","subject":"البرمجة بلغة بايثون","axis":5,"topic":"القاموس dict","question":"ما ناتج الشفرة التالية؟","options":["ali {'manno': 'habani'}","('ali', '123') {'manno': 'habani'}","123 {'ali': '123', 'manno': 'habani'}","123 {'manno': 'habani'}"],"correctAnswer":3,"explanation":"pop(\"ali\") تحذف المفتاح وقيمته معاً من القاموس، وتعيد القيمة المحذوفة \"123\".","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 62","sourceType":"lecture","code":"dic1 = {\"ali\": \"123\", \"manno\": \"habani\"}\nx = dic1.pop(\"ali\")\nprint(x, dic1)","mono":true},{"id":"P03-Q036","subject":"البرمجة بلغة بايثون","axis":5,"topic":"القاموس dict","question":"ما ناتج الشفرة التالية في إصدارات بايثون الحديثة (3.7 فأحدث)؟","options":["('a', 1)","('c', 3)","عنصر عشوائي في كل مرة","خطأ: KeyError"],"correctAnswer":1,"explanation":"popitem() تحذف آخر زوج أُضيف إلى القاموس وتعيده. تنبيه: يقول الكتاب إنها تحذف عنصراً \"عشوائياً\"، والصحيح منذ بايثون 3.7 أنها تحذف آخر عنصر مُدرج، لأن القواميس تحفظ ترتيب الإدراج.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 62","sourceType":"lecture","code":"d = {\"a\": 1, \"b\": 2, \"c\": 3}\nprint(d.popitem())","mono":true},{"id":"P03-Q037","subject":"البرمجة بلغة بايثون","axis":5,"topic":"القاموس dict","question":"ما ناتج الشفرة التالية؟","options":["name ali. age 25.","ali name. 25 age.","name age.","ali 25."],"correctAnswer":0,"explanation":"items() تعيد أزواج (المفتاح، القيمة)، فيأخذ x المفتاح وy القيمة في كل دورة.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 47","sourceType":"lecture","code":"dic2 = dict(name=\"ali\", age=25)\nfor x, y in dic2.items():\n    print(x, y, end=\". \")","mono":true},{"id":"P03-Q038","subject":"البرمجة بلغة بايثون","axis":5,"topic":"القاموس dict","question":"ما ناتج الشفرة التالية؟","options":["{'name': 'ali', 'country': 'africa'}","{'name': 'ali', 'age': 25}","{'country': 'africa'}","None"],"correctAnswer":1,"explanation":"del dic2[\"country\"] يحذف المفتاح country مع قيمته، ويبقى الباقي.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 65","sourceType":"lecture","code":"dic2 = dict(name=\"ali\", country=\"africa\", age=25)\ndel dic2[\"country\"]\nprint(dic2)","mono":true},{"id":"P03-Q039","subject":"البرمجة بلغة بايثون","axis":5,"topic":"القاموس dict","question":"ما ناتج الشفرة التالية؟","options":["4","3","2","خطأ: KeyError"],"correctAnswer":1,"explanation":"الإسناد إلى مفتاح موجود يعدّل قيمته فقط، والإسناد إلى مفتاح جديد يضيف زوجاً. هنا عُدّلت age وأُضيفت city، فأصبح عدد العناصر 3.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 64","sourceType":"lecture","code":"d = dict(name=\"ali\", age=25)\nd[\"age\"] = 40\nd[\"city\"] = \"khartoum\"\nprint(len(d))","mono":true},{"id":"P03-Q040","subject":"البرمجة بلغة بايثون","axis":5,"topic":"القاموس dict","question":"أي وصف للقاموس (dictionary) هو الصحيح؟","options":["غير قابل للتغيير بعد إنشائه، فلا يمكن إضافة أزواج جديدة إليه أو حذفها منه","يسمح بتكرار المفاتيح بقيم مختلفة","قابل للتغيير، ويخزن البيانات أزواجاً (مفتاح: قيمة) بمفاتيح فريدة","يُوصَل إلى قيمه بأرقام المواقع 0 و1 و2 فقط مثل القائمة، وليس بالمفاتيح"],"correctAnswer":2,"explanation":"القاموس قابل للتغيير (إضافة وحذف وتعديل)، ومفاتيحه فريدة ويُوصَل إلى القيم عبر المفاتيح. تنبيه: جدول الفصل الأول في الكتاب يصف القاموس بأنه \"غير قابل للتغيير\"، وهذا يناقض شرحه في الفصل الثالث، والصحيح أنه قابل للتغيير.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 12","sourceType":"lecture"},{"id":"P04-Q001","subject":"البرمجة بلغة بايثون","axis":1,"topic":"تعريف الدالة واستدعاؤها","question":"ما الكلمة المفتاحية المستخدمة لتعريف دالة في بايثون؟","options":["function","def","func","define"],"correctAnswer":1,"explanation":"تُعرَّف الدالة بالكلمة def، وهي اختصار define، متبوعة باسم الدالة ثم قوسين ثم نقطتين (:).","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 71","sourceType":"lecture"},{"id":"P04-Q002","subject":"البرمجة بلغة بايثون","axis":1,"topic":"تعريف الدالة واستدعاؤها","question":"ما أهمية الإزاحة (Indentation) في جسم الدالة؟","options":["مجرد تنسيق جمالي يسهّل القراءة، ولا يؤثر إطلاقاً في طريقة تنفيذ البرنامج","تجعل الدالة أسرع في التنفيذ","تُستخدم فقط مع الحلقات التكرارية، أما الدوال فتُحدَّد بالأقواس المعقوفة","تحدد بداية جسم الدالة ونهايته، وتركها يسبب خطأ"],"correctAnswer":3,"explanation":"في بايثون تحدد الإزاحة (عادة 4 مسافات) التعليمات التي تنتمي إلى جسم الدالة، ولا توجد أقواس معقوفة كما في لغات أخرى.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 71","sourceType":"lecture"},{"id":"P04-Q003","subject":"البرمجة بلغة بايثون","axis":1,"topic":"تعريف الدالة واستدعاؤها","question":"ما ناتج الشفرة التالية؟","options":["8\n888","24","8\n24","8"],"correctAnswer":2,"explanation":"الدالة تطبع n ثم n * 3. ومع العدد 8 يكون الناتج 8 ثم 24.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 72","sourceType":"lecture","code":"def dagum(n):\n    print(n)\n    print(n * 3)\ndagum(8)","mono":true},{"id":"P04-Q004","subject":"البرمجة بلغة بايثون","axis":1,"topic":"تعريف الدالة واستدعاؤها","question":"ما ناتج الشفرة التالية؟","options":["ali\nalialiali","ali\n3","ali\nali*3","خطأ: TypeError"],"correctAnswer":0,"explanation":"الدالة نفسها تعمل مع أي نوع بيانات: ضرب النص في 3 يكرره ثلاث مرات.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 73","sourceType":"lecture","code":"def dagum(n):\n    print(n)\n    print(n * 3)\ndagum(\"ali\")","mono":true},{"id":"P04-Q005","subject":"البرمجة بلغة بايثون","axis":2,"topic":"الوسائط والقيم الافتراضية","question":"ما نتيجة تنفيذ الشفرة التالية؟","options":["خطأ: TypeError","Kamara,","Kamara,None","Kamara"],"correctAnswer":0,"explanation":"الدالة تتوقع وسيطين، فإذا مُرِّر وسيط واحد ظهر الخطأ TypeError: missing 1 required positional argument.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 75","sourceType":"lecture","code":"def mao(name, country):\n    print(name + \",\" + country)\nmao(\"Kamara\")","mono":true},{"id":"P04-Q006","subject":"البرمجة بلغة بايثون","axis":2,"topic":"الوسائط والقيم الافتراضية","question":"ما ناتج الشفرة التالية؟","options":["my name is ali","my name is yaseen","my name is omar","خطأ: TypeError"],"correctAnswer":0,"explanation":"النجمة (*) قبل اسم الوسيط تجعله يستقبل عدداً غير محدد من القيم في مصفوفة (tuple)، وname[2] هو العنصر الثالث.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 75","sourceType":"lecture","code":"def mao(*name):\n    print(\"my name is \" + name[2])\nmao(\"mussa\", \"yaseen\", \"ali\", \"omar\")","mono":true},{"id":"P04-Q007","subject":"البرمجة بلغة بايثون","axis":2,"topic":"الوسائط والقيم الافتراضية","question":"ما ناتج الشفرة التالية؟","options":["ford","Japan","america","خطأ: KeyError"],"correctAnswer":2,"explanation":"النجمتان (**) تجعلان الوسيط يستقبل أزواج key=value في قاموس، فيُوصَل إلى القيمة بالمفتاح \"ford\".","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 76","sourceType":"lecture","code":"def dagoum(**car):\n    print(car[\"ford\"])\ndagoum(toyota=\"Japan\", fiat=\"italia\", ford=\"america\")","mono":true},{"id":"P04-Q008","subject":"البرمجة بلغة بايثون","axis":2,"topic":"الوسائط والقيم الافتراضية","question":"ما ناتج الشفرة التالية؟","options":["i am from","i am from sudan","i am from None","خطأ: TypeError"],"correctAnswer":1,"explanation":"القيمة الافتراضية country=\"sudan\" تُستخدم عندما تُستدعى الدالة دون تمرير قيمة.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 76","sourceType":"lecture","code":"def mao(country=\"sudan\"):\n    print(\"i am from\", country)\nmao()","mono":true},{"id":"P04-Q009","subject":"البرمجة بلغة بايثون","axis":2,"topic":"الوسائط والقيم الافتراضية","question":"ما ناتج الشفرة التالية؟","options":["my name is yasseen","my name is omar","خطأ: TypeError","my name is ali"],"correctAnswer":3,"explanation":"عند التمرير بصيغة key=value لا يهم ترتيب الوسائط، فكل قيمة تذهب إلى الوسيط الذي يحمل اسمها.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 76","sourceType":"lecture","code":"def mao(name3, name2, name1):\n    print(\"my name is \" + name3)\nmao(name1=\"yasseen\", name2=\"omar\", name3=\"ali\")","mono":true},{"id":"P04-Q010","subject":"البرمجة بلغة بايثون","axis":2,"topic":"الوسائط والقيم الافتراضية","question":"في تعريف الدالة def mao(name, country): ماذا يُسمى name وcountry عند أغلب المبرمجين؟","options":["متغيرات (معاملات) الدالة، أما القيم المرسلة عند الاستدعاء فتُسمى قيم الدالة","كلمات محجوزة","دوال مدمجة (Built-in functions) معرَّفة مسبقاً داخل لغة بايثون","قيم افتراضية تُستخدم فقط إذا لم يمرر المستخدم أي قيم عند استدعاء الدالة"],"correctAnswer":0,"explanation":"يوضح الكتاب أن المدرجة داخل الأقواس عند التعريف يسميها أغلب المبرمجين متغيرات الدالة (Parameters)، والبيانات المرسلة عند الاستدعاء قيم الدالة (Arguments).","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 76","sourceType":"lecture"},{"id":"P04-Q011","subject":"البرمجة بلغة بايثون","axis":3,"topic":"التعليمة return","question":"ما ناتج الشفرة التالية؟","options":["12","4x+1","None","13"],"correctAnswer":3,"explanation":"return تعيد القيمة 4 * 3 = 12 إلى مكان الاستدعاء، فيمكن استخدامها في عملية أخرى، فيُضاف إليها 1.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 73","sourceType":"lecture","code":"def value(x):\n    return 4 * x\nprint(value(3) + 1)","mono":true},{"id":"P04-Q012","subject":"البرمجة بلغة بايثون","axis":3,"topic":"التعليمة return","question":"ما ناتج الشفرة التالية؟","options":["{'a': 1, 'b': 1}","{'a': 2, 'b': 1}","{'a': 2, 'a': 1, 'b': 1}","3"],"correctAnswer":1,"explanation":"الدالة تبني قاموساً: إذا كان الحرف مفتاحاً موجوداً زادت قيمته، وإلا أُضيف بقيمة 1، ثم تعيد القاموس بـ return.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 77","sourceType":"lecture","code":"def count_letter(s):\n    d = {}\n    for i in s:\n        if i in d.keys():\n            d[i] += 1\n        else:\n            d[i] = 1\n    return d\nprint(count_letter(\"aba\"))","mono":true},{"id":"P04-Q013","subject":"البرمجة بلغة بايثون","axis":3,"topic":"التعليمة return","question":"ما القيمة المخزنة في المتغير r بعد تنفيذ الشفرة التالية؟","options":["hi","0","خطأ: TypeError","None"],"correctAnswer":3,"explanation":"الدالة التي تستخدم print ولا تحتوي return تعيد None تلقائياً. لذلك تُطبع hi أولاً، ثم تحتوي r القيمة None.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 73","sourceType":"lecture","code":"def f():\n    print(\"hi\")\nr = f()\nprint(r)"},{"id":"P04-Q014","subject":"البرمجة بلغة بايثون","axis":4,"topic":"المتغير العام والمحلي","question":"ما ناتج الشفرة التالية؟","options":["16","30","15","خطأ: UnboundLocalError"],"correctAnswer":1,"explanation":"global var تسمح بتعديل المتغير العام داخل الدالة، وvar += var تعني 15 + 15 = 30. تنبيه: يذكر الكتاب في هذا المثال أن الناتج 16 ثم 17، والصحيح 30 ثم 60.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 79","sourceType":"lecture","code":"var = 15\ndef moso():\n    global var\n    var += var\n    print(var)\nmoso()","mono":true},{"id":"P04-Q015","subject":"البرمجة بلغة بايثون","axis":4,"topic":"المتغير العام والمحلي","question":"ما ناتج الشفرة التالية؟","options":["20\n20","15\n15","20\n15","15\n20"],"correctAnswer":2,"explanation":"p داخل الدالة متغير محلي مستقل عن p العام، فتعديله داخل الدالة لا يغيّر p خارجها.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 79","sourceType":"lecture","code":"p = 15\ndef mano():\n    p = 20\n    print(p)\nmano()\nprint(p)","mono":true},{"id":"P04-Q016","subject":"البرمجة بلغة بايثون","axis":4,"topic":"المتغير العام والمحلي","question":"ما المتغير المحلي (local)؟","options":["متغير يُعرَّف خارج كل الدوال، ويمكن قراءته وتعديله من أي مكان في البرنامج حتى نهايته","متغير لا يمكن تغيير قيمته","متغير يُعرَّف داخل الدالة بالكلمة global ليُستخدم داخلها فقط","متغير يُعرَّف داخل جسم الدالة، ويُستخدم داخلها فقط وينتهي بعد تنفيذها"],"correctAnswer":3,"explanation":"المتغير المحلي يُعرَّف داخل الدالة ولا يُرى خارجها. أما المتغير العام فيُعرَّف خارج الدوال ويمكن قراءته في أي مكان.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 80","sourceType":"lecture"},{"id":"P04-Q017","subject":"البرمجة بلغة بايثون","axis":4,"topic":"المتغير العام والمحلي","question":"ما ناتج الشفرة التالية؟","options":["my number is 5","my number is","خطأ: NameError","my number is var"],"correctAnswer":0,"explanation":"يمكن قراءة المتغير العام داخل الدالة دون كلمة global. أما تعديله فيحتاج إلى global.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 78","sourceType":"lecture","code":"var = 5\ndef num():\n    print(\"my number is\", var)\nnum()","mono":true},{"id":"P04-Q018","subject":"البرمجة بلغة بايثون","axis":5,"topic":"الاستدعاء الذاتي والدوال المتداخلة","question":"ما ناتج الشفرة التالية؟","options":["10","24","4","خطأ: RecursionError"],"correctAnswer":1,"explanation":"الدالة تستدعي نفسها (استدعاء ذاتي Recursion): fac(4) = 4 × 3 × 2 × 1 = 24، وشرط التوقف n == 0 أو n == 1.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 80","sourceType":"lecture","code":"def fac(n):\n    if n == 0 or n == 1:\n        return 1\n    else:\n        return n * fac(n - 1)\nprint(fac(4))","mono":true},{"id":"P04-Q019","subject":"البرمجة بلغة بايثون","axis":5,"topic":"الاستدعاء الذاتي والدوال المتداخلة","question":"ما أهمية الشرط if n == 0 or n == 1: return 1 في دالة المضروب الذاتية؟","options":["يجعل الدالة أسرع فقط، ويمكن الاستغناء عنه دون أن يتغير الناتج النهائي للدالة","يحوّل الناتج النهائي إلى عدد صحيح بدلاً من عدد عشري","لا أهمية له ويمكن حذفه","هو شرط التوقف الذي يمنع الاستدعاء الذاتي من الاستمرار بلا نهاية"],"correctAnswer":3,"explanation":"كل دالة ذاتية الاستدعاء تحتاج إلى حالة أساسية (شرط توقف)، وإلا استمرت الاستدعاءات حتى يظهر الخطأ RecursionError.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 80","sourceType":"lecture"},{"id":"P04-Q020","subject":"البرمجة بلغة بايثون","axis":5,"topic":"الاستدعاء الذاتي والدوال المتداخلة","question":"ما ناتج الشفرة التالية؟","options":["85.0","78.5","15.7","خطأ: NameError"],"correctAnswer":1,"explanation":"الدالة الداخلية c_area معرَّفة داخل cul_area (دوال متداخلة)، وتحسب مساحة الدائرة 3.14 × 5 × 5 = 78.5. تنبيه: يكتب الكتاب في هذا المثال الثابت 3.4 بدلاً من 3.14 فيظهر عنده الناتج 85.0، وهو خطأ مطبعي.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 81","sourceType":"lecture","code":"def cul_area(r):\n    def c_area(r):\n        return 3.14 * r * r\n    return c_area(r)\nprint(cul_area(5))","mono":true},{"id":"P04-Q021","subject":"البرمجة بلغة بايثون","axis":5,"topic":"الاستدعاء الذاتي والدوال المتداخلة","question":"ما الدوال المتداخلة (Nested functions)؟","options":["دوال تستدعي نفسها من داخلها","دوال مدمجة في بايثون","دوال لا تستقبل أي وسائط ولا تعيد قيمة","دوال تُعرَّف داخل دالة أخرى"],"correctAnswer":3,"explanation":"الدالة المتداخلة تُعرَّف داخل جسم دالة أخرى وتُستخدم لبناء دوال أكثر تعقيداً. أما الدالة التي تستدعي نفسها فهي الاستدعاء الذاتي.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 80","sourceType":"lecture"},{"id":"P04-Q022","subject":"البرمجة بلغة بايثون","axis":6,"topic":"الدوال الرياضية ومكتبة math","question":"ما ناتج الشفرة التالية؟","options":["-5","-4.9","-4","4"],"correctAnswer":2,"explanation":"ceil() تقرّب إلى أصغر عدد صحيح أكبر من العدد أو يساويه، و-4 أكبر من -4.9.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 82","sourceType":"lecture","code":"import math\nprint(math.ceil(-4.9))","mono":true},{"id":"P04-Q023","subject":"البرمجة بلغة بايثون","axis":6,"topic":"الدوال الرياضية ومكتبة math","question":"ما ناتج الشفرة التالية؟","options":["-3","-3.8","3","-4"],"correctAnswer":3,"explanation":"floor() تقرّب إلى أكبر عدد صحيح أصغر من العدد أو يساويه، و-4 أصغر من -3.8.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 83","sourceType":"lecture","code":"import math\nprint(math.floor(-3.8))","mono":true},{"id":"P04-Q024","subject":"البرمجة بلغة بايثون","axis":6,"topic":"الدوال الرياضية ومكتبة math","question":"ما ناتج الشفرة التالية؟","options":["6 6 6","5 5 6","6 5 5","6 5 6"],"correctAnswer":3,"explanation":"round() تقرّب إلى أقرب عدد صحيح فتعطي 6، وfloor() تقرّب للأسفل فتعطي 5، وceil() تقرّب للأعلى فتعطي 6.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 81","sourceType":"lecture","code":"import math\nprint(round(5.78), math.floor(5.78), math.ceil(5.1))","mono":true},{"id":"P04-Q025","subject":"البرمجة بلغة بايثون","axis":6,"topic":"الدوال الرياضية ومكتبة math","question":"لماذا تُستخدم math.radians() قبل math.sin() في أمثلة الكتاب؟","options":["لأن math.sin() لا تقبل الأعداد الصحيحة، فيجب تحويل الزاوية إلى عدد عشري أولاً","لتقريب الناتج إلى أقرب عدد صحيح","لأن دوال المثلثات في math تتعامل مع الزوايا بالراديان وليس بالدرجات","لتحويل الناتج النهائي من الراديان إلى الدرجات بعد حساب جيب الزاوية بالدرجات"],"correctAnswer":2,"explanation":"math.sin() وmath.cos() تتوقعان الزاوية بالراديان، لذلك تُحوَّل 30 درجة أولاً بـ math.radians(30).","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 82","sourceType":"lecture"},{"id":"P04-Q026","subject":"البرمجة بلغة بايثون","axis":6,"topic":"الدوال الرياضية ومكتبة math","question":"ما ناتج الشفرة التالية؟","options":["25 12 10","10 12 10","25 -12 10","25 12 1234"],"correctAnswer":0,"explanation":"pow(5, 2) ترفع 5 للقوة 2، وabs(-12) القيمة المطلقة، وsum() تجمع عناصر القائمة. وكلها دوال مدمجة لا تحتاج import.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 81","sourceType":"lecture","code":"print(pow(5, 2), abs(-12), sum([1, 2, 3, 4]))","mono":true},{"id":"P05-Q001","subject":"البرمجة بلغة بايثون","axis":1,"topic":"الصنف والكائن وself","question":"ما العلاقة بين الصنف (class) والكائن (object)؟","options":["الكائن هو القالب الذي يحدد الخصائص، والصنف نسخة منه تحمل قيماً محددة","الكائن يُنشأ أولاً، ثم يُشتق منه الصنف ليحمل خصائصه","لا علاقة بينهما، فكل منهما يُعرَّف ويُستخدم مستقلاً عن الآخر في البرنامج","الصنف قالب يحدد الخصائص والسلوك، والكائن نسخة منه تحمل تلك الخصائص"],"correctAnswer":3,"explanation":"الأصناف قوالب، والكائنات نسخ منها. فالحيوان صنف، والأسد والثعلب كائنات منه، واللون والحجم خصائص لها.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 85","sourceType":"lecture"},{"id":"P05-Q002","subject":"البرمجة بلغة بايثون","axis":1,"topic":"الصنف والكائن وself","question":"ما ناتج الشفرة التالية؟","options":["name age","student","خطأ: AttributeError","Ali 20"],"correctAnswer":3,"explanation":"متغيرات الصنف name وage يمكن الوصول إليها من أي كائن منه بالنقطة: stu.name وstu.age.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 86","sourceType":"lecture","code":"class student():\n    name = \"Ali\"\n    age = 20\nstu = student()\nprint(stu.name, stu.age)","mono":true},{"id":"P05-Q003","subject":"البرمجة بلغة بايثون","axis":1,"topic":"الصنف والكائن وself","question":"ما ناتج الشفرة التالية؟","options":["12\n35","7 + 5\n7 * 5","12","خطأ: TypeError"],"correctAnswer":0,"explanation":"الدالتان sum وmultiple داخل الصنف، وتُستدعيان من الكائن x فتطبعان 12 ثم 35.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 87","sourceType":"lecture","code":"class Calculate:\n    def sum(self):\n        print(7 + 5)\n    def multiple(self):\n        print(7 * 5)\nx = Calculate()\nx.sum()\nx.multiple()","mono":true},{"id":"P05-Q004","subject":"البرمجة بلغة بايثون","axis":1,"topic":"الصنف والكائن وself","question":"ما المقصود بـ self في دوال الصنف؟","options":["كلمة محجوزة إلزامية في بايثون، ولا يجوز استخدام أي اسم آخر مكانها في دوال الصنف إطلاقاً","اسم الصنف الأب في الوراثة","مرجع إلى الكائن الحالي، يُستخدم للوصول إلى متغيراته ودواله، ويُكتب معاملاً أول في دوال الصنف","متغير عام يُشارَك بين كل الأصناف والكائنات في البرنامج، ويُعرَّف خارج الصنف"],"correctAnswer":2,"explanation":"self يشير إلى الكائن الحالي، ويجب أن يكون المعامل الأول في دوال الصنف. وليس من الضروري تسميته self، فيوضح الكتاب أنه يمكن استخدام أسماء مثل rush_obj.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 87","sourceType":"lecture"},{"id":"P05-Q005","subject":"البرمجة بلغة بايثون","axis":1,"topic":"الصنف والكائن وself","question":"ما ناتج الشفرة التالية؟","options":["Hi rush_obj","Hi taha","خطأ: NameError","Hi self"],"correctAnswer":1,"explanation":"المعامل الأول في دوال الصنف يمثل الكائن الحالي مهما كان اسمه، فـ me هنا تؤدي دور self.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 90","sourceType":"lecture","code":"class rush:\n    def __init__(me, name):\n        me.name = name\n    def chara(me):\n        print(\"Hi \" + me.name)\nobj = rush(\"taha\")\nobj.chara()","mono":true},{"id":"P05-Q006","subject":"البرمجة بلغة بايثون","axis":2,"topic":"الدالتان (__init__, __str__) وخصائص الكائن","question":"متى تُنفَّذ الدالة __init__() في الصنف؟","options":["عند طباعة الكائن بـ print() لتحديد شكل النص المعروض","عند حذف الكائن بـ del","فقط عند استدعائها صراحة باسمها بعد إنشاء الكائن","تلقائياً عند إنشاء كل كائن جديد من الصنف"],"correctAnswer":3,"explanation":"__init__() دالة خاصة تُستدعى تلقائياً عند إنشاء الكائن، وتُستخدم لتعيين القيم الأولية لخصائصه.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 88","sourceType":"lecture"},{"id":"P05-Q007","subject":"البرمجة بلغة بايثون","axis":2,"topic":"الدالتان (__init__, __str__) وخصائص الكائن","question":"ما ناتج الشفرة التالية؟","options":["ali 22","\u003c__main__.rush_Class1 object>","خطأ: TypeError","ali(22)"],"correctAnswer":3,"explanation":"__str__() تتحكم فيما يظهر عند طباعة الكائن بـ print()، وهنا تعيد الاسم ثم العمر بين قوسين.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 89","sourceType":"lecture","code":"class rush_Class1:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n    def __str__(self):\n        return f\"{self.name}({self.age})\"\nobj = rush_Class1(\"ali\", 22)\nprint(obj)","mono":true},{"id":"P05-Q008","subject":"البرمجة بلغة بايثون","axis":2,"topic":"الدالتان (__init__, __str__) وخصائص الكائن","question":"ما ناتج الشفرة التالية؟","options":["36","خطأ: AttributeError","None","38"],"correctAnswer":3,"explanation":"يمكن تعديل خصائص الكائن مباشرة بالإسناد obj.age = 38.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 91","sourceType":"lecture","code":"class P:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\nobj = P(\"taha\", 36)\nobj.age = 38\nprint(obj.age)","mono":true},{"id":"P05-Q009","subject":"البرمجة بلغة بايثون","axis":2,"topic":"الدالتان (__init__, __str__) وخصائص الكائن","question":"ما نتيجة تنفيذ الشفرة التالية؟","options":["36","None","0","خطأ: AttributeError"],"correctAnswer":3,"explanation":"del obj.age تحذف الخاصية age من الكائن، فمحاولة طباعتها بعد الحذف تُظهر الخطأ AttributeError.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 91","sourceType":"lecture","code":"class P:\n    def __init__(self, age):\n        self.age = age\nobj = P(36)\ndel obj.age\nprint(obj.age)","mono":true},{"id":"P05-Q010","subject":"البرمجة بلغة بايثون","axis":2,"topic":"الدالتان (__init__, __str__) وخصائص الكائن","question":"لماذا تُكتب pass داخل صنف فارغ مثل class rush: pass؟","options":["لتجاوز الصنف وعدم تحميله في الذاكرة عند تشغيل البرنامج حتى يُستدعى","لجعل الصنف يرث تلقائياً كل خصائص الصنف الأب الذي عُرِّف قبله","لأن جسم الصنف لا يمكن أن يكون فارغاً، وpass تمنع حدوث خطأ","لحذف الصنف بعد إنشائه"],"correctAnswer":2,"explanation":"لا يجوز أن يكون تعريف الصنف فارغاً، فتُدرج pass التي لا تفعل شيئاً لتجنب الخطأ.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 91","sourceType":"lecture"},{"id":"P05-Q011","subject":"البرمجة بلغة بايثون","axis":3,"topic":"الوراثة وأنواعها","question":"ما ناتج الشفرة التالية؟","options":["خطأ: AttributeError","10 20","20 10","None 20"],"correctAnswer":1,"explanation":"B ترث من A، فالكائن b يملك متغير الأب x = 10 إضافة إلى متغيره y = 20. هذه وراثة فردية.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 92","sourceType":"lecture","code":"class A:\n    x = 10\nclass B(A):\n    y = 20\nb = B()\nprint(b.x, b.y)","mono":true},{"id":"P05-Q012","subject":"البرمجة بلغة بايثون","axis":3,"topic":"الوراثة وأنواعها","question":"ما نوع الوراثة في الشفرة class C(A, B):؟","options":["وراثة فردية","وراثة متعددة المستويات","وراثة هرمية","وراثة متعددة"],"correctAnswer":3,"explanation":"الوراثة المتعددة: صنف ابن واحد يرث من أكثر من صنف أب، كما يرث C هنا من A وB معاً.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 93","sourceType":"lecture"},{"id":"P05-Q013","subject":"البرمجة بلغة بايثون","axis":3,"topic":"الوراثة وأنواعها","question":"صنف أب واحد يرث منه عدة أصناف أبناء، مثل B(A) وC(A). ما نوع هذه الوراثة؟","options":["وراثة هرمية","وراثة متعددة","وراثة متعددة المستويات","وراثة فردية"],"correctAnswer":0,"explanation":"الوراثة الهرمية: أب واحد يورّث مجموعة من الأبناء. أما المتعددة المستويات فسلسلة: ابن من أب من جد.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 94","sourceType":"lecture"},{"id":"P05-Q014","subject":"البرمجة بلغة بايثون","axis":3,"topic":"الوراثة وأنواعها","question":"ما ناتج الشفرة التالية؟","options":["True False","False True","True True","False False"],"correctAnswer":0,"explanation":"C ترث من B التي ترث من A، فـ C صنف فرعي من A بشكل غير مباشر (True). أما A فليست صنفاً فرعياً من B (False).","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 95","sourceType":"lecture","code":"class A: pass\nclass B(A): pass\nclass C(B): pass\nprint(issubclass(C, A), issubclass(A, B))","mono":true},{"id":"P05-Q015","subject":"البرمجة بلغة بايثون","axis":3,"topic":"الوراثة وأنواعها","question":"ما ناتج الشفرة التالية؟","options":["True True","True False","False False","False True"],"correctAnswer":1,"explanation":"obj كائن من C التي ترث من B، فهو ينتمي إلى B (True). وA صنف لا علاقة له بـ C، فالنتيجة False.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 96","sourceType":"lecture","code":"class A: pass\nclass B: pass\nclass C(B): pass\nobj = C()\nprint(isinstance(obj, B), isinstance(obj, A))","mono":true},{"id":"P05-Q016","subject":"البرمجة بلغة بايثون","axis":4,"topic":"التعامل مع الملفات","question":"أي وضع لفتح الملف ينشئ ملفاً جديداً ويُظهر خطأ إذا كان الملف موجوداً مسبقاً؟","options":["\"w\"","\"a\"","\"x\"","\"r\""],"correctAnswer":2,"explanation":"الوضع \"x\" للإنشاء فقط، ويُظهر خطأ إذا كان الملف موجوداً. أما \"w\" فيكتب فوق المحتوى، و\"a\" يضيف إلى نهايته، و\"r\" للقراءة.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 97","sourceType":"lecture"},{"id":"P05-Q017","subject":"البرمجة بلغة بايثون","axis":4,"topic":"التعامل مع الملفات","question":"ما الفرق بين الوضع \"w\" والوضع \"a\" عند الكتابة في ملف موجود؟","options":["\"a\" يستبدل المحتوى، و\"w\" يضيف إلى النهاية","\"w\" يستبدل كل محتوى الملف، و\"a\" يضيف النص إلى نهايته دون حذف المحتوى","كلاهما يضيف النص الجديد إلى نهاية الملف دون حذف أي جزء من المحتوى القديم","\"w\" يفتح الملف للقراءة فقط، و\"a\" يفتحه للكتابة فقط، ولا يمكن الكتابة بالوضع \"w\""],"correctAnswer":1,"explanation":"في مثال الكتاب أضاف الوضع \"a\" جملة إلى نهاية الملف، بينما استبدل الوضع \"w\" كل المحتوى بالنص الجديد.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 97","sourceType":"lecture"},{"id":"P05-Q018","subject":"البرمجة بلغة بايثون","axis":4,"topic":"التعامل مع الملفات","question":"ماذا تعيد التعليمة file1.read(12)؟","options":["السطر رقم 12 من الملف","أول 12 سطراً","أول 12 حرفاً من الملف","أول 12 كلمة من محتوى الملف"],"correctAnswer":2,"explanation":"read() تعيد محتوى الملف كاملاً، وإذا مُرِّر لها رقم أعادت ذلك العدد من الأحرف فقط. أما readline() فتعيد سطراً واحداً.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 97","sourceType":"lecture"},{"id":"P05-Q019","subject":"البرمجة بلغة بايثون","axis":4,"topic":"التعامل مع الملفات","question":"ما ميزة فتح الملف باستخدام with open(...) as f:؟","options":["يُفتح الملف للكتابة والقراءة معاً دون الحاجة إلى تحديد الوضع","يُغلَق الملف تلقائياً بعد انتهاء الكتلة","يُنشأ الملف دائماً من جديد ويُحذف محتواه السابق","لا تحتاج إلى تحديد اسم الملف"],"correctAnswer":1,"explanation":"يصف الكتاب with بأنها أفضل طريقة لأنها تغلق الملف تلقائياً بعد الانتهاء من معالجته، حتى لو حدث خطأ.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 99","sourceType":"lecture"},{"id":"P05-Q020","subject":"البرمجة بلغة بايثون","axis":4,"topic":"التعامل مع الملفات","question":"ما الشفرة المستخدمة لحذف ملف في بايثون؟","options":["import os ثم os.delete_file(\"file.txt\")","import os ثم del os.file(\"file.txt\")","import os ثم os.remove(\"file.txt\")","open(\"file.txt\", \"d\")"],"correctAnswer":2,"explanation":"يُحذف الملف بالدالة remove() من وحدة نظام التشغيل os، ويُتحقق من وجوده أولاً بـ os.path.exists(). أما المجلد الفارغ فيُحذف بـ os.rmdir().","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 100","sourceType":"lecture"},{"id":"P06-Q001","subject":"البرمجة بلغة بايثون","axis":1,"topic":"معالجة الأخطاء","question":"ما ناتج الشفرة التالية؟","options":["x","NameError","Variable x is not defined","لا يُطبع شيء"],"correctAnswer":2,"explanation":"x غير معرَّف، فيحدث الخطأ NameError داخل try، وتلتقطه كتلة except NameError وتنفذ تعليماتها بدلاً من توقف البرنامج.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 102","sourceType":"lecture","code":"try:\n    print(x)\nexcept NameError:\n    print(\"Variable x is not defined\")","mono":true},{"id":"P06-Q002","subject":"البرمجة بلغة بايثون","axis":1,"topic":"معالجة الأخطاء","question":"ما ناتج الشفرة التالية؟","options":["ok","there is a mistake","ok\nno mistake","ok\nthere is a mistake"],"correctAnswer":2,"explanation":"كتلة else تُنفَّذ فقط إذا لم يحدث أي خطأ في كتلة try.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 103","sourceType":"lecture","code":"try:\n    print(\"ok\")\nexcept:\n    print(\"there is a mistake\")\nelse:\n    print(\"no mistake\")","mono":true},{"id":"P06-Q003","subject":"البرمجة بلغة بايثون","axis":1,"topic":"معالجة الأخطاء","question":"ما ناتج الشفرة التالية؟","options":["done","error","خطأ: NameError","error\ndone"],"correctAnswer":3,"explanation":"يحدث خطأ فتُنفَّذ except، ثم تُنفَّذ finally في كل الأحوال سواء حدث خطأ أم لا.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 103","sourceType":"lecture","code":"try:\n    print(x)\nexcept:\n    print(\"error\")\nfinally:\n    print(\"done\")","mono":true},{"id":"P06-Q004","subject":"البرمجة بلغة بايثون","axis":1,"topic":"معالجة الأخطاء","question":"ما وظيفة الكلمة raise؟","options":["إصدار استثناء (خطأ) عمداً عند تحقق شرط معين","تجاهل الخطأ الذي حدث في try ومتابعة التنفيذ دون إظهار أي رسالة للمستخدم","إنهاء كتلة try والانتقال مباشرة إلى كتلة finally دون تنفيذ except","إعادة قيمة من الدالة"],"correctAnswer":0,"explanation":"raise تُصدر استثناء بنوع محدد ورسالة، مثل raise TypeError(\"Only integers are permitted\")، فيتوقف البرنامج إن لم يُعالَج الخطأ.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 103","sourceType":"lecture"},{"id":"P06-Q005","subject":"البرمجة بلغة بايثون","axis":1,"topic":"معالجة الأخطاء","question":"ما نتيجة تنفيذ الشفرة التالية؟","options":["خطأ: TypeError","have a good Friday","False","لا يحدث شيء"],"correctAnswer":0,"explanation":"y نص وليس عدداً صحيحاً، فالشرط not type(y) is int صحيح، فتُنفَّذ raise TypeError ويتوقف البرنامج برسالة الخطأ.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 104","sourceType":"lecture","code":"y = \"have a good Friday\"\nif not type(y) is int:\n    raise TypeError(\"Only integers are permitted\")","mono":true},{"id":"P06-Q006","subject":"البرمجة بلغة بايثون","axis":2,"topic":"الرسم بـ turtle","question":"لرسم شكل خماسي منتظم بـ turtle داخل حلقة تتكرر 5 مرات، بكم درجة ينبغي الدوران في كل مرة؟","options":["60","72","90","108"],"correctAnswer":1,"explanation":"زاوية الدوران لأي مضلع منتظم = 360 ÷ عدد الأضلاع، وللخماسي 360 ÷ 5 = 72. وفي الكتاب: المربع 90، والمثلث 120، والسداسي 60.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 106","sourceType":"lecture"},{"id":"P06-Q007","subject":"البرمجة بلغة بايثون","axis":2,"topic":"الرسم بـ turtle","question":"ماذا تفعل التعليمة x.fd(100) في turtle؟","options":["تدير السلحفاة 100 درجة إلى اليسار دون أن ترسم أي خط","ترسم دائرة كاملة نصف قطرها 100 حول موقع السلحفاة","تحرك السلحفاة إلى الأمام مسافة 100 وترسم خطاً","ترجع السلحفاة إلى الخلف 100"],"correctAnswer":2,"explanation":"fd اختصار forward للتقدم إلى الأمام، وlt اختصار left للدوران يساراً بزاوية، وbk أو backward للرجوع.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 105","sourceType":"lecture"},{"id":"P06-Q008","subject":"البرمجة بلغة بايثون","axis":2,"topic":"الرسم بـ turtle","question":"ما الشكل الذي ترسمه الشفرة التالية؟","options":["مثلث","خماسي","مربع","مستطيل طوله ضعف عرضه"],"correctAnswer":2,"explanation":"تتكرر الحلقة 4 مرات: تقدّم 100 ثم دوران 90 درجة، فينتج مربع.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 106","sourceType":"lecture","code":"from turtle import *\nx = Turtle()\nfor i in range(4):\n    x.fd(100)\n    x.lt(90)\ndone()"},{"id":"P06-Q009","subject":"البرمجة بلغة بايثون","axis":3,"topic":"قواعد البيانات SQLite3","question":"ما الترتيب الصحيح لخطوات التعامل مع قاعدة بيانات SQLite3 في بايثون؟","options":["import sqlite3 ثم connect() ثم cursor() ثم execute() ثم commit() ثم close()","connect() ثم import sqlite3 ثم commit() ثم cursor() ثم close()","import sqlite3 ثم cursor() ثم connect() ثم execute() ثم close() ثم commit()","import sqlite3 ثم connect() ثم execute() ثم cursor() ثم close() ثم commit()"],"correctAnswer":0,"explanation":"نستورد المكتبة، ثم نتصل بقاعدة البيانات، ثم ننشئ المؤشر (Cursor) لتنفيذ أوامر SQL، ثم نحفظ التغييرات بـ commit()، ثم نغلق الاتصال بـ close().","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 110","sourceType":"lecture"},{"id":"P06-Q010","subject":"البرمجة بلغة بايثون","axis":3,"topic":"قواعد البيانات SQLite3","question":"ما وظيفة conn.commit()؟","options":["تأكيد العمليات وحفظ التعديلات في قاعدة البيانات","إغلاق الاتصال بقاعدة البيانات بعد الانتهاء من كل العمليات عليها","إنشاء جدول جديد","استرجاع كل السجلات من الجدول وعرضها في قائمة من المصفوفات"],"correctAnswer":0,"explanation":"commit() تؤكد عمليات الإضافة والتعديل والحذف وتضمن حفظها، ومن دونها قد تضيع التغييرات عند إغلاق الاتصال.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 112","sourceType":"lecture"},{"id":"P06-Q011","subject":"البرمجة بلغة بايثون","axis":3,"topic":"قواعد البيانات SQLite3","question":"ما المقصود بعمليات CRUD؟","options":["Create وRetrieve وUpdate وDelete","Create وRun وUpdate وDrop","Connect وRead وUpdate وDelete","Create وRead وUnion وDrop"],"correctAnswer":0,"explanation":"CRUD هي العمليات الأساسية في معالجة البيانات: الإنشاء والاسترجاع والتعديل والحذف.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 111","sourceType":"lecture"},{"id":"P06-Q012","subject":"البرمجة بلغة بايثون","axis":3,"topic":"قواعد البيانات SQLite3","question":"ما ناتج الشفرة التالية؟","options":["[('sudan',), ('chad',)]","(1, 'sudan')","[(1, 'sudan'), (2, 'chad')]","['sudan', 'chad']"],"correctAnswer":2,"explanation":"fetchall() تعيد كل السجلات في قائمة، وكل سجل مصفوفة (tuple) بحقوله. أما fetchone() فتعيد سجلاً واحداً.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 113","sourceType":"lecture","code":"import sqlite3\nconn = sqlite3.connect(\":memory:\")\ncurs = conn.cursor()\ncurs.execute(\"CREATE TABLE city (city_id INTEGER PRIMARY KEY AUTOINCREMENT, city_name TEXT)\")\ncurs.execute(\"INSERT INTO city(city_name) VALUES ('sudan')\")\ncurs.execute(\"INSERT INTO city(city_name) VALUES ('chad')\")\nconn.commit()\ncurs.execute(\"SELECT * FROM city\")\nprint(curs.fetchall())\nconn.close()","mono":true},{"id":"P06-Q013","subject":"البرمجة بلغة بايثون","axis":4,"topic":"مكتبات بايثون في الذكاء الاصطناعي","question":"أي مكتبة متخصصة في الرؤية الحاسوبية ومعالجة الصور والفيديو؟","options":["Pandas","OpenCV","Requests","Seaborn"],"correctAnswer":1,"explanation":"OpenCV للرؤية الحاسوبية ومعالجة الصور والفيديو. أما Pandas فلتحليل البيانات وتنظيمها، وRequests للتعامل مع HTTP، وSeaborn للرسوم البيانية.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 117","sourceType":"lecture"},{"id":"P06-Q014","subject":"البرمجة بلغة بايثون","axis":4,"topic":"مكتبات بايثون في الذكاء الاصطناعي","question":"إلى أي مكتبة تنتمي الدالة train_test_split() التي تقسم البيانات إلى تدريب واختبار؟","options":["Pandas","TensorFlow","Matplotlib","Scikit-learn"],"correctAnswer":3,"explanation":"train_test_split() من Scikit-learn، وread_csv() من Pandas، وSequential() من TensorFlow لبناء الشبكات العصبية.","sourceFile":"الميسر في بايثون","pageOrSlide":"صفحة 117","sourceType":"lecture"}]</script>
+<script id="extra" type="application/json">{"TF":[[1,"بايثون لغة متعددة النماذج تسمح بالبرمجة الإجرائية والكائنية والوظيفية.",true,"تسمح بأي أسلوب منها أو بمزيج منها."],[1,"لغة الآلة ولغة التجميع من أمثلة اللغات عالية المستوى.",false,"هما من اللغات منخفضة المستوى، ومن أمثلة العالية ++C وJava."],[1,"أسماء المتغيرات في بايثون حساسة لحالة الأحرف، فالمتغير A غير a.",true,"لكل منهما قيمته المستقلة."],[1,"يجوز أن يبدأ اسم المتغير برقم مثل 2name.",false,"يجب أن يبدأ الاسم بحرف أو بالشرطة السفلية _."],[1,"الدالة int(3.9) تعيد 4.",false,"تعيد 3، لأنها تحذف الجزء العشري ولا تقرّب."],[1,"يمكن دمج نص مع رقم مباشرة بالعلامة + مثل \"Age: \" + 20.",false,"يظهر TypeError، والحل str(20) أو الفصل بفاصلة داخل print."],[1,"تعيد الدالة input() ما يكتبه المستخدم نصاً (str).",true,"لذلك نحوّله بـ int() إذا أردنا رقماً."],[1,"ناتج 17 // 5 هو 3.4.",false,"// قسمة صحيحة فالناتج 3، أما 17 / 5 فتعطي 3.4."],[2,"تُنفَّذ else في if ... elif ... else إذا كانت كل الشروط قبلها خاطئة.",true,"ويُنفَّذ أول فرع صحيح فقط."],[2,"المعامل and يعيد True إذا تحقق أحد الشرطين على الأقل.",false,"هذا وصف or، أما and فتحتاج تحقق الشرطين معاً."],[2,"العبارة break تنهي الحلقة كلها وينتقل التنفيذ إلى ما بعدها.",true,"يذكر الكتاب في موضع أنها تعود لبداية الحلقة، وهذا غير دقيق."],[2,"العبارة continue تنهي الحلقة نهائياً.",false,"continue تتخطى الدورة الحالية فقط وتكمل الحلقة."],[2,"range(1, 9, 2) تولّد 1 3 5 7 9.",false,"النهاية غير مشمولة، فتولّد 1 3 5 7 فقط."],[2,"range(4) تبدأ من 0 وتنتهي عند 3.",true,"عند تمرير قيمة واحدة تبدأ السلسلة من 0."],[2,"الحلقة while مناسبة عندما لا نعرف عدد مرات التكرار مسبقاً.",true,"مثل لعبة التخمين، أما for فلعدد معروف."],[2,"case _ في عبارة match تطابق أي قيمة لم تطابقها الحالات السابقة.",true,"تعمل مثل else."],[3,"الشفرة s = {} تنشئ مجموعة (set) فارغة.",false,"تنشئ قاموساً فارغاً، والمجموعة الفارغة تُنشأ بـ set()."],[3,"المجموعة set لا تقبل العناصر المكررة.",true,"تحتفظ بنسخة واحدة من كل قيمة."],[3,"يمكن الوصول إلى عناصر المجموعة بالفهرس مثل s[0].",false,"المجموعة غير مرقمة، وs[0] تعطي TypeError."],[3,"intersection() تعدّل المجموعة الأصلية.",false,"تعيد مجموعة جديدة. والتي تعدّل الأصل هي intersection_update()."],[3,"append() تضيف عنصراً واحداً إلى نهاية القائمة.",true,"ولو كان العنصر قائمة أُضيفت كاملة عنصراً واحداً."],[3,"العبارة list2 = list1 تنشئ نسخة مستقلة من القائمة.",false,"تجعل الاسمين يشيران للقائمة نفسها. النسخ بـ copy() أو list() أو [:]."],[3,"الفهرس -1 يشير إلى العنصر الأخير في القائمة.",true,"و-2 للعنصر قبل الأخير."],[3,"المصفوفة tuple قابلة للتعديل بعد إنشائها.",false,"tuple ثابتة لا تُعدَّل، وهذا ما يميزها عن list."],[3,"لإنشاء tuple بعنصر واحد تلزم فاصلة بعده مثل (\"a\",).",true,"ومن دون الفاصلة تكون مجرد قيمة بين قوسين."],[3,"مفاتيح القاموس يجب أن تكون فريدة.",true,"إذا تكرر المفتاح احتُفظ بآخر قيمة."],[3,"popitem() تحذف عنصراً عشوائياً من القاموس.",false,"منذ بايثون 3.7 تحذف آخر عنصر أُضيف."],[4,"الدالة التي لا تحتوي return تعيد None.",true,"حتى لو طبعت شيئاً بـ print."],[4,"الوسيط *args يستقبل القيم في قاموس.",false,"يستقبلها في tuple، أما **kwargs فتستقبل قاموساً."],[4,"لتعديل متغير عام داخل دالة نستخدم الكلمة global.",true,"أما القراءة فقط فلا تحتاجها."],[4,"الدالة ذاتية الاستدعاء تحتاج إلى شرط توقف.",true,"وإلا ظهر RecursionError."],[4,"math.ceil(-4.9) تعيد -5.",false,"تعيد -4، لأنها تقرّب للأعلى و-4 أكبر من -4.9."],[4,"الدوال abs وpow وround وmax مدمجة ولا تحتاج import math.",true,"أما sqrt وceil وfloor فمن مكتبة math."],[5,"الدالة __init__() تُنفَّذ تلقائياً عند إنشاء كائن جديد.",true,"وتُستخدم لتعيين القيم الأولية لخصائصه."],[5,"يجب أن يكون اسم المعامل الأول في دوال الصنف self حرفياً.",false,"يمكن تسميته بأي اسم، لكن self هو العرف."],[5,"الوراثة المتعددة تعني أن صنفاً واحداً يرث من أكثر من صنف أب.",true,"مثل class C(A, B)."],[5,"الوضع \"w\" يضيف النص إلى نهاية الملف دون حذف محتواه.",false,"هذا الوضع \"a\"، أما \"w\" فيستبدل المحتوى كاملاً."],[5,"استخدام with open(...) يغلق الملف تلقائياً.",true,"لذلك يعدّها الكتاب أفضل طريقة."],[6,"كتلة finally تُنفَّذ سواء حدث خطأ أم لا.",true,"وتفيد في إغلاق الملفات والاتصالات."],[6,"كتلة else في try تُنفَّذ عند حدوث خطأ.",false,"تُنفَّذ عند عدم حدوث خطأ، والذي يُنفَّذ عند الخطأ هو except."],[6,"زاوية الدوران لرسم سداسي منتظم بـ turtle هي 60 درجة.",true,"360 ÷ 6 = 60."],[6,"conn.commit() تغلق الاتصال بقاعدة البيانات.",false,"commit() تحفظ التعديلات، والإغلاق بـ close()."]],"FILL":[[1,"x = \"7\"\ny = ____(x) + 3\nprint(y)",["int","str","len","type"],"10","يجب تحويل النص \"7\" إلى عدد صحيح بـ int() قبل الجمع."],[1,"x = 17\nprint(x ____ 5)",["%","//","/","**"],"2","المعامل % يعطي باقي القسمة: 17 = 5 × 3 + 2."],[2,"for i in ____(3):\n    print(i, end=\" \")",["range","len","list","print"],"0 1 2","range(3) تولّد 0 و1 و2."],[2,"for c in \"Python\":\n    if c == \"h\":\n        ____\n    print(c, end=\"\")",["break","continue","pass","return"],"Pyt","break تنهي الحلقة عند h قبل طباعته."],[2,"for c in \"abc\":\n    if c == \"b\":\n        ____\n    print(c, end=\"\")",["continue","break","pass","exit"],"ac","continue تتخطى b فقط وتكمل الحلقة."],[2,"n = 3\nwhile n ____ 0:\n    print(n, end=\" \")\n    n -= 1",[">","\u003c","==","\u003c="],"3 2 1","تستمر الحلقة ما دامت n أكبر من 0."],[3,"s = {1, 2}\ns.____(3)\nprint(sorted(s))",["add","append","insert","extend"],"[1, 2, 3]","المجموعات تستخدم add()، أما append() فللقوائم."],[3,"a = [1, 2]\na.____([3, 4])\nprint(a)",["extend","append","add","insert"],"[1, 2, 3, 4]","extend() تضيف العناصر واحداً واحداً، أما append() فتضيف القائمة كاملة عنصراً واحداً."],[3,"x = [10, 20, 30, 40]\nprint(x[____])",["-1","4","0","1"],"40","الفهرس -1 للعنصر الأخير، والفهرس 4 خارج المدى."],[3,"d = {\"a\": 1, \"b\": 2}\nfor k, v in d.____():\n    print(k, v, end=\" \")",["items","keys","values","get"],"a 1 b 2","items() تعيد أزواج (المفتاح، القيمة)."],[3,"t = (5, 7, 5)\nprint(t.____(5))",["count","index","len","find"],"2","count() تحسب مرات التكرار."],[4,"def f(x):\n    ____ x * 2\nprint(f(4) + 1)",["return","print","yield x and","pass;"],"9","return تعيد القيمة 8 فيُضاف إليها 1."],[4,"def total(____nums):\n    return sum(nums)\nprint(total(1, 2, 3))",["*","**","&",""],"6","النجمة الواحدة تجمع القيم الممررة في tuple."],[4,"c = 0\ndef inc():\n    ____ c\n    c += 1\ninc()\nprint(c)",["global","local","def","return"],"1","global تسمح بتعديل المتغير العام داخل الدالة."],[4,"import math\nprint(math.____(4.1))",["ceil","floor","round","sqrt"],"5","ceil تقرّب للأعلى."],[5,"class P:\n    def ____(self, name):\n        self.name = name\np = P(\"ali\")\nprint(p.name)",["__init__","__str__","init","__new__name"],"ali","__init__ تُنفَّذ تلقائياً عند إنشاء الكائن."],[5,"class A:\n    x = 1\nclass B(____):\n    pass\nprint(B().x)",["A","B","self","object"],"1","B ترث من A فتحصل على x."],[6,"try:\n    print(1 / 0)\n____ ZeroDivisionError:\n    print(\"no\")",["except","else","finally","catch"],"no","except تلتقط الخطأ. ولا توجد في بايثون كلمة catch."]],"CMP":[["list أم tuple أم set أم dict؟",["list","tuple","set","dict"],[["تُنشأ بالأقواس المربعة [ ]",0],["مرتبة وثابتة لا تُعدَّل",1],["لا تقبل التكرار ولا الفهارس",2],["أزواج مفتاح: قيمة",3],["لها الدالة append()",0],["بعنصر واحد تحتاج فاصلة (\"a\",)",1],["لها الدالة add()",2],["لها الدوال keys() وvalues()",3],["لها union() وintersection()",2],["قابلة للتعديل ومرتبة بالفهارس",0]],3],["break أم continue أم pass؟",["break","continue","pass"],[["تنهي الحلقة كلها",0],["تتخطى الدورة الحالية فقط",1],["لا تفعل شيئاً",2],["تُكتب في جسم صنف فارغ لتجنب الخطأ",2],["مع \"Python\" عند h تطبع Pyt",0],["مع \"Python\" عند h تطبع Pyton",1]],2],["remove أم discard أم pop؟ (في المجموعة)",["remove()","discard()","pop()"],[["تحذف عنصراً محدداً وتُظهر خطأ إن لم يوجد",0],["تحذف عنصراً محدداً دون خطأ إن لم يوجد",1],["تحذف عنصراً غير محدد وتعيده",2],["لا تأخذ أي وسيط",2]],3],["append أم extend أم insert؟ (في القائمة)",["append()","extend()","insert()"],[["تضيف عنصراً واحداً في النهاية",0],["تضيف عناصر قائمة أخرى واحداً واحداً",1],["تضيف عنصراً في موقع محدد",2],["a.?([3, 4]) تعطي [1, 2, [3, 4]]",0],["a.?([3, 4]) تعطي [1, 2, 3, 4]",1],["تأخذ وسيطين: الموقع والعنصر",2]],3],["أوضاع فتح الملف",["\"r\"","\"w\"","\"a\"","\"x\""],[["القراءة فقط، والوضع الافتراضي",0],["يستبدل كل محتوى الملف",1],["يضيف إلى نهاية الملف",2],["ينشئ ملفاً جديداً ويُظهر خطأ إن كان موجوداً",3],["يُظهر خطأ إن كان الملف غير موجود",0],["ينشئ الملف إن لم يوجد ويحذف محتواه إن وُجد",1]],5],["floor أم ceil أم round؟",["floor()","ceil()","round()"],[["تقرّب للأسفل دائماً",0],["تقرّب للأعلى دائماً",1],["تقرّب لأقرب عدد صحيح",2],["قيمة (-3.8) تساوي -4",0],["قيمة (-4.9) تساوي -4",1],["دالة مدمجة لا تحتاج import math",2]],4],["try أم except أم else أم finally؟",["try","except","else","finally"],[["تحتوي الشفرة التي قد تسبب خطأ",0],["تُنفَّذ عند حدوث خطأ",1],["تُنفَّذ عند عدم حدوث خطأ",2],["تُنفَّذ في كل الأحوال",3]],6],["أنواع الوراثة",["فردية","متعددة","متعددة المستويات","هرمية"],[["class B(A)",0],["class C(A, B)",1],["C(B) وB(A)",2],["B(A) وC(A)",3]],5]],"ORD":[["خطوات العمل مع SQLite3",["import sqlite3","conn = sqlite3.connect(...)","curs = conn.cursor()","curs.execute(SQL)","conn.commit()","conn.close()"],6],["خطوات إنشاء دالة",["كتابة الكلمة def","كتابة اسم الدالة","كتابة القوسين () مع المتغيرات","كتابة النقطتين :","كتابة جسم الدالة بإزاحة"],4],["ترتيب كتل معالجة الأخطاء في الشفرة",["try:","except:","else:","finally:"],6],["ترتيب البنية الشرطية",["if الشرط الأول:","elif شرط آخر:","else:"],2],["خطوات التعامل مع ملف",["فتح الملف بـ open() مع الوضع","القراءة أو الكتابة","إغلاق الملف بـ close()"],5],["حساب جيب زاوية بالدرجات",["import math","تحديد الزاوية بالدرجات","التحويل بـ math.radians()","الحساب بـ math.sin()"],4]],"CARDS":[["type(x)","تعيد نوع بيانات المتغير، مثل \u003cclass 'int'>",1],["input()","تأخذ قيمة من المستخدم وتعيدها نصاً (str)",1],["int() / float() / str()","تحويل القيمة إلى عدد صحيح / عشري / نص",1],["// و % و **","القسمة الصحيحة / باقي القسمة / الأس",1],["in / not in","معاملا البحث: التحقق من وجود قيمة أو عدم وجودها",1],["range(start, end, step)","سلسلة أرقام من start حتى قبل end بخطوة step",2],["break","تنهي الحلقة كلها",2],["continue","تتخطى الدورة الحالية فقط",2],["pass","لا تفعل شيئاً (null operation)",2],["match / case _","اختيارات متعددة، وcase _ للحالة الافتراضية",2],["set()","تنشئ مجموعة فارغة، و{} تنشئ قاموساً",3],["union() و |","دمج المجموعتين دون تكرار",3],["intersection() و &","العناصر المشتركة، ولا تعدّل الأصل",3],["symmetric_difference() و ^","عناصر المجموعتين باستثناء المشتركة",3],["discard()","تحذف عنصراً من المجموعة دون خطأ إن لم يوجد",3],["append(x)","تضيف عنصراً واحداً إلى نهاية القائمة",3],["extend(list)","تضيف عناصر قائمة أخرى إلى النهاية",3],["insert(i, x)","تضيف x في الموقع i",3],["pop(i)","تحذف العنصر في الموقع i وتعيده",3],["sort(reverse=True)","ترتيب القائمة تنازلياً",3],["copy()","تنشئ نسخة مستقلة من القائمة أو القاموس",3],["count(x)","عدد مرات تكرار x",3],["index(x)","موقع أول ظهور لـ x",3],["get(key)","تعيد قيمة المفتاح في القاموس",3],["items()","أزواج (المفتاح، القيمة) في القاموس",3],["popitem()","تحذف آخر زوج أُضيف إلى القاموس (3.7+)",3],["def","الكلمة المفتاحية لتعريف دالة",4],["*args","يستقبل عدداً غير محدد من القيم في tuple",4],["**kwargs","يستقبل أزواج key=value في قاموس",4],["return","تعيد قيمة من الدالة إلى مكان الاستدعاء",4],["global","تسمح بتعديل متغير عام داخل الدالة",4],["math.ceil(x)","تقريب للأعلى",4],["math.floor(x)","تقريب للأسفل",4],["math.sqrt(x)","الجذر التربيعي",4],["class","الكلمة المحجوزة لإنشاء صنف",5],["__init__()","تُنفَّذ تلقائياً عند إنشاء الكائن",5],["__str__()","تحدد ما يظهر عند print(obj)",5],["self","مرجع إلى الكائن الحالي، المعامل الأول في دوال الصنف",5],["issubclass(B, A)","True إذا كان B يرث من A",5],["isinstance(obj, A)","True إذا كان obj كائناً من A أو من صنف يرث منه",5],["read(n) / readline()","قراءة n حرفاً / قراءة سطر واحد",5],["os.remove() / os.rmdir()","حذف ملف / حذف مجلد فارغ",5],["raise","إصدار استثناء عمداً",6],["fd() / lt()","تقدّم السلحفاة للأمام / دوران يساراً",6],["fetchall() / fetchone()","كل السجلات / سجل واحد",6],["CRUD","Create وRetrieve وUpdate وDelete",6]],"SUM":[["مقدمة وأساسيات",["بايثون عالية المستوى، متعددة النماذج، محمولة، ومفتوحة المصدر.","المتغير مرجع لكائن، واسمه يبدأ بحرف أو _ وحساس لحالة الأحرف.","التحويل: int() تحذف الكسر، وfloat() وstr().","المعاملات: // قسمة صحيحة، % باقٍ، ** أس، in للبحث.","لا يُدمج نص مع رقم بـ +."]],["الشروط والحلقات",["if ثم elif ثم else، ويُنفَّذ أول شرط صحيح فقط.","and: الكل صحيح، or: يكفي واحد، not: تعكس.","while لعدد غير معروف، وfor مع range لعدد معروف.","range لا تشمل النهاية، والخطوة السالبة للعد التنازلي.","break تنهي، continue تتخطى، pass لا تفعل شيئاً.","match/case، وcase _ للافتراضي، و| تعني أو."]],["هياكل البيانات",["list: [ ] مرتبة وقابلة للتعديل وتقبل التكرار.","tuple: ( ) مرتبة وثابتة، والعنصر الواحد يحتاج فاصلة.","set: set() غير مرتبة ولا تكرار ولا فهارس.","dict: {مفتاح: قيمة} قابل للتعديل ومفاتيحه فريدة.","التقطيع [start:end:step] لا يشمل end، و-1 للأخير.","list2 = list1 ليست نسخاً، والنسخ بـ copy()."]],["الدوال",["def اسم(معاملات): ثم الجسم بإزاحة.","قيم افتراضية، key=value، *args في tuple، **kwargs في dict.","return تعيد قيمة، ومن دونها تعيد الدالة None.","المحلي داخل الدالة فقط، والعام يُعدَّل بـ global.","الاستدعاء الذاتي يحتاج شرط توقف.","abs وpow وround وmax وmin وsum مدمجة، وsqrt وceil وfloor من math."]],["الأصناف والوراثة والملفات",["الصنف قالب والكائن نسخة منه.","__init__ عند الإنشاء، و__str__ عند الطباعة، وself للكائن الحالي.","الوراثة: فردية، متعددة، متعددة المستويات، هرمية.","issubclass للأصناف، وisinstance للكائنات.","الأوضاع: r قراءة، w استبدال، a إضافة، x إنشاء.","with تغلق الملف تلقائياً، وos.remove لحذفه."]],["الأخطاء والرسم وقواعد البيانات",["try ثم except عند الخطأ، else عند عدمه، finally دائماً.","raise لإصدار خطأ عمداً.","turtle: fd للأمام وlt للدوران، وزاوية المضلع = 360 ÷ عدد الأضلاع.","SQLite3: connect ثم cursor ثم execute ثم commit ثم close.","CRUD: Create وRetrieve وUpdate وDelete.","مكتبات: Pandas وNumPy وTensorFlow وScikit-learn وOpenCV وMatplotlib."]]],"TIPS":["في أسئلة \"ما الناتج\" تتبّع الكود سطراً سطراً واكتب قيمة كل متغير على ورقة.","انتبه إلى end=\" \" داخل print: تجعل الطباعة في سطر واحد بدل أسطر متتالية.","range وslicing لا يشملان النهاية أبداً.","الفهارس تبدأ من 0، و-1 للعنصر الأخير.","{} قاموس فارغ وليس مجموعة.","الدالة التي لا تحتوي return تعيد None.","تعديل متغير عام داخل دالة يحتاج global.","عند الشك في سؤال مفاهيم، استبعد الخيارات التي فيها \"دائماً\" أو \"فقط\" إن لم تكن دقيقة.","اقرأ السؤال مرتين: هل يسأل عن الناتج المطبوع أم عن قيمة متغير؟","ابدأ في الامتحان بالأسئلة السهلة، وعلّم الصعبة للعودة إليها."],"NOTES":[["إنشاء مجموعة فارغة","يذكر الكتاب أن {} و\" \" تنشئان مجموعة فارغة.","{} تنشئ قاموساً، و\" \" تنشئ نصاً. المجموعة الفارغة تُنشأ بـ set() فقط."],["intersection()","يذكر أنها تعدّل المجموعة الأصلية.","تعيد مجموعة جديدة. والتي تعدّل الأصل هي intersection_update()."],["pop() في المجموعة","يذكر أنها تحذف العنصر الأخير.","المجموعة غير مرتبة، فتحذف عنصراً غير محدد."],["نسخ القوائم بـ =","يعرض list2 = list1 طريقةً للنسخ.","الاسمان يشيران للقائمة نفسها، والنسخ بـ copy() أو list() أو [:]."],["popitem() في القاموس","يذكر أنها تحذف عنصراً عشوائياً.","منذ بايثون 3.7 تحذف آخر عنصر أُضيف."],["وصف القاموس في جدول الفصل الأول","يصف القاموس بأنه غير قابل للتغيير.","القاموس قابل للتغيير، كما يشرح الكتاب نفسه في الفصل الثالث."],["المعامل is","يصفه بأنه يتحقق من تساوي المتغيرين.","is يتحقق من أن المتغيرين يشيران للكائن نفسه، أما == فتقارن القيم."],["break","يذكر في موضع أنها تعود إلى بداية الحلقة.","break تخرج من الحلقة وينتقل التنفيذ إلى ما بعدها."],["مثال global","يذكر أن الناتج 16 ثم 17.","var += var مع 15 تعطي 30 ثم 60."],["مثال match_value(2)","يكتب في التعليق أن الناتج 'Two'.","الناتج 'second'."],["مثال مساحة الدائرة","يستخدم 3.4 فيعطي 85.0.","الثابت الصحيح 3.14 فتكون المساحة 78.5."]]}</script>
+<script>
+"use strict";
+const BANK = JSON.parse(document.getElementById("bank").textContent);
+const BY_ID = new Map(BANK.map(q => [q.id, q]));
+const KEY = "batch33-python-trainer-v1";
+const LECTURES = ["مقدمة وأساسيات لغة بايثون", "الشروط المنطقية والحلقات التكرارية", "هياكل البيانات", "الدوال", "الأصناف والوراثة والملفات", "معالجة الأخطاء والرسم وقواعد البيانات"];
+const TRAINER_URL = "python-trainer.html";
+const app = document.getElementById("app");
+const lectureOf = id => Number(id.slice(1, 3));
+const axisKey = q => lectureOf(q.id) + "-" + q.axis;
+const AXES = LECTURES.map((_, i) => {
+  const m = new Map();
+  BANK.filter(q => lectureOf(q.id) === i + 1).forEach(q => m.set(q.axis, q.topic));
+  return [...m].sort((a, b) => a[0] - b[0]).map(([axis, name]) => ({key: (i + 1) + "-" + axis, lecture: i + 1, axis, name}));
+});
+const ALL_KEYS = AXES.flat().map(a => a.key);
+const AXIS_NAME = new Map(AXES.flat().map(a => [a.key, a]));
+let attempt = null;               // {items:[{id,order}], answers:[], index, flags:[], deadline}
+let timerTick = 0;
+let setup = {axes: new Set(ALL_KEYS), count: 10, timed: 0};
+let storageOk = true;
+
+/* ---------- local storage (current attempt only) ---------- */
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(attempt)); storageOk = true; }
+  catch (e) { storageOk = false; }
+}
+function clearSaved() { try { localStorage.removeItem(KEY); } catch (e) {} }
+function loadSaved() {
+  try {
+    const a = JSON.parse(localStorage.getItem(KEY));
+    const valid = a && Array.isArray(a.items) && a.items.length > 0 && Array.isArray(a.answers) &&
+      a.answers.length === a.items.length &&
+      Number.isInteger(a.index) && a.index >= 0 && a.index < a.items.length &&
+      a.items.every(it => it && BY_ID.has(it.id) && Array.isArray(it.order) && [...it.order].sort().join() === "0,1,2,3") &&
+      a.answers.every(v => v === null || [0,1,2,3].includes(v)) &&
+      (a.deadline == null || typeof a.deadline === "number");
+    if (valid && !(Array.isArray(a.flags) && a.flags.length === a.items.length)) a.flags = a.items.map(() => false);
+    return valid ? a : null;
+  } catch (e) { return null; }
+}
+
+/* ---------- logic ---------- */
+function shuffle(list) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function pick(keys, count) {
+  // distribute questions evenly across the chosen axes (round-robin)
+  const groups = shuffle([...keys]).map(k => shuffle(BANK.filter(q => axisKey(q) === k)));
+  const total = groups.reduce((s, g) => s + g.length, 0);
+  const wanted = count === "all" ? total : Math.min(count, total);
+  const out = [];
+  for (let i = 0; out.length < wanted; i++)
+    for (const g of groups) if (g[i] && out.length < wanted) out.push(g[i].id);
+  return shuffle(out);
+}
+const MIN_PER_Q = 2.4; // ساعتان لكل 50 سؤالاً
+function start(ids, timed) {
+  attempt = {items: shuffle(ids).map(id => ({id, order: shuffle([0,1,2,3])})), answers: ids.map(() => null), index: 0,
+             flags: ids.map(() => false), deadline: timed ? Date.now() + Math.round(minutesFor(timed, ids.length) * 60000) : null};
+  save();
+  showQuiz();
+}
+function grade(a) {
+  const rows = a.items.map((it, i) => {
+    const q = BY_ID.get(it.id), chosen = a.answers[i];
+    return {q, order: it.order, chosen, ok: chosen === q.correctAnswer, number: i + 1, flagged: !!(a.flags && a.flags[i])};
+  });
+  return {rows, score: rows.filter(r => r.ok).length, total: rows.length,
+          missed: rows.filter(r => !r.ok).map(r => r.q.id), flagged: rows.filter(r => r.flagged).length, skipped: rows.filter(r => r.chosen === null).length};
+}
+
+/* ---------- DOM helpers ---------- */
+const PY_KW = new Set("False None True and as break case class continue def del elif else except finally for from global if import in is lambda match not or pass raise return try while with yield".split(" "));
+const PY_BI = new Set("print input len range int float str list tuple set dict type sum max min abs pow round sorted open super isinstance issubclass enumerate zip repr".split(" "));
+function codeBlock(src) {
+  const pre = el("pre", {class: "code", dir: "ltr", lang: "en", tabindex: "0", "aria-label": "الشفرة"});
+  const re = /(#[^\n]*)|([rbfRBF]?(?:"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)/g;
+  let last = 0, m;
+  while ((m = re.exec(src))) {
+    if (m.index > last) pre.append(src.slice(last, m.index));
+    let cls = m[1] ? "cm" : m[2] ? "st" : m[3] ? "nu" : PY_KW.has(m[4]) ? "kw" : PY_BI.has(m[4]) ? "bi" : /^\s*\(/.test(src.slice(re.lastIndex)) ? "fn" : null;
+    pre.append(cls ? el("span", {class: cls}, m[0]) : m[0]);
+    last = re.lastIndex;
+  }
+  pre.append(src.slice(last));
+  return pre;
+}
+const isCode = (q, o) => q.mono && !/[\u0600-\u06FF]/.test(q.options[o]);
+const optText = (q, o) => isCode(q, o) ? q.options[o] : rich(q.options[o]);
+const optProps = (q, o) => isCode(q, o) ? {class: "opt mono", dir: "ltr"} : {class: "opt"};
+const optSpan = (q, o) => isCode(q, o) ? el("span", {class: "mono", dir: "ltr"}, q.options[o]) : el("span", null, rich(q.options[o]));
+const TIMERS = [[0, "بدون"], [10, "10 د"], [15, "15 د"], [30, "30 د"], [60, "ساعة"], ["exam", "زمن الامتحان"]];
+const minutesFor = (t, n) => t === "exam" ? n * MIN_PER_Q : Number(t) || 0;
+function timerChips(get, set) {
+  const bs = TIMERS.map(([v, label]) => btn(label, () => { set(v); bs.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.timer === String(v)))); }, {"data-timer": v, "aria-pressed": String(String(get()) === String(v))}));
+  return el("div", {class: "chips wrap timers", id: "timers"}, bs);
+}
+function ask(msg, yes, onYes) {
+  const ov = el("div", {class: "ov", role: "dialog", "aria-modal": "true"});
+  ov.append(el("div", {class: "ovbox"}, el("p", null, msg), el("div", {class: "row"},
+    btn("إلغاء", () => ov.remove(), {id: "ask-no"}), btn(yes, () => { ov.remove(); onYes(); }, {class: "primary", id: "ask-yes"}))));
+  document.body.append(ov); ov.querySelector("#ask-yes").focus();
+}
+function explain(text) {
+  const i = text.indexOf("تنبيه:");
+  if (i < 0) return [el("p", null, el("strong", null, "التفسير: "), rich(text))];
+  return [i > 0 && el("p", null, el("strong", null, "التفسير: "), rich(text.slice(0, i).trim())),
+          el("p", {class: "note"}, el("strong", null, "تنبيه: "), rich(text.slice(i + 6).trim()))];
+}
+
+// Latin terms are isolated so that "C++" and similar render correctly inside Arabic text
+function rich(text) {
+  return String(text).split(/([A-Za-z_#\[{('"<>*.0-9][\x20-\x7E]*[A-Za-z0-9_)\]}'">+*%]|[A-Za-z_])/).map((part, i) => {
+    if (i % 2 === 0) return part;
+    const b = document.createElement("bdi"); b.dir = "ltr"; b.textContent = part; return b;
+  });
+}
+function el(tag, props, ...kids) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) node.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat(2)) if (kid != null && kid !== false) node.append(kid);
+  return node;
+}
+const btn = (label, onclick, props) => el("button", {type: "button", onclick, ...props}, label);
+let onLeave = null;
+function render(name, ...nodes) {
+  if (onLeave) { onLeave(); onLeave = null; }
+  document.body.classList.toggle("dark", name === "welcome");
+  const tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.content = name === "welcome" ? "#070d14" : "#0f191e";
+  app.dataset.screen = name;
+  app.replaceChildren(...nodes.flat(2).filter(Boolean));
+  window.scrollTo(0, 0);
+  const h = app.querySelector("h1,h2");
+  if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); }
+}
+const storageWarning = () => !storageOk && el("p", {class: "warn"}, "تعذر الحفظ في هذا المتصفح: لا تحدّث الصفحة ولا تغلقها قبل إنهاء الاختبار.");
+
+/* ==================== مدرب الامتحان ==================== */
+const X = JSON.parse(document.getElementById("extra").textContent); // {TF, FILL, CMP, ORD, CARDS, SUM, TIPS, NOTES}
+const BANK_URL = "python-bank.html";
+const pct = a => a == null ? "—" : Math.round(a * 100) + "%";
+
+/* ---------- storage ---------- */
+let ST = {q: {}, cards: {}, examDate: null, sessions: 0};
+try {
+  const s = JSON.parse(localStorage.getItem(KEY) || "null");
+  if (s && typeof s === "object") {
+    if (s.q && typeof s.q === "object") for (const [id, v] of Object.entries(s.q))
+      if (BY_ID.has(id) && Array.isArray(v) && v.length === 2 && v.every(Number.isInteger)) ST.q[id] = v;
+    if (s.cards && typeof s.cards === "object") for (const [k, v] of Object.entries(s.cards)) if ([1, 2, 3].includes(v)) ST.cards[k] = v;
+    if (typeof s.examDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.examDate)) ST.examDate = s.examDate;
+    if (Number.isInteger(s.sessions)) ST.sessions = s.sessions;
+  }
+} catch (e) {}
+function persist() { try { localStorage.setItem(KEY, JSON.stringify(ST)); storageOk = true; } catch (e) { storageOk = false; } }
+function rec(id, ok) { const s = ST.q[id] || (ST.q[id] = [0, 0]); s[0]++; if (ok) s[1]++; persist(); }
+const EXAM_KEY = KEY + "-exam";
+function saveExam(z) { try { localStorage.setItem(EXAM_KEY, JSON.stringify(z)); } catch (e) {} }
+function clearExam() { try { localStorage.removeItem(EXAM_KEY); } catch (e) {} }
+function loadExam() {
+  try {
+    const z = JSON.parse(localStorage.getItem(EXAM_KEY));
+    const ok = z && Array.isArray(z.items) && z.items.length > 0 && z.items.every(it => it && BY_ID.has(it.id) && Array.isArray(it.order) && [...it.order].sort().join() === "0,1,2,3") &&
+      Array.isArray(z.answers) && z.answers.length === z.items.length && z.answers.every(v => v === null || [0, 1, 2, 3].includes(v)) &&
+      Number.isInteger(z.index) && z.index >= 0 && z.index < z.items.length && (z.deadline == null || typeof z.deadline === "number");
+    return ok ? z : null;
+  } catch (e) { return null; }
+}
+
+/* ---------- stats ---------- */
+function statOf(filter) {
+  let n = 0, c = 0, k = 0, seen = 0;
+  for (const q of BANK) if (filter(q)) { k++; const s = ST.q[q.id]; if (s) { n += s[0]; c += s[1]; seen++; } }
+  return {n, c, k, seen, acc: n ? c / n : null};
+}
+function level(s) {
+  if (s.n < 3) return ["جديد", "lv-new"];
+  return s.acc >= .8 ? ["قوي", "lv-good"] : s.acc >= .5 ? ["متوسط", "lv-mid"] : ["ضعيف", "lv-bad"];
+}
+const weight = q => { const s = ST.q[q.id]; return s ? 1 + 3 * (1 - s[1] / s[0]) + (s[0] < 2 ? .4 : 0) : 1.6; };
+function sample(pool, k, focus) {
+  return pool.map(q => ({q, key: Math.pow(Math.random(), 1 / (focus ? weight(q) : 1))}))
+    .sort((a, b) => b.key - a.key).slice(0, k).map(x => x.q);
+}
+function axisRank() {
+  return AXES.flat().map(a => {
+    const s = statOf(q => axisKey(q) === a.key);
+    return {...a, s, score: s.n < 3 ? .45 - s.seen / 100 : s.acc};
+  }).sort((x, y) => x.score - y.score);
+}
+
+/* ---------- small UI helpers ---------- */
+const back = () => btn("الرئيسية", showHome, {class: "", id: "home-btn"});
+const bar = (i, n) => el("progress", {max: n, value: i, "aria-label": "التقدم"});
+function feedback(ok, ...body) {
+  return el("div", {class: "fb " + (ok ? "good" : "bad"), role: "status"}, el("strong", null, ok ? "✔ إجابة صحيحة" : "✘ إجابة خاطئة"), ...body);
+}
+let SEL = {ch: new Set(LECTURES.map((_, i) => i + 1)), n: 10, focus: true, examN: 25, timed: "exam"};
+function chapterChips(onchange) {
+  return el("div", {class: "chips wrap", id: "ch-chips"}, LECTURES.map((name, i) =>
+    btn(`ف${i + 1}`, () => { const c = i + 1; if (SEL.ch.has(c)) { if (SEL.ch.size > 1) SEL.ch.delete(c); } else SEL.ch.add(c); onchange(); },
+      {"aria-pressed": String(SEL.ch.has(i + 1)), title: name, "aria-label": `الفصل ${i + 1}: ${name}`})));
+}
+const chapterLegend = () => el("p", {class: "mute small"}, LECTURES.map((n, i) => `ف${i + 1} ${n}`).join(" · "));
+
+/* ---------- home ---------- */
+function daysLeft() {
+  if (!ST.examDate) return null;
+  const d = new Date(ST.examDate + "T00:00:00"), t = new Date(); t.setHours(0, 0, 0, 0);
+  return Math.round((d - t) / 86400000);
+}
+function showHome() {
+  const all = statOf(() => true), dl = daysLeft(), saved = loadExam();
+  const tiles = [
+    ["📝", "تدريب مخصص", () => showSetup("practice")],
+    ["⏱", "محاكي الامتحان", () => showSetup("exam")],
+    ["💻", "ما ناتج الكود؟", () => { const pl = BANK.filter(q => q.mono); startPractice(sample(pl, 10, true), "ما ناتج الكود؟", pl); }],
+    ["🧩", "أكمل الكود", startFill],
+    ["✅", "صح أم خطأ", startTF],
+    ["🔀", "ميّز المتشابهات", showCmpList],
+    ["🔢", "رتّب الخطوات", showOrdList],
+    ["🃏", "بطاقات الدوال", () => startCards(0)],
+    ["📊", "قوتي وضعفي", showStats],
+    ["📅", "خطة حتى الامتحان", showPlan],
+    ["📚", "ملخص ونصائح", showSummary],
+    ["⚠️", "تنبيهات الكتاب", showNotes],
+  ];
+  render("home",
+    el("h1", null, "مدرب امتحان بايثون"),
+    el("div", {class: "card hero-card"},
+      el("p", null, `${BANK.length} سؤالاً من ${LECTURES.length} فصول، مع ${X.TF.length} عبارة صح وخطأ و${X.FILL.length} تمريناً لإكمال الكود و${X.CARDS.length} بطاقة.`),
+      el("p", {class: "mute", id: "progress-line"}, all.n ? `أجبت ${all.n} مرة، ودقتك ${pct(all.acc)}، وغطيت ${all.seen} من ${BANK.length} سؤالاً.` : "لم تبدأ بعد. ابدأ بتدريب سريع."),
+      dl != null && el("p", {class: "mute"}, dl > 0 ? `باقي على امتحانك ${dl} يوماً.` : dl === 0 ? "امتحانك اليوم. بالتوفيق!" : "مرّ موعد الامتحان المحفوظ، حدّثه من الخطة."),
+      btn("⚡ تدريب سريع: 10 أسئلة تركز على ضعفك", () => startPractice(sample(BANK, 10, true), "تدريب سريع", BANK), {class: "primary", id: "quick"})),
+    saved && btn(`متابعة الامتحان المحفوظ (${saved.answers.filter(v => v !== null).length} من ${saved.items.length})`, () => { Z = saved; showExamQ(); }, {class: "primary", id: "resume"}),
+    el("div", {class: "tiles"}, tiles.map(([ic, t, f]) => btn([el("span", {class: "ic", "aria-hidden": "true"}, ic), t], f, {class: "tile"}))),
+    el("div", {class: "card tip"}, el("strong", null, "💡 نصيحة: "), rich(X.TIPS[Math.floor(Math.random() * X.TIPS.length)])),
+    el("a", {class: "link", href: BANK_URL, id: "bank-link"}, "بنك الأسئلة الكامل بنظام MCQ ←"),
+    el("p", {class: "mute small"}, "للتدريب فقط. تُحفظ نتائجك على هذا الجهاز فقط ولا تُرسل إلى أي مكان."),
+    !storageOk && el("p", {class: "warn"}, "تعذر الحفظ في هذا المتصفح، فلن تُحفظ نتائجك."));
+}
+
+/* ---------- setup ---------- */
+function showSetup(mode) {
+  const ex = mode === "exam";
+  const pool = () => BANK.filter(q => SEL.ch.has(lectureOf(q.id)));
+  const counts = ex ? [25, 40, 50] : [10, 20, 40, "all"];
+  const key = ex ? "examN" : "n";
+  const info = el("p", {class: "mute", id: "info", "aria-live": "polite"});
+  const chips = counts.map(c => btn(c === "all" ? "الكل" : String(c), () => { SEL[key] = c; upd(); }, {"data-count": c}));
+  const focus = el("input", {type: "checkbox", id: "focus", checked: SEL.focus, onchange: e => { SEL.focus = e.target.checked; }});
+  let chWrap = el("div");
+  function upd() {
+    const n = pool().length, want = SEL[key] === "all" ? n : Math.min(SEL[key], n);
+    chips.forEach(c => c.setAttribute("aria-pressed", String(String(SEL[key]) === c.dataset.count)));
+    chWrap.replaceChildren(chapterChips(upd));
+    info.textContent = `المتاح ${n} سؤالاً، وسيحتوي ${ex ? "الامتحان" : "التدريب"} على ${want}` + (ex ? (SEL.timed ? `، والزمن ${Math.round(minutesFor(SEL.timed, want))} دقيقة.` : "، بلا مؤقت.") : ".");
+  }
+  render("setup",
+    el("h2", null, ex ? "محاكي الامتحان" : "تدريب مخصص"),
+    el("p", {class: "mute"}, ex ? "مثل الامتحان الحقيقي: بلا تصحيح أثناء الحل، والنتيجة والمراجعة في النهاية." : "تصحيح فوري مع التفسير بعد كل إجابة."),
+    el("div", {class: "card"}, el("strong", null, "الفصول"), chWrap, chapterLegend()),
+    el("div", {class: "card"}, el("strong", null, "عدد الأسئلة"), el("div", {class: "chips"}, chips), info,
+      ex ? el("div", null, el("strong", null, "المؤقت"), timerChips(() => SEL.timed, v => { SEL.timed = v; upd(); }), el("p", {class: "mute small"}, "زمن الامتحان: ساعتان لكل 50 سؤالاً."))
+         : el("label", {class: "check"}, focus, el("span", null, "ركّز على الأسئلة التي أخطأت فيها أو لم تحلها"))),
+    el("div", {class: "stack"}, btn("ابدأ", () => {
+      const p = pool(), n = SEL[key] === "all" ? p.length : Math.min(SEL[key], p.length);
+      if (ex) startExam(shuffle(p).slice(0, n), SEL.timed); else startPractice(sample(p, n, SEL.focus), "تدريب مخصص", p);
+    }, {class: "primary", id: "start"}), back()));
+  upd();
+}
+
+/* ---------- practice (instant feedback) ---------- */
+let P = null;
+function startPractice(qs, title, pool) {
+  if (!qs.length) return;
+  P = {title, pool: pool || qs, list: shuffle(qs).map(q => ({q, order: shuffle([0, 1, 2, 3]), a: null})), i: 0};
+  ST.sessions++; persist();
+  showPracticeQ();
+}
+function questionCard(q, extra) {
+  return el("div", {class: "card", "data-id": q.id},
+    el("p", {class: "mute"}, `الفصل ${lectureOf(q.id)} · `, rich(q.topic)),
+    el("h2", null, rich(q.question)), q.code && codeBlock(q.code), extra);
+}
+function showPracticeQ() {
+  const it = P.list[P.i], q = it.q, n = P.list.length, last = P.i === n - 1;
+  const fbBox = el("div", {id: "fb"});
+  const nextBtn = btn(last ? "النتيجة" : "التالي", () => { if (last) showPracticeResult(); else { P.i++; showPracticeQ(); } }, {class: "primary", id: "next", disabled: it.a === null});
+  const opts = it.order.map(o => btn(optText(q, o), () => {
+    if (it.a !== null) return;
+    it.a = o; rec(q.id, o === q.correctAnswer); paint();
+  }, {...optProps(q, o), "data-original": o}));
+  function paint() {
+    if (it.a === null) return;
+    opts.forEach(b => { const o = Number(b.dataset.original); b.disabled = true;
+      if (o === q.correctAnswer) b.classList.add("right"); else if (o === it.a) b.classList.add("wrongc"); });
+    fbBox.replaceChildren(feedback(it.a === q.correctAnswer, ...explain(q.explanation), el("p", {class: "mute small"}, `المرجع: ${q.pageOrSlide} · `, rich(q.id))));
+    nextBtn.disabled = false;
+  }
+  render("practice",
+    el("p", {class: "mute"}, `${P.title} · السؤال ${P.i + 1} من ${n}`), bar(P.i + 1, n),
+    questionCard(q, el("div", {role: "group", "aria-label": "الخيارات"}, opts)), fbBox,
+    el("div", {class: "row"}, btn("إنهاء", showPracticeResult, {id: "end"}), nextBtn));
+  paint();
+}
+function showPracticeResult() {
+  const done = P.list.filter(it => it.a !== null), ok = done.filter(it => it.a === it.q.correctAnswer).length;
+  const wrong = done.filter(it => it.a !== it.q.correctAnswer).map(it => it.q);
+  render("presult",
+    el("h2", null, "نتيجة التدريب"),
+    el("div", {class: "card"}, el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${ok} / ${done.length}`)),
+      el("p", {style: "text-align:center"}, done.length ? `${Math.round(100 * ok / done.length)}%` : "لم تُجب عن أي سؤال.")),
+    el("div", {class: "stack"},
+      wrong.length > 0 && btn(`أعد الأسئلة الخاطئة (${wrong.length})`, () => startPractice(wrong, "إعادة الخاطئة"), {class: "primary", id: "retry"}),
+      btn("جولة جديدة بنفس الإعداد", () => startPractice(sample(P.pool, P.list.length, true), P.title, P.pool), {id: "again"}),
+      back()));
+}
+
+/* ---------- exam simulator ---------- */
+let Z = null, examTick = 0;
+function startExam(qs, timed) {
+  Z = {items: qs.map(q => ({id: q.id, order: shuffle([0, 1, 2, 3])})), answers: qs.map(() => null), index: 0,
+       deadline: timed ? Date.now() + Math.round(minutesFor(timed, qs.length) * 60000) : null};
+  saveExam(Z); showExamQ();
+}
+function showExamQ() {
+  const i = Z.index, it = Z.items[i], q = BY_ID.get(it.id), n = Z.items.length;
+  const go = k => { Z.index = k; saveExam(Z); showExamQ(); };
+  const cells = Z.items.map((_, k) => btn(String(k + 1), () => go(k), {class: Z.answers[k] !== null ? "done" : "", "aria-current": String(k === i), "aria-label": `السؤال ${k + 1}`}));
+  const counter = el("span", {id: "answered"}, `أجبت عن ${Z.answers.filter(v => v !== null).length} من ${n}`);
+  const opts = it.order.map(o => btn(optText(q, o), e => {
+    Z.answers[i] = o; saveExam(Z);
+    opts.forEach(b => b.setAttribute("aria-pressed", String(b === e.currentTarget)));
+    cells[i].classList.add("done"); counter.textContent = `أجبت عن ${Z.answers.filter(v => v !== null).length} من ${n}`;
+  }, {...optProps(q, o), "data-original": o, "aria-pressed": String(Z.answers[i] === o)}));
+  const clock = Z.deadline ? el("span", {class: "timer", id: "timer"}) : null;
+  render("exam",
+    el("p", {class: "mute"}, `السؤال ${i + 1} من ${n} · `, counter, clock && " · ", clock), bar(i + 1, n),
+    questionCard(q, el("div", {role: "group", "aria-label": "الخيارات"}, opts)),
+    el("div", {class: "row"}, btn("السابق", () => go(i - 1), {id: "prev", disabled: i === 0}), btn("التالي", () => go(i + 1), {id: "next", class: "primary", disabled: i === n - 1})),
+    el("details", null, el("summary", null, "الانتقال إلى سؤال"), el("div", {class: "grid"}, cells)),
+    el("div", {class: "stack"}, btn("إنهاء الامتحان وتصحيحه", () => {
+      const left = Z.answers.filter(v => v === null).length;
+      if (!left) finishExam(false); else ask(`لم تُجب عن ${left} سؤالاً وستُحسب خاطئة. هل تنهي الامتحان؟`, "نعم، أنهِ", () => finishExam(false));
+    }, {id: "finish", class: i === n - 1 ? "primary" : ""}), btn("الرئيسية (يبقى الامتحان محفوظاً)", showHome, {id: "home-btn"})));
+  if (Z.deadline) {
+    const tick = () => {
+      const left = Z.deadline - Date.now();
+      if (left <= 0) { finishExam(true); return; }
+      const s = Math.ceil(left / 1000);
+      clock.textContent = `⏱ ${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+      clock.classList.toggle("low", left < 5 * 60000);
+    };
+    tick(); examTick = setInterval(tick, 1000);
+    onLeave = () => { clearInterval(examTick); examTick = 0; };
+  }
+}
+function finishExam(timeUp) {
+  const rows = Z.items.map((it, k) => { const q = BY_ID.get(it.id); return {q, order: it.order, chosen: Z.answers[k], ok: Z.answers[k] === q.correctAnswer, number: k + 1}; });
+  rows.forEach(r => rec(r.q.id, r.ok));
+  clearExam(); Z = null;
+  showExamResult(rows, timeUp);
+}
+function showExamResult(rows, timeUp) {
+  const ok = rows.filter(r => r.ok).length, n = rows.length, skipped = rows.filter(r => r.chosen === null).length;
+  const per = new Map(), perAx = new Map();
+  for (const r of rows) {
+    const c = lectureOf(r.q.id), a = axisKey(r.q);
+    const s = per.get(c) || [0, 0]; s[0] += r.ok; s[1]++; per.set(c, s);
+    const t = perAx.get(a) || [0, 0]; t[0] += r.ok; t[1]++; perAx.set(a, t);
+  }
+  const weak = [...perAx].filter(([, v]) => v[0] < v[1]).sort((x, y) => x[1][0] / x[1][1] - y[1][0] / y[1][1]).slice(0, 5);
+  const p = Math.round(100 * ok / n);
+  const wrongQ = rows.filter(r => !r.ok).map(r => r.q);
+  render("eresult",
+    el("h2", null, "نتيجة المحاكي"),
+    timeUp && el("p", {class: "warn", id: "timeup"}, "انتهى الوقت، فصُحِّح الامتحان تلقائياً."),
+    el("div", {class: "card"}, el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${ok} / ${n}`)),
+      el("p", {style: "text-align:center"}, `${p}% · ${p >= 85 ? "ممتاز، أنت جاهز!" : p >= 70 ? "جيد جداً، راجع أخطاءك." : p >= 50 ? "جيد، ركّز على المواضع أدناه." : "تحتاج مراجعة، ابدأ بالمواضع الضعيفة."}`),
+      el("p", {class: "mute", style: "text-align:center"}, `صحيحة ${ok} · خاطئة ${n - ok - skipped} · غير مجابة ${skipped}`)),
+    el("div", {class: "card"}, el("strong", null, "حسب الفصل"), el("table", null, el("tbody", null,
+      [...per].sort((a, b) => a[0] - b[0]).map(([c, [o, t]]) => el("tr", null, el("td", null, `${c}. `, rich(LECTURES[c - 1])), el("td", null, el("bdi", {dir: "ltr"}, `${o} / ${t}`))))))),
+    weak.length > 0 && el("div", {class: "card"}, el("strong", null, "مواضع تحتاج مراجعة"),
+      weak.map(([k, [o, t]]) => el("div", {class: "trow"}, el("span", null, rich(AXIS_NAME.get(k).name), el("span", {class: "mute small"}, ` · ف${k.split("-")[0]} · ${o} من ${t}`)),
+        btn("تدرّب", () => startPractice(BANK.filter(q => axisKey(q) === k), AXIS_NAME.get(k).name), {class: "mini"})))),
+    el("div", {class: "stack"},
+      btn("مراجعة الإجابات", () => showExamReview(rows, true), {class: "primary", id: "review"}),
+      wrongQ.length > 0 && btn(`تدرّب على أخطائي (${wrongQ.length})`, () => startPractice(wrongQ, "أخطاء المحاكي"), {id: "retry"}),
+      btn("امتحان جديد", () => showSetup("exam")), back()));
+}
+function showExamReview(rows, onlyWrong) {
+  const list = rows.filter(r => !onlyWrong || !r.ok);
+  render("ereview",
+    el("h2", null, "مراجعة الإجابات"),
+    el("div", {class: "chips"}, btn("الأخطاء", () => showExamReview(rows, true), {"aria-pressed": String(onlyWrong)}), btn("الكل", () => showExamReview(rows, false), {"aria-pressed": String(!onlyWrong)})),
+    ...(list.length ? list.map(r => el("article", {class: "card"},
+      el("p", {class: "mute"}, `السؤال ${r.number} · ${r.ok ? "✅ صحيحة" : r.chosen === null ? "⚪ غير مجابة" : "❌ خاطئة"}`),
+      el("h2", null, rich(r.q.question)), r.q.code && codeBlock(r.q.code),
+      r.order.map(o => { const right = o === r.q.correctAnswer, mine = o === r.chosen;
+        return el("div", {class: "ans" + (right ? " good" : mine ? " wrong" : "")}, (right || mine) && el("strong", {class: "tag"}, right && mine ? "إجابتك، وهي صحيحة ✓" : right ? "الإجابة الصحيحة ✓" : "إجابتك ✗"), optSpan(r.q, o)); }),
+      explain(r.q.explanation), el("p", {class: "mute small"}, `المرجع: ${r.q.pageOrSlide} · `, rich(r.q.id)))) : [el("p", {class: "card"}, "لا توجد أخطاء. أحسنت!")]),
+    el("div", {class: "stack"}, back()));
+}
+
+/* ---------- true / false ---------- */
+function startTF() {
+  const list = shuffle(X.TF).slice(0, 15);
+  let i = 0, score = 0;
+  const step = () => {
+    if (i >= list.length) return render("tfres", el("h2", null, "صح أم خطأ"),
+      el("div", {class: "card"}, el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${score} / ${list.length}`))),
+      el("div", {class: "stack"}, btn("جولة جديدة", startTF, {class: "primary"}), back()));
+    const [ch, s, truth, fix] = list[i];
+    const fb = el("div", {id: "fb"});
+    const answer = v => {
+      if (fb.childNodes.length) return;
+      const ok = v === truth; if (ok) score++;
+      btns.forEach(b => b.disabled = true);
+      fb.append(feedback(ok, el("p", null, truth ? "العبارة صحيحة. " : "العبارة خاطئة. ", rich(fix))),
+        el("div", {class: "stack"}, btn(i === list.length - 1 ? "النتيجة" : "التالي", () => { i++; step(); }, {class: "primary", id: "next"})));
+    };
+    const btns = [btn("✔ صح", () => answer(true), {class: "tf-yes", id: "tf-yes"}), btn("✘ خطأ", () => answer(false), {class: "tf-no", id: "tf-no"})];
+    render("tf", el("p", {class: "mute"}, `صح أم خطأ · ${i + 1} من ${list.length} · الفصل ${ch}`), bar(i + 1, list.length),
+      el("div", {class: "card"}, el("h2", {class: "stmt"}, rich(s)), el("div", {class: "row"}, btns)), fb, el("div", {class: "stack"}, back()));
+  };
+  step();
+}
+
+/* ---------- fill the code ---------- */
+function startFill() {
+  const list = shuffle(X.FILL).slice(0, 8);
+  let i = 0, score = 0;
+  const step = () => {
+    if (i >= list.length) return render("fillres", el("h2", null, "أكمل الكود"),
+      el("div", {class: "card"}, el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${score} / ${list.length}`))),
+      el("div", {class: "stack"}, btn("جولة جديدة", startFill, {class: "primary"}), back()));
+    const [ch, code, opts, out, exp] = list[i];
+    const order = shuffle([0, 1, 2, 3]);
+    const fb = el("div", {id: "fb"});
+    const pre = codeBlock(code);
+    const bs = order.map(o => btn(opts[o] === "" ? "(لا شيء)" : opts[o], e => {
+      if (fb.childNodes.length) return;
+      const ok = o === 0; if (ok) score++;
+      bs.forEach(b => { b.disabled = true; if (Number(b.dataset.o) === 0) b.classList.add("right"); else if (b === e.currentTarget) b.classList.add("wrongc"); });
+      pre.replaceWith(codeBlock(code.replace("____", opts[0])));
+      fb.append(feedback(ok, el("p", null, rich(exp)), el("p", {class: "mute small"}, "الناتج:"), el("pre", {class: "code out", dir: "ltr"}, out)),
+        el("div", {class: "stack"}, btn(i === list.length - 1 ? "النتيجة" : "التالي", () => { i++; step(); }, {class: "primary", id: "next"})));
+    }, {class: "opt mono", dir: "ltr", "data-o": o}));
+    render("fill", el("p", {class: "mute"}, `أكمل الكود · ${i + 1} من ${list.length} · الفصل ${ch}`), bar(i + 1, list.length),
+      el("div", {class: "card"}, el("h2", null, "ما الذي يوضع مكان ____ ليكون الناتج كما يلي؟"), pre,
+        el("p", {class: "mute small"}, "الناتج المطلوب:"), el("pre", {class: "code out", dir: "ltr"}, out), bs), fb, el("div", {class: "stack"}, back()));
+  };
+  step();
+}
+
+/* ---------- compare (similar concepts) ---------- */
+function showCmpList() {
+  render("cmplist", el("h2", null, "ميّز المتشابهات"), el("p", {class: "mute"}, "يظهر لك وصف، واختر إلى أي مفهوم ينتمي. هذه أكثر النقاط التي تختلط في الامتحان."),
+    X.CMP.map((s, k) => btn([rich(s[0]), el("span", {class: "mute small"}, ` · ف${s[3]}`)], () => playCmp(k), {class: "opt"})), el("div", {class: "stack"}, back()));
+}
+function playCmp(k) {
+  const [title, cats, items0] = X.CMP[k];
+  const items = shuffle(items0);
+  let i = 0, score = 0;
+  const step = () => {
+    if (i >= items.length) return render("cmpres", el("h2", null, rich(title)),
+      el("div", {class: "card"}, el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${score} / ${items.length}`))),
+      el("div", {class: "stack"}, btn("إعادة", () => playCmp(k), {class: "primary"}), btn("مجموعة أخرى", showCmpList), back()));
+    const [text, ans] = items[i];
+    let busy = false;
+    const bs = cats.map((c, ci) => btn(rich(c), e => {
+      if (busy) return; busy = true;
+      if (ci === ans) score++;
+      bs.forEach((b, bi) => { b.disabled = true; if (bi === ans) b.classList.add("right"); else if (bi === ci) b.classList.add("wrongc"); });
+      setTimeout(() => { i++; step(); }, ci === ans ? 700 : 1500);
+    }, {class: "opt cat"}));
+    render("cmp", el("p", {class: "mute"}, `${title} · ${i + 1} من ${items.length}`), bar(i + 1, items.length),
+      el("div", {class: "card"}, el("h2", {class: "stmt"}, rich(text)), el("div", {class: "cats"}, bs)), el("div", {class: "stack"}, back()));
+  };
+  step();
+}
+
+/* ---------- order steps ---------- */
+function showOrdList() {
+  render("ordlist", el("h2", null, "رتّب الخطوات"), el("p", {class: "mute"}, "اضغط الخطوات بالترتيب الصحيح."),
+    X.ORD.map((s, k) => btn([rich(s[0]), el("span", {class: "mute small"}, ` · ف${s[2]}`)], () => playOrd(k), {class: "opt"})), el("div", {class: "stack"}, back()));
+}
+function playOrd(k) {
+  const [title, steps] = X.ORD[k];
+  let mix; do { mix = shuffle(steps.map((_, j) => j)); } while (mix.every((x, j) => x === j));
+  const picked = [];
+  const draw = () => {
+    const done = picked.length === steps.length, ok = done && picked.every((x, j) => x === j);
+    render("ord", el("h2", null, rich(title)),
+      el("div", {class: "card"}, el("p", {class: "mute small"}, "ترتيبك:"),
+        el("ol", {class: "picked", id: "picked"}, picked.length ? picked.map(j => el("li", null, rich(steps[j]))) : el("li", {class: "mute"}, "—"))),
+      !done ? el("div", {class: "card"}, mix.filter(j => !picked.includes(j)).map(j => btn(rich(steps[j]), () => { picked.push(j); draw(); }, {class: "opt step", "data-j": j})),
+          el("div", {class: "row"}, btn("↩ تراجع", () => { picked.pop(); draw(); }, {disabled: !picked.length, id: "undo"})))
+        : el("div", {class: "fb " + (ok ? "good" : "bad"), id: "ordres"}, el("strong", null, ok ? "✔ ترتيب صحيح!" : "✘ الترتيب غير صحيح. الترتيب الصحيح:"),
+          !ok && el("ol", null, steps.map(s => el("li", null, rich(s))))),
+      el("div", {class: "stack"}, done && btn("مرة أخرى", () => playOrd(k), {class: "primary"}), btn("تمرين آخر", showOrdList), back()));
+  };
+  draw();
+}
+
+/* ---------- flash cards (Leitner boxes 1..3) ---------- */
+function startCards(ch) {
+  const pool = X.CARDS.filter(c => !ch || c[2] === ch);
+  const w = c => ({1: 3, 2: 1.5, 3: .5})[ST.cards[c[0]] || 1];
+  const list = pool.map(c => ({c, key: Math.pow(Math.random(), 1 / w(c))})).sort((a, b) => b.key - a.key).slice(0, 12).map(x => x.c);
+  let i = 0, known = 0, shown = false;
+  const draw = () => {
+    if (i >= list.length) return render("cardres", el("h2", null, "بطاقات الدوال"),
+      el("div", {class: "card"}, el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${known} / ${list.length}`)),
+        el("p", {style: "text-align:center"}, "البطاقات التي لم تعرفها ستظهر أكثر في الجولات القادمة.")),
+      el("div", {class: "stack"}, btn("جولة جديدة", () => startCards(ch), {class: "primary"}), back()));
+    const [front, backTxt, c] = list[i];
+    render("cards",
+      el("div", {class: "chips wrap"}, btn("الكل", () => startCards(0), {"aria-pressed": String(!ch)}), LECTURES.map((_, k) => btn(`ف${k + 1}`, () => startCards(k + 1), {"aria-pressed": String(ch === k + 1)}))),
+      el("p", {class: "mute"}, `بطاقة ${i + 1} من ${list.length} · الفصل ${c}`), bar(i + 1, list.length),
+      el("div", {class: "card flash"}, el("div", {class: "front mono", dir: "ltr"}, front), shown && el("div", {class: "backside"}, rich(backTxt))),
+      shown ? el("div", {class: "row"}, btn("لم أعرفها ✘", () => mark(false), {id: "no"}), btn("عرفتها ✔", () => mark(true), {class: "primary", id: "yes"}))
+            : el("div", {class: "stack"}, btn("اكشف المعنى", () => { shown = true; draw(); }, {class: "primary", id: "reveal"})),
+      el("div", {class: "stack"}, back()));
+  };
+  const mark = ok => { const k = list[i][0]; ST.cards[k] = ok ? Math.min(3, (ST.cards[k] || 1) + 1) : 1; persist(); if (ok) known++; i++; shown = false; draw(); };
+  draw();
+}
+
+/* ---------- strengths & weaknesses ---------- */
+function showStats() {
+  const all = statOf(() => true);
+  render("stats", el("h2", null, "قوتي وضعفي"),
+    el("div", {class: "card"}, el("p", null, all.n ? `إجمالي الإجابات ${all.n}، والدقة العامة ${pct(all.acc)}، وغطيت ${all.seen} من ${BANK.length} سؤالاً.` : "لا توجد بيانات بعد. تدرّب أولاً وستظهر هنا نقاط قوتك وضعفك.")),
+    LECTURES.map((name, li) => {
+      const s = statOf(q => lectureOf(q.id) === li + 1), lv = level(s);
+      return el("div", {class: "card"},
+        el("div", {class: "trow"}, el("strong", null, `ف${li + 1}. `, rich(name)), el("span", {class: "lv " + lv[1]}, lv[0])),
+        el("p", {class: "mute small"}, `${s.k} سؤالاً · دقة ${pct(s.acc)}`),
+        AXES[li].map(a => { const t = statOf(q => axisKey(q) === a.key), l2 = level(t);
+          return el("div", {class: "trow sub"}, el("span", null, rich(a.name), el("span", {class: "mute small"}, ` · ${pct(t.acc)}`)), el("span", {class: "lv " + l2[1]}, l2[0]),
+            btn("تدرّب", () => startPractice(BANK.filter(q => axisKey(q) === a.key), a.name), {class: "mini"})); }));
+    }),
+    el("div", {class: "stack"}, btn("مسح نتائجي من هذا الجهاز", () => ask("سيتم مسح كل نتائجك وبطاقاتك من هذا الجهاز. هل أنت متأكد؟", "نعم، امسح", () => { ST = {q: {}, cards: {}, examDate: ST.examDate, sessions: 0}; persist(); showStats(); }), {id: "reset"}), back()));
+}
+
+/* ---------- study plan ---------- */
+function showPlan() {
+  const input = el("input", {type: "date", id: "exam-date", value: ST.examDate || "", class: "date"});
+  const dl = daysLeft();
+  const rank = axisRank();
+  let plan = null;
+  if (dl != null && dl >= 0) {
+    const days = Math.max(1, Math.min(dl, 14));
+    const study = Math.max(1, days - (days >= 3 ? 1 : 0));
+    const perDay = Math.ceil(rank.length / study);
+    plan = [];
+    for (let d = 0; d < study; d++) plan.push({axes: rank.slice(d * perDay, (d + 1) * perDay)});
+    if (days >= 3) plan.push({exam: true});
+  }
+  render("plan", el("h2", null, "خطة حتى الامتحان"),
+    el("div", {class: "card"}, el("label", {for: "exam-date"}, el("strong", null, "تاريخ الامتحان")), input,
+      el("div", {class: "row"}, btn("احفظ التاريخ", () => { ST.examDate = input.value || null; persist(); showPlan(); }, {class: "primary", id: "save-date"})),
+      el("p", {class: "mute small"}, "تُرتَّب المحاور من الأضعف إلى الأقوى حسب نتائجك، والمحاور التي لم تتدرب عليها تُعد ضعيفة.")),
+    dl == null ? el("p", {class: "card"}, "أدخل تاريخ امتحانك لتظهر لك خطة يومية.")
+      : dl < 0 ? el("p", {class: "card"}, "التاريخ المحفوظ مضى. أدخل تاريخاً جديداً.")
+      : el("div", {id: "plan"},
+          el("p", {class: "mute"}, dl === 0 ? "امتحانك اليوم: راجع الملخص وتنبيهات الكتاب ثم حل تدريباً سريعاً." : `باقي ${dl} يوماً. ${dl > 14 ? "هذه خطة أول 14 يوماً، وكررها بعد ذلك." : ""}`),
+          plan.map((d, k) => el("div", {class: "card day"},
+            el("div", {class: "trow"}, el("strong", null, k === 0 ? "اليوم" : `اليوم ${k + 1}`),
+              d.exam ? btn("ابدأ المحاكي", () => { SEL.ch = new Set(LECTURES.map((_, i) => i + 1)); SEL.examN = 50; showSetup("exam"); }, {class: "mini"})
+                     : btn("ابدأ", () => startPractice(BANK.filter(q => d.axes.some(a => a.key === axisKey(q))).sort(() => Math.random() - .5).slice(0, 15), `خطة اليوم ${k + 1}`), {class: "mini", "data-day": k})),
+            d.exam ? el("p", null, "محاكي امتحان كامل: 50 سؤالاً في ساعتين، ثم راجع أخطاءك.")
+                   : el("ul", null, d.axes.map(a => el("li", null, `ف${a.lecture} · `, rich(a.name), el("span", {class: "mute small"}, ` · ${a.s.n < 3 ? "جديد" : pct(a.s.acc)}`))))))),
+    el("div", {class: "stack"}, back()));
+}
+
+/* ---------- summary & book notes ---------- */
+function showSummary() {
+  render("summary", el("h2", null, "ملخص ونصائح"),
+    X.SUM.map(([t, pts], k) => el("div", {class: "card"}, el("strong", null, `الفصل ${k + 1}: `, rich(t)), el("ul", null, pts.map(p => el("li", null, rich(p)))))),
+    el("div", {class: "card tip"}, el("strong", null, "💡 نصائح للامتحان"), el("ul", null, X.TIPS.map(t => el("li", null, rich(t))))),
+    el("div", {class: "stack"}, btn("تنبيهات الكتاب", showNotes), back()));
+}
+function showNotes() {
+  render("notes", el("h2", null, "تنبيهات الكتاب"),
+    el("p", {class: "mute"}, "مواضع يختلف فيها الكتاب عن سلوك بايثون الفعلي. اعرف ما في الكتاب، واعرف الصحيح، تحسباً لأي صيغة في الامتحان."),
+    X.NOTES.map(([t, book, real]) => el("div", {class: "card"}, el("strong", null, rich(t)),
+      el("p", {class: "book"}, el("span", {class: "lbl"}, "في الكتاب: "), rich(book)),
+      el("p", {class: "real"}, el("span", {class: "lbl"}, "الصحيح: "), rich(real)))),
+    el("div", {class: "stack"}, back()));
+}
+
+/* ---------- welcome ---------- */
+let rainRaf = 0;
+const reducedMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function startRain() {
+  const c = document.getElementById("fx");
+  if (!c || reducedMotion()) return () => {};
+  const ctx = c.getContext("2d");
+  const size = 18, glyphs = "01{}<>/;=()[]$#+*&|";
+  let drops = [], last = 0;
+  function resize() {
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    drops = Array.from({length: Math.ceil(c.width / size)}, () => Math.random() * -40);
+    ctx.font = size - 2 + "px " + getComputedStyle(document.documentElement).getPropertyValue("--mono");
+  }
+  function frame(t) {
+    rainRaf = requestAnimationFrame(frame);
+    if (t - last < 60) return;
+    last = t;
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = "rgba(0,0,0,.14)";
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "#37f2a0";
+    drops.forEach((y, i) => {
+      ctx.fillText(glyphs[Math.floor(Math.random() * glyphs.length)], i * size, y * size);
+      drops[i] = y * size > c.height && Math.random() > .96 ? 0 : y + 1;
+    });
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  rainRaf = requestAnimationFrame(frame);
+  return () => { cancelAnimationFrame(rainRaf); rainRaf = 0; window.removeEventListener("resize", resize); ctx.clearRect(0, 0, c.width, c.height); };
+}
+
+function showWelcome() {
+  const reduced = reducedMotion();
+  const lines = [
+    {c: "cmd", t: "$ batch33 --init"},
+    {c: "ok", t: `✓ chapters   : ${LECTURES.length}`},
+    {c: "ok", t: `✓ axes       : ${ALL_KEYS.length}`},
+    {c: "ok", t: `✓ questions  : ${BANK.length}`},
+    {c: "ok", t: `✓ code tested: ${BANK.filter(q => q.mono).length}`},
+    {c: "ok", t: `✓ modes      : 12`},
+    {c: "ok", t: "✓ accounts   : none"},
+    {c: "ok", t: "✓ tracking   : none"},
+    {c: "go-line", t: "> ready"}
+  ];
+  const caret = el("span", {class: "caret"});
+  const pre = el("pre", {"aria-hidden": "true"}, el("span", {class: "cmd"}, "$ ", caret));
+  const slot = pre.firstChild;
+  const timers = [], frames = [];
+  if (reduced) {
+    lines.forEach(L => pre.insertBefore(el("span", {class: L.c}, L.t), slot));
+  } else {
+    let li = 0, ci = 0, cur = null;
+    const tick = () => {
+      if (li >= lines.length) return;
+      const L = lines[li];
+      if (ci === 0) { cur = el("span", {class: L.c}); pre.insertBefore(cur, slot); }
+      cur.textContent = L.t.slice(0, ++ci);
+      if (ci >= L.t.length) { li++; ci = 0; timers.push(setTimeout(tick, 260)); }
+      else timers.push(setTimeout(tick, 24));
+    };
+    timers.push(setTimeout(tick, 500));
+  }
+  const stat = (n, label) => el("div", {class: "stat"}, el("div", {class: "stat-n", "data-n": n}, String(reduced ? n : 0)), el("div", {class: "stat-l"}, label));
+  const stats = el("div", {class: "stats"}, stat(BANK.length, "سؤال"), stat(LECTURES.length, "فصول"), stat(ALL_KEYS.length, "محوراً"));
+  if (!reduced) {
+    let t0 = 0;
+    const count = t => {
+      t0 = t0 || t;
+      const p = Math.min(1, (t - t0) / 1100);
+      stats.querySelectorAll(".stat-n").forEach(n => { n.textContent = String(Math.round(Number(n.dataset.n) * (1 - Math.pow(1 - p, 3)))); });
+      if (p < 1) frames.push(requestAnimationFrame(count));
+    };
+    frames.push(requestAnimationFrame(count));
+  }
+  const tags = ["Variables", "Loops", "list", "tuple", "set", "dict", "Functions", "OOP", "Files", "try/except", "SQLite3"];
+  render("welcome",
+    el("div", {class: "hero"},
+      el("span", {class: "chip"}, el("i", {class: "dot"}), "اللجنة الأكاديمية"),
+      el("h1", null,
+        el("span", {class: "batch", "data-text": "Batch 33"}, "Batch 33"),
+        el("span", {class: "subtitle"}, "PYTHON TRAINER")),
+      el("p", {class: "tagline"}, "مدرب امتحان بايثون التفاعلي"),
+      el("div", {class: "term"},
+        el("div", {class: "term-bar"}, el("i"), el("i"), el("i"), el("span", null, "batch33.sh")), pre),
+      stats,
+      el("section", {class: "panel"},
+        el("span", {class: "k"}, "// SUBJECT"),
+        el("h2", null, "البرمجة بلغة بايثون", el("br"), el("bdi", {dir: "ltr"}, "Python Programming")),
+        el("p", null, `يغطي المقرر أساسيات بايثون والمتغيرات والمعاملات، ثم الشروط والحلقات، وهياكل البيانات (القوائم والمصفوفات والمجموعات والقواميس)، والدوال، والأصناف والوراثة والملفات، وأخيراً معالجة الأخطاء والرسم بـ turtle وقواعد بيانات SQLite3، موزعة على ${LECTURES.length} فصول و${ALL_KEYS.length} محوراً.`),
+        el("div", {class: "tags"}, tags.map(t => el("span", null, t)))),
+      el("section", {class: "panel"},
+        el("span", {class: "k"}, "// ABOUT"),
+        el("h2", null, "عن المشروع"),
+        el("p", null, "تدريب ذكي يركز على أخطائك، ومحاكي امتحان بزمن حقيقي، وأقسام: ما ناتج الكود، أكمل الكود، صح أم خطأ، ميّز المتشابهات، رتّب الخطوات، بطاقات الدوال، قوتي وضعفي، وخطة يومية حتى الامتحان."),
+        el("p", null, "إعداد اللجنة الأكاديمية، دفعة ", el("bdi", {dir: "ltr"}, "Batch 33"), ".")),
+      el("div", {class: "stack"},
+        btn(["ابدأ التدريب ", el("bdi", {dir: "ltr"}, "</>")], showHome, {class: "go", id: "enter"})),
+      el("p", {class: "foot"}, "للتدريب فقط وليس امتحاناً رسمياً. تعمل على جهازك دون إرسال بيانات.")));
+  const stopRain = startRain();
+  onLeave = () => { timers.forEach(clearTimeout); frames.forEach(cancelAnimationFrame); stopRain(); };
+}
+
+showWelcome();
+</script>
+</body>
+</html>
