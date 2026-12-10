@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#070d14">
+<link rel="icon" href="data:,">
+<title>Batch 33 · مدرب امتحان طرائق البرمجة</title>
+<style>
+:root{color-scheme:dark;--bg:#0f191e;--card:#16242b;--ink:#dce7eb;--mute:#93a8b0;--line:#2a3e47;--main:#4fc1cb;--on-main:#062528;--soft:#1c3a42;--ok:#63d394;--okbg:#14301f;--bad:#ff8f85;--badbg:#3b1d1a;--warnbg:#33290f;--warnline:#8a6d1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.7}
+main{max-width:640px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+h1{font-size:1.45rem;margin:0 0 8px;line-height:1.5}h2{font-size:1.15rem;margin:0 0 12px;line-height:1.7}
+h1:focus,h2:focus{outline:none}
+p{margin:8px 0}.mute{color:var(--mute);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;overflow-wrap:anywhere}
+button{font:inherit;min-height:48px;min-width:48px;border-radius:12px;border:1px solid var(--main);background:var(--card);color:var(--main);padding:8px 16px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span,summary:focus-visible{outline:3px solid #e09b16;outline-offset:2px}
+button.primary{background:var(--main);color:var(--on-main);font-weight:700}
+button:disabled{opacity:.4;cursor:default}
+.stack{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.row{display:flex;gap:10px;margin-top:12px}.row>button{flex:1}
+label.check{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--line);padding:6px 0;cursor:pointer}
+label.check:last-child{border-bottom:0}
+label.check input{width:22px;height:22px;accent-color:var(--main);flex:none}
+.chips{display:flex;gap:8px}.chips button{flex:1}
+[aria-pressed="true"]{background:var(--main);color:var(--on-main)}
+.opt{display:block;width:100%;text-align:right;margin-top:10px;color:var(--ink);border-color:var(--line)}
+.opt[aria-pressed="true"]{background:var(--soft);color:var(--ink);border:2px solid var(--main);font-weight:700}
+.opt[aria-pressed="true"]::before{content:"● ";color:var(--main)}
+progress{width:100%;height:10px;accent-color:var(--main)}
+details{margin-top:16px}summary{min-height:48px;display:flex;align-items:center;cursor:pointer;color:var(--main)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px}
+.grid button{padding:0}.grid .done{background:var(--soft)}.grid [aria-current="true"]{border-width:3px;font-weight:700}
+.score{font-size:2.4rem;font-weight:700;color:var(--main);text-align:center;line-height:1.4}
+table{width:100%;border-collapse:collapse}td+td{white-space:nowrap;width:1%}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right}
+.ans{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:8px}
+.ans.good{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.ans.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+label.check.sub{padding-inline-start:34px;min-height:44px}label.check.lec span{font-weight:700}.lecbox{padding:8px 16px}.lecbox .n{color:var(--mute);font-size:.85rem;font-weight:400}
+.en{direction:ltr;text-align:left;unicode-bidi:isolate}.opt.en{text-align:left}.ans .tag{display:block;text-align:right}.ans .en{display:block}
+
+.code{direction:ltr;text-align:left;unicode-bidi:isolate;background:#0a1216;border:1px solid #22343c;color:#e6edf3;border-radius:12px;padding:12px 14px;margin:10px 0;font:14.5px/1.65 var(--mono);white-space:pre;overflow-x:auto;tab-size:4;-webkit-overflow-scrolling:touch}
+.code .kw{color:#ff7b72}.code .st{color:#a5d6ff}.code .nu{color:#79c0ff}.code .cm{color:#8b949e;font-style:italic}.code .bi{color:#d2a8ff}.code .fn{color:#ffa657}
+.mono{direction:ltr;text-align:left!important;unicode-bidi:isolate;font-family:var(--mono);white-space:pre-wrap;font-size:15px}
+.opt.mono[aria-pressed="true"]::before{content:"● "}
+.ans .mono{display:block}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.flag{min-height:40px;padding:4px 12px;font-size:.9rem;border-color:var(--line);color:var(--mute)}
+.flag[aria-pressed="true"]{background:var(--warnbg);border-color:#d4a21b;color:#ffd37a}
+.grid .flagged{box-shadow:inset 0 -4px 0 #d4a21b}
+.timer{font-family:var(--mono);font-weight:700;color:var(--main)}.timer.low{color:var(--bad)}
+.link{display:block;text-align:center;text-decoration:none;border:1px dashed var(--main);border-radius:12px;padding:12px;color:var(--main);font-weight:700}
+.ref h3{margin:18px 0 4px;color:var(--main)}.ref .card{break-inside:avoid}
+#ref-tabs{gap:6px}#ref-tabs button{min-width:36px;padding:4px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}.ovbox{background:var(--card);border-radius:14px;padding:16px;max-width:420px;width:100%}
+.small{font-size:.85rem}.chips.wrap{flex-wrap:wrap}.chips.wrap button{flex:1 0 auto;min-width:48px;padding:4px 10px}.chips button{white-space:nowrap}.dl{display:block;text-align:center;text-decoration:none;padding:12px;border-radius:12px;border:1px solid var(--main);color:var(--main);font-weight:700}
+.note{background:var(--warnbg);border-inline-start:4px solid #d4a21b;border-radius:8px;padding:6px 10px}
+@media print{html,body,body.dark{background:#fff!important;background-image:none!important;color-scheme:light!important}article.card{break-inside:avoid}:root{--bg:#fff;--card:#fff;--ink:#000;--mute:#444;--line:#bbb;--main:#0f5c66;--ok:#176b37;--okbg:#e5f4ea;--warnbg:#fff6df}body{background:#fff;color:#000}.stack,.row,.chips,button,details,progress,.noprint{display:none!important}.card{border-color:#bbb}.code{background:#f4f4f4;color:#000;white-space:pre-wrap}.code span{color:#000!important}}
+
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:86px;padding:10px 6px;border-color:var(--line);color:var(--ink);font-weight:700;font-size:.95rem;line-height:1.4}
+.tile .ic{font-size:1.6rem}
+.hero-card{background:linear-gradient(135deg,#1c3a42,#16242b)}
+.opt.right{background:var(--okbg);border:2px solid var(--ok);color:var(--ok);font-weight:700}
+.opt.wrongc{background:var(--badbg);border:2px solid var(--bad);color:var(--bad)}
+.opt:disabled{opacity:1}
+.fb{border-radius:12px;padding:12px 14px;margin:12px 0;border:1px solid}
+.fb.good{background:var(--okbg);border-color:var(--ok)}.fb.bad{background:var(--badbg);border-color:var(--bad)}
+.fb>strong{display:block;margin-bottom:4px}.fb.good>strong{color:var(--ok)}.fb.bad>strong{color:var(--bad)}
+.code.out{background:#0c2116;color:#b8f5c9;margin:6px 0}
+.stmt{font-size:1.1rem;line-height:1.9}
+.row .tf-yes{border-color:var(--ok);color:var(--ok);font-weight:700}.row .tf-no{border-color:var(--bad);color:var(--bad);font-weight:700}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cats .opt{margin-top:0;text-align:center}
+.picked{margin:4px 0;padding-inline-start:22px}.picked li{margin:4px 0}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.trow:last-child{border-bottom:0}.trow.sub>span:first-child{flex:1}
+button.mini{min-height:36px;padding:2px 12px;font-size:.88rem;flex:none}
+.lv{font-size:.78rem;border-radius:999px;padding:2px 10px;white-space:nowrap;flex:none}
+.lv-new{background:#22343c;color:var(--mute)}.lv-good{background:var(--okbg);color:var(--ok)}.lv-mid{background:var(--warnbg);color:#ffd37a}.lv-bad{background:var(--badbg);color:var(--bad)}
+.flash{text-align:center;min-height:170px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.flash .front{font-size:1.25rem;font-weight:700;text-align:center!important}
+.flash .backside{font-size:1.05rem;color:var(--main);font-weight:700}
+.date{font:inherit;min-height:48px;width:100%;margin:8px 0;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);color-scheme:dark}
+.book{color:var(--bad)}.real{color:var(--ok)}.lbl{font-weight:700}
+.tip{background:var(--warnbg);border-color:var(--warnline)}
+.warn{background:var(--warnbg);border:1px solid var(--warnline);border-radius:12px;padding:10px 14px}
+
+/* ---------- welcome screen ---------- */
+body.dark{background:#070d14;color:#d7e6ee;background-image:linear-gradient(rgba(56,209,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(56,209,255,.06) 1px,transparent 1px);background-size:32px 32px}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.3;pointer-events:none;display:none}
+body.dark #fx{display:block}
+body.dark main{position:relative;z-index:1}
+:root{--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.hero{display:flex;flex-direction:column;gap:14px;padding-top:8px}
+.hero>*{animation:up .6s both}
+.hero>:nth-child(2){animation-delay:.08s}.hero>:nth-child(3){animation-delay:.16s}.hero>:nth-child(4){animation-delay:.24s}
+.hero>:nth-child(5){animation-delay:.32s}.hero>:nth-child(6){animation-delay:.4s}.hero>:nth-child(7){animation-delay:.48s}.hero>:nth-child(8){animation-delay:.56s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.chip{align-self:center;display:inline-flex;align-items:center;gap:10px;border:1px solid #1f7f8c;color:#8ff3ff;background:rgba(15,92,102,.3);border-radius:999px;padding:4px 16px;font-size:.95rem}
+.dot{width:9px;height:9px;border-radius:50%;background:#37f2a0;box-shadow:0 0 10px #37f2a0;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+.hero h1{margin:0;text-align:center;line-height:1.15}
+.batch{display:block;direction:ltr;font-family:var(--mono);font-weight:800;font-size:clamp(2.8rem,17vw,5rem);background:linear-gradient(90deg,#37f2a0,#38d1ff 55%,#9a8bff);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative;letter-spacing:-1px}
+.batch::before,.batch::after{content:attr(data-text);position:absolute;inset:0;-webkit-text-fill-color:currentColor;background:none;opacity:0;pointer-events:none}
+.batch::before{color:#38d1ff;animation:glitchA 6s infinite}
+.batch::after{color:#ff5fa2;animation:glitchB 6s infinite}
+@keyframes glitchA{0%,92%,100%{opacity:0;transform:none}93%{opacity:.8;transform:translate(-3px,1px);clip-path:inset(10% 0 55% 0)}96%{opacity:.8;transform:translate(2px,-1px);clip-path:inset(60% 0 8% 0)}}
+@keyframes glitchB{0%,92%,100%{opacity:0;transform:none}94%{opacity:.7;transform:translate(3px,0);clip-path:inset(50% 0 20% 0)}97%{opacity:.7;transform:translate(-2px,1px);clip-path:inset(5% 0 70% 0)}}
+.subtitle{display:block;direction:ltr;font-family:var(--mono);font-size:1.15rem;color:#8fb3c2;margin-top:4px;letter-spacing:.3em}
+.tagline{text-align:center;color:#a9c3cf;margin:0}
+.term{direction:ltr;text-align:left;background:rgba(5,12,19,.88);border:1px solid #1d3d4b;border-radius:14px;overflow:hidden;box-shadow:0 0 28px rgba(56,209,255,.1)}
+.term-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid #1d3d4b;font-family:var(--mono);font-size:.78rem;color:#6f8f9d}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:#2a4452}.term-bar i:first-child{background:#ff5f6d}.term-bar i:nth-child(2){background:#ffbd4a}.term-bar i:nth-child(3){background:#37f2a0}
+.term-bar span{margin-left:auto}
+.term pre{margin:0;padding:14px;font-family:var(--mono);font-size:.84rem;line-height:1.75;min-height:10.6em;color:#bfe9d5;white-space:pre-wrap}
+.term pre span{display:block}.term .cmd{color:#38d1ff}.term .ok{color:#37f2a0}.term .go-line{color:#ffd166}
+.term pre .caret,.caret{display:inline-block;width:.6em;height:1.05em;background:#37f2a0;vertical-align:-3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:rgba(9,22,33,.82);border:1px solid #1d3d4b;border-radius:12px;padding:12px 6px;text-align:center}
+.stat-n{font-family:var(--mono);font-size:1.9rem;font-weight:700;color:#38d1ff;line-height:1.3}
+.stat-l{font-size:.82rem;color:#9bb5c1;line-height:1.5}
+.panel{background:rgba(9,22,33,.84);border:1px solid #1d3d4b;border-radius:14px;padding:16px}
+.panel h2{margin:0 0 6px;font-size:1.05rem;color:#e8f6fb}
+.panel p{color:#b3cbd6;margin:6px 0}
+.panel .k{font-family:var(--mono);color:#37f2a0;font-size:.8rem;letter-spacing:.08em;direction:ltr;text-align:right;display:block;margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tags span{font-size:.85rem;border:1px solid #24596a;color:#9fe6f3;background:rgba(56,209,255,.08);border-radius:8px;padding:2px 10px}
+.tags span::before{content:"#";color:#37f2a0;margin-inline-end:2px}
+button.go{background:#37f2a0;border-color:#37f2a0;color:#04210f;font-weight:800;font-size:1.05rem;box-shadow:0 0 22px rgba(55,242,160,.35);animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 34px rgba(55,242,160,.6)}}
+.foot{font-size:.85rem;color:#8aa5b2;text-align:center;margin:0}
+body.dark :focus-visible{outline-color:#ffd166}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main id="app"><noscript>هذا التطبيق يحتاج إلى تفعيل JavaScript.</noscript></main>
+<script id="bank" type="application/json">[{"id":"L01-Q001","subject":"طرائق البرمجة","axis":1,"topic":"الحاسوب والبرنامج وعلم الحاسوب","question":"According to the slides, a modern computer is best defined as:","options":["A machine that performs one fixed task that is wired into its hardware circuits","A device that only displays information that a user types on the keyboard","A machine that stores and manipulates information under a changeable program","A collection of programs and files that can run without any need for physical hardware"],"correctAnswer":2,"explanation":"تعرّف الشرائح الحاسوب الحديث بأنه آلة تخزن المعلومات وتعالجها تحت سيطرة برنامج قابل للتغيير (changeable program). فالآلة تبقى كما هي، وتغيير البرنامج يجعلها تؤدي مهمة مختلفة.","sourceFile":"Chapter01.pdf","pageOrSlide":"شريحة 4","sourceType":"lecture"},{"id":"L01-Q002","subject":"طرائق البرمجة","axis":1,"topic":"الحاسوب والبرنامج وعلم الحاسوب","question":"Dijkstra said: \"Computers are to computer science what telescopes are to astronomy.\" What does this mean?","options":["Computer science is mainly the study of how to build and repair computers","Astronomy and computer science use exactly the same scientific methods","Computers are less important in science today than telescopes once were","CS studies what can be computed; the computer is only a tool"],"correctAnswer":3,"explanation":"معنى المقولة أن علم الحاسوب ليس دراسة الأجهزة نفسها، بل دراسة العمليات التي يمكن وصفها وحسابها (What can be computed?). والحاسوب أداة، كما أن التلسكوب أداة لعالم الفلك.","sourceFile":"Chapter01.pdf","pageOrSlide":"شريحة 9","sourceType":"lecture"},{"id":"L01-Q003","subject":"طرائق البرمجة","axis":1,"topic":"الحاسوب والبرنامج وعلم الحاسوب","question":"When a problem is too complex for precise mathematical analysis, computer scientists build a system that simulates it and study its behavior. This technique is called:","options":["Analysis","Experimentation","Design","Desk checking by hand"],"correctAnswer":1,"explanation":"تذكر الشرائح ثلاث تقنيات: Design بتصميم خوارزمية تحل المسألة، وAnalysis بفحص الخوارزميات رياضياً، وExperimentation حين تكون المسألة معقدة جداً على التحليل الدقيق، فنبني نظاماً يحاكيها وندرس سلوكه.","sourceFile":"Chapter01.pdf","pageOrSlide":"شريحة 13","sourceType":"lecture"},{"id":"L01-Q004","subject":"طرائق البرمجة","axis":2,"topic":"مكونات العتاد (CPU, RAM, Storage)","question":"Main memory (RAM) is described as \"volatile\". This means:","options":["It can only be read and never written to by programs","It is slower than the hard drive but much cheaper","Its contents are lost when the power is interrupted","It keeps data permanently after the computer is turned off"],"correctAnswer":2,"explanation":"الذاكرة الرئيسية RAM سريعة لكنها متطايرة (volatile)، أي أن محتواها يضيع عند انقطاع الكهرباء. أما التخزين الثانوي (secondary storage) فهو دائم لكنه أبطأ.","sourceFile":"Chapter01.pdf","pageOrSlide":"شريحة 15","sourceType":"lecture"},{"id":"L01-Q005","subject":"طرائق البرمجة","axis":2,"topic":"مكونات العتاد (CPU, RAM, Storage)","question":"Which storage can the CPU access directly?","options":["The hard disk drive","Main memory (RAM)","An optical disc such as a DVD","A USB flash memory stick"],"correctAnswer":1,"explanation":"تنص الشرائح على أن وحدة المعالجة المركزية CPU لا تصل مباشرة إلا إلى المعلومات المخزنة في الذاكرة الرئيسية RAM. والبرامج والبيانات الموجودة على وسائط التخزين الثانوي تُنقل إلى RAM أولاً.","sourceFile":"Chapter01.pdf","pageOrSlide":"شريحة 15","sourceType":"lecture"},{"id":"L01-Q006","subject":"طرائق البرمجة","axis":2,"topic":"مكونات العتاد (CPU, RAM, Storage)","question":"How many bits make up one byte?","options":["2","10","8","16"],"correctAnswer":2,"explanation":"البايت (byte) يتكون من 8 بتات (bits)، وكل بت قيمته 0 أو 1، ومحتوى خلايا الذاكرة يُعبَّر عنه بالشيفرة الثنائية.","sourceFile":"Chapter01.pdf","pageOrSlide":"شريحة 16","sourceType":"lecture"},{"id":"L01-Q007","subject":"طرائق البرمجة","axis":2,"topic":"مكونات العتاد (CPU, RAM, Storage)","question":"According to the units of capacity in the slides, one Gigabyte equals:","options":["2^20 bytes","2^30 bytes","2^10 bytes","2^40 bytes"],"correctAnswer":1,"explanation":"الوحدات في الشرائح: Kilobyte = 2^10، وMegabyte = 2^20، وGigabyte = 2^30، وTerabyte = 2^40، وPetabyte = 2^50، وExabyte = 2^60 بايت.","sourceFile":"Chapter01.pdf","pageOrSlide":"شريحة 19","sourceType":"lecture"},{"id":"L01-Q008","subject":"طرائق البرمجة","axis":3,"topic":"لغات البرمجة والترجمة (Compiler, Interpreter)","question":"In a programming language, the precise meaning of a structure (what it does) is called its:","options":["Syntax","Source code","Semantics","Machine language"],"correctAnswer":2,"explanation":"لكل تركيب في لغة البرمجة شكل دقيق يسمى syntax، وهو قواعد الكتابة من إملاء وترتيب وعلامات ترقيم، ومعنى دقيق يسمى semantics، وهو ما يفعله التركيب عند تنفيذه.","sourceFile":"Chapter01.pdf","pageOrSlide":"شريحة 21","sourceType":"lecture"},{"id":"L01-Q009","subject":"طرائق البرمجة","axis":3,"topic":"لغات البرمجة والترجمة (Compiler, Interpreter)","question":"Which statement about a compiler is correct?","options":["It analyzes and executes the source code one instruction at a time","It translates the whole program to machine language without running it","It must be present every time the translated program is executed","It can only be used with low-level languages such as assembly or machine code"],"correctAnswer":1,"explanation":"المترجم compiler يحوّل البرنامج كاملاً إلى لغة الآلة، ولا ينفّذ الشيفرة. أما المفسّر interpreter فيحلل التعليمات وينفذها واحدة تلو الأخرى، ويلزم وجوده مع الشيفرة المصدرية في كل تشغيل.","sourceFile":"Chapter01.pdf","pageOrSlide":"شريحة 25","sourceType":"lecture"},{"id":"L01-Q010","subject":"طرائق البرمجة","axis":3,"topic":"لغات البرمجة والترجمة (Compiler, Interpreter)","question":"Why do compiled programs generally run faster than interpreted ones?","options":["The translation of the source code happens only once","They are always written in a lower-level language than Python","The interpreter checks the syntax of every line twice","Compiled programs do not need any main memory to run"],"correctAnswer":0,"explanation":"البرامج المترجمة (compiled) أسرع عادة لأن ترجمة الشيفرة المصدرية تحدث مرة واحدة فقط. أما المفسَّرة فتُترجم في كل تشغيل، لكنها أكثر مرونة لأنها تُطوَّر وتُشغَّل تفاعلياً.","sourceFile":"Chapter01.pdf","pageOrSlide":"شريحة 27","sourceType":"lecture"},{"id":"L01-Q011","subject":"طرائق البرمجة","axis":3,"topic":"لغات البرمجة والترجمة (Compiler, Interpreter)","question":"In an IDE, which tool gets the machine code into RAM so it can be run?","options":["The editor","The loader","The debugger","The translator"],"correctAnswer":1,"explanation":"مكونات بيئة التطوير IDE في الشرائح: المترجم (compiler أو interpreter)، والمحرر editor لإنشاء الملفات النصية، والمحمّل loader لنقل شيفرة الآلة إلى RAM لتشغيلها، ومصحح الأخطاء debugger.","sourceFile":"Chapter01.pdf","pageOrSlide":"شريحة 30","sourceType":"lecture"},{"id":"L01-Q012","subject":"طرائق البرمجة","axis":4,"topic":"داخل برنامج Python","question":"In Python, lines that start with # are:","options":["Comments that Python ignores","Function definitions","Statements that print to the screen","Names of module files"],"correctAnswer":0,"explanation":"الأسطر التي تبدأ بالرمز # تسمى تعليقات (comments)، وهي مكتوبة لقارئ البشر، ويتجاهلها Python من الرمز # حتى نهاية السطر.","sourceFile":"Chapter01.pdf","pageOrSlide":"شريحة 36","sourceType":"lecture"},{"id":"L01-Q013","subject":"طرائق البرمجة","axis":4,"topic":"داخل برنامج Python","question":"How does Python identify the body of a loop?","options":["Through curly braces { }","Through indentation","Through the keyword end","Through a semicolon after each line"],"correctAnswer":1,"explanation":"يحدد Python جسم الحلقة (body of the loop) بالإزاحة (indentation)، فالأسطر المزاحة تحت سطر for هي ما يتكرر.","sourceFile":"Chapter01.pdf","pageOrSlide":"شريحة 41","sourceType":"lecture"},{"id":"L01-Q014","subject":"طرائق البرمجة","axis":4,"topic":"داخل برنامج Python","question":"What is printed by this version of the stars program, where num is set to 5?","options":["*****","*","5","*\n**\n***\n****\n*****"],"correctAnswer":0,"explanation":"يبدأ المتغير stars نصاً فارغاً، وتضيف الحلقة \"*\" في كل دورة، فيصبح 5 نجوم. ثم تُطبع النتيجة مرة واحدة بعد انتهاء الحلقة لأن print غير مزاحة داخلها.","sourceFile":"Chapter01.pdf","pageOrSlide":"شريحة 34","sourceType":"lecture","code":"stars = \"\"\nnum = 5\nfor i in range(num):\n    stars = stars + \"*\"\nprint(stars)","mono":true},{"id":"L02-Q001","subject":"طرائق البرمجة","axis":1,"topic":"مراحل تطوير البرمجيات","question":"In the software development process, which stage describes exactly WHAT the program will do (inputs, outputs and their relationship) without worrying about HOW?","options":["Create a Design","Implement the Design","Test/Debug the Program","Determine Specifications"],"correctAnswer":3,"explanation":"مرحلة تحديد المواصفات (Determine Specifications) تصف ما سيفعله البرنامج بدقة: المدخلات والمخرجات والعلاقة بينها، دون الاهتمام بكيفية العمل. أما الكيفية فتُعالج في مرحلة التصميم (Create a Design).","sourceFile":"Chapter02.pdf","pageOrSlide":"شريحة 5","sourceType":"lecture"},{"id":"L02-Q002","subject":"طرائق البرمجة","axis":1,"topic":"مراحل تطوير البرمجيات","question":"Locating and fixing errors (bugs) found while trying out a program is called:","options":["Debugging","Maintenance","Specification","Implementation"],"correctAnswer":0,"explanation":"في مرحلة Test/Debug نجرب البرنامج، وإذا وُجدت أخطاء (bugs) نحدد مكانها ونصلحها، وهذه العملية تسمى debugging.","sourceFile":"Chapter02.pdf","pageOrSlide":"شريحة 8","sourceType":"lecture"},{"id":"L02-Q003","subject":"طرائق البرمجة","axis":1,"topic":"مراحل تطوير البرمجيات","question":"According to the slides, in the real world which stage uses about two thirds of the time spent on a program?","options":["Analyzing the problem","Maintaining the program","Implementing the design","Writing the pseudocode"],"correctAnswer":1,"explanation":"تذكر الشرائح أن صيانة البرنامج (Maintain the Program) تستهلك في الواقع نحو ثلثي الوقت المبذول على البرنامج، لأن معظم البرامج لا تنتهي بل تتطور مع احتياجات المستخدمين.","sourceFile":"Chapter02.pdf","pageOrSlide":"شريحة 9","sourceType":"lecture"},{"id":"L02-Q004","subject":"طرائق البرمجة","axis":1,"topic":"مراحل تطوير البرمجيات","question":"What is pseudocode?","options":["A low-level binary code that the CPU executes directly","Precise English that describes what a program does, step by step","Comments placed at the top of a Python file","A Python program that has been written but has not been tested or debugged yet"],"correctAnswer":1,"explanation":"الشيفرة الزائفة (pseudocode) لغة إنجليزية دقيقة تصف ما يفعله البرنامج خطوة بخطوة، وتسمح بالتركيز على الخوارزمية بدلاً من لغة البرمجة.","sourceFile":"Chapter02.pdf","pageOrSlide":"شريحة 12","sourceType":"lecture"},{"id":"L02-Q005","subject":"طرائق البرمجة","axis":2,"topic":"المعرّفات والتعبيرات (Identifiers, Expressions)","question":"Which of the following is a VALID Python identifier?","options":["taxRateY2K","2000TaxRate","Age-Of-Cat","age#"],"correctAnswer":0,"explanation":"يجب أن يبدأ المعرّف (identifier) بحرف أو شرطة سفلية _، ويليه أي تسلسل من الحروف والأرقام والشرطات السفلية. لذلك 2000TaxRate خطأ لأنه يبدأ برقم، وAge-Of-Cat وage# خطأ بسبب الرمزين - و#.","sourceFile":"Chapter02.pdf","pageOrSlide":"شريحة 20","sourceType":"lecture"},{"id":"L02-Q006","subject":"طرائق البرمجة","axis":2,"topic":"المعرّفات والتعبيرات (Identifiers, Expressions)","question":"Are Spam, spam and spAm the same identifier in Python?","options":["Yes, Python ignores the case of letters in identifiers","Only Spam and spam are the same; spAm is different","No, identifiers are case sensitive, so these are three names","No, because mixed-case identifiers are not allowed in Python"],"correctAnswer":2,"explanation":"المعرّفات في Python حساسة لحالة الأحرف (case sensitive)، ولذلك فإن Spam وspam وspAm أسماء صحيحة ومختلفة.","sourceFile":"Chapter02.pdf","pageOrSlide":"شريحة 17","sourceType":"lecture"},{"id":"L02-Q007","subject":"طرائق البرمجة","axis":2,"topic":"المعرّفات والتعبيرات (Identifiers, Expressions)","question":"What is printed by this code from the slides?","options":["18","18.0","19.0","2.0"],"correctAnswer":1,"explanation":"الأقواس أولاً: (5+3)=8 و(5-1)=4، ثم 8/4 = 2.0، ثم 20 - 2.0 = 18.0. والقسمة بالمعامل / تعطي float دائماً في Python 3.\nتنبيه: تكتب الشرائح الناتج 18، لكن Python 3 يطبع 18.0 لأن ناتج / عدد عشري.","sourceFile":"Chapter02.pdf","pageOrSlide":"شريحة 25","sourceType":"lecture","code":"answer = 20 - ((5+3)/(5-1))\nprint(answer)","mono":true},{"id":"L02-Q008","subject":"طرائق البرمجة","axis":2,"topic":"المعرّفات والتعبيرات (Identifiers, Expressions)","question":"What error do you get when you try to use a variable that has not been assigned a value?","options":["Error: TypeError","Error: NameError","Error: ValueError","Error: SyntaxError"],"correctAnswer":1,"explanation":"عند استخدام متغير لم تُسند إليه قيمة يظهر الخطأ NameError، مثل print(spam) في الشرائح.","sourceFile":"Chapter02.pdf","pageOrSlide":"شريحة 22","sourceType":"lecture","code":"print(spam)","mono":true},{"id":"L02-Q009","subject":"طرائق البرمجة","axis":3,"topic":"الإخراج والإسناد (print, Assignment)","question":"What is the output?","options":["34 7","3, 4, 7","347","3 4 7"],"correctAnswer":3,"explanation":"الوسيط end=\" \" يجعل المؤشر يبقى على نفس السطر بعد طباعة 3 4، فتُطبع 7 بعدها على السطر نفسه. ويفصل print بين القيم بمسافة.","sourceFile":"Chapter02.pdf","pageOrSlide":"شريحة 27","sourceType":"lecture","code":"print(3, 4, end=\" \")\nprint(3 + 4)","mono":true},{"id":"L02-Q010","subject":"طرائق البرمجة","axis":3,"topic":"الإخراج والإسناد (print, Assignment)","question":"What does a bare print() statement do?","options":["It causes a SyntaxError","It prints a blank line","It prints the word None","It prints the last value printed again"],"correctAnswer":1,"explanation":"تعليمة print() بدون وسائط تطبع سطراً فارغاً. وتعليمات print المتتالية تطبع على أسطر منفصلة ما لم نستخدم end=.","sourceFile":"Chapter02.pdf","pageOrSlide":"شريحة 26","sourceType":"lecture"},{"id":"L02-Q011","subject":"طرائق البرمجة","axis":3,"topic":"الإخراج والإسناد (print, Assignment)","question":"What is the output?","options":["3 4","4 3","4 4","3 3"],"correctAnswer":1,"explanation":"الإسناد المتزامن (simultaneous assignment) يحسب كل القيم على اليمين أولاً، ثم يسندها إلى المتغيرات على اليسار. لذلك x, y = y, x يبدّل القيمتين دون متغير مؤقت.","sourceFile":"Chapter02.pdf","pageOrSlide":"شريحة 37","sourceType":"lecture","code":"x = 3\ny = 4\nx, y = y, x\nprint(x, y)","mono":true},{"id":"L02-Q012","subject":"طرائق البرمجة","axis":3,"topic":"الإخراج والإسناد (print, Assignment)","question":"What is the output of this attempt to swap x and y?","options":["4 3","4 4","3 3","3 4"],"correctAnswer":1,"explanation":"السطر x = y يجعل x تساوي 4 وتضيع القيمة 3، ثم y = x تجعل y تساوي 4 أيضاً. لذلك تذكر الشرائح أن هذه الطريقة لا تبدّل القيمتين، وأن الحل متغير مؤقت أو x, y = y, x.","sourceFile":"Chapter02.pdf","pageOrSlide":"شريحة 36","sourceType":"lecture","code":"x = 3\ny = 4\nx = y\ny = x\nprint(x, y)","mono":true},{"id":"L02-Q013","subject":"طرائق البرمجة","axis":3,"topic":"الإخراج والإسناد (print, Assignment)","question":"What is the output?","options":["1","8","7","0"],"correctAnswer":1,"explanation":"يمكن إعادة إسناد المتغير عدة مرات، والقيمة الجديدة تحل محل القديمة. بعد myVar = 7 يصبح myVar + 1 = 8.","sourceFile":"Chapter02.pdf","pageOrSlide":"شريحة 30","sourceType":"lecture","code":"myVar = 0\nmyVar = 7\nmyVar = myVar + 1\nprint(myVar)","mono":true},{"id":"L02-Q014","subject":"طرائق البرمجة","axis":4,"topic":"الحلقة المحددة والأخطاء","question":"What is the output?","options":["1 3 5 7","2 6 10 14","1 9 25","1 9 25 49"],"correctAnswer":3,"explanation":"متغير الحلقة odd يأخذ كل قيمة من القائمة بالترتيب، ويُطبع مربعها: 1 و9 و25 و49.","sourceFile":"Chapter02.pdf","pageOrSlide":"شريحة 42","sourceType":"lecture","code":"for odd in [1, 3, 5, 7]:\n    print(odd * odd, end=\" \")","mono":true},{"id":"L02-Q015","subject":"طرائق البرمجة","axis":4,"topic":"الحلقة المحددة والأخطاء","question":"Why is the for loop called a definite loop?","options":["It always executes exactly ten times unless a break is used","Python knows exactly how many iterations to do when the loop starts","Its body can contain only one statement","It stops only when the user enters a special value called the sentinel"],"correctAnswer":1,"explanation":"الحلقة المحددة (definite loop) تُنفَّذ عدداً محدداً من المرات، أي أن Python يعرف عدد الدورات عند بدء الحلقة، وهو عدد عناصر التسلسل.","sourceFile":"Chapter02.pdf","pageOrSlide":"شريحة 40","sourceType":"lecture"},{"id":"L02-Q016","subject":"طرائق البرمجة","axis":4,"topic":"الحلقة المحددة والأخطاء","question":"Which type of error is caused by a faulty algorithm and is NOT detected by the interpreter?","options":["Syntax errors","NameError exceptions","Logic (semantic) errors","Indentation and spelling errors"],"correctAnswer":2,"explanation":"الأخطاء المنطقية (logic أو semantic errors) سببها خوارزمية خاطئة، ولا يكتشفها المفسّر، بل تُكتشف بالاختبار فقط. أما أخطاء الصياغة (syntax errors) فيبلّغ عنها المفسّر ولا يعمل البرنامج بوجودها.","sourceFile":"Chapter02.pdf","pageOrSlide":"شريحة 56","sourceType":"lecture"},{"id":"L03-Q001","subject":"طرائق البرمجة","axis":1,"topic":"الأنواع الرقمية والعمليات (int, float)","question":"What is the output?","options":["\u003cclass 'int'>","\u003cclass 'str'>","\u003cclass 'number'>","\u003cclass 'float'>"],"correctAnswer":3,"explanation":"الرقم الذي يحتوي على نقطة عشرية يكون float حتى لو كان الجزء الكسري صفراً، فالقيمة 3.0 من النوع float.","sourceFile":"Chapter03.pdf","pageOrSlide":"شريحة 8","sourceType":"lecture","code":"print(type(3.0))","mono":true},{"id":"L03-Q002","subject":"طرائق البرمجة","axis":1,"topic":"الأنواع الرقمية والعمليات (int, float)","question":"What is the output?","options":["3","3.3333333333333335","3.0","1.0"],"correctAnswer":2,"explanation":"المعامل // يعطي ناتج القسمة الصحيحة، لكن نوع الناتج يتبع نوع المعاملات، فالقسمة بين عددين float تعطي 3.0.","sourceFile":"Chapter03.pdf","pageOrSlide":"شريحة 10","sourceType":"lecture","code":"print(10.0 // 3.0)","mono":true},{"id":"L03-Q003","subject":"طرائق البرمجة","axis":1,"topic":"الأنواع الرقمية والعمليات (int, float)","question":"What is the output?","options":["3 3","3.33 1","3 1","1 3"],"correctAnswer":2,"explanation":"10 // 3 = 3 لأن 3 تدخل في 10 ثلاث مرات، والباقي 10 % 3 = 1.","sourceFile":"Chapter03.pdf","pageOrSlide":"شريحة 11","sourceType":"lecture","code":"print(10 // 3, 10 % 3)","mono":true},{"id":"L03-Q004","subject":"طرائق البرمجة","axis":1,"topic":"الأنواع الرقمية والعمليات (int, float)","question":"Which operation on two ints does NOT produce an int?","options":["10 // 2","10 % 2","10 * 2","10 / 2"],"correctAnswer":3,"explanation":"العمليات على الأعداد الصحيحة تعطي int، والعمليات على float تعطي float، باستثناء القسمة /، فهي تعطي float دائماً، فناتج 10 / 2 هو 5.0.","sourceFile":"Chapter03.pdf","pageOrSlide":"شريحة 10","sourceType":"lecture"},{"id":"L03-Q005","subject":"طرائق البرمجة","axis":1,"topic":"الأنواع الرقمية والعمليات (int, float)","question":"Why do the slides recommend using an int whenever possible?","options":["Because float only stores an approximation of the real number","Because int values can store any fractional part exactly","Because float values cannot be negative in Python","Because arithmetic on float values always raises errors in Python 3"],"correctAnswer":0,"explanation":"النوع float يخزن تقريباً فقط للعدد الحقيقي، وليس قيمة دقيقة، ولذلك تنصح الشرائح باستخدام int كلما أمكن، خاصة للعدّ.","sourceFile":"Chapter03.pdf","pageOrSlide":"شريحة 9","sourceType":"lecture"},{"id":"L03-Q006","subject":"طرائق البرمجة","axis":1,"topic":"الأنواع الرقمية والعمليات (int, float)","question":"What is the output?","options":["17 False","16 True","17 True","18 True"],"correctAnswer":2,"explanation":"العلاقة a = (a//b)*b + (a%b) صحيحة دائماً: 17 // 5 = 3، و3*5 = 15، و17 % 5 = 2، والمجموع 17.\nتنبيه: تكتب الشرائح العلاقة (a/b)(b)، والمقصود القسمة الصحيحة //.","sourceFile":"Chapter03.pdf","pageOrSlide":"شريحة 11","sourceType":"lecture","code":"a, b = 17, 5\nx = (a // b) * b + (a % b)\nprint(x, x == a)","mono":true},{"id":"L03-Q007","subject":"طرائق البرمجة","axis":2,"topic":"مكتبة math","question":"Which line correctly computes a square root using the math library?","options":["import math, then sqrt.math(x)","import sqrt, then math(x)","import math, then math.sqrt(x)","No import is needed: sqrt(x)"],"correctAnswer":2,"explanation":"لاستخدام المكتبة نكتب import math، ثم نستدعي الدالة بصيغة النقطة (dot notation) math.sqrt(x).","sourceFile":"Chapter03.pdf","pageOrSlide":"شريحة 15","sourceType":"lecture"},{"id":"L03-Q008","subject":"طرائق البرمجة","axis":2,"topic":"مكتبة math","question":"What happens when this code runs?","options":["Error: ValueError","Error: TypeError","Error: NameError","Error: ZeroDivisionError"],"correctAnswer":0,"explanation":"المميز b*b - 4*a*c = 4 - 12 = -8 سالب، ولا يقبل math.sqrt عدداً سالباً، فيظهر ValueError: math domain error.","sourceFile":"Chapter03.pdf","pageOrSlide":"شريحة 17","sourceType":"lecture","code":"import math\na, b, c = 1, 2, 3\nprint(math.sqrt(b * b - 4 * a * c))","mono":true},{"id":"L03-Q009","subject":"طرائق البرمجة","axis":3,"topic":"المُراكم والدالة range","question":"What is the output?","options":["[5, 7, 9, 11]","[5, 6, 7, 8, 9]","[5, 7, 9]","[7, 9]"],"correctAnswer":2,"explanation":"range(start, n, step) يبدأ من start ويزيد بمقدار step حتى ما قبل n: 5 ثم 7 ثم 9، ولا يصل إلى 10.","sourceFile":"Chapter03.pdf","pageOrSlide":"شريحة 28","sourceType":"lecture","code":"print(list(range(5, 10, 2)))","mono":true},{"id":"L03-Q010","subject":"طرائق البرمجة","axis":3,"topic":"المُراكم والدالة range","question":"What is the output?","options":["24","60","0","120"],"correctAnswer":3,"explanation":"range(5, 1, -1) يعطي 5 و4 و3 و2، والمُراكم fact يبدأ بـ 1، فالناتج 5*4*3*2 = 120.","sourceFile":"Chapter03.pdf","pageOrSlide":"شريحة 30","sourceType":"lecture","code":"n = 5\nfact = 1\nfor factor in range(n, 1, -1):\n    fact = fact * factor\nprint(fact)","mono":true},{"id":"L03-Q011","subject":"طرائق البرمجة","axis":3,"topic":"المُراكم والدالة range","question":"In the factorial accumulator, why is fact initialized to 1 and not 0?","options":["Python does not allow a variable to start with 0","Because the loop starts counting from 1","Multiplying by 0 would make the result always 0","Because range() cannot generate the number 0"],"correctAnswer":2,"explanation":"يُهيّأ المراكم بقيمة لا تغيّر الناتج. في الضرب هذه القيمة 1، فلو بدأ fact بـ 0 لكان الناتج صفراً دائماً.","sourceFile":"Chapter03.pdf","pageOrSlide":"شريحة 25","sourceType":"lecture"},{"id":"L03-Q012","subject":"طرائق البرمجة","axis":3,"topic":"المُراكم والدالة range","question":"To count up from 2 to n (including n) for the factorial, which range is used?","options":["range(2, n)","range(n, 2)","range(1, n-1)","range(2, n+1)"],"correctAnswer":3,"explanation":"range لا يشمل القيمة النهائية، ولذلك نستخدم range(2, n+1) لتصل الحلقة إلى n.","sourceFile":"Chapter03.pdf","pageOrSlide":"شريحة 29","sourceType":"lecture"},{"id":"L03-Q013","subject":"طرائق البرمجة","axis":4,"topic":"حدود int وتحويل الأنواع","question":"How does Python 3 handle very large integers such as 100!?","options":["It raises an OverflowError when a value exceeds 32 bits","It converts the result to a float automatically and loses the exact digits","It stores only the last 32 bits of the value","Ints grow as needed and stay exact, at a cost of speed and memory"],"correctAnswer":3,"explanation":"حجم int في Python غير ثابت، فهو يتوسع ليحمل أي قيمة. فنحصل على قيم كبيرة جداً ودقيقة مثل 100!، على حساب السرعة والذاكرة. أما OverflowError فكان في إصدارات قديمة مثل Python 1.5.2.","sourceFile":"Chapter03.pdf","pageOrSlide":"شريحة 37","sourceType":"lecture"},{"id":"L03-Q014","subject":"طرائق البرمجة","axis":4,"topic":"حدود int وتحويل الأنواع","question":"What is the output?","options":["4 4","3 4","3 3","4 3"],"correctAnswer":1,"explanation":"int() يحذف الجزء العشري دون تقريب فيعطي 3، أما round() فيقرّب لأقرب عدد صحيح فيعطي 4.","sourceFile":"Chapter03.pdf","pageOrSlide":"شريحة 42","sourceType":"lecture","code":"print(int(3.9), round(3.9))","mono":true},{"id":"L03-Q015","subject":"طرائق البرمجة","axis":4,"topic":"حدود int وتحويل الأنواع","question":"What is the output?","options":["7.0","7","5.02","Error: TypeError"],"correctAnswer":0,"explanation":"في التعبيرات المختلطة يحوّل Python الأعداد الصحيحة int إلى float، فيصبح 5.0 + 2.0 = 7.0.","sourceFile":"Chapter03.pdf","pageOrSlide":"شريحة 39","sourceType":"lecture","code":"x = 5.0 + 2\nprint(x)","mono":true},{"id":"L04-Q001","subject":"طرائق البرمجة","axis":1,"topic":"الكائنات والمُنشئ (Objects, Constructor)","question":"According to the slides, an object:","options":["Contains only data and cannot perform any operation on it","Is a passive value that other functions manipulate","Combines data and operations: it knows and does stuff","Is another name for a variable of type int"],"correctAnswer":2,"explanation":"الكائن (object) نوع بيانات نشط يجمع بين البيانات والعمليات، فهو يعرف أشياء (contain data) ويفعل أشياء (have operations)، والكائنات تتفاعل بإرسال رسائل لبعضها.","sourceFile":"Chapter04.pdf","pageOrSlide":"شريحة 5","sourceType":"lecture"},{"id":"L04-Q002","subject":"طرائق البرمجة","axis":1,"topic":"الكائنات والمُنشئ (Objects, Constructor)","question":"To create a new instance of a class, such as p = Point(50, 100), we use a special operation called:","options":["A constructor","An accessor","A mutator","An event handler"],"correctAnswer":0,"explanation":"لإنشاء نسخة جديدة (instance) من صنف نستخدم عملية خاصة تسمى المُنشئ (constructor) بصيغة \u003cclass-name>(\u003cargs>)، والوسائط تُستخدم لتهيئة الكائن.","sourceFile":"Chapter04.pdf","pageOrSlide":"شريحة 14","sourceType":"lecture"},{"id":"L04-Q003","subject":"طرائق البرمجة","axis":1,"topic":"الكائنات والمُنشئ (Objects, Constructor)","question":"Methods such as p.getX() and p.getY() are called accessors because they:","options":["Create a new object from a class","Allow us to access information from the object","Change the position of the object on the screen","Delete the object from memory"],"correctAnswer":1,"explanation":"الدوال مثل getX وgetY تسمى accessors لأنها تتيح الوصول إلى معلومات الكائن دون تغييرها.","sourceFile":"Chapter04.pdf","pageOrSlide":"شريحة 16","sourceType":"lecture"},{"id":"L04-Q004","subject":"طرائق البرمجة","axis":2,"topic":"نافذة الرسوميات والإحداثيات (GraphWin)","question":"What is the size of the default GraphWin?","options":["200 x 200 pixels","100 x 100 pixels","640 x 480 pixels","300 x 200 pixels"],"correctAnswer":0,"explanation":"النافذة الافتراضية GraphWin حجمها 200 بكسل طولاً في 200 بكسل عرضاً، أي 40,000 بكسل.","sourceFile":"Chapter04.pdf","pageOrSlide":"شريحة 8","sourceType":"lecture"},{"id":"L04-Q005","subject":"طرائق البرمجة","axis":2,"topic":"نافذة الرسوميات والإحداثيات (GraphWin)","question":"Where is the origin (0,0) in a default graphics window?","options":["The lower left corner","The center of the window","The lower right corner","The upper left corner"],"correctAnswer":3,"explanation":"نقطة الأصل (0,0) في نافذة الرسوميات هي الزاوية العليا اليسرى، والزاوية السفلى اليمنى هي (199, 199).","sourceFile":"Chapter04.pdf","pageOrSlide":"شريحة 9","sourceType":"lecture"},{"id":"L04-Q006","subject":"طرائق البرمجة","axis":2,"topic":"نافذة الرسوميات والإحداثيات (GraphWin)","question":"In a default graphics window, how do the x and y values change?","options":["x increases from right to left, and y increases from top to bottom","x increases from left to right, and y increases from bottom to top","x increases from right to left, and y increases from bottom to top","x increases from left to right, and y increases from top to bottom"],"correctAnswer":3,"explanation":"الأصل في الزاوية العليا اليسرى والزاوية السفلى اليمنى (199, 199)، لذلك تزيد x من اليسار إلى اليمين، وتزيد y من الأعلى إلى الأسفل.\nتنبيه: تكتب الشرائح أن قيم X تزيد من اليمين إلى اليسار، وهذا لا يتفق مع موقع الأصل والزاوية (199, 199).","sourceFile":"Chapter04.pdf","pageOrSlide":"شريحة 9","sourceType":"lecture"},{"id":"L04-Q007","subject":"طرائق البرمجة","axis":2,"topic":"نافذة الرسوميات والإحداثيات (GraphWin)","question":"What does win.setCoords(0.0, 0.0, 10.0, 10.0) do in the triangle program?","options":["Draws a square of side 10 in the window","Resizes the window to 10 by 10 pixels","Sets coordinates: (0,0) lower left, (10,10) upper right","Moves the window to position (10, 10) on the screen"],"correctAnswer":2,"explanation":"الدالة setCoords تغيّر نظام الإحداثيات في النافذة، فتصبح الزاوية السفلى اليسرى (0,0) والزاوية العليا اليمنى (10,10)، دون تغيير حجم النافذة بالبكسل.","sourceFile":"Chapter04.pdf","pageOrSlide":"شريحة 22","sourceType":"lecture"},{"id":"L04-Q008","subject":"طرائق البرمجة","axis":3,"topic":"الرسوميات التفاعلية (getMouse, Entry)","question":"What does win.getMouse() do?","options":["Waits for a click in the window and returns it as a Point","Draws the mouse pointer inside the graphics window","Returns True if the mouse is inside the window","Moves the mouse to the center of the window"],"correctAnswer":0,"explanation":"عند استدعاء getMouse يتوقف البرنامج وينتظر نقرة الفأرة داخل النافذة، ثم يعيد موقع النقرة على شكل كائن Point.","sourceFile":"Chapter04.pdf","pageOrSlide":"شريحة 20","sourceType":"lecture"},{"id":"L04-Q009","subject":"طرائق البرمجة","axis":3,"topic":"الرسوميات التفاعلية (getMouse, Entry)","question":"Which graphics object draws a box on the screen that gets keyboard input that the user can edit?","options":["Text","Point","Polygon","Entry"],"correctAnswer":3,"explanation":"الكائن Entry يرسم صندوقاً على الشاشة لإدخال النص من لوحة المفاتيح، ويفهم setText وgetText مثل Text، مع فرق أن المستخدم يستطيع تعديل محتواه.","sourceFile":"Chapter04.pdf","pageOrSlide":"شريحة 26","sourceType":"lecture"},{"id":"L04-Q010","subject":"طرائق البرمجة","axis":3,"topic":"الرسوميات التفاعلية (getMouse, Entry)","question":"In event-driven programming, an event is:","options":["An object holding information about what the user just did","A loop that runs until the program window is closed","An error that occurs when the user clicks outside the graphics window","A comment that describes what a button does"],"correctAnswer":0,"explanation":"الحدث (event) يتولد عند تحريك الفأرة أو النقر أو ضغط مفتاح، وهو كائن يغلّف معلومات عما حدث، ويُرسل إلى الجزء المناسب من البرنامج لمعالجته.","sourceFile":"Chapter04.pdf","pageOrSlide":"شريحة 18","sourceType":"lecture"},{"id":"L05-Q001","subject":"طرائق البرمجة","axis":1,"topic":"الفهرسة والتقطيع (Indexing, Slicing)","question":"What is the output?","options":["Hlo","H l o","H e l","e l o"],"correctAnswer":1,"explanation":"الفهرسة تبدأ من 0: greet[0]='H' وgreet[2]='l' وgreet[4]='o'، ويفصل print بين القيم بمسافة.\nتنبيه: تكتب الشرائح الناتج Hlo دون مسافات، لكن print يضع مسافة بين القيم.","sourceFile":"Chapter05.pdf","pageOrSlide":"شريحة 9","sourceType":"lecture","code":"greet = \"Hello Bob\"\nprint(greet[0], greet[2], greet[4])","mono":true},{"id":"L05-Q002","subject":"طرائق البرمجة","axis":1,"topic":"الفهرسة والتقطيع (Indexing, Slicing)","question":"What is the output?","options":["b o","b B","H B","b Bob"],"correctAnswer":1,"explanation":"الفهرسة السالبة تبدأ من اليمين: greet[-1] آخر حرف 'b'، وgreet[-3] الحرف الثالث من النهاية 'B'.","sourceFile":"Chapter05.pdf","pageOrSlide":"شريحة 10","sourceType":"lecture","code":"greet = \"Hello Bob\"\nprint(greet[-1], greet[-3])","mono":true},{"id":"L05-Q003","subject":"طرائق البرمجة","axis":1,"topic":"الفهرسة والتقطيع (Indexing, Slicing)","question":"What is the output?","options":["'Bob'","' Bo'","'o Bob'","' Bob'"],"correctAnswer":3,"explanation":"التقطيع [5:9] يبدأ من الموقع 5، وهو المسافة، وينتهي قبل الموقع 9، فيعطي ' Bob' مع المسافة في أوله.","sourceFile":"Chapter05.pdf","pageOrSlide":"شريحة 13","sourceType":"lecture","code":"greet = \"Hello Bob\"\nprint(repr(greet[5:9]))","mono":true},{"id":"L05-Q004","subject":"طرائق البرمجة","axis":1,"topic":"الفهرسة والتقطيع (Indexing, Slicing)","question":"What is the output?","options":["o","b","Error: IndexError","B"],"correctAnswer":3,"explanation":"x - 2 = 6، وgreet[6] هو الحرف 'B'، لأن المواقع 0 إلى 4 هي Hello، والموقع 5 مسافة.","sourceFile":"Chapter05.pdf","pageOrSlide":"شريحة 9","sourceType":"lecture","code":"greet = \"Hello Bob\"\nx = 8\nprint(greet[x - 2])","mono":true},{"id":"L05-Q005","subject":"طرائق البرمجة","axis":1,"topic":"الفهرسة والتقطيع (Indexing, Slicing)","question":"What is the output of the username program?","options":["drostenko","donnarostenk","drosten","drostenk"],"correctAnswer":3,"explanation":"اسم المستخدم هو الحرف الأول من الاسم الأول first[0]='d' مع أول 7 حروف من اسم العائلة last[:7]='rostenk'.","sourceFile":"Chapter05.pdf","pageOrSlide":"شريحة 18","sourceType":"lecture","code":"first = \"donna\"\nlast = \"rostenkowski\"\nprint(first[0] + last[:7])","mono":true},{"id":"L05-Q006","subject":"طرائق البرمجة","axis":1,"topic":"الفهرسة والتقطيع (Indexing, Slicing)","question":"What is the output?","options":["Mar","May","prM","Apr"],"correctAnswer":3,"explanation":"pos = (4-1)*3 = 9، والتقطيع months[9:12] يعطي 'Apr'. وتذكر الشرائح أن هذه الطريقة تعمل فقط عندما تكون كل المخرجات بنفس الطول.","sourceFile":"Chapter05.pdf","pageOrSlide":"شريحة 20","sourceType":"lecture","code":"months = \"JanFebMarAprMayJunJulAugSepOctNovDec\"\nn = 4\npos = (n - 1) * 3\nprint(months[pos:pos + 3])","mono":true},{"id":"L05-Q007","subject":"طرائق البرمجة","axis":2,"topic":"عمليات النصوص ودوالها (String Methods)","question":"What is the output?","options":["spam spam eggs eggs","spameggsspameggs","spamspameggseggs","Error: TypeError"],"correctAnswer":2,"explanation":"المعامل * يكرر النص (repetition)، والمعامل + يلصق النصوص (concatenation): 2 * \"spam\" ثم \"eggs\" * 2.","sourceFile":"Chapter05.pdf","pageOrSlide":"شريحة 15","sourceType":"lecture","code":"print((2 * \"spam\") + (\"eggs\" * 2))","mono":true},{"id":"L05-Q008","subject":"طرائق البرمجة","axis":2,"topic":"عمليات النصوص ودوالها (String Methods)","question":"What is the output?","options":["4 1 0","4 0 0","4 1 1","5 1 0"],"correctAnswer":0,"explanation":"len تعيد عدد الحروف: \"spam\" فيه 4، والمسافة \" \" حرف واحد، والنص الفارغ \"\" طوله 0.","sourceFile":"Chapter05.pdf","pageOrSlide":"شريحة 16","sourceType":"lecture","code":"print(len(\"spam\"), len(\" \"), len(\"\"))","mono":true},{"id":"L05-Q009","subject":"طرائق البرمجة","axis":2,"topic":"عمليات النصوص ودوالها (String Methods)","question":"What is the output?","options":["5 0 1","4 -1 1","5 -1 7","5 -1 1"],"correctAnswer":3,"explanation":"find تعيد موقع أول ظهور من اليسار، و-1 إذا لم يوجد: \"row\" يبدأ في الموقع 5، و\"Joe\" غير موجود، وأول \"o\" في الموقع 1.","sourceFile":"Chapter05.pdf","pageOrSlide":"شريحة 25","sourceType":"lecture","code":"name = \"Bob Brown\"\nprint(name.find(\"row\"), name.find(\"Joe\"), name.find(\"o\"))","mono":true},{"id":"L05-Q010","subject":"طرائق البرمجة","axis":2,"topic":"عمليات النصوص ودوالها (String Methods)","question":"What is the output?","options":["[32, 24, 25, 57]","['32,24,25,57']","['32', '24', '25', '57']","['32', ',', '24', ',', '25', ',', '57']"],"correctAnswer":2,"explanation":"split(\",\") يقسم النص عند الفواصل، ويعيد قائمة من النصوص وليس أرقاماً، فتبقى القيم بين علامات اقتباس.","sourceFile":"Chapter05.pdf","pageOrSlide":"شريحة 44","sourceType":"lecture","code":"print(\"32,24,25,57\".split(\",\"))","mono":true},{"id":"L05-Q011","subject":"طرائق البرمجة","axis":2,"topic":"عمليات النصوص ودوالها (String Methods)","question":"What is the output?","options":["-a-b-c-","abc-","['a', 'b', 'c']","a-b-c"],"correctAnswer":3,"explanation":"s.join(list) يجمع عناصر القائمة النصية في نص واحد، ويستخدم s فاصلاً بينها.","sourceFile":"Chapter05.pdf","pageOrSlide":"شريحة 50","sourceType":"lecture","code":"print(\"-\".join([\"a\", \"b\", \"c\"]))","mono":true},{"id":"L05-Q012","subject":"طرائق البرمجة","axis":2,"topic":"عمليات النصوص ودوالها (String Methods)","question":"What is the output?","options":["Hello world Hello World","Hello World Hello world","HELLO WORLD Hello world","Hello World Hello World"],"correctAnswer":1,"explanation":"title() يجعل الحرف الأول من كل كلمة كبيراً، أما capitalize() فيجعل الحرف الأول من النص كله فقط كبيراً.","sourceFile":"Chapter05.pdf","pageOrSlide":"شريحة 49","sourceType":"lecture","code":"s = \"hello world\"\nprint(s.title(), s.capitalize())","mono":true},{"id":"L05-Q013","subject":"طرائق البرمجة","axis":3,"topic":"القوائم وقابلية التغيير (Lists)","question":"What is the output?","options":["[4, 6] [3, 6]","[1, 2, 3, 4] [1, 2, 1, 2, 1, 2]","[1, 2, 3, 4] [3, 6]","[[1, 2], [3, 4]] [1, 2, 1, 2, 1, 2]"],"correctAnswer":1,"explanation":"القوائم تسلسلات مثل النصوص، فالمعامل + يلصق قائمتين، والمعامل * يكرر القائمة.","sourceFile":"Chapter05.pdf","pageOrSlide":"شريحة 26","sourceType":"lecture","code":"print([1, 2] + [3, 4], [1, 2] * 3)","mono":true},{"id":"L05-Q014","subject":"طرائق البرمجة","axis":3,"topic":"القوائم وقابلية التغيير (Lists)","question":"What is the output?","options":["[34, 0, 15, 10]","[34, 26, 0, 10]","[34, 26, 15, 10]","Error: TypeError"],"correctAnswer":1,"explanation":"القوائم قابلة للتغيير (mutable)، فيمكن تغيير عنصر بالإسناد إلى موقعه: myList[2] هو العنصر الثالث 15، ويصبح 0.","sourceFile":"Chapter05.pdf","pageOrSlide":"شريحة 33","sourceType":"lecture","code":"myList = [34, 26, 15, 10]\nmyList[2] = 0\nprint(myList)","mono":true},{"id":"L05-Q015","subject":"طرائق البرمجة","axis":3,"topic":"القوائم وقابلية التغيير (Lists)","question":"What happens when this code runs?","options":["Error: IndexError","Error: NameError","Error: ValueError","Error: TypeError"],"correctAnswer":3,"explanation":"النصوص غير قابلة للتغيير (immutable)، فلا يمكن الإسناد إلى حرف داخلها، ويظهر TypeError: object doesn't support item assignment.","sourceFile":"Chapter05.pdf","pageOrSlide":"شريحة 33","sourceType":"lecture","code":"myString = \"Hello World\"\nmyString[2] = \"p\"","mono":true},{"id":"L05-Q016","subject":"طرائق البرمجة","axis":4,"topic":"الترميز (ord, chr)","question":"What is the output?","options":["97 65","1 26","A a","65 97"],"correctAnswer":3,"explanation":"ord تعيد الرمز الرقمي للحرف: ord(\"A\") = 65 وord(\"a\") = 97.","sourceFile":"Chapter05.pdf","pageOrSlide":"شريحة 36","sourceType":"lecture","code":"print(ord(\"A\"), ord(\"a\"))","mono":true},{"id":"L05-Q017","subject":"طرائق البرمجة","axis":4,"topic":"الترميز (ord, chr)","question":"What is the output?","options":["CS","67 83","cs","Error: TypeError"],"correctAnswer":0,"explanation":"chr عكس ord، فهي تحوّل الرمز الرقمي إلى الحرف المقابل: 67 هو C و83 هو S.","sourceFile":"Chapter05.pdf","pageOrSlide":"شريحة 36","sourceType":"lecture","code":"msg = \"\"\nfor n in \"67 83\".split():\n    msg = msg + chr(int(n))\nprint(msg)","mono":true},{"id":"L05-Q018","subject":"طرائق البرمجة","axis":4,"topic":"الترميز (ord, chr)","question":"How many characters does the standard ASCII code define?","options":["127 characters, each with an 8-bit code","128 characters, each with a 7-bit code","256 characters, each with a 16-bit code","100,000 characters, like Unicode"],"correctAnswer":1,"explanation":"نظام ASCII يعرّف 128 رمزاً من 0 إلى 127، وكل رمز يُمثَّل بسبعة بتات، أما Python فيدعم Unicode الذي يضم أكثر من 100,000 رمز.\nتنبيه: تكتب الشرائح أن ASCII يستخدم 127 رمزاً من ثمانية بتات، والصحيح 128 رمزاً من سبعة بتات.","sourceFile":"Chapter05.pdf","pageOrSlide":"شريحة 35","sourceType":"lecture"},{"id":"L05-Q019","subject":"طرائق البرمجة","axis":5,"topic":"الملفات (Files)","question":"Which file method returns a list of the remaining lines in the file, each including its newline character?","options":["readline()","read()","split(\"\\n\")","readlines()"],"correctAnswer":3,"explanation":"read() تعيد كل المحتوى المتبقي نصاً واحداً، وreadline() تعيد السطر التالي فقط، أما readlines() فتعيد قائمة بالأسطر المتبقية، وكل عنصر يتضمن رمز السطر الجديد.","sourceFile":"Chapter05.pdf","pageOrSlide":"شريحة 77","sourceType":"lecture"},{"id":"L05-Q020","subject":"طرائق البرمجة","axis":5,"topic":"الملفات (Files)","question":"What happens when you open an existing file with mode \"w\"?","options":["Its contents are wiped out","New data is added at its end","Python raises an error because the file exists","The file is opened for reading only"],"correctAnswer":0,"explanation":"فتح ملف موجود للكتابة بالوضع \"w\" يمسح محتواه، وإذا لم يكن موجوداً يُنشأ ملف جديد، ولذلك تصفه الشرائح بأنه destructive AND creative.","sourceFile":"Chapter05.pdf","pageOrSlide":"شريحة 83","sourceType":"lecture"},{"id":"L05-Q021","subject":"طرائق البرمجة","axis":5,"topic":"الملفات (Files)","question":"Why must output files be closed?","options":["So the file can be opened again in read mode only","Because Python deletes unclosed files when the program ends","So the last buffer is flushed out to permanent storage","To convert all the data in the file to strings"],"correctAnswer":2,"explanation":"البيانات تُكتب أولاً في مخزن مؤقت (buffer)، ولا تُنقل إلى القرص إلا عند امتلائه أو انتهاء البرنامج، لذلك يجب إغلاق الملفات حتى يُفرَّغ آخر buffer إلى التخزين الدائم ولا تضيع البيانات.","sourceFile":"Chapter05.pdf","pageOrSlide":"شريحة 89","sourceType":"lecture"},{"id":"L05-Q022","subject":"طرائق البرمجة","axis":5,"topic":"الملفات (Files)","question":"Which statement writes text into a file object named outfile?","options":["print(outfile, uname)","print(uname, file=outfile)","outfile = print(uname)","print(uname, sep=outfile, end=\"\\n\")"],"correctAnswer":1,"explanation":"للكتابة في ملف مفتوح بالوضع \"w\" نضيف الوسيط file إلى print، فتظهر المخرجات في الملف كما كانت ستظهر على الشاشة.","sourceFile":"Chapter05.pdf","pageOrSlide":"شريحة 83","sourceType":"lecture"},{"id":"L06-Q001","subject":"طرائق البرمجة","axis":1,"topic":"فائدة الدوال وتعريفها واستدعاؤها","question":"According to the slides, what is the main benefit of using functions?","options":["They reduce duplicated code and make programs easier to maintain","They always make every program run faster than code that has no functions","They allow a program to work without any variables","They are required for a program to use loops"],"correctAnswer":0,"explanation":"الدوال تقلل تكرار الشيفرة وتجعل البرامج أسهل فهماً وصيانة، وتسهل العمل الجماعي وإعادة الاستخدام والاختبار.","sourceFile":"Chapter06.pdf","pageOrSlide":"شريحة 3","sourceType":"lecture"},{"id":"L06-Q002","subject":"طرائق البرمجة","axis":1,"topic":"فائدة الدوال وتعريفها واستدعاؤها","question":"How many times is \"Happy birthday to you!\" printed?","options":["3","4","1","2"],"correctAnswer":0,"explanation":"الدالة singFred تستدعي happy() ثلاث مرات، وتطبع سطر \"dear Fred\" مرة واحدة بنفسها.","sourceFile":"Chapter06.pdf","pageOrSlide":"شريحة 8","sourceType":"lecture","code":"def happy():\n    print(\"Happy birthday to you!\")\n\ndef singFred():\n    happy()\n    happy()\n    print(\"Happy birthday, dear Fred...\")\n    happy()\n\nsingFred()"},{"id":"L06-Q003","subject":"طرائق البرمجة","axis":1,"topic":"فائدة الدوال وتعريفها واستدعاؤها","question":"When Python reaches a function call, which is the FIRST step of the four-step process?","options":["The body of the function is executed","Control returns to the point just after the call","The caller suspends execution at the point of the call","The function definition is checked for syntax errors"],"correctAnswer":2,"explanation":"الخطوات الأربع: يتوقف البرنامج المستدعي عند نقطة الاستدعاء، ثم تُسند قيم الوسائط إلى المعاملات، ثم يُنفَّذ جسم الدالة حتى نهايته أو حتى return، ثم يعود التحكم إلى ما بعد الاستدعاء.","sourceFile":"Chapter06.pdf","pageOrSlide":"شريحة 18","sourceType":"lecture"},{"id":"L06-Q004","subject":"طرائق البرمجة","axis":1,"topic":"فائدة الدوال وتعريفها واستدعاؤها","question":"What is the output?","options":["helper main","main helper","Nothing is printed","main"],"correctAnswer":3,"explanation":"تعريف الدالة لا يعني تنفيذها، فالدالة helper لم تُستدعَ، لذلك تُطبع main فقط.","sourceFile":"Chapter06.pdf","pageOrSlide":"شريحة 28","sourceType":"lecture","code":"def helper():\n    print(\"helper\")\n\ndef main():\n    print(\"main\")\n\nmain()","mono":true},{"id":"L06-Q005","subject":"طرائق البرمجة","axis":2,"topic":"المعاملات والوسائط (Parameters, Arguments)","question":"Which statement is correct?","options":["Parameters appear in function calls; arguments appear in the function heading (def)","Arguments and parameters must always have the same names","Arguments appear in function calls; parameters appear in the function heading (def)","Parameters are values that the function prints to the screen"],"correctAnswer":2,"explanation":"الوسائط (arguments) تظهر دائماً في استدعاء الدالة، والمعاملات (parameters) تظهر في رأس تعريفها بعد def، ولا يلزم أن تتطابق أسماؤها.","sourceFile":"Chapter06.pdf","pageOrSlide":"شريحة 28","sourceType":"lecture"},{"id":"L06-Q006","subject":"طرائق البرمجة","axis":2,"topic":"المعاملات والوسائط (Parameters, Arguments)","question":"What is the output?","options":["3 1","1 3","4 4","Error: TypeError"],"correctAnswer":0,"explanation":"المطابقة بين الوسائط والمعاملات بالموقع: الأول للأول والثاني للثاني. فيصبح a = 1 وb = 3، وتُطبع b ثم a.","sourceFile":"Chapter06.pdf","pageOrSlide":"شريحة 30","sourceType":"lecture","code":"def show(a, b):\n    print(b, a)\n\nshow(1, 3)","mono":true},{"id":"L06-Q007","subject":"طرائق البرمجة","axis":2,"topic":"المعاملات والوسائط (Parameters, Arguments)","question":"What happens when this code runs?","options":["Error: SyntaxError","Error: NameError","It prints 1 None","Error: TypeError"],"correctAnswer":3,"explanation":"عدد الوسائط يجب أن يساوي عدد المعاملات، والاستدعاء بوسيط واحد لدالة تحتاج اثنين يسبب TypeError عند التشغيل.\nتنبيه: تكتب الشرائح أن عدم التطابق يعطي syntax error، لكن Python يعطي TypeError.","sourceFile":"Chapter06.pdf","pageOrSlide":"شريحة 27","sourceType":"lecture","code":"def show(a, b):\n    print(a, b)\n\nshow(1)","mono":true},{"id":"L06-Q008","subject":"طرائق البرمجة","axis":2,"topic":"المعاملات والوسائط (Parameters, Arguments)","question":"What is the output?","options":["6","5","None","Error: NameError"],"correctAnswer":1,"explanation":"المعامل x داخل الدالة يستقبل قيمة الوسيط فقط، وإسناد قيمة جديدة إليه لا يغيّر المتغير n في البرنامج المستدعي، فيبقى 5.","sourceFile":"Chapter06.pdf","pageOrSlide":"شريحة 33","sourceType":"lecture","code":"def addOne(x):\n    x = x + 1\n\nn = 5\naddOne(n)\nprint(n)","mono":true},{"id":"L06-Q009","subject":"طرائق البرمجة","axis":3,"topic":"إعادة القيم (return)","question":"What is the output?","options":["25","34","64","16"],"correctAnswer":1,"explanation":"square(5) = 25 وsquare(3) = 9، والمجموع 34.","sourceFile":"Chapter06.pdf","pageOrSlide":"شريحة 22","sourceType":"lecture","code":"def square(x):\n    return x * x\n\nx = 5\nprint(square(x) + square(3))","mono":true},{"id":"L06-Q010","subject":"طرائق البرمجة","axis":3,"topic":"إعادة القيم (return)","question":"What is the output?","options":["The sum is 4 and the difference is 10","The sum is 10 and the difference is 4","The sum is (10, 4) and the difference is (10, 4)","Error: ValueError"],"correctAnswer":1,"explanation":"يمكن أن تعيد الدالة أكثر من قيمة بكتابتها في return مفصولة بفاصلة، ونستقبلها بالإسناد المتزامن s, d = ...","sourceFile":"Chapter06.pdf","pageOrSlide":"شريحة 23","sourceType":"lecture","code":"def sumDiff(x, y):\n    return x + y, x - y\n\ns, d = sumDiff(7, 3)\nprint(\"The sum is\", s, \"and the difference is\", d)","mono":true},{"id":"L06-Q011","subject":"طرائق البرمجة","axis":3,"topic":"إعادة القيم (return)","question":"What is the output?","options":["1 2","2","None","1"],"correctAnswer":3,"explanation":"عندما يصل Python إلى return يخرج من الدالة فوراً ويعيد التحكم إلى مكان الاستدعاء، فالسطر print(2) لا يُنفَّذ أبداً.","sourceFile":"Chapter06.pdf","pageOrSlide":"شريحة 21","sourceType":"lecture","code":"def f():\n    print(1)\n    return\n    print(2)\n\nf()","mono":true},{"id":"L06-Q012","subject":"طرائق البرمجة","axis":3,"topic":"إعادة القيم (return)","question":"How should a function that does NOT return a value, such as print_stars(25), be called?","options":["Only inside an assignment statement such as x = print_stars(25)","By its name with arguments as a separate statement","Only inside the condition of an if statement","It cannot be called without a return statement"],"correctAnswer":1,"explanation":"الدالة التي لا تعيد قيمة تُستدعى باسمها ووسائطها في تعليمة مستقلة، أما التي تعيد قيمة فتُستدعى داخل تعليمة أخرى: إسناد أو print أو شرط if أو while.","sourceFile":"Chapter06.pdf","pageOrSlide":"شريحة 25","sourceType":"lecture"},{"id":"L06-Q013","subject":"طرائق البرمجة","axis":3,"topic":"إعادة القيم (return)","question":"When designing a function, data that ONLY this function needs to know about should be:","options":["A local variable","A parameter","A return value","An argument in the call"],"correctAnswer":0,"explanation":"تسأل الشرائح: هل تأتي المعلومة من دالة أخرى؟ فتكون parameter. وهل تذهب إلى دالة أخرى؟ فتكون parameter أو return value. وهل تحتاجها هذه الدالة فقط؟ فتكون متغيراً محلياً (local).","sourceFile":"Chapter06.pdf","pageOrSlide":"شريحة 31","sourceType":"lecture"},{"id":"L07-Q001","subject":"طرائق البرمجة","axis":1,"topic":"القرار البسيط والثنائي (if, if-else)","question":"What is the output?","options":["False False True","True False True","True True True","True False False"],"correctAnswer":1,"explanation":"3 \u003c 4 صحيح، و3*4 \u003c 3+4 أي 12 \u003c 7 خطأ، و\"Hello\" \u003c \"hello\" صحيح لأن رمز الحرف الكبير H أصغر من رمز الحرف الصغير h.","sourceFile":"Chapter07.pdf","pageOrSlide":"شريحة 15","sourceType":"lecture","code":"print(3 \u003c 4, 3 * 4 \u003c 3 + 4, \"Hello\" \u003c \"hello\")","mono":true},{"id":"L07-Q002","subject":"طرائق البرمجة","axis":1,"topic":"القرار البسيط والثنائي (if, if-else)","question":"Which Python relational operator means \"not equal to\"?","options":["\u003c>","=/=","!=","=!"],"correctAnswer":2,"explanation":"عوامل المقارنة في Python: \u003c و\u003c= و== و>= و> و!=، والأخير يعني \"لا يساوي\". ولاحظ أن المساواة == وليست =.","sourceFile":"Chapter07.pdf","pageOrSlide":"شريحة 14","sourceType":"lecture"},{"id":"L07-Q003","subject":"طرائق البرمجة","axis":1,"topic":"القرار البسيط والثنائي (if, if-else)","question":"What is the output when celsius is 35?","options":["95.0 cold","95.0","95.0 hot cold","95.0 hot"],"correctAnswer":3,"explanation":"fahrenheit = 9/5*35 + 32 = 95.0، والشرط الأول >= 90 صحيح فتُطبع hot، والشرط الثاني \u003c= 30 خطأ.","sourceFile":"Chapter07.pdf","pageOrSlide":"شريحة 9","sourceType":"lecture","code":"celsius = 35\nfahrenheit = 9 / 5 * celsius + 32\nprint(fahrenheit, end=\" \")\nif fahrenheit >= 90:\n    print(\"hot\", end=\" \")\nif fahrenheit \u003c= 30:\n    print(\"cold\", end=\" \")","mono":true},{"id":"L07-Q004","subject":"طرائق البرمجة","axis":1,"topic":"القرار البسيط والثنائي (if, if-else)","question":"In a simple (one-way) if statement, what happens when the condition is false?","options":["The body is skipped and the next statement after it runs","The program stops with an error","The body is executed once anyway","Python looks for an else clause and raises an error if none exists"],"correctAnswer":0,"explanation":"في القرار البسيط (one-way decision) يُنفَّذ جسم if إذا كان الشرط صحيحاً فقط، وفي الحالتين ينتقل التحكم بعد ذلك إلى التعليمة التالية بعد if.","sourceFile":"Chapter07.pdf","pageOrSlide":"شريحة 12","sourceType":"lecture"},{"id":"L07-Q005","subject":"طرائق البرمجة","axis":1,"topic":"القرار البسيط والثنائي (if, if-else)","question":"Why do the slides call quadratic2.py (using only a simple if discrim >= 0) \"almost worse than the version that crashes\"?","options":["It prints the wrong roots for every input","It crashes with a ValueError for every input the user gives","It runs forever in an infinite loop","With a negative discriminant it prints nothing at all"],"correctAnswer":3,"explanation":"عندما يكون المميز سالباً لا يُنفَّذ جسم if، فينتهي البرنامج دون أي رسالة، ولا يعرف المستخدم ما الخطأ. والحل if-else لطباعة رسالة في الحالة الأخرى.","sourceFile":"Chapter07.pdf","pageOrSlide":"شريحة 19","sourceType":"lecture"},{"id":"L07-Q006","subject":"طرائق البرمجة","axis":1,"topic":"القرار البسيط والثنائي (if, if-else)","question":"What is the output?","options":["no roots","no roots done","roots done","done"],"correctAnswer":1,"explanation":"الشرط discrim \u003c 0 صحيح لأن 1 - 8 = -7، فيُنفَّذ جسم if ويُتخطى else، ثم تُنفَّذ التعليمة التي بعد if-else في الحالتين.","sourceFile":"Chapter07.pdf","pageOrSlide":"شريحة 23","sourceType":"lecture","code":"a, b, c = 1, 1, 2\ndiscrim = b * b - 4 * a * c\nif discrim \u003c 0:\n    print(\"no roots\", end=\" \")\nelse:\n    print(\"roots\", end=\" \")\nprint(\"done\")","mono":true},{"id":"L07-Q007","subject":"طرائق البرمجة","axis":2,"topic":"القرار المتعدد (if-elif-else)","question":"The keyword elif combines which two keywords?","options":["else followed immediately by if","else followed by while","if followed immediately by else","elif is not a combination of keywords"],"correctAnswer":0,"explanation":"elif تدمج else متبوعة مباشرة بـ if في كلمة واحدة، وتغني عن تداخل if-else عدة مستويات.","sourceFile":"Chapter07.pdf","pageOrSlide":"شريحة 31","sourceType":"lecture"},{"id":"L07-Q008","subject":"طرائق البرمجة","axis":2,"topic":"القرار المتعدد (if-elif-else)","question":"What is the output?","options":["B","A","B C","C"],"correctAnswer":0,"explanation":"يقيّم Python الشروط بالترتيب ويبحث عن أول شرط صحيح. 75 >= 90 خطأ، و75 >= 70 صحيح فتُطبع B، ثم يُتخطى باقي التركيب حتى لو كان 75 >= 50 صحيحاً.","sourceFile":"Chapter07.pdf","pageOrSlide":"شريحة 33","sourceType":"lecture","code":"x = 75\nif x >= 90:\n    print(\"A\")\nelif x >= 70:\n    print(\"B\")\nelif x >= 50:\n    print(\"C\")\nelse:\n    print(\"F\")","mono":true},{"id":"L07-Q009","subject":"طرائق البرمجة","axis":2,"topic":"القرار المتعدد (if-elif-else)","question":"In an if-elif-else structure, what happens if there is no else and none of the conditions is true?","options":["The last elif block is executed","Python raises a SyntaxError","No indented block is executed","The first block is executed"],"correctAnswer":2,"explanation":"الجزء else اختياري، وإذا لم يوجد ولم يتحقق أي شرط فقد لا يُنفَّذ أي جزء مزاح.","sourceFile":"Chapter07.pdf","pageOrSlide":"شريحة 34","sourceType":"lecture"},{"id":"L07-Q010","subject":"طرائق البرمجة","axis":2,"topic":"القرار المتعدد (if-elif-else)","question":"What is the output?","options":["double -1.0","two roots","no roots","double 1.0"],"correctAnswer":0,"explanation":"المميز 4 - 4 = 0، فيتحقق شرط elif discrim == 0، والجذر المزدوج -b/(2a) = -2/2 = -1.0.","sourceFile":"Chapter07.pdf","pageOrSlide":"شريحة 29","sourceType":"lecture","code":"a, b, c = 1, 2, 1\ndiscrim = b * b - 4 * a * c\nif discrim \u003c 0:\n    print(\"no roots\")\nelif discrim == 0:\n    print(\"double\", -b / (2 * a))\nelse:\n    print(\"two roots\")","mono":true},{"id":"L07-Q011","subject":"طرائق البرمجة","axis":2,"topic":"القرار المتعدد (if-elif-else)","question":"Which strategy for finding the max of three values uses if-else statements nested inside each other and always makes exactly two comparisons?","options":["Compare each to all","Sequential processing with a loop","Calling the built-in max()","The decision tree"],"correctAnswer":3,"explanation":"شجرة القرار (decision tree) تجري مقارنتين بالضبط مهما كان الترتيب، لكنها أعقد، ويحتاج إيجاد أكبر أربع قيم تداخلاً بثلاثة مستويات.","sourceFile":"Chapter07.pdf","pageOrSlide":"شريحة 41","sourceType":"lecture"},{"id":"L07-Q012","subject":"طرائق البرمجة","axis":2,"topic":"القرار المتعدد (if-elif-else)","question":"What is the output of this sequential processing code?","options":["4","7","4 9 7","9"],"correctAnswer":3,"explanation":"المعالجة المتسلسلة: نعتبر x1 هو الأكبر، ثم نقارن كل قيمة به ونحدّثه إذا كانت أكبر. 9 > 4 فيصبح 9، و7 ليس أكبر من 9.","sourceFile":"Chapter07.pdf","pageOrSlide":"شريحة 37","sourceType":"lecture","code":"x1, x2, x3 = 4, 9, 7\nmax = x1\nif x2 > max:\n    max = x2\nif x3 > max:\n    max = x3\nprint(max)","mono":true},{"id":"L07-Q013","subject":"طرائق البرمجة","axis":3,"topic":"معالجة الاستثناءات (try, except)","question":"What is the output?","options":["ok error end","error end","ok end","ok"],"correctAnswer":2,"explanation":"إذا لم يحدث خطأ في جسم try يُتخطى except، وينتقل التحكم إلى التعليمة التالية بعد try...except.","sourceFile":"Chapter07-2.pdf","pageOrSlide":"شريحة 6","sourceType":"lecture","code":"try:\n    x = 10 / 2\n    print(\"ok\", end=\" \")\nexcept ZeroDivisionError:\n    print(\"error\", end=\" \")\nprint(\"end\")","mono":true},{"id":"L07-Q014","subject":"طرائق البرمجة","axis":3,"topic":"معالجة الاستثناءات (try, except)","question":"What is the output?","options":["No real roots","-1.0 -1.0","Error: ValueError","Nothing is printed"],"correctAnswer":0,"explanation":"math.sqrt(-3) يسبب ValueError، فيلتقطه except ValueError وينفذ المعالج، فيطبع No real roots بدلاً من توقف البرنامج.","sourceFile":"Chapter07-2.pdf","pageOrSlide":"شريحة 5","sourceType":"lecture","code":"import math\ntry:\n    a, b, c = 1, 1, 1\n    discRoot = math.sqrt(b * b - 4 * a * c)\n    print(discRoot)\nexcept ValueError:\n    print(\"No real roots\")","mono":true},{"id":"L07-Q015","subject":"طرائق البرمجة","axis":3,"topic":"معالجة الاستثناءات (try, except)","question":"In a try statement with multiple except clauses, what does a bare except (with no error type) at the bottom do?","options":["Catches any error not matched by an earlier except","Runs only when no error occurs","Catches only SyntaxError","Re-raises the error so that the whole program crashes anyway"],"correctAnswer":0,"explanation":"تعمل عبارات except المتعددة مثل elif، والعبارة except المجردة في النهاية تعمل مثل else، فتلتقط أي خطأ لم يطابق أي عبارة سابقة.","sourceFile":"Chapter07-2.pdf","pageOrSlide":"شريحة 11","sourceType":"lecture"},{"id":"L07-Q016","subject":"طرائق البرمجة","axis":3,"topic":"معالجة الاستثناءات (try, except)","question":"What happens when this code runs?","options":["It prints: bad value","It prints nothing and continues","Error: ZeroDivisionError","Error: ValueError"],"correctAnswer":2,"explanation":"القسمة على صفر تسبب ZeroDivisionError، ولا توجد عبارة except مطابقة ولا except مجردة، لذلك يتوقف البرنامج ويبلّغ عن الخطأ.","sourceFile":"Chapter07-2.pdf","pageOrSlide":"شريحة 11","sourceType":"lecture","code":"try:\n    print(5 / 0)\nexcept ValueError:\n    print(\"bad value\")","mono":true},{"id":"L07-Q017","subject":"طرائق البرمجة","axis":3,"topic":"معالجة الاستثناءات (try, except)","question":"What is the output?","options":["ValueError","excObj","math domain error","No Real Roots"],"correctAnswer":2,"explanation":"كتابة معرّف بعد نوع الخطأ (as excObj) تسند كائن الاستثناء الفعلي إلى ذلك المعرّف، وstr(excObj) يعطي نص رسالة الخطأ.","sourceFile":"Chapter07-2.pdf","pageOrSlide":"شريحة 10","sourceType":"lecture","code":"import math\ntry:\n    math.sqrt(-1)\nexcept ValueError as excObj:\n    print(str(excObj))","mono":true},{"id":"L07-Q018","subject":"طرائق البرمجة","axis":3,"topic":"معالجة الاستثناءات (try, except)","question":"Before exception handling, how might a function such as otherSqrt signal an error?","options":["By printing the word Error and continuing normally","By deleting the variables that caused the problem","By restarting the program from the beginning","By returning a special value such as -1"],"correctAnswer":3,"explanation":"بعض الدوال تعيد قيمة خاصة لا يمكن أن تكون نتيجة صحيحة، مثل -1 من دالة جذر تربيعي، فيفحص البرنامج القيمة. وكثرة هذه الفحوص تعقّد الخوارزمية، ولهذا ظهرت معالجة الاستثناءات.","sourceFile":"Chapter07-2.pdf","pageOrSlide":"شريحة 2","sourceType":"lecture"},{"id":"L08-Q001","subject":"طرائق البرمجة","axis":1,"topic":"الحلقات المحددة وغير المحددة (for, while)","question":"The while loop is called a pre-test loop because:","options":["The body always executes at least once before the condition is tested","It must always be preceded by a for loop","It tests the user's input before the program starts","The condition is tested first, so the body may never run"],"correctAnswer":3,"explanation":"الشرط في while يُختبر أعلى الحلقة قبل الجسم، ولذلك تسمى pre-test loop، وإذا كان الشرط خاطئاً من البداية فلا يُنفَّذ الجسم أبداً.","sourceFile":"Chapter08.pdf","pageOrSlide":"شريحة 10","sourceType":"lecture"},{"id":"L08-Q002","subject":"طرائق البرمجة","axis":1,"topic":"الحلقات المحددة وغير المحددة (for, while)","question":"What is the output?","options":["0 1 2","0 1 2 3","1 2 3","0 1 2 3 4"],"correctAnswer":1,"explanation":"i تبدأ بـ 0 وتزيد 1 في نهاية كل دورة، والحلقة تستمر ما دام i \u003c= 3، فتطبع 0 و1 و2 و3.","sourceFile":"Chapter08.pdf","pageOrSlide":"شريحة 11","sourceType":"lecture","code":"i = 0\nwhile i \u003c= 3:\n    print(i, end=\" \")\n    i = i + 1","mono":true},{"id":"L08-Q003","subject":"طرائق البرمجة","axis":1,"topic":"الحلقات المحددة وغير المحددة (for, while)","question":"What is wrong with this code?","options":["It prints nothing because the condition is false","It raises a NameError because i is not defined","It prints 0 to 10 and then stops","It never ends because i is never incremented"],"correctAnswer":3,"explanation":"i تبقى 0 دائماً لأنها لا تزيد داخل الحلقة، فالشرط صحيح دائماً والحلقة لا تنتهي (infinite loop). وتقترح الشرائح الضغط على Ctrl+C للخروج.","sourceFile":"Chapter08.pdf","pageOrSlide":"شريحة 14","sourceType":"lecture","code":"i = 0\nwhile i \u003c= 10:\n    print(i)"},{"id":"L08-Q004","subject":"طرائق البرمجة","axis":1,"topic":"الحلقات المحددة وغير المحددة (for, while)","question":"Which statement correctly compares for and while loops?","options":["for is a definite loop; while is an indefinite loop","for is an indefinite loop; while is a definite loop","Both are definite loops with a fixed number of iterations","while handles the loop variable automatically, unlike for"],"correctAnswer":0,"explanation":"for حلقة محددة (definite)، وعدد دوراتها معروف عند بدايتها. أما while فحلقة غير محددة (indefinite أو conditional)، تستمر حتى يتحقق شرط معين، ويدير المبرمج متغيرها بنفسه.","sourceFile":"Chapter08.pdf","pageOrSlide":"شريحة 7","sourceType":"lecture"},{"id":"L08-Q005","subject":"طرائق البرمجة","axis":1,"topic":"الحلقات المحددة وغير المحددة (for, while)","question":"What is the output?","options":["4 4.5","4.5 4","4 4","4.5 4.5"],"correctAnswer":3,"explanation":"في Python 3 المعامل / يعطي float دائماً، سواء بدأ المراكم بـ 0 أو 0.0، فالناتج 4.5 في الحالتين.\nتنبيه: تقول الشرائح إن sum يُهيّأ بـ 0.0 حتى يعطي sum/n عدداً عشرياً، وهذا كان ضرورياً في Python 2 فقط.","sourceFile":"Chapter08.pdf","pageOrSlide":"شريحة 5","sourceType":"lecture","code":"total1 = 0\ntotal2 = 0.0\nfor x in [4, 5]:\n    total1 = total1 + x\n    total2 = total2 + x\nprint(total1 / 2, total2 / 2)","mono":true},{"id":"L08-Q006","subject":"طرائق البرمجة","axis":2,"topic":"أنماط الحلقات (Interactive, Sentinel, Nested)","question":"In a sentinel loop, the sentinel is:","options":["A special value that marks the end of the data","The first data item, read before the loop starts","A counter that keeps track of how many items were entered","The variable that accumulates the sum of the data"],"correctAnswer":0,"explanation":"الحلقة ذات القيمة الحارسة (sentinel loop) تعالج البيانات حتى تصل إلى قيمة خاصة تدل على النهاية، ويجب أن تكون مميزة عن البيانات لأنها لا تُعالج معها.","sourceFile":"Chapter08.pdf","pageOrSlide":"شريحة 20","sourceType":"lecture"},{"id":"L08-Q007","subject":"طرائق البرمجة","axis":2,"topic":"أنماط الحلقات (Interactive, Sentinel, Nested)","question":"In a sentinel loop, the first item is read before the loop starts. This is called:","options":["The post-test","Input validation","The priming read","The accumulator"],"correctAnswer":2,"explanation":"يُقرأ العنصر الأول قبل بدء الحلقة لتشغيل العملية، ويسمى priming read. وإذا كان العنصر الأول هو القيمة الحارسة تنتهي الحلقة دون معالجة أي بيانات.","sourceFile":"Chapter08.pdf","pageOrSlide":"شريحة 21","sourceType":"lecture"},{"id":"L08-Q008","subject":"طرائق البرمجة","axis":2,"topic":"أنماط الحلقات (Interactive, Sentinel, Nested)","question":"What is the output of this sentinel loop?","options":["23.333333333333332 3","30.0 2","30.0 3","60.0 2"],"correctAnswer":1,"explanation":"القيمة الحارسة هنا أي عدد سالب. تُعالج 20 و40 فقط، فـ sum = 60.0 وcount = 2، والمتوسط 30.0. والقيمة -1 لا تُعالج، وما بعدها لا يُقرأ.","sourceFile":"Chapter08.pdf","pageOrSlide":"شريحة 23","sourceType":"lecture","code":"data = [20, 40, -1, 50]\nk = 0\nsum = 0.0\ncount = 0\nx = data[k]\nwhile x >= 0:\n    sum = sum + x\n    count = count + 1\n    k = k + 1\n    x = data[k]\nprint(sum / count, count)","mono":true},{"id":"L08-Q009","subject":"طرائق البرمجة","axis":2,"topic":"أنماط الحلقات (Interactive, Sentinel, Nested)","question":"In the interactive loop, why is the condition while moredata[0] == 'y' used?","options":["It accepts any answer starting with y, like yes or yeah","It accepts only the exact word yes","It stops the loop as soon as the user enters any negative number","It counts how many numbers the user has entered"],"correctAnswer":0,"explanation":"فحص الحرف الأول moredata[0] يقبل أي إجابة تبدأ بـ y مثل y وyes وyeah وyup، ويُهيّأ moredata بـ \"yes\" قبل الحلقة لتدخلها أول مرة.","sourceFile":"Chapter08.pdf","pageOrSlide":"شريحة 18","sourceType":"lecture"},{"id":"L08-Q010","subject":"طرائق البرمجة","axis":2,"topic":"أنماط الحلقات (Interactive, Sentinel, Nested)","question":"What is the output?","options":["3 2","2 3","5 2","2 2"],"correctAnswer":0,"explanation":"الحلقة الخارجية تمر على كل سطر، والداخلية تمر على كل رقم في السطر. فيها سطران، الأول فيه 3 أرقام والثاني رقمان، أي 5 أرقام بالمجموع.","sourceFile":"Chapter08.pdf","pageOrSlide":"شريحة 29","sourceType":"lecture","code":"lines = [\"1,2,3\", \"4,5\"]\nfor line in lines:\n    count = 0\n    for xStr in line.split(\",\"):\n        count = count + 1\n    print(count, end=\" \")","mono":true},{"id":"L08-Q011","subject":"طرائق البرمجة","axis":3,"topic":"العوامل المنطقية (and, or, not)","question":"What is the order of precedence of the Boolean operators, from high to low?","options":["and, or, not","or, and, not","not, or, and","not, and, or"],"correctAnswer":3,"explanation":"أولوية العوامل المنطقية من الأعلى للأدنى: not ثم and ثم or. لذلك a or not b and c يكافئ (a or ((not b) and c)).","sourceFile":"Chapter08.pdf","pageOrSlide":"شريحة 37","sourceType":"lecture"},{"id":"L08-Q012","subject":"طرائق البرمجة","axis":3,"topic":"العوامل المنطقية (and, or, not)","question":"What is the output?","options":["True","None","False","Error: TypeError"],"correctAnswer":2,"explanation":"التعبير يكافئ a or ((not b) and c). not True = False، وFalse and True = False، وFalse or False = False.","sourceFile":"Chapter08.pdf","pageOrSlide":"شريحة 37","sourceType":"lecture","code":"a, b, c = False, True, True\nprint(a or not b and c)","mono":true},{"id":"L08-Q013","subject":"طرائق البرمجة","axis":3,"topic":"العوامل المنطقية (and, or, not)","question":"When is P and Q true?","options":["When at least one of P or Q is true","When P and Q have different values","Only when both P and Q are true","When both P and Q are false"],"correctAnswer":2,"explanation":"جدول الحقيقة لـ and: يكون صحيحاً فقط عندما يكون الطرفان صحيحين. أما or فيكون صحيحاً إذا كان أحد الطرفين على الأقل صحيحاً.","sourceFile":"Chapter08.pdf","pageOrSlide":"شريحة 33","sourceType":"lecture"},{"id":"L08-Q014","subject":"طرائق البرمجة","axis":3,"topic":"العوامل المنطقية (and, or, not)","question":"Why is number set to -1 before this input validation loop?\n\nnumber = -1\nwhile number \u003c 0:\n    number = eval(input(\"Enter a positive number: \"))","options":["Because -1 is the sentinel that ends the input","To count how many invalid numbers were entered","To make the loop body run at least once","Because eval() needs a starting value"],"correctAnswer":2,"explanation":"Python لا يملك حلقة تختبر الشرط في النهاية (post-test loop)، فنهيئ الشرط بقيمة تضمن دخول الحلقة مرة واحدة على الأقل، وهي -1 هنا.","sourceFile":"Chapter08.pdf","pageOrSlide":"شريحة 41","sourceType":"lecture"},{"id":"L08-Q015","subject":"طرائق البرمجة","axis":3,"topic":"العوامل المنطقية (and, or, not)","question":"What is the output?","options":["False","True","Y","n"],"correctAnswer":2,"explanation":"التعبير يُقرأ (response[0] == \"y\") or (\"Y\"). الطرف الأول False، فيعيد or الطرف الثاني \"Y\"، وأي نص غير فارغ يُعتبر صحيحاً، فالشرط صحيح دائماً، وهذا خطأ شائع.","sourceFile":"Chapter08.pdf","pageOrSlide":"شريحة 43","sourceType":"lecture","code":"response = \"no\"\nprint(response[0] == \"y\" or \"Y\")","mono":true},{"id":"L08-Q016","subject":"طرائق البرمجة","axis":3,"topic":"العوامل المنطقية (and, or, not)","question":"What is the output?","options":["False chocolate"," chocolate","vanilla chocolate","vanilla vanilla"],"correctAnswer":2,"explanation":"النص الفارغ يُعتبر False وأي نص غير فارغ يُعتبر True. فـ \"\" or \"vanilla\" يعطي القيمة الافتراضية vanilla، و\"chocolate\" or \"vanilla\" يعطي chocolate.","sourceFile":"Chapter08.pdf","pageOrSlide":"شريحة 46","sourceType":"lecture","code":"ans1 = \"\"\nans2 = \"chocolate\"\nprint(ans1 or \"vanilla\", ans2 or \"vanilla\")","mono":true},{"id":"L09-Q001","subject":"طرائق البرمجة","axis":1,"topic":"مراجعة الكائنات (Objects Review)","question":"Collectively, the instance variables and methods of an object are called its:","options":["Attributes","Parameters","Constructors","Modules"],"correctAnswer":0,"explanation":"المعلومات تُخزن في الكائن في متغيرات النسخة (instance variables)، والعمليات تسمى methods، ومجموعهما يسمى خصائص الكائن (attributes).","sourceFile":"Chapter10.pdf","pageOrSlide":"شريحة 5","sourceType":"lecture"},{"id":"L09-Q002","subject":"طرائق البرمجة","axis":1,"topic":"مراجعة الكائنات (Objects Review)","question":"Which statement best describes a class?","options":["A description of what its instances will know and do","A single object stored in a variable","A function that returns a value","A library module such as math or graphics that you import"],"correctAnswer":0,"explanation":"الصنف (class) وصف لما تعرفه نسخه وما تفعله، وكل كائن نسخة (instance) من صنف ما، والصنف يحدد خصائصه. ويمكن تشبيه الصنف بمصنع لإنتاج النسخ.","sourceFile":"Chapter10.pdf","pageOrSlide":"شريحة 7","sourceType":"lecture"},{"id":"L09-Q003","subject":"طرائق البرمجة","axis":1,"topic":"مراجعة الكائنات (Objects Review)","question":"What does myCircle = Circle(Point(0,0), 20) do?","options":["Draws a circle of radius 20 centered at (0, 0) in the graphics window","Defines a new class called myCircle","Creates a Circle object and makes myCircle refer to it","Moves an existing circle to the point (0, 0)"],"correctAnswer":2,"explanation":"هذه التعليمة تستدعي المنشئ (constructor) لإنشاء نسخة جديدة من Circle، وتخزن مرجعاً إليها في myCircle، وتستخدم الوسائط لتهيئة متغيرات النسخة center وradius. والرسم يحتاج draw(win).","sourceFile":"Chapter10.pdf","pageOrSlide":"شريحة 9","sourceType":"lecture"},{"id":"L09-Q004","subject":"طرائق البرمجة","axis":2,"topic":"تعريف الأصناف (Defining Classes)","question":"What is the output?","options":["4500 145","145 4500","290 4500","4500 290"],"correctAnswer":3,"explanation":"المساحة x*y = 100*45 = 4500، والمحيط 2*x + 2*y = 200 + 90 = 290.","sourceFile":"Chapter10.pdf","pageOrSlide":"شريحة 14","sourceType":"lecture","code":"class Shape:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n    def area(self):\n        return self.x * self.y\n    def perimeter(self):\n        return 2 * self.x + 2 * self.y\n\nrectangle = Shape(100, 45)\nprint(rectangle.area(), rectangle.perimeter())","mono":true},{"id":"L09-Q005","subject":"طرائق البرمجة","axis":2,"topic":"تعريف الأصناف (Defining Classes)","question":"What is the output?","options":["2250.0","1125.0","4500","562.5"],"correctAnswer":1,"explanation":"scaleSize(0.5) يضرب كلاً من x وy في 0.5، فيصبحان 50.0 و22.5، والمساحة 1125.0، أي ربع المساحة الأصلية وليس نصفها.","sourceFile":"Chapter10.pdf","pageOrSlide":"شريحة 15","sourceType":"lecture","code":"class Shape:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n    def area(self):\n        return self.x * self.y\n    def scaleSize(self, scale):\n        self.x = self.x * scale\n        self.y = self.y * scale\n\nrectangle = Shape(100, 45)\nrectangle.scaleSize(0.5)\nprint(rectangle.area())","mono":true},{"id":"L09-Q006","subject":"طرائق البرمجة","axis":2,"topic":"تعريف الأصناف (Defining Classes)","question":"In the Shape class, which method is called automatically when Shape(100, 45) is executed?","options":["__init__","area","scaleSize","main"],"correctAnswer":0,"explanation":"الدالة __init__ هي المنشئ (constructor) في Python، وتُستدعى تلقائياً عند إنشاء كائن جديد، وتهيئ متغيرات النسخة self.x وself.y.","sourceFile":"Chapter10.pdf","pageOrSlide":"شريحة 12","sourceType":"lecture"},{"id":"L09-Q007","subject":"طرائق البرمجة","axis":2,"topic":"تعريف الأصناف (Defining Classes)","question":"In the Shape class, what does self refer to?","options":["The class Shape itself","The object on which the method is being called","The first argument passed when calling Shape(100, 45)","A global variable shared by all objects"],"correctAnswer":1,"explanation":"self هو المعامل الأول في كل method، ويشير إلى الكائن الذي استُدعيت عليه الدالة، وبه نصل إلى متغيرات النسخة مثل self.x وself.y.","sourceFile":"Chapter10.pdf","pageOrSlide":"شريحة 12","sourceType":"lecture"},{"id":"L09-Q008","subject":"طرائق البرمجة","axis":2,"topic":"تعريف الأصناف (Defining Classes)","question":"What is the output?","options":["2 10","10 10","10 2","2 2"],"correctAnswer":2,"explanation":"لكل كائن نسخته الخاصة من متغيرات النسخة، فتغيير a.x لا يؤثر في b.x.","sourceFile":"Chapter10.pdf","pageOrSlide":"شريحة 11","sourceType":"lecture","code":"class Shape:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\na = Shape(2, 3)\nb = Shape(2, 5)\na.x = 10\nprint(a.x, b.x)","mono":true},{"id":"L10-Q001","subject":"طرائق البرمجة","axis":1,"topic":"مبادئ OO والوراثة (Inheritance)","question":"According to the slides, the three principles of the OO approach are:","options":["Analysis, Design, Testing","Syntax, Semantics, Debugging","Encapsulation, Polymorphism, Inheritance","Recursion, Iteration, Selection, Sequence"],"correctAnswer":2,"explanation":"تقوم البرمجة الكائنية (OO) على ثلاثة مبادئ: التغليف (Encapsulation)، وتعدد الأشكال (Polymorphism)، والوراثة (Inheritance).","sourceFile":"Chapter12.pdf","pageOrSlide":"شريحة 3","sourceType":"lecture"},{"id":"L10-Q002","subject":"طرائق البرمجة","axis":1,"topic":"مبادئ OO والوراثة (Inheritance)","question":"In class Square(Shape):, which class is the superclass?","options":["Square","Shape","Both Square and Shape","Neither; this is not inheritance"],"correctAnswer":1,"explanation":"الصنف الجديد الذي يستعير السلوك يسمى subclass وهو Square، والصنف الذي يُستعار منه يسمى superclass وهو Shape.","sourceFile":"Chapter12.pdf","pageOrSlide":"شريحة 4","sourceType":"lecture"},{"id":"L10-Q003","subject":"طرائق البرمجة","axis":1,"topic":"مبادئ OO والوراثة (Inheritance)","question":"What is the output?","options":["16 16","16 8","8 16","Error: AttributeError"],"correctAnswer":0,"explanation":"Square يرث area وperimeter من Shape، ومنشئه يجعل x = y = 4. فالمساحة 4*4 = 16، والمحيط 2*4 + 2*4 = 16.","sourceFile":"Chapter12.pdf","pageOrSlide":"شريحة 7","sourceType":"lecture","code":"class Shape:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n    def area(self):\n        return self.x * self.y\n    def perimeter(self):\n        return 2 * self.x + 2 * self.y\n\nclass Square(Shape):\n    def __init__(self, x):\n        self.x = x\n        self.y = x\n\nyourSquare = Square(4)\nprint(yourSquare.area(), yourSquare.perimeter())","mono":true},{"id":"L10-Q004","subject":"طرائق البرمجة","axis":1,"topic":"مبادئ OO والوراثة (Inheritance)","question":"What is the output?","options":["32 24","16 28","32 48","32 28"],"correctAnswer":3,"explanation":"DoubleSquare(4) يجعل x = 8 وy = 4. المساحة الموروثة 8*4 = 32، والمحيط المعاد تعريفه 2*8 + 3*4 = 28.","sourceFile":"Chapter12.pdf","pageOrSlide":"شريحة 6","sourceType":"lecture","code":"class Shape:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n    def area(self):\n        return self.x * self.y\n    def perimeter(self):\n        return 2 * self.x + 2 * self.y\n\nclass Square(Shape):\n    def __init__(self, x):\n        self.x = x\n        self.y = x\n\nclass DoubleSquare(Square):\n    def __init__(self, y):\n        self.x = 2 * y\n        self.y = y\n    def perimeter(self):\n        return 2 * self.x + 3 * self.y\n\ntwoSquare = DoubleSquare(4)\nprint(twoSquare.area(), twoSquare.perimeter())","mono":true},{"id":"L10-Q005","subject":"طرائق البرمجة","axis":1,"topic":"مبادئ OO والوراثة (Inheritance)","question":"What is the output?","options":["32 16.0","32 32","16 8.0","32 8.0"],"correctAnswer":3,"explanation":"DoubleSquare(4) يجعل x = 8 وy = 4 والمساحة 32. والدالة scaleSize موروثة من Shape، فتضرب x وy في 0.5، فيصبحان 4.0 و2.0 والمساحة 8.0.\nتنبيه: في main() بالشرائح استُدعيت yourSquare.scaleSize(0.5) بدلاً من twoSquare، ولذلك طُبعت المساحة الجديدة 32 دون تغيير.","sourceFile":"Chapter12.pdf","pageOrSlide":"شريحة 9","sourceType":"lecture","code":"class Shape:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n    def area(self):\n        return self.x * self.y\n    def scaleSize(self, scale):\n        self.x = self.x * scale\n        self.y = self.y * scale\n\nclass Square(Shape):\n    def __init__(self, x):\n        self.x = x\n        self.y = x\n\nclass DoubleSquare(Square):\n    def __init__(self, y):\n        self.x = 2 * y\n        self.y = y\n\ntwoSquare = DoubleSquare(4)\na = twoSquare.area()\ntwoSquare.scaleSize(0.5)\nprint(a, twoSquare.area())","mono":true},{"id":"L10-Q006","subject":"طرائق البرمجة","axis":2,"topic":"تعدد الأشكال (Polymorphism)","question":"Literally, polymorphism means:","options":["Many forms","One form","Many classes","Hidden data"],"correctAnswer":0,"explanation":"تعدد الأشكال (polymorphism) معناه حرفياً \"أشكال كثيرة\"، أي أن ما يفعله الكائن عند استدعاء method يعتمد على نوعه أو صنفه.","sourceFile":"Chapter12.pdf","pageOrSlide":"شريحة 10","sourceType":"lecture"},{"id":"L10-Q007","subject":"طرائق البرمجة","axis":2,"topic":"تعدد الأشكال (Polymorphism)","question":"In the loop for obj in objects: obj.draw(win), where objects holds Circles, Rectangles and Polygons, which draw method is executed?","options":["The draw method of the first object only","A single draw method defined in the loop","The draw method of each object's own class","The draw method of the GraphWin class for every object"],"correctAnswer":2,"explanation":"بفضل تعدد الأشكال، عندما يكون obj دائرة تُنفَّذ draw الخاصة بصنف Circle، وعندما يكون مستطيلاً تُنفَّذ draw الخاصة بـ Rectangle، فالسطر الواحد قد يستدعي دوالاً مختلفة.","sourceFile":"Chapter12.pdf","pageOrSlide":"شريحة 12","sourceType":"lecture"},{"id":"L10-Q008","subject":"طرائق البرمجة","axis":2,"topic":"تعدد الأشكال (Polymorphism)","question":"What is the output?","options":["6 6","8 8","8 9","9 8"],"correctAnswer":2,"explanation":"السطر الواحد s.perimeter() يستدعي دالة مختلفة حسب صنف الكائن، وهذا هو تعدد الأشكال. الكائن Shape(2, 2) يستخدم دالة Shape فيعطي 2*2 + 2*2 = 8، والكائن Tri(3, 3) يستخدم دالته المعاد تعريفها فيعطي 3*3 = 9.","sourceFile":"Chapter12.pdf","pageOrSlide":"شريحة 10","sourceType":"lecture","code":"class Shape:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n    def perimeter(self):\n        return 2 * self.x + 2 * self.y\n\nclass Tri(Shape):\n    def perimeter(self):\n        return 3 * self.x\n\nfor s in [Shape(2, 2), Tri(3, 3)]:\n    print(s.perimeter(), end=\" \")","mono":true},{"id":"L11-Q001","subject":"طرائق البرمجة","axis":1,"topic":"التعريفات العودية (Recursive Definitions)","question":"A description of something that refers to itself is called:","options":["A recursive definition","A circular loop","An accumulator","A nested decision tree"],"correctAnswer":0,"explanation":"التعريف الذي يشير إلى نفسه يسمى تعريفاً عودياً (recursive definition)، مثل n! = n(n-1)!.","sourceFile":"Chapter13.pdf","pageOrSlide":"شريحة 3","sourceType":"lecture"},{"id":"L11-Q002","subject":"طرائق البرمجة","axis":1,"topic":"التعريفات العودية (Recursive Definitions)","question":"In the recursive definition of factorial, 0! = 1 is called:","options":["The recursive case","The base case","The accumulator","The loop index"],"correctAnswer":1,"explanation":"الحالة 0! = 1 لا تعتمد على تعريف المضروب نفسه، وتسمى الحالة الأساسية (base case). وبفضلها لا يكون التعريف دائرياً.","sourceFile":"Chapter13.pdf","pageOrSlide":"شريحة 6","sourceType":"lecture"},{"id":"L11-Q003","subject":"طرائق البرمجة","axis":1,"topic":"التعريفات العودية (Recursive Definitions)","question":"Which two characteristics do all good recursive definitions have?","options":["A while loop, and a counter that decreases each time","Exactly one parameter, and a return value that is always of type int","Base cases, and every chain of calls ends at one of them","A global variable, and a call to another function"],"correctAnswer":2,"explanation":"كل تعريف عودي جيد له حالة أساسية واحدة أو أكثر لا تُطبق فيها العودية، وكل سلسلة استدعاءات تنتهي في النهاية عند حالة أساسية. وأبسط طريقة لذلك أن يعمل كل استدعاء على نسخة أصغر من المسألة.","sourceFile":"Chapter13.pdf","pageOrSlide":"شريحة 7","sourceType":"lecture"},{"id":"L11-Q004","subject":"طرائق البرمجة","axis":1,"topic":"التعريفات العودية (Recursive Definitions)","question":"According to the slides, which statement about recursion and iteration is true?","options":["Recursion can only be used for computing factorials","Loops are always simpler and faster than recursion for every problem","Python does not allow a function to call itself","Anything done with a loop can be done with recursion"],"correctAnswer":3,"explanation":"تذكر الشرائح أن أي شيء يُنجز بحلقة يمكن إنجازه بدالة عودية بسيطة، وأن بعض اللغات تعتمد العودية فقط، وأن بعض المسائل سهلة بالعودية وصعبة بالحلقات.","sourceFile":"Chapter13.pdf","pageOrSlide":"شريحة 16","sourceType":"lecture"},{"id":"L11-Q005","subject":"طرائق البرمجة","axis":2,"topic":"الدوال العودية (Recursive Functions)","question":"What is the output?","options":["24","10","6","1"],"correctAnswer":0,"explanation":"fact(4) = 4 * fact(3) = 4 * 3 * fact(2) = 4 * 3 * 2 * fact(1) = 4 * 3 * 2 * 1 * fact(0) = 24.","sourceFile":"Chapter13.pdf","pageOrSlide":"شريحة 8","sourceType":"lecture","code":"def fact(n):\n    if n == 0:\n        return 1\n    else:\n        return n * fact(n - 1)\n\nprint(fact(4))","mono":true},{"id":"L11-Q006","subject":"طرائق البرمجة","axis":2,"topic":"الدوال العودية (Recursive Functions)","question":"What is the output?","options":["1 1 2 3 5 8","0 1 1 2 3 5","1 2 3 5 8 13","1 1 2 4 8 16"],"correctAnswer":0,"explanation":"متتالية فيبوناتشي تبدأ بـ 1 و1، وكل عدد بعدها مجموع العددين قبله. والحالة الأساسية n \u003c 3 تعيد 1.","sourceFile":"Chapter13.pdf","pageOrSlide":"شريحة 14","sourceType":"lecture","code":"def fib(n):\n    if n \u003c 3:\n        return 1\n    else:\n        return fib(n - 1) + fib(n - 2)\n\nfor i in range(1, 7):\n    print(fib(i), end=\" \")","mono":true},{"id":"L11-Q007","subject":"طرائق البرمجة","axis":2,"topic":"الدوال العودية (Recursive Functions)","question":"What is the output?","options":["8","21","13","5"],"correctAnswer":2,"explanation":"loopfib تبدأ بـ curr = prev = 1، وتدور n-2 = 5 مرات، والإسناد المتزامن يحسب القيمتين الجديدتين معاً. القيم: 2، 3، 5، 8، 13.","sourceFile":"Chapter13.pdf","pageOrSlide":"شريحة 13","sourceType":"lecture","code":"def loopfib(n):\n    curr = 1\n    prev = 1\n    for i in range(n - 2):\n        curr, prev = curr + prev, curr\n    return curr\n\nprint(loopfib(7))","mono":true},{"id":"L11-Q008","subject":"طرائق البرمجة","axis":2,"topic":"الدوال العودية (Recursive Functions)","question":"When a recursive function calls itself, what happens to its local variables and parameters?","options":["All calls share one copy, so each call overwrites the previous values","Each call gets its own copies of locals and parameters","The local variables become global variables after the first call","Python forbids local variables inside recursive functions"],"correctAnswer":1,"explanation":"كل استدعاء للدالة يبدأ من جديد بنسخه الخاصة من المتغيرات المحلية والمعاملات، ولذلك لا يتداخل n في fact(4) مع n في fact(3).","sourceFile":"Chapter13.pdf","pageOrSlide":"شريحة 10","sourceType":"lecture"},{"id":"L11-Q009","subject":"طرائق البرمجة","axis":2,"topic":"الدوال العودية (Recursive Functions)","question":"Why does the loop in loopfib(n) execute only n-2 times?","options":["Because range() always skips its first two values","Because the first two values are already known to be 1","Because the last two Fibonacci numbers are not needed in the result","Because n-2 is the base case of the recursion"],"correctAnswer":1,"explanation":"أول قيمتين في المتتالية (1 و1) معروفتان مسبقاً، فتحسب الحلقة القيم من الثالثة إلى n، أي n-2 دورة.","sourceFile":"Chapter13.pdf","pageOrSlide":"شريحة 13","sourceType":"lecture"},{"id":"L11-Q010","subject":"طرائق البرمجة","axis":2,"topic":"الدوال العودية (Recursive Functions)","question":"What is the output?","options":["3 2 1 go","1 2 3 go","go 3 2 1","3 2 1 0 go"],"correctAnswer":0,"explanation":"الدالة تفحص الحالة الأساسية أولاً (n == 0)، فإن لم تتحقق تطبع n ثم تستدعي نفسها بـ n-1. فتُطبع 3 ثم 2 ثم 1، وعند 0 تُطبع go.","sourceFile":"Chapter13.pdf","pageOrSlide":"شريحة 9","sourceType":"lecture","code":"def countdown(n):\n    if n == 0:\n        print(\"go\")\n    else:\n        print(n, end=\" \")\n        countdown(n - 1)\n\ncountdown(3)","mono":true}]</script>
+<script id="extra" type="application/json">{"TF":[[1,"The CPU can directly access information stored on the hard disk.",false,"لا تصل CPU مباشرة إلا إلى الذاكرة الرئيسية RAM."],[1,"Main memory (RAM) is volatile: its contents are lost when the power is cut off.",true,"أما التخزين الثانوي فدائم وأبطأ."],[1,"A compiler translates the whole program into machine language but does not run it.",true,"أما المفسّر فينفذ التعليمات واحدة تلو الأخرى."],[1,"Interpreted programs generally run faster than compiled programs.",false,"المترجمة أسرع لأن الترجمة تحدث مرة واحدة."],[1,"Syntax is the meaning of a statement, and semantics is its form.",false,"العكس: syntax هو الشكل، وsemantics هو المعنى."],[1,"Python ignores the text from # to the end of the line.",true,"هذه هي التعليقات comments."],[2,"2000TaxRate is a valid Python identifier.",false,"المعرّف لا يبدأ برقم."],[2,"Identifiers in Python are case sensitive.",true,"Spam وspam اسمان مختلفان."],[2,"x, y = y, x swaps the values of x and y.",true,"هذا هو الإسناد المتزامن simultaneous assignment."],[2,"Logic errors are detected and reported by the interpreter.",false,"لا يكتشفها المفسّر، بل تُكتشف بالاختبار."],[2,"Maintenance can take about two thirds of the time spent on a real program.",true,"كما تذكر الشرائح."],[3,"type(3.0) is \u003cclass 'int'> because its fractional part is zero.",false,"أي رقم فيه نقطة عشرية يكون float."],[3,"10 // 3 gives 3 and 10 % 3 gives 1.",true,"// للقسمة الصحيحة و% للباقي."],[3,"int(3.9) gives 4.",false,"int يحذف الكسر فيعطي 3، أما round(3.9) فيعطي 4."],[3,"range(5, 10, 2) produces 5, 7, 9.",true,"النهاية 10 غير مشمولة."],[3,"In 5.0 + 2, Python converts 2 to a float, so the result is 7.0.",true,"في التعبيرات المختلطة تُحوَّل int إلى float."],[4,"The origin (0,0) of a default GraphWin is its lower left corner.",false,"الأصل في الزاوية العليا اليسرى."],[4,"getX() and getY() are accessors.",true,"لأنها تتيح الوصول إلى معلومات الكائن."],[4,"win.getMouse() pauses the program until the user clicks in the window.",true,"ثم تعيد موضع النقرة كائن Point."],[5,"Strings are mutable, so s[2] = \"p\" changes the third character.",false,"النصوص غير قابلة للتغيير، ويظهر TypeError."],[5,"greet[-1] returns the last character of greet.",true,"الفهارس السالبة تبدأ من اليمين."],[5,"\"Bob Brown\".find(\"Joe\") returns -1.",true,"find تعيد -1 إذا لم تجد النص."],[5,"Opening an existing file with mode \"w\" adds data to its end.",false,"الوضع w يمسح المحتوى. والإضافة تكون بالوضع a."],[5,"readline() returns the next line including its newline character.",true,"ولذلك يُستخدم line[:-1] لحذفه."],[5,"ord(\"A\") returns 65 and chr(97) returns \"a\".",true,"ord للرمز الرقمي وchr للحرف."],[6,"A function is executed as soon as it is defined.",false,"لا تُنفَّذ إلا عند استدعائها."],[6,"Arguments appear in function calls; parameters appear in the def heading.",true,"والمطابقة بينها بالموقع."],[6,"A function can return more than one value, e.g. return s, d.",true,"ونستقبلها بالإسناد المتزامن."],[6,"Assigning a new value to a parameter changes the caller's variable.",false,"المعامل يستقبل قيمة الوسيط فقط."],[7,"\"Hello\" \u003c \"hello\" is True.",true,"رمز H (72) أصغر من رمز h (104)."],[7,"In if-elif-else, Python executes every block whose condition is true.",false,"يُنفَّذ أول فرع صحيح فقط."],[7,"The else clause in if-elif-else is optional.",true,"وبدونها قد لا يُنفَّذ أي فرع."],[7,"A bare except catches any error not matched by earlier except clauses.",true,"تعمل مثل else."],[7,"If no except clause matches the error, the program continues normally.",false,"يتوقف البرنامج ويبلّغ عن الخطأ."],[8,"The while loop is a post-test loop.",false,"هي pre-test، فالشرط يُختبر قبل الجسم."],[8,"The sentinel value is processed as part of the data.",false,"القيمة الحارسة تدل على النهاية ولا تُعالج."],[8,"The precedence of Boolean operators from high to low is not, and, or.",true,"لذلك a or not b and c = a or ((not b) and c)."],[8,"An empty string is interpreted as False in a condition.",true,"وأي نص غير فارغ يُعتبر True."],[9,"The instance variables and methods of an object are called its attributes.",true,"كما في الشرائح."],[9,"Each object has its own copy of the instance variables.",true,"تغيير a.x لا يؤثر في b.x."],[10,"The class that borrows behavior is called the superclass.",false,"هي subclass، والمُستعار منه superclass."],[10,"Polymorphism literally means \"many forms\".",true,"السلوك يعتمد على صنف الكائن."],[11,"A recursive function must have at least one base case.",true,"وإلا لا تنتهي الاستدعاءات."],[11,"Every recursive call shares the same local variables.",false,"لكل استدعاء نسخه الخاصة من المتغيرات المحلية."]],"FILL":[[2,"x, y = 3, 4\nx, y = ____\nprint(x, y)",["y, x","x, y","y, y","x, x"],"4 3","الإسناد المتزامن يبدّل القيمتين."],[2,"print(3, 4, ____=\" \")\nprint(7)",["end","sep","flush","start"],"3 4 7","end=\" \" يُبقي الطباعة على السطر نفسه."],[3,"print(17 ____ 5)",["%","//","/","*"],"2","% يعطي باقي القسمة: 17 = 3×5 + 2."],[3,"fact = 1\nfor f in range(2, ____):\n    fact = fact * f\nprint(fact)",["6","5","4","7"],"120","range(2, 6) يعطي 2 و3 و4 و5، والناتج 120."],[3,"import math\nprint(math.____(16))",["sqrt","floor","ceil","fabs"],"4.0","sqrt للجذر التربيعي."],[5,"s = \"Hello Bob\"\nprint(s[____])",["-1","0","1","-2"],"b","الفهرس -1 لآخر حرف."],[5,"s = \"Hello Bob\"\nprint(s[____])",["6:9","7:9","6:8","4:7"],"Bob","التقطيع [6:9] من الموقع 6 حتى ما قبل 9."],[5,"print(\"a,b,c\".____(\",\"))",["split","join","find","count"],"['a', 'b', 'c']","split يقسم النص عند الفاصل."],[5,"print(____(65))",["chr","ord","str","int"],"A","chr يحوّل الرمز الرقمي إلى حرف."],[5,"print(\"-\".____([\"x\", \"y\"]))",["join","split","replace","center"],"x-y","join يجمع عناصر القائمة بالفاصل."],[6,"def square(x):\n    ____ x * x\nprint(square(4) + 1)",["return","print","pass","global"],"17","return تعيد 16 فيُضاف إليها 1."],[7,"x = 75\nif x >= 90:\n    print(\"A\")\n____ x >= 70:\n    print(\"B\")\nelse:\n    print(\"C\")",["elif","else","else if","elseif"],"B","elif تكمل التركيب وتُنفَّذ أول حالة صحيحة فقط."],[7,"try:\n    print(1 / 0)\n____ ZeroDivisionError:\n    print(\"no\")",["except","else","finally","catch"],"no","except تلتقط الخطأ، ولا توجد كلمة catch في Python."],[8,"n = 3\nwhile n ____ 0:\n    print(n, end=\" \")\n    n = n - 1",[">","\u003c","==","\u003c="],"3 2 1","تستمر الحلقة ما دام n أكبر من 0، وإنقاص n في كل دورة يمنع الحلقة اللانهائية."],[8,"a, b = True, False\nprint(a ____ b)",["or","and","is","=="],"True","or صحيح إذا كان أحد الطرفين صحيحاً."],[9,"class Shape:\n    def ____(self, x, y):\n        self.x = x\n        self.y = y\ns = Shape(2, 3)\nprint(s.x * s.y)",["__init__","__str__","init","Shape"],"6","__init__ تُنفَّذ تلقائياً عند إنشاء الكائن."],[10,"class A:\n    v = 1\nclass B(____):\n    pass\nprint(B().v)",["A","B","self","v"],"1","B ترث من A فتحصل على v."],[11,"def fact(n):\n    if n == ____:\n        return 1\n    return n * fact(n - 1)\nprint(fact(3))",["0","3","-1","2"],"6","الحالة الأساسية n == 0 تعيد 1."]],"CMP":[["Compiler أم Interpreter؟",["Compiler","Interpreter"],[["يترجم البرنامج كاملاً مرة واحدة",0],["ينفذ التعليمات واحدة تلو الأخرى",1],["لا يشغّل الشيفرة",0],["يلزم وجوده مع الشيفرة في كل تشغيل",1],["برامجه أسرع عادة",0],["يناسب التطوير التفاعلي",1]],1],["Syntax أم Semantics؟",["Syntax","Semantics"],[["شكل التعليمة وقواعد كتابتها",0],["معنى التعليمة وما تفعله",1],["الإملاء وترتيب الكلمات وعلامات الترقيم",0],["ما يفعله الحاسوب عند تنفيذها",1]],1],["RAM أم Secondary Storage؟",["RAM","Secondary Storage"],[["متطايرة تفقد محتواها عند انقطاع الكهرباء",0],["دائم لا يتأثر بانقطاع الكهرباء",1],["تصل إليها CPU مباشرة",0],["أبطأ وأرخص لكل بايت",1],["مثل القرص الصلب وDVD والفلاش",1],["أسرع وأصغر سعة",0]],1],["/ أم // أم %؟",["/","//","%"],[["تعطي float دائماً",0],["القسمة الصحيحة",1],["باقي القسمة",2],["10 ? 3 = 3.3333333333333335",0],["10 ? 3 = 3",1],["10 ? 3 = 1",2]],3],["read أم readline أم readlines؟",["read()","readline()","readlines()"],[["كل المحتوى المتبقي في نص واحد",0],["السطر التالي فقط مع رمز السطر الجديد",1],["قائمة بالأسطر المتبقية",2]],5],["Arguments أم Parameters؟",["Arguments","Parameters"],[["تظهر في استدعاء الدالة",0],["تظهر في رأس الدالة بعد def",1],["في sing(\"Fred\") القيمة \"Fred\"",0],["في def sing(person) الاسم person",1]],6],["Definite أم Indefinite loop؟",["Definite (for)","Indefinite (while)"],[["عدد الدورات معروف عند البداية",0],["تستمر حتى يتحقق شرط",1],["متغير الحلقة يُدار تلقائياً",0],["نهيئ المتغير ونزيده بأنفسنا",1],["تُستخدم مع القيمة الحارسة sentinel",1]],8],["and أم or أم not؟",["and","or","not"],[["صحيح فقط إذا كان الطرفان صحيحين",0],["صحيح إذا كان أحد الطرفين صحيحاً",1],["تعكس القيمة المنطقية",2],["عامل أحادي unary",2],["أعلى أولوية بين الثلاثة",2],["أدنى أولوية بين الثلاثة",1]],8],["Subclass أم Superclass؟",["Subclass","Superclass"],[["الصنف الذي يستعير السلوك",0],["الصنف الذي يُستعار منه",1],["Square في class Square(Shape)",0],["Shape في class Square(Shape)",1]],10]],"ORD":[["مراحل تطوير البرمجيات",["Analyze the Problem","Determine Specifications","Create a Design","Implement the Design","Test/Debug the Program","Maintain the Program"],2],["خطوات تنفيذ استدعاء دالة",["يتوقف البرنامج المستدعي عند نقطة الاستدعاء","تُسند قيم الوسائط إلى المعاملات","يُنفَّذ جسم الدالة حتى نهايته أو return","يعود التحكم إلى ما بعد الاستدعاء"],6],["نمط المُراكم Accumulator",["تهيئة متغير المراكم","بدء الحلقة","تحديث قيمة المراكم في كل دورة","استخدام النتيجة بعد الحلقة"],3],["حلقة القيمة الحارسة Sentinel loop",["قراءة العنصر الأول (priming read)","while العنصر ليس القيمة الحارسة","معالجة العنصر","قراءة العنصر التالي"],8],["التعامل مع الملفات",["فتح الملف بـ open(name, mode)","القراءة أو الكتابة","إغلاق الملف بـ close()"],5],["أولوية العمليات الحسابية",["() الأقواس","** الأس","* / الضرب والقسمة","+ - الجمع والطرح"],2]],"CARDS":[["CPU","وحدة المعالجة المركزية: دماغ الحاسوب الذي ينفذ العمليات الأساسية",1],["RAM","الذاكرة الرئيسية: سريعة ومتطايرة، وتصل إليها CPU مباشرة",1],["Compiler","يترجم البرنامج كاملاً إلى لغة الآلة ولا يشغّله",1],["Interpreter","يحلل وينفذ التعليمات واحدة تلو الأخرى",1],["Syntax / Semantics","شكل التعليمة / معناها",1],["Algorithm","عملية خطوة بخطوة للوصول إلى النتيجة المطلوبة",1],["Pseudocode","إنجليزية دقيقة تصف ما يفعله البرنامج خطوة بخطوة",2],["Identifier","اسم يبدأ بحرف أو _ ويليه حروف أو أرقام أو _",2],["Debugging","تحديد مكان الأخطاء وإصلاحها",2],["Simultaneous assignment","x, y = y, x: تحسب اليمين كله ثم تُسند",2],["Definite loop","حلقة عدد دوراتها معروف عند بدايتها (for)",2],["// و %","القسمة الصحيحة / باقي القسمة",3],["Accumulator","متغير يُبنى فيه الناتج تدريجياً داخل حلقة",3],["range(start, n, step)","من start حتى ما قبل n بخطوة step",3],["int() / round()","حذف الكسر / التقريب لأقرب عدد صحيح",3],["Constructor","عملية إنشاء نسخة جديدة من صنف: Point(50, 60)",4],["Accessor","دالة تعيد معلومات من الكائن مثل getX()",4],["getMouse()","تنتظر نقرة الفأرة وتعيد موضعها Point",4],["Entry","صندوق إدخال نص من لوحة المفاتيح قابل للتعديل",4],["Slicing s[a:b]","من الموقع a حتى ما قبل b",5],["find(sub)","موقع أول ظهور، أو -1 إذا لم يوجد",5],["split() / join()","تقسيم النص إلى قائمة / جمع قائمة في نص",5],["ord() / chr()","الحرف إلى رمزه الرقمي / الرمز الرقمي إلى حرف",5],["Mutable","قابل للتغيير: القوائم نعم، والنصوص لا",5],["open(name, \"w\")","يمسح محتوى الملف الموجود أو ينشئ ملفاً جديداً",5],["print(x, file=f)","الكتابة في ملف مفتوح للكتابة",5],["Parameter","متغير في رأس الدالة يستقبل قيمة الوسيط",6],["Argument","القيمة المرسلة في استدعاء الدالة",6],["return a, b","إعادة أكثر من قيمة واستقبالها بإسناد متزامن",6],["Scope","الأماكن التي يمكن فيها الإشارة إلى المتغير",6],["elif","else متبوعة مباشرة بـ if",7],["try / except","نفّذ هذه الخطوات، وإذا حدث خطأ عالجه هكذا",7],["Bare except","تلتقط أي خطأ لم تلتقطه عبارة سابقة",7],["Pre-test loop","حلقة يُختبر شرطها قبل الجسم (while)",8],["Sentinel","قيمة خاصة تدل على نهاية البيانات ولا تُعالج",8],["Priming read","قراءة العنصر الأول قبل بدء الحلقة",8],["not, and, or","ترتيب الأولوية من الأعلى للأدنى",8],["Instance variables","المتغيرات التي تخزن معلومات الكائن",9],["Attributes","متغيرات النسخة والدوال معاً",9],["__init__","المُنشئ: يُستدعى تلقائياً عند إنشاء الكائن",9],["Inheritance","صنف جديد يستعير سلوك صنف آخر",10],["Polymorphism","\"أشكال كثيرة\": السلوك يعتمد على صنف الكائن",10],["Encapsulation","أحد مبادئ OO الثلاثة مع الوراثة وتعدد الأشكال",10],["Base case","حالة تُحل مباشرة دون عودية",11],["Recursive function","دالة تستدعي نفسها",11]],"SUM":[["Computers and Programs",["الحاسوب يخزن المعلومات ويعالجها تحت برنامج قابل للتغيير.","علم الحاسوب: ما الذي يمكن حسابه؟ بالتصميم والتحليل والتجريب.","CPU تنفذ العمليات، وRAM سريعة ومتطايرة، والتخزين الثانوي دائم وأبطأ.","Compiler يترجم الكل ولا يشغّل، وInterpreter ينفذ تعليمة تعليمة.","Syntax الشكل، وSemantics المعنى."]],["Writing Simple Programs",["المراحل: Analyze، Specifications، Design، Implement، Test/Debug، Maintain.","المعرّف يبدأ بحرف أو _، وحساس لحالة الأحرف، ولا يكون كلمة محجوزة.","الأولوية: () ثم ** ثم * / ثم + -.","print(..., end=\" \") يبقي السطر، وprint() تطبع سطراً فارغاً.","x, y = y, x للتبديل، وfor حلقة محددة."]],["Computing with Numbers",["int للأعداد الصحيحة، وfloat لما فيه نقطة عشرية.","/ تعطي float دائماً، و// قسمة صحيحة، و% باقٍ.","import math ثم math.sqrt(x)، والجذر السالب يعطي ValueError.","المراكم يُهيّأ قبل الحلقة: 1 للضرب و0 للجمع.","int() تحذف الكسر وround() تقرّب، وint في Python يتوسع بلا حد."]],["Objects and Graphics",["الكائن يعرف أشياء ويفعل أشياء.","Constructor ينشئ نسخة، وAccessor مثل getX يقرأ منها.","GraphWin الافتراضية 200×200، والأصل في الزاوية العليا اليسرى.","getMouse تنتظر نقرة وتعيد Point، وEntry لإدخال النص."]],["Strings, Lists, and Files",["الفهرسة من 0، و-1 للأخير، والتقطيع لا يشمل النهاية.","+ للصق، و* للتكرار، وlen للطول.","find تعيد -1 عند عدم الوجود، وsplit وjoin متعاكستان.","القوائم mutable والنصوص immutable.","ord وchr للترميز، وASCII فيه 128 رمزاً.","open ثم read/readline/readlines أو print(..., file=f)، ثم close."]],["Defining Functions",["الدوال تقلل التكرار وتسهل الفهم والصيانة.","Arguments في الاستدعاء، وParameters في def، والمطابقة بالموقع.","return تخرج من الدالة وتعيد قيمة أو أكثر.","تعديل المعامل داخل الدالة لا يغيّر متغير المستدعي."]],["Decision Structures",["if لقرار بسيط، وif-else لقرارين، وif-elif-else لعدة قرارات.","يُنفَّذ أول شرط صحيح فقط، وelse اختيارية.","عوامل المقارنة: \u003c \u003c= == >= > !=.","try/except يمنع توقف البرنامج، وexcept المجردة تعمل مثل else."]],["Loop Structures and Booleans",["for محددة، وwhile غير محددة وpre-test.","نسيان زيادة المتغير يسبب حلقة لا نهائية.","Interactive وSentinel وNested، والقيمة الحارسة لا تُعالج.","الأولوية: not ثم and ثم or، والنص الفارغ False."]],["Defining Classes",["الصنف وصف لما تعرفه نسخه وما تفعله.","instance variables وmethods معاً هي attributes.","__init__ المنشئ، وself يشير إلى الكائن الحالي."]],["Object-Oriented Design",["مبادئ OO: Encapsulation وPolymorphism وInheritance.","Subclass يستعير من Superclass ويمكنه إعادة تعريف الدوال.","Polymorphism: السطر نفسه obj.draw(win) يستدعي دالة صنف الكائن."]],["Recursion",["الدالة العودية تستدعي نفسها.","يجب وجود حالة أساسية، وكل سلسلة استدعاءات تنتهي عندها.","لكل استدعاء نسخه الخاصة من المتغيرات.","fact(0) = 1، وfib(1) = fib(2) = 1."]]],"TIPS":["في أسئلة \"ما الناتج\" تتبّع الكود سطراً سطراً واكتب قيمة كل متغير على ورقة.","انتبه إلى end=\" \" داخل print: تجعل الطباعة على سطر واحد.","range والتقطيع لا يشملان النهاية أبداً.","/ تعطي float دائماً في Python 3، حتى 8 / 4 = 2.0.","النصوص لا تتغير، فـ s[0] = \"x\" يعطي TypeError.","في if-elif-else يُنفَّذ أول شرط صحيح فقط ثم يُتخطى الباقي.","while تحتاج تحديث المتغير داخلها وإلا صارت لا نهائية.","أولوية not ثم and ثم or.","الدالة لا تُنفَّذ إلا إذا استُدعيت.","ابدأ في الامتحان بالأسئلة السهلة، وعلّم الصعبة للعودة إليها."],"NOTES":[["اتجاه محور X في نافذة الرسوميات","تذكر أن قيم X تزيد من اليمين إلى اليسار.","تزيد x من اليسار إلى اليمين، لأن الأصل (0,0) في الزاوية العليا اليسرى و(199,199) في السفلى اليمنى."],["نظام ASCII","تذكر أنه يستخدم 127 رمزاً من ثمانية بتات.","ASCII فيه 128 رمزاً (0 إلى 127) بسبعة بتات."],["عدم تطابق عدد الوسائط","تذكر أنه يسبب syntax error.","يسبب TypeError عند التشغيل."],["ناتج 20 - ((5+3)/(5-1))","تكتب الناتج 18.","Python 3 يطبع 18.0 لأن / تعطي float."],["تهيئة sum بـ 0.0","تذكر أنها لازمة ليكون sum/n عدداً عشرياً.","في Python 3 المعامل / يعطي float دائماً، وهذا كان مهماً في Python 2."],["print(greet[0], greet[2], greet[4])","تكتب الناتج Hlo.","الناتج H l o، لأن print يضع مسافة بين القيم."],["العلاقة a = (a/b)(b) + (a%b)","تستخدم / في العلاقة.","الصحيح a = (a//b)*b + (a%b) بالقسمة الصحيحة."],["مثال DoubleSquare","تطبع المساحة الجديدة 32 بعد التصغير.","لأن الكود صغّر yourSquare بدلاً من twoSquare. ولو صُغّر twoSquare لأصبحت 8.0."]]}</script>
+<script>
+"use strict";
+const BANK = JSON.parse(document.getElementById("bank").textContent);
+const BY_ID = new Map(BANK.map(q => [q.id, q]));
+const KEY = "batch33-programming-methods-trainer-v1";
+const LECTURES = ["Computers and Programs", "Writing Simple Programs", "Computing with Numbers", "Objects and Graphics", "Sequences: Strings, Lists, and Files", "Defining Functions", "Decision Structures", "Loop Structures and Booleans", "Defining Classes", "Object-Oriented Design", "Algorithm Design and Recursion"];
+const CHNUM = [1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 13];
+const chNo = i => CHNUM[i - 1];
+const TRAINER_URL = "programming-methods-trainer.html";
+const app = document.getElementById("app");
+const lectureOf = id => Number(id.slice(1, 3));
+const axisKey = q => lectureOf(q.id) + "-" + q.axis;
+const AXES = LECTURES.map((_, i) => {
+  const m = new Map();
+  BANK.filter(q => lectureOf(q.id) === i + 1).forEach(q => m.set(q.axis, q.topic));
+  return [...m].sort((a, b) => a[0] - b[0]).map(([axis, name]) => ({key: (i + 1) + "-" + axis, lecture: i + 1, axis, name}));
+});
+const ALL_KEYS = AXES.flat().map(a => a.key);
+const AXIS_NAME = new Map(AXES.flat().map(a => [a.key, a]));
+let attempt = null;               // {items:[{id,order}], answers:[], index, flags:[], deadline}
+let timerTick = 0;
+let setup = {axes: new Set(ALL_KEYS), count: 10, timed: 0};
+let storageOk = true;
+
+/* ---------- local storage (current attempt only) ---------- */
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(attempt)); storageOk = true; }
+  catch (e) { storageOk = false; }
+}
+function clearSaved() { try { localStorage.removeItem(KEY); } catch (e) {} }
+function loadSaved() {
+  try {
+    const a = JSON.parse(localStorage.getItem(KEY));
+    const valid = a && Array.isArray(a.items) && a.items.length > 0 && Array.isArray(a.answers) &&
+      a.answers.length === a.items.length &&
+      Number.isInteger(a.index) && a.index >= 0 && a.index < a.items.length &&
+      a.items.every(it => it && BY_ID.has(it.id) && Array.isArray(it.order) && [...it.order].sort().join() === "0,1,2,3") &&
+      a.answers.every(v => v === null || [0,1,2,3].includes(v)) &&
+      (a.deadline == null || typeof a.deadline === "number");
+    if (valid && !(Array.isArray(a.flags) && a.flags.length === a.items.length)) a.flags = a.items.map(() => false);
+    return valid ? a : null;
+  } catch (e) { return null; }
+}
+
+/* ---------- logic ---------- */
+function shuffle(list) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function pick(keys, count) {
+  // distribute questions evenly across the chosen axes (round-robin)
+  const groups = shuffle([...keys]).map(k => shuffle(BANK.filter(q => axisKey(q) === k)));
+  const total = groups.reduce((s, g) => s + g.length, 0);
+  const wanted = count === "all" ? total : Math.min(count, total);
+  const out = [];
+  for (let i = 0; out.length < wanted; i++)
+    for (const g of groups) if (g[i] && out.length < wanted) out.push(g[i].id);
+  return shuffle(out);
+}
+const MIN_PER_Q = 2.4; // ساعتان لكل 50 سؤالاً
+function start(ids, timed) {
+  attempt = {items: shuffle(ids).map(id => ({id, order: shuffle([0,1,2,3])})), answers: ids.map(() => null), index: 0,
+             flags: ids.map(() => false), deadline: timed ? Date.now() + Math.round(minutesFor(timed, ids.length) * 60000) : null};
+  save();
+  showQuiz();
+}
+function grade(a) {
+  const rows = a.items.map((it, i) => {
+    const q = BY_ID.get(it.id), chosen = a.answers[i];
+    return {q, order: it.order, chosen, ok: chosen === q.correctAnswer, number: i + 1, flagged: !!(a.flags && a.flags[i])};
+  });
+  return {rows, score: rows.filter(r => r.ok).length, total: rows.length,
+          missed: rows.filter(r => !r.ok).map(r => r.q.id), flagged: rows.filter(r => r.flagged).length, skipped: rows.filter(r => r.chosen === null).length};
+}
+
+/* ---------- DOM helpers ---------- */
+const PY_KW = new Set("False None True and as break case class continue def del elif else except finally for from global if import in is lambda match not or pass raise return try while with yield".split(" "));
+const PY_BI = new Set("print input len range int float str list tuple set dict type sum max min abs pow round sorted open super isinstance issubclass enumerate zip repr".split(" "));
+function codeBlock(src) {
+  const pre = el("pre", {class: "code", dir: "ltr", lang: "en", tabindex: "0", "aria-label": "الشفرة"});
+  const re = /(#[^\n]*)|([rbfRBF]?(?:"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)/g;
+  let last = 0, m;
+  while ((m = re.exec(src))) {
+    if (m.index > last) pre.append(src.slice(last, m.index));
+    let cls = m[1] ? "cm" : m[2] ? "st" : m[3] ? "nu" : PY_KW.has(m[4]) ? "kw" : PY_BI.has(m[4]) ? "bi" : /^\s*\(/.test(src.slice(re.lastIndex)) ? "fn" : null;
+    pre.append(cls ? el("span", {class: cls}, m[0]) : m[0]);
+    last = re.lastIndex;
+  }
+  pre.append(src.slice(last));
+  return pre;
+}
+const isCode = (q, o) => q.mono && !/[\u0600-\u06FF]/.test(q.options[o]);
+const optText = (q, o) => isCode(q, o) ? q.options[o] : rich(q.options[o]);
+const optProps = (q, o) => isCode(q, o) ? {class: "opt mono", dir: "ltr"} : {class: "opt"};
+const optSpan = (q, o) => isCode(q, o) ? el("span", {class: "mono", dir: "ltr"}, q.options[o]) : el("span", null, rich(q.options[o]));
+const TIMERS = [[0, "بدون"], [10, "10 د"], [15, "15 د"], [30, "30 د"], [60, "ساعة"], ["exam", "زمن الامتحان"]];
+const minutesFor = (t, n) => t === "exam" ? n * MIN_PER_Q : Number(t) || 0;
+function timerChips(get, set) {
+  const bs = TIMERS.map(([v, label]) => btn(label, () => { set(v); bs.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.timer === String(v)))); }, {"data-timer": v, "aria-pressed": String(String(get()) === String(v))}));
+  return el("div", {class: "chips wrap timers", id: "timers"}, bs);
+}
+function ask(msg, yes, onYes) {
+  const ov = el("div", {class: "ov", role: "dialog", "aria-modal": "true"});
+  ov.append(el("div", {class: "ovbox"}, el("p", null, msg), el("div", {class: "row"},
+    btn("إلغاء", () => ov.remove(), {id: "ask-no"}), btn(yes, () => { ov.remove(); onYes(); }, {class: "primary", id: "ask-yes"}))));
+  document.body.append(ov); ov.querySelector("#ask-yes").focus();
+}
+function explain(text) {
+  const i = text.indexOf("تنبيه:");
+  if (i < 0) return [el("p", null, el("strong", null, "التفسير: "), rich(text))];
+  return [i > 0 && el("p", null, el("strong", null, "التفسير: "), rich(text.slice(0, i).trim())),
+          el("p", {class: "note"}, el("strong", null, "تنبيه: "), rich(text.slice(i + 6).trim()))];
+}
+
+// Latin terms are isolated so that "C++" and similar render correctly inside Arabic text
+function rich(text) {
+  return String(text).split(/([A-Za-z_#\[{('"<>*.0-9][\x20-\x7E]*[A-Za-z0-9_)\]}'">+*%]|[A-Za-z_])/).map((part, i) => {
+    if (i % 2 === 0) return part;
+    const b = document.createElement("bdi"); b.dir = "ltr"; b.textContent = part; return b;
+  });
+}
+function el(tag, props, ...kids) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) node.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat(2)) if (kid != null && kid !== false) node.append(kid);
+  return node;
+}
+const btn = (label, onclick, props) => el("button", {type: "button", onclick, ...props}, label);
+let onLeave = null;
+function render(name, ...nodes) {
+  if (onLeave) { onLeave(); onLeave = null; }
+  document.body.classList.toggle("dark", name === "welcome");
+  const tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.content = name === "welcome" ? "#070d14" : "#0f191e";
+  app.dataset.screen = name;
+  app.replaceChildren(...nodes.flat(2).filter(Boolean));
+  app.querySelectorAll("h2, h3, .opt, .ans, .stmt, .front, .backside, li").forEach(e => { if (!e.hasAttribute("dir")) e.setAttribute("dir", "auto"); });
+  window.scrollTo(0, 0);
+  const h = app.querySelector("h1,h2");
+  if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); }
+}
+const storageWarning = () => !storageOk && el("p", {class: "warn"}, "تعذر الحفظ في هذا المتصفح: لا تحدّث الصفحة ولا تغلقها قبل إنهاء الاختبار.");
+
+/* ==================== مدرب الامتحان ==================== */
+const X = JSON.parse(document.getElementById("extra").textContent); // {TF, FILL, CMP, ORD, CARDS, SUM, TIPS, NOTES}
+const BANK_URL = "programming-methods-bank.html";
+const pct = a => a == null ? "—" : Math.round(a * 100) + "%";
+
+/* ---------- storage ---------- */
+let ST = {q: {}, cards: {}, examDate: null, sessions: 0};
+try {
+  const s = JSON.parse(localStorage.getItem(KEY) || "null");
+  if (s && typeof s === "object") {
+    if (s.q && typeof s.q === "object") for (const [id, v] of Object.entries(s.q))
+      if (BY_ID.has(id) && Array.isArray(v) && v.length === 2 && v.every(Number.isInteger)) ST.q[id] = v;
+    if (s.cards && typeof s.cards === "object") for (const [k, v] of Object.entries(s.cards)) if ([1, 2, 3].includes(v)) ST.cards[k] = v;
+    if (typeof s.examDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.examDate)) ST.examDate = s.examDate;
+    if (Number.isInteger(s.sessions)) ST.sessions = s.sessions;
+  }
+} catch (e) {}
+function persist() { try { localStorage.setItem(KEY, JSON.stringify(ST)); storageOk = true; } catch (e) { storageOk = false; } }
+function rec(id, ok) { const s = ST.q[id] || (ST.q[id] = [0, 0]); s[0]++; if (ok) s[1]++; persist(); }
+const EXAM_KEY = KEY + "-exam";
+function saveExam(z) { try { localStorage.setItem(EXAM_KEY, JSON.stringify(z)); } catch (e) {} }
+function clearExam() { try { localStorage.removeItem(EXAM_KEY); } catch (e) {} }
+function loadExam() {
+  try {
+    const z = JSON.parse(localStorage.getItem(EXAM_KEY));
+    const ok = z && Array.isArray(z.items) && z.items.length > 0 && z.items.every(it => it && BY_ID.has(it.id) && Array.isArray(it.order) && [...it.order].sort().join() === "0,1,2,3") &&
+      Array.isArray(z.answers) && z.answers.length === z.items.length && z.answers.every(v => v === null || [0, 1, 2, 3].includes(v)) &&
+      Number.isInteger(z.index) && z.index >= 0 && z.index < z.items.length && (z.deadline == null || typeof z.deadline === "number");
+    return ok ? z : null;
+  } catch (e) { return null; }
+}
+
+/* ---------- stats ---------- */
+function statOf(filter) {
+  let n = 0, c = 0, k = 0, seen = 0;
+  for (const q of BANK) if (filter(q)) { k++; const s = ST.q[q.id]; if (s) { n += s[0]; c += s[1]; seen++; } }
+  return {n, c, k, seen, acc: n ? c / n : null};
+}
+function level(s) {
+  if (s.n < 3) return ["جديد", "lv-new"];
+  return s.acc >= .8 ? ["قوي", "lv-good"] : s.acc >= .5 ? ["متوسط", "lv-mid"] : ["ضعيف", "lv-bad"];
+}
+const weight = q => { const s = ST.q[q.id]; return s ? 1 + 3 * (1 - s[1] / s[0]) + (s[0] < 2 ? .4 : 0) : 1.6; };
+function sample(pool, k, focus) {
+  return pool.map(q => ({q, key: Math.pow(Math.random(), 1 / (focus ? weight(q) : 1))}))
+    .sort((a, b) => b.key - a.key).slice(0, k).map(x => x.q);
+}
+function axisRank() {
+  return AXES.flat().map(a => {
+    const s = statOf(q => axisKey(q) === a.key);
+    return {...a, s, score: s.n < 3 ? .45 - s.seen / 100 : s.acc};
+  }).sort((x, y) => x.score - y.score);
+}
+
+/* ---------- small UI helpers ---------- */
+const back = () => btn("الرئيسية", showHome, {class: "", id: "home-btn"});
+const bar = (i, n) => el("progress", {max: n, value: i, "aria-label": "التقدم"});
+function feedback(ok, ...body) {
+  return el("div", {class: "fb " + (ok ? "good" : "bad"), role: "status"}, el("strong", null, ok ? "✔ إجابة صحيحة" : "✘ إجابة خاطئة"), ...body);
+}
+let SEL = {ch: new Set(LECTURES.map((_, i) => i + 1)), n: 10, focus: true, examN: 25, timed: "exam"};
+function chapterChips(onchange) {
+  return el("div", {class: "chips wrap", id: "ch-chips"}, LECTURES.map((name, i) =>
+    btn(`ف${chNo(i + 1)}`, () => { const c = i + 1; if (SEL.ch.has(c)) { if (SEL.ch.size > 1) SEL.ch.delete(c); } else SEL.ch.add(c); onchange(); },
+      {"aria-pressed": String(SEL.ch.has(i + 1)), title: name, "aria-label": `الفصل ${chNo(i + 1)}: ${name}`})));
+}
+const chapterLegend = () => el("p", {class: "mute small"}, LECTURES.map((n, i) => `ف${chNo(i + 1)} ${n}`).join(" · "));
+
+/* ---------- home ---------- */
+function daysLeft() {
+  if (!ST.examDate) return null;
+  const d = new Date(ST.examDate + "T00:00:00"), t = new Date(); t.setHours(0, 0, 0, 0);
+  return Math.round((d - t) / 86400000);
+}
+function showHome() {
+  const all = statOf(() => true), dl = daysLeft(), saved = loadExam();
+  const tiles = [
+    ["📝", "تدريب مخصص", () => showSetup("practice")],
+    ["⏱", "محاكي الامتحان", () => showSetup("exam")],
+    ["💻", "ما ناتج الكود؟", () => { const pl = BANK.filter(q => q.mono); startPractice(sample(pl, 10, true), "ما ناتج الكود؟", pl); }],
+    ["🧩", "أكمل الكود", startFill],
+    ["✅", "صح أم خطأ", startTF],
+    ["🔀", "ميّز المتشابهات", showCmpList],
+    ["🔢", "رتّب الخطوات", showOrdList],
+    ["🃏", "بطاقات الدوال", () => startCards(0)],
+    ["📊", "قوتي وضعفي", showStats],
+    ["📅", "خطة حتى الامتحان", showPlan],
+    ["📚", "ملخص ونصائح", showSummary],
+    ["⚠️", "تنبيهات الشرائح", showNotes],
+  ];
+  render("home",
+    el("h1", null, "مدرب امتحان طرائق البرمجة"),
+    el("div", {class: "card hero-card"},
+      el("p", null, `${BANK.length} سؤالاً من ${LECTURES.length} فصلاً، مع ${X.TF.length} عبارة صح وخطأ و${X.FILL.length} تمريناً لإكمال الكود و${X.CARDS.length} بطاقة.`),
+      el("p", {class: "mute", id: "progress-line"}, all.n ? `أجبت ${all.n} مرة، ودقتك ${pct(all.acc)}، وغطيت ${all.seen} من ${BANK.length} سؤالاً.` : "لم تبدأ بعد. ابدأ بتدريب سريع."),
+      dl != null && el("p", {class: "mute"}, dl > 0 ? `باقي على امتحانك ${dl} يوماً.` : dl === 0 ? "امتحانك اليوم. بالتوفيق!" : "مرّ موعد الامتحان المحفوظ، حدّثه من الخطة."),
+      btn("⚡ تدريب سريع: 10 أسئلة تركز على ضعفك", () => startPractice(sample(BANK, 10, true), "تدريب سريع", BANK), {class: "primary", id: "quick"})),
+    saved && btn(`متابعة الامتحان المحفوظ (${saved.answers.filter(v => v !== null).length} من ${saved.items.length})`, () => { Z = saved; showExamQ(); }, {class: "primary", id: "resume"}),
+    el("div", {class: "tiles"}, tiles.map(([ic, t, f]) => btn([el("span", {class: "ic", "aria-hidden": "true"}, ic), t], f, {class: "tile"}))),
+    el("div", {class: "card tip"}, el("strong", null, "💡 نصيحة: "), rich(X.TIPS[Math.floor(Math.random() * X.TIPS.length)])),
+    el("a", {class: "link", href: BANK_URL, id: "bank-link"}, "بنك الأسئلة الكامل بنظام MCQ ←"),
+    el("p", {class: "mute small"}, "للتدريب فقط. تُحفظ نتائجك على هذا الجهاز فقط ولا تُرسل إلى أي مكان."),
+    !storageOk && el("p", {class: "warn"}, "تعذر الحفظ في هذا المتصفح، فلن تُحفظ نتائجك."));
+}
+
+/* ---------- setup ---------- */
+function showSetup(mode) {
+  const ex = mode === "exam";
+  const pool = () => BANK.filter(q => SEL.ch.has(lectureOf(q.id)));
+  const counts = ex ? [25, 40, 50] : [10, 20, 40, "all"];
+  const key = ex ? "examN" : "n";
+  const info = el("p", {class: "mute", id: "info", "aria-live": "polite"});
+  const chips = counts.map(c => btn(c === "all" ? "الكل" : String(c), () => { SEL[key] = c; upd(); }, {"data-count": c}));
+  const focus = el("input", {type: "checkbox", id: "focus", checked: SEL.focus, onchange: e => { SEL.focus = e.target.checked; }});
+  let chWrap = el("div");
+  function upd() {
+    const n = pool().length, want = SEL[key] === "all" ? n : Math.min(SEL[key], n);
+    chips.forEach(c => c.setAttribute("aria-pressed", String(String(SEL[key]) === c.dataset.count)));
+    chWrap.replaceChildren(chapterChips(upd));
+    info.textContent = `المتاح ${n} سؤالاً، وسيحتوي ${ex ? "الامتحان" : "التدريب"} على ${want}` + (ex ? (SEL.timed ? `، والزمن ${Math.round(minutesFor(SEL.timed, want))} دقيقة.` : "، بلا مؤقت.") : ".");
+  }
+  render("setup",
+    el("h2", null, ex ? "محاكي الامتحان" : "تدريب مخصص"),
+    el("p", {class: "mute"}, ex ? "مثل الامتحان الحقيقي: بلا تصحيح أثناء الحل، والنتيجة والمراجعة في النهاية." : "تصحيح فوري مع التفسير بعد كل إجابة."),
+    el("div", {class: "card"}, el("strong", null, "الفصول"), chWrap, chapterLegend()),
+    el("div", {class: "card"}, el("strong", null, "عدد الأسئلة"), el("div", {class: "chips"}, chips), info,
+      ex ? el("div", null, el("strong", null, "المؤقت"), timerChips(() => SEL.timed, v => { SEL.timed = v; upd(); }), el("p", {class: "mute small"}, "زمن الامتحان: ساعتان لكل 50 سؤالاً."))
+         : el("label", {class: "check"}, focus, el("span", null, "ركّز على الأسئلة التي أخطأت فيها أو لم تحلها"))),
+    el("div", {class: "stack"}, btn("ابدأ", () => {
+      const p = pool(), n = SEL[key] === "all" ? p.length : Math.min(SEL[key], p.length);
+      if (ex) startExam(shuffle(p).slice(0, n), SEL.timed); else startPractice(sample(p, n, SEL.focus), "تدريب مخصص", p);
+    }, {class: "primary", id: "start"}), back()));
+  upd();
+}
+
+/* ---------- practice (instant feedback) ---------- */
+let P = null;
+function startPractice(qs, title, pool) {
+  if (!qs.length) return;
+  P = {title, pool: pool || qs, list: shuffle(qs).map(q => ({q, order: shuffle([0, 1, 2, 3]), a: null})), i: 0};
+  ST.sessions++; persist();
+  showPracticeQ();
+}
+function questionCard(q, extra) {
+  return el("div", {class: "card", "data-id": q.id},
+    el("p", {class: "mute"}, `الفصل ${chNo(lectureOf(q.id))} · `, rich(q.topic)),
+    el("h2", null, rich(q.question)), q.code && codeBlock(q.code), extra);
+}
+function showPracticeQ() {
+  const it = P.list[P.i], q = it.q, n = P.list.length, last = P.i === n - 1;
+  const fbBox = el("div", {id: "fb"});
+  const nextBtn = btn(last ? "النتيجة" : "التالي", () => { if (last) showPracticeResult(); else { P.i++; showPracticeQ(); } }, {class: "primary", id: "next", disabled: it.a === null});
+  const opts = it.order.map(o => btn(optText(q, o), () => {
+    if (it.a !== null) return;
+    it.a = o; rec(q.id, o === q.correctAnswer); paint();
+  }, {...optProps(q, o), "data-original": o}));
+  function paint() {
+    if (it.a === null) return;
+    opts.forEach(b => { const o = Number(b.dataset.original); b.disabled = true;
+      if (o === q.correctAnswer) b.classList.add("right"); else if (o === it.a) b.classList.add("wrongc"); });
+    fbBox.replaceChildren(feedback(it.a === q.correctAnswer, ...explain(q.explanation), el("p", {class: "mute small"}, `المرجع: ${q.pageOrSlide} · `, rich(q.id))));
+    nextBtn.disabled = false;
+  }
+  render("practice",
+    el("p", {class: "mute"}, `${P.title} · السؤال ${P.i + 1} من ${n}`), bar(P.i + 1, n),
+    questionCard(q, el("div", {role: "group", "aria-label": "الخيارات"}, opts)), fbBox,
+    el("div", {class: "row"}, btn("إنهاء", showPracticeResult, {id: "end"}), nextBtn));
+  paint();
+}
+function showPracticeResult() {
+  const done = P.list.filter(it => it.a !== null), ok = done.filter(it => it.a === it.q.correctAnswer).length;
+  const wrong = done.filter(it => it.a !== it.q.correctAnswer).map(it => it.q);
+  render("presult",
+    el("h2", null, "نتيجة التدريب"),
+    el("div", {class: "card"}, el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${ok} / ${done.length}`)),
+      el("p", {style: "text-align:center"}, done.length ? `${Math.round(100 * ok / done.length)}%` : "لم تُجب عن أي سؤال.")),
+    el("div", {class: "stack"},
+      wrong.length > 0 && btn(`أعد الأسئلة الخاطئة (${wrong.length})`, () => startPractice(wrong, "إعادة الخاطئة"), {class: "primary", id: "retry"}),
+      btn("جولة جديدة بنفس الإعداد", () => startPractice(sample(P.pool, P.list.length, true), P.title, P.pool), {id: "again"}),
+      back()));
+}
+
+/* ---------- exam simulator ---------- */
+let Z = null, examTick = 0;
+function startExam(qs, timed) {
+  Z = {items: qs.map(q => ({id: q.id, order: shuffle([0, 1, 2, 3])})), answers: qs.map(() => null), index: 0,
+       deadline: timed ? Date.now() + Math.round(minutesFor(timed, qs.length) * 60000) : null};
+  saveExam(Z); showExamQ();
+}
+function showExamQ() {
+  const i = Z.index, it = Z.items[i], q = BY_ID.get(it.id), n = Z.items.length;
+  const go = k => { Z.index = k; saveExam(Z); showExamQ(); };
+  const cells = Z.items.map((_, k) => btn(String(k + 1), () => go(k), {class: Z.answers[k] !== null ? "done" : "", "aria-current": String(k === i), "aria-label": `السؤال ${k + 1}`}));
+  const counter = el("span", {id: "answered"}, `أجبت عن ${Z.answers.filter(v => v !== null).length} من ${n}`);
+  const opts = it.order.map(o => btn(optText(q, o), e => {
+    Z.answers[i] = o; saveExam(Z);
+    opts.forEach(b => b.setAttribute("aria-pressed", String(b === e.currentTarget)));
+    cells[i].classList.add("done"); counter.textContent = `أجبت عن ${Z.answers.filter(v => v !== null).length} من ${n}`;
+  }, {...optProps(q, o), "data-original": o, "aria-pressed": String(Z.answers[i] === o)}));
+  const clock = Z.deadline ? el("span", {class: "timer", id: "timer"}) : null;
+  render("exam",
+    el("p", {class: "mute"}, `السؤال ${i + 1} من ${n} · `, counter, clock && " · ", clock), bar(i + 1, n),
+    questionCard(q, el("div", {role: "group", "aria-label": "الخيارات"}, opts)),
+    el("div", {class: "row"}, btn("السابق", () => go(i - 1), {id: "prev", disabled: i === 0}), btn("التالي", () => go(i + 1), {id: "next", class: "primary", disabled: i === n - 1})),
+    el("details", null, el("summary", null, "الانتقال إلى سؤال"), el("div", {class: "grid"}, cells)),
+    el("div", {class: "stack"}, btn("إنهاء الامتحان وتصحيحه", () => {
+      const left = Z.answers.filter(v => v === null).length;
+      if (!left) finishExam(false); else ask(`لم تُجب عن ${left} سؤالاً وستُحسب خاطئة. هل تنهي الامتحان؟`, "نعم، أنهِ", () => finishExam(false));
+    }, {id: "finish", class: i === n - 1 ? "primary" : ""}), btn("الرئيسية (يبقى الامتحان محفوظاً)", showHome, {id: "home-btn"})));
+  if (Z.deadline) {
+    const tick = () => {
+      const left = Z.deadline - Date.now();
+      if (left <= 0) { finishExam(true); return; }
+      const s = Math.ceil(left / 1000);
+      clock.textContent = `⏱ ${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+      clock.classList.toggle("low", left < 5 * 60000);
+    };
+    tick(); examTick = setInterval(tick, 1000);
+    onLeave = () => { clearInterval(examTick); examTick = 0; };
+  }
+}
+function finishExam(timeUp) {
+  const rows = Z.items.map((it, k) => { const q = BY_ID.get(it.id); return {q, order: it.order, chosen: Z.answers[k], ok: Z.answers[k] === q.correctAnswer, number: k + 1}; });
+  rows.forEach(r => rec(r.q.id, r.ok));
+  clearExam(); Z = null;
+  showExamResult(rows, timeUp);
+}
+function showExamResult(rows, timeUp) {
+  const ok = rows.filter(r => r.ok).length, n = rows.length, skipped = rows.filter(r => r.chosen === null).length;
+  const per = new Map(), perAx = new Map();
+  for (const r of rows) {
+    const c = lectureOf(r.q.id), a = axisKey(r.q);
+    const s = per.get(c) || [0, 0]; s[0] += r.ok; s[1]++; per.set(c, s);
+    const t = perAx.get(a) || [0, 0]; t[0] += r.ok; t[1]++; perAx.set(a, t);
+  }
+  const weak = [...perAx].filter(([, v]) => v[0] < v[1]).sort((x, y) => x[1][0] / x[1][1] - y[1][0] / y[1][1]).slice(0, 5);
+  const p = Math.round(100 * ok / n);
+  const wrongQ = rows.filter(r => !r.ok).map(r => r.q);
+  render("eresult",
+    el("h2", null, "نتيجة المحاكي"),
+    timeUp && el("p", {class: "warn", id: "timeup"}, "انتهى الوقت، فصُحِّح الامتحان تلقائياً."),
+    el("div", {class: "card"}, el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${ok} / ${n}`)),
+      el("p", {style: "text-align:center"}, `${p}% · ${p >= 85 ? "ممتاز، أنت جاهز!" : p >= 70 ? "جيد جداً، راجع أخطاءك." : p >= 50 ? "جيد، ركّز على المواضع أدناه." : "تحتاج مراجعة، ابدأ بالمواضع الضعيفة."}`),
+      el("p", {class: "mute", style: "text-align:center"}, `صحيحة ${ok} · خاطئة ${n - ok - skipped} · غير مجابة ${skipped}`)),
+    el("div", {class: "card"}, el("strong", null, "حسب الفصل"), el("table", null, el("tbody", null,
+      [...per].sort((a, b) => a[0] - b[0]).map(([c, [o, t]]) => el("tr", null, el("td", null, `${chNo(c)}. `, rich(LECTURES[c - 1])), el("td", null, el("bdi", {dir: "ltr"}, `${o} / ${t}`))))))),
+    weak.length > 0 && el("div", {class: "card"}, el("strong", null, "مواضع تحتاج مراجعة"),
+      weak.map(([k, [o, t]]) => el("div", {class: "trow"}, el("span", null, rich(AXIS_NAME.get(k).name), el("span", {class: "mute small"}, ` · ف${k.split("-")[0]} · ${o} من ${t}`)),
+        btn("تدرّب", () => startPractice(BANK.filter(q => axisKey(q) === k), AXIS_NAME.get(k).name), {class: "mini"})))),
+    el("div", {class: "stack"},
+      btn("مراجعة الإجابات", () => showExamReview(rows, true), {class: "primary", id: "review"}),
+      wrongQ.length > 0 && btn(`تدرّب على أخطائي (${wrongQ.length})`, () => startPractice(wrongQ, "أخطاء المحاكي"), {id: "retry"}),
+      btn("امتحان جديد", () => showSetup("exam")), back()));
+}
+function showExamReview(rows, onlyWrong) {
+  const list = rows.filter(r => !onlyWrong || !r.ok);
+  render("ereview",
+    el("h2", null, "مراجعة الإجابات"),
+    el("div", {class: "chips"}, btn("الأخطاء", () => showExamReview(rows, true), {"aria-pressed": String(onlyWrong)}), btn("الكل", () => showExamReview(rows, false), {"aria-pressed": String(!onlyWrong)})),
+    ...(list.length ? list.map(r => el("article", {class: "card"},
+      el("p", {class: "mute"}, `السؤال ${r.number} · ${r.ok ? "✅ صحيحة" : r.chosen === null ? "⚪ غير مجابة" : "❌ خاطئة"}`),
+      el("h2", null, rich(r.q.question)), r.q.code && codeBlock(r.q.code),
+      r.order.map(o => { const right = o === r.q.correctAnswer, mine = o === r.chosen;
+        return el("div", {class: "ans" + (right ? " good" : mine ? " wrong" : "")}, (right || mine) && el("strong", {class: "tag"}, right && mine ? "إجابتك، وهي صحيحة ✓" : right ? "الإجابة الصحيحة ✓" : "إجابتك ✗"), optSpan(r.q, o)); }),
+      explain(r.q.explanation), el("p", {class: "mute small"}, `المرجع: ${r.q.pageOrSlide} · `, rich(r.q.id)))) : [el("p", {class: "card"}, "لا توجد أخطاء. أحسنت!")]),
+    el("div", {class: "stack"}, back()));
+}
+
+/* ---------- true / false ---------- */
+function startTF() {
+  const list = shuffle(X.TF).slice(0, 15);
+  let i = 0, score = 0;
+  const step = () => {
+    if (i >= list.length) return render("tfres", el("h2", null, "صح أم خطأ"),
+      el("div", {class: "card"}, el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${score} / ${list.length}`))),
+      el("div", {class: "stack"}, btn("جولة جديدة", startTF, {class: "primary"}), back()));
+    const [ch, s, truth, fix] = list[i];
+    const fb = el("div", {id: "fb"});
+    const answer = v => {
+      if (fb.childNodes.length) return;
+      const ok = v === truth; if (ok) score++;
+      btns.forEach(b => b.disabled = true);
+      fb.append(feedback(ok, el("p", null, truth ? "العبارة صحيحة. " : "العبارة خاطئة. ", rich(fix))),
+        el("div", {class: "stack"}, btn(i === list.length - 1 ? "النتيجة" : "التالي", () => { i++; step(); }, {class: "primary", id: "next"})));
+    };
+    const btns = [btn("✔ صح", () => answer(true), {class: "tf-yes", id: "tf-yes"}), btn("✘ خطأ", () => answer(false), {class: "tf-no", id: "tf-no"})];
+    render("tf", el("p", {class: "mute"}, `صح أم خطأ · ${i + 1} من ${list.length} · الفصل ${chNo(ch)}`), bar(i + 1, list.length),
+      el("div", {class: "card"}, el("h2", {class: "stmt"}, rich(s)), el("div", {class: "row"}, btns)), fb, el("div", {class: "stack"}, back()));
+  };
+  step();
+}
+
+/* ---------- fill the code ---------- */
+function startFill() {
+  const list = shuffle(X.FILL).slice(0, 8);
+  let i = 0, score = 0;
+  const step = () => {
+    if (i >= list.length) return render("fillres", el("h2", null, "أكمل الكود"),
+      el("div", {class: "card"}, el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${score} / ${list.length}`))),
+      el("div", {class: "stack"}, btn("جولة جديدة", startFill, {class: "primary"}), back()));
+    const [ch, code, opts, out, exp] = list[i];
+    const order = shuffle([0, 1, 2, 3]);
+    const fb = el("div", {id: "fb"});
+    const pre = codeBlock(code);
+    const bs = order.map(o => btn(opts[o] === "" ? "(لا شيء)" : opts[o], e => {
+      if (fb.childNodes.length) return;
+      const ok = o === 0; if (ok) score++;
+      bs.forEach(b => { b.disabled = true; if (Number(b.dataset.o) === 0) b.classList.add("right"); else if (b === e.currentTarget) b.classList.add("wrongc"); });
+      pre.replaceWith(codeBlock(code.replace("____", opts[0])));
+      fb.append(feedback(ok, el("p", null, rich(exp)), el("p", {class: "mute small"}, "الناتج:"), el("pre", {class: "code out", dir: "ltr"}, out)),
+        el("div", {class: "stack"}, btn(i === list.length - 1 ? "النتيجة" : "التالي", () => { i++; step(); }, {class: "primary", id: "next"})));
+    }, {class: "opt mono", dir: "ltr", "data-o": o}));
+    render("fill", el("p", {class: "mute"}, `أكمل الكود · ${i + 1} من ${list.length} · الفصل ${chNo(ch)}`), bar(i + 1, list.length),
+      el("div", {class: "card"}, el("h2", null, "ما الذي يوضع مكان ____ ليكون الناتج كما يلي؟"), pre,
+        el("p", {class: "mute small"}, "الناتج المطلوب:"), el("pre", {class: "code out", dir: "ltr"}, out), bs), fb, el("div", {class: "stack"}, back()));
+  };
+  step();
+}
+
+/* ---------- compare (similar concepts) ---------- */
+function showCmpList() {
+  render("cmplist", el("h2", null, "ميّز المتشابهات"), el("p", {class: "mute"}, "يظهر لك وصف، واختر إلى أي مفهوم ينتمي. هذه أكثر النقاط التي تختلط في الامتحان."),
+    X.CMP.map((s, k) => btn([rich(s[0]), el("span", {class: "mute small"}, ` · ف${s[3]}`)], () => playCmp(k), {class: "opt"})), el("div", {class: "stack"}, back()));
+}
+function playCmp(k) {
+  const [title, cats, items0] = X.CMP[k];
+  const items = shuffle(items0);
+  let i = 0, score = 0;
+  const step = () => {
+    if (i >= items.length) return render("cmpres", el("h2", null, rich(title)),
+      el("div", {class: "card"}, el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${score} / ${items.length}`))),
+      el("div", {class: "stack"}, btn("إعادة", () => playCmp(k), {class: "primary"}), btn("مجموعة أخرى", showCmpList), back()));
+    const [text, ans] = items[i];
+    let busy = false;
+    const bs = cats.map((c, ci) => btn(rich(c), e => {
+      if (busy) return; busy = true;
+      if (ci === ans) score++;
+      bs.forEach((b, bi) => { b.disabled = true; if (bi === ans) b.classList.add("right"); else if (bi === ci) b.classList.add("wrongc"); });
+      setTimeout(() => { i++; step(); }, ci === ans ? 700 : 1500);
+    }, {class: "opt cat"}));
+    render("cmp", el("p", {class: "mute"}, `${title} · ${i + 1} من ${items.length}`), bar(i + 1, items.length),
+      el("div", {class: "card"}, el("h2", {class: "stmt"}, rich(text)), el("div", {class: "cats"}, bs)), el("div", {class: "stack"}, back()));
+  };
+  step();
+}
+
+/* ---------- order steps ---------- */
+function showOrdList() {
+  render("ordlist", el("h2", null, "رتّب الخطوات"), el("p", {class: "mute"}, "اضغط الخطوات بالترتيب الصحيح."),
+    X.ORD.map((s, k) => btn([rich(s[0]), el("span", {class: "mute small"}, ` · ف${s[2]}`)], () => playOrd(k), {class: "opt"})), el("div", {class: "stack"}, back()));
+}
+function playOrd(k) {
+  const [title, steps] = X.ORD[k];
+  let mix; do { mix = shuffle(steps.map((_, j) => j)); } while (mix.every((x, j) => x === j));
+  const picked = [];
+  const draw = () => {
+    const done = picked.length === steps.length, ok = done && picked.every((x, j) => x === j);
+    render("ord", el("h2", null, rich(title)),
+      el("div", {class: "card"}, el("p", {class: "mute small"}, "ترتيبك:"),
+        el("ol", {class: "picked", id: "picked"}, picked.length ? picked.map(j => el("li", null, rich(steps[j]))) : el("li", {class: "mute"}, "—"))),
+      !done ? el("div", {class: "card"}, mix.filter(j => !picked.includes(j)).map(j => btn(rich(steps[j]), () => { picked.push(j); draw(); }, {class: "opt step", "data-j": j})),
+          el("div", {class: "row"}, btn("↩ تراجع", () => { picked.pop(); draw(); }, {disabled: !picked.length, id: "undo"})))
+        : el("div", {class: "fb " + (ok ? "good" : "bad"), id: "ordres"}, el("strong", null, ok ? "✔ ترتيب صحيح!" : "✘ الترتيب غير صحيح. الترتيب الصحيح:"),
+          !ok && el("ol", null, steps.map(s => el("li", null, rich(s))))),
+      el("div", {class: "stack"}, done && btn("مرة أخرى", () => playOrd(k), {class: "primary"}), btn("تمرين آخر", showOrdList), back()));
+  };
+  draw();
+}
+
+/* ---------- flash cards (Leitner boxes 1..3) ---------- */
+function startCards(ch) {
+  const pool = X.CARDS.filter(c => !ch || c[2] === ch);
+  const w = c => ({1: 3, 2: 1.5, 3: .5})[ST.cards[c[0]] || 1];
+  const list = pool.map(c => ({c, key: Math.pow(Math.random(), 1 / w(c))})).sort((a, b) => b.key - a.key).slice(0, 12).map(x => x.c);
+  let i = 0, known = 0, shown = false;
+  const draw = () => {
+    if (i >= list.length) return render("cardres", el("h2", null, "بطاقات الدوال"),
+      el("div", {class: "card"}, el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${known} / ${list.length}`)),
+        el("p", {style: "text-align:center"}, "البطاقات التي لم تعرفها ستظهر أكثر في الجولات القادمة.")),
+      el("div", {class: "stack"}, btn("جولة جديدة", () => startCards(ch), {class: "primary"}), back()));
+    const [front, backTxt, c] = list[i];
+    render("cards",
+      el("div", {class: "chips wrap"}, btn("الكل", () => startCards(0), {"aria-pressed": String(!ch)}), LECTURES.map((_, k) => btn(`ف${k + 1}`, () => startCards(k + 1), {"aria-pressed": String(ch === k + 1)}))),
+      el("p", {class: "mute"}, `بطاقة ${i + 1} من ${list.length} · الفصل ${chNo(c)}`), bar(i + 1, list.length),
+      el("div", {class: "card flash"}, el("div", {class: "front mono", dir: "ltr"}, front), shown && el("div", {class: "backside"}, rich(backTxt))),
+      shown ? el("div", {class: "row"}, btn("لم أعرفها ✘", () => mark(false), {id: "no"}), btn("عرفتها ✔", () => mark(true), {class: "primary", id: "yes"}))
+            : el("div", {class: "stack"}, btn("اكشف المعنى", () => { shown = true; draw(); }, {class: "primary", id: "reveal"})),
+      el("div", {class: "stack"}, back()));
+  };
+  const mark = ok => { const k = list[i][0]; ST.cards[k] = ok ? Math.min(3, (ST.cards[k] || 1) + 1) : 1; persist(); if (ok) known++; i++; shown = false; draw(); };
+  draw();
+}
+
+/* ---------- strengths & weaknesses ---------- */
+function showStats() {
+  const all = statOf(() => true);
+  render("stats", el("h2", null, "قوتي وضعفي"),
+    el("div", {class: "card"}, el("p", null, all.n ? `إجمالي الإجابات ${all.n}، والدقة العامة ${pct(all.acc)}، وغطيت ${all.seen} من ${BANK.length} سؤالاً.` : "لا توجد بيانات بعد. تدرّب أولاً وستظهر هنا نقاط قوتك وضعفك.")),
+    LECTURES.map((name, li) => {
+      const s = statOf(q => lectureOf(q.id) === li + 1), lv = level(s);
+      return el("div", {class: "card"},
+        el("div", {class: "trow"}, el("strong", null, `ف${li + 1}. `, rich(name)), el("span", {class: "lv " + lv[1]}, lv[0])),
+        el("p", {class: "mute small"}, `${s.k} سؤالاً · دقة ${pct(s.acc)}`),
+        AXES[li].map(a => { const t = statOf(q => axisKey(q) === a.key), l2 = level(t);
+          return el("div", {class: "trow sub"}, el("span", null, rich(a.name), el("span", {class: "mute small"}, ` · ${pct(t.acc)}`)), el("span", {class: "lv " + l2[1]}, l2[0]),
+            btn("تدرّب", () => startPractice(BANK.filter(q => axisKey(q) === a.key), a.name), {class: "mini"})); }));
+    }),
+    el("div", {class: "stack"}, btn("مسح نتائجي من هذا الجهاز", () => ask("سيتم مسح كل نتائجك وبطاقاتك من هذا الجهاز. هل أنت متأكد؟", "نعم، امسح", () => { ST = {q: {}, cards: {}, examDate: ST.examDate, sessions: 0}; persist(); showStats(); }), {id: "reset"}), back()));
+}
+
+/* ---------- study plan ---------- */
+function showPlan() {
+  const input = el("input", {type: "date", id: "exam-date", value: ST.examDate || "", class: "date"});
+  const dl = daysLeft();
+  const rank = axisRank();
+  let plan = null;
+  if (dl != null && dl >= 0) {
+    const days = Math.max(1, Math.min(dl, 14));
+    const study = Math.max(1, days - (days >= 3 ? 1 : 0));
+    const perDay = Math.ceil(rank.length / study);
+    plan = [];
+    for (let d = 0; d < study; d++) plan.push({axes: rank.slice(d * perDay, (d + 1) * perDay)});
+    if (days >= 3) plan.push({exam: true});
+  }
+  render("plan", el("h2", null, "خطة حتى الامتحان"),
+    el("div", {class: "card"}, el("label", {for: "exam-date"}, el("strong", null, "تاريخ الامتحان")), input,
+      el("div", {class: "row"}, btn("احفظ التاريخ", () => { ST.examDate = input.value || null; persist(); showPlan(); }, {class: "primary", id: "save-date"})),
+      el("p", {class: "mute small"}, "تُرتَّب المحاور من الأضعف إلى الأقوى حسب نتائجك، والمحاور التي لم تتدرب عليها تُعد ضعيفة.")),
+    dl == null ? el("p", {class: "card"}, "أدخل تاريخ امتحانك لتظهر لك خطة يومية.")
+      : dl < 0 ? el("p", {class: "card"}, "التاريخ المحفوظ مضى. أدخل تاريخاً جديداً.")
+      : el("div", {id: "plan"},
+          el("p", {class: "mute"}, dl === 0 ? "امتحانك اليوم: راجع الملخص وتنبيهات الشرائح ثم حل تدريباً سريعاً." : `باقي ${dl} يوماً. ${dl > 14 ? "هذه خطة أول 14 يوماً، وكررها بعد ذلك." : ""}`),
+          plan.map((d, k) => el("div", {class: "card day"},
+            el("div", {class: "trow"}, el("strong", null, k === 0 ? "اليوم" : `اليوم ${k + 1}`),
+              d.exam ? btn("ابدأ المحاكي", () => { SEL.ch = new Set(LECTURES.map((_, i) => i + 1)); SEL.examN = 50; showSetup("exam"); }, {class: "mini"})
+                     : btn("ابدأ", () => startPractice(BANK.filter(q => d.axes.some(a => a.key === axisKey(q))).sort(() => Math.random() - .5).slice(0, 15), `خطة اليوم ${k + 1}`), {class: "mini", "data-day": k})),
+            d.exam ? el("p", null, "محاكي امتحان كامل: 50 سؤالاً في ساعتين، ثم راجع أخطاءك.")
+                   : el("ul", null, d.axes.map(a => el("li", null, `ف${a.lecture} · `, rich(a.name), el("span", {class: "mute small"}, ` · ${a.s.n < 3 ? "جديد" : pct(a.s.acc)}`))))))),
+    el("div", {class: "stack"}, back()));
+}
+
+/* ---------- summary & book notes ---------- */
+function showSummary() {
+  render("summary", el("h2", null, "ملخص ونصائح"),
+    X.SUM.map(([t, pts], k) => el("div", {class: "card"}, el("strong", null, `الفصل ${chNo(k + 1)}: `, rich(t)), el("ul", null, pts.map(p => el("li", null, rich(p)))))),
+    el("div", {class: "card tip"}, el("strong", null, "💡 نصائح للامتحان"), el("ul", null, X.TIPS.map(t => el("li", null, rich(t))))),
+    el("div", {class: "stack"}, btn("تنبيهات الشرائح", showNotes), back()));
+}
+function showNotes() {
+  render("notes", el("h2", null, "تنبيهات الشرائح"),
+    el("p", {class: "mute"}, "مواضع تختلف فيها الشرائح عن الصحيح. اعرف ما في الشرائح، واعرف الصحيح، تحسباً لأي صيغة في الامتحان."),
+    X.NOTES.map(([t, book, real]) => el("div", {class: "card"}, el("strong", null, rich(t)),
+      el("p", {class: "book"}, el("span", {class: "lbl"}, "في الشرائح: "), rich(book)),
+      el("p", {class: "real"}, el("span", {class: "lbl"}, "الصحيح: "), rich(real)))),
+    el("div", {class: "stack"}, back()));
+}
+
+/* ---------- welcome ---------- */
+let rainRaf = 0;
+const reducedMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function startRain() {
+  const c = document.getElementById("fx");
+  if (!c || reducedMotion()) return () => {};
+  const ctx = c.getContext("2d");
+  const size = 18, glyphs = "01{}<>/;=()[]$#+*&|";
+  let drops = [], last = 0;
+  function resize() {
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    drops = Array.from({length: Math.ceil(c.width / size)}, () => Math.random() * -40);
+    ctx.font = size - 2 + "px " + getComputedStyle(document.documentElement).getPropertyValue("--mono");
+  }
+  function frame(t) {
+    rainRaf = requestAnimationFrame(frame);
+    if (t - last < 60) return;
+    last = t;
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = "rgba(0,0,0,.14)";
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "#37f2a0";
+    drops.forEach((y, i) => {
+      ctx.fillText(glyphs[Math.floor(Math.random() * glyphs.length)], i * size, y * size);
+      drops[i] = y * size > c.height && Math.random() > .96 ? 0 : y + 1;
+    });
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  rainRaf = requestAnimationFrame(frame);
+  return () => { cancelAnimationFrame(rainRaf); rainRaf = 0; window.removeEventListener("resize", resize); ctx.clearRect(0, 0, c.width, c.height); };
+}
+
+function showWelcome() {
+  const reduced = reducedMotion();
+  const lines = [
+    {c: "cmd", t: "$ batch33 --init"},
+    {c: "ok", t: `✓ chapters   : ${LECTURES.length}`},
+    {c: "ok", t: `✓ axes       : ${ALL_KEYS.length}`},
+    {c: "ok", t: `✓ questions  : ${BANK.length}`},
+    {c: "ok", t: `✓ code tested: ${BANK.filter(q => q.mono).length}`},
+    {c: "ok", t: `✓ modes      : 12`},
+    {c: "ok", t: "✓ accounts   : none"},
+    {c: "ok", t: "✓ tracking   : none"},
+    {c: "go-line", t: "> ready"}
+  ];
+  const caret = el("span", {class: "caret"});
+  const pre = el("pre", {"aria-hidden": "true"}, el("span", {class: "cmd"}, "$ ", caret));
+  const slot = pre.firstChild;
+  const timers = [], frames = [];
+  if (reduced) {
+    lines.forEach(L => pre.insertBefore(el("span", {class: L.c}, L.t), slot));
+  } else {
+    let li = 0, ci = 0, cur = null;
+    const tick = () => {
+      if (li >= lines.length) return;
+      const L = lines[li];
+      if (ci === 0) { cur = el("span", {class: L.c}); pre.insertBefore(cur, slot); }
+      cur.textContent = L.t.slice(0, ++ci);
+      if (ci >= L.t.length) { li++; ci = 0; timers.push(setTimeout(tick, 260)); }
+      else timers.push(setTimeout(tick, 24));
+    };
+    timers.push(setTimeout(tick, 500));
+  }
+  const stat = (n, label) => el("div", {class: "stat"}, el("div", {class: "stat-n", "data-n": n}, String(reduced ? n : 0)), el("div", {class: "stat-l"}, label));
+  const stats = el("div", {class: "stats"}, stat(BANK.length, "سؤال"), stat(LECTURES.length, "فصول"), stat(ALL_KEYS.length, "محوراً"));
+  if (!reduced) {
+    let t0 = 0;
+    const count = t => {
+      t0 = t0 || t;
+      const p = Math.min(1, (t - t0) / 1100);
+      stats.querySelectorAll(".stat-n").forEach(n => { n.textContent = String(Math.round(Number(n.dataset.n) * (1 - Math.pow(1 - p, 3)))); });
+      if (p < 1) frames.push(requestAnimationFrame(count));
+    };
+    frames.push(requestAnimationFrame(count));
+  }
+  const tags = ["Variables", "Loops", "list", "tuple", "set", "dict", "Functions", "OOP", "Files", "try/except", "SQLite3"];
+  render("welcome",
+    el("div", {class: "hero"},
+      el("span", {class: "chip"}, el("i", {class: "dot"}), "اللجنة الأكاديمية"),
+      el("h1", null,
+        el("span", {class: "batch", "data-text": "Batch 33"}, "Batch 33"),
+        el("span", {class: "subtitle"}, "EXAM TRAINER")),
+      el("p", {class: "tagline"}, "مدرب امتحان طرائق البرمجة التفاعلي"),
+      el("div", {class: "term"},
+        el("div", {class: "term-bar"}, el("i"), el("i"), el("i"), el("span", null, "batch33.sh")), pre),
+      stats,
+      el("section", {class: "panel"},
+        el("span", {class: "k"}, "// SUBJECT"),
+        el("h2", null, "طرائق البرمجة", el("br"), el("bdi", {dir: "ltr"}, "Programming Methods")),
+        el("p", null, `يغطي المقرر مدخل علوم الحاسوب بلغة Python من كتاب Zelle: الحاسوب والبرامج، وكتابة البرامج البسيطة، والحساب بالأرقام، والكائنات والرسوميات، والنصوص والقوائم والملفات، والدوال، والقرارات والاستثناءات، والحلقات والقيم المنطقية، والأصناف، والتصميم الكائني، والعودية، موزعة على ${LECTURES.length} فصلاً و${ALL_KEYS.length} محوراً.`),
+        el("div", {class: "tags"}, tags.map(t => el("span", null, t)))),
+      el("section", {class: "panel"},
+        el("span", {class: "k"}, "// ABOUT"),
+        el("h2", null, "عن المشروع"),
+        el("p", null, "تدريب ذكي يركز على أخطائك، ومحاكي امتحان بزمن حقيقي، وأقسام: ما ناتج الكود، أكمل الكود، صح أم خطأ، ميّز المتشابهات، رتّب الخطوات، بطاقات الدوال، قوتي وضعفي، وخطة يومية حتى الامتحان."),
+        el("p", null, "إعداد اللجنة الأكاديمية، دفعة ", el("bdi", {dir: "ltr"}, "Batch 33"), ".")),
+      el("div", {class: "stack"},
+        btn(["ابدأ التدريب ", el("bdi", {dir: "ltr"}, "</>")], showHome, {class: "go", id: "enter"})),
+      el("p", {class: "foot"}, "للتدريب فقط وليس امتحاناً رسمياً. تعمل على جهازك دون إرسال بيانات.")));
+  const stopRain = startRain();
+  onLeave = () => { timers.forEach(clearTimeout); frames.forEach(cancelAnimationFrame); stopRain(); };
+}
+
+showWelcome();
+</script>
+</body>
+</html>
