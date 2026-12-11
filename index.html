@@ -52,7 +52,8 @@ main{max-width:860px;margin:0 auto;padding:18px 16px 30px}
 .brand b{font-family:var(--mono);direction:ltr;text-align:right;font-size:1.3rem;color:#effcff}
 .brand span{color:var(--main);font-size:.88rem;font-weight:700}
 .navb{display:flex;gap:8px}
-.nb{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;font-size:.9rem}
+.nb{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px;font-size:.86rem;white-space:nowrap}
+@media(max-width:350px){.nb{padding:6px 7px;font-size:.8rem}.navb{gap:5px}.brand b{font-size:1.1rem}}
 .nb[aria-current="page"]{border-color:var(--main);color:var(--main)}
 .daily{margin:16px 0 4px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,var(--goldbg),#1a2328);border:1px solid #5a4b22}
 .daily .k{color:var(--gold);font-size:.8rem;font-weight:700}
@@ -85,6 +86,39 @@ main{max-width:860px;margin:0 auto;padding:18px 16px 30px}
 .faith-cta span{color:var(--mute);font-size:.86rem}
 footer{margin:30px 0 0;padding:16px;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:.88rem;line-height:1.9}
 footer b{color:var(--ink)}
+
+/* ---------- exams ---------- */
+.cd{position:relative;margin:0 0 12px;padding:16px 14px 14px;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#14343a,#121e24 70%);border:1px solid #2e5b62;overflow:hidden;text-align:center}
+.cd::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(79,193,203,.08),transparent);transform:translateX(-100%);animation:sweep 4s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{to{transform:translateX(100%)}}
+.cd-head h3{margin:0;font-size:1.12rem}
+.cd-date{margin:2px 0 10px;color:var(--mute);font-size:.85rem}
+.rings{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:rtl}
+.ring{position:relative;display:flex;flex-direction:column;align-items:center}
+.ring svg{width:100%;max-width:84px;aspect-ratio:1;transform:rotate(-90deg)}
+.ring .trk{fill:none;stroke:#26404a;stroke-width:6}
+.ring .arc{fill:none;stroke:var(--main);stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .6s ease;filter:drop-shadow(0 0 4px rgba(79,193,203,.6))}
+.ring[data-k="s"] .arc{stroke:var(--neon)}
+.ring .num{position:absolute;top:0;left:0;right:0;aspect-ratio:1;max-width:84px;margin:0 auto;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:clamp(1.15rem,6vw,1.6rem);color:#effcff;direction:ltr}
+.ring .num.flip{animation:flip .45s ease}
+@keyframes flip{0%{transform:translateY(-6px);opacity:.2}100%{transform:none;opacity:1}}
+.ring span{margin-top:4px;color:var(--mute);font-size:.82rem}
+.cd-sub{margin:10px 0 0;color:var(--mute);font-size:.84rem}
+.xl{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.xr{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.xr.next{border-color:var(--main);box-shadow:0 0 0 1px rgba(79,193,203,.35)}
+.xr.done{opacity:.55}
+.xd{display:flex;flex-direction:column;align-items:center;line-height:1.3;border-inline-end:1px solid var(--line);padding-inline-end:8px}
+.xd b{font-family:var(--mono);font-size:1.05rem;color:var(--main)}
+.xd span{font-size:.75rem;color:var(--mute)}
+.xm{display:flex;flex-direction:column;line-height:1.45;min-width:0}
+.xm b{font-size:.95rem}
+.xm span{font-size:.78rem;color:var(--mute)}
+.xs{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.st{font-size:.78rem;color:var(--gold);white-space:nowrap}
+.st.ok{color:var(--neon)}.st.now{color:var(--neon);font-weight:700}
+.xa{font-size:.8rem;color:var(--main);text-decoration:none;border:1px solid #2e5b62;border-radius:8px;padding:2px 8px;white-space:nowrap}
+.xa.off{color:var(--mute);border-style:dashed}
 /* ---------- faith ---------- */
 .fh{margin:18px 0 6px;text-align:center}
 .fh h1{margin:0;font-size:1.4rem;color:var(--gold)}
@@ -198,6 +232,63 @@ const STORIES = [
   {h: "أبو هريرة والملازمة", t: "لزم أبو هريرة رضي الله عنه رسول الله ﷺ على قلة ذات يده، يحضر ما لا يحضره غيره ويحفظ ما لا يحفظون، حتى صار أكثر الصحابة رواية للحديث. فالمداومة مع القليل تصنع الكثير.", s: "أصل القصة في صحيح البخاري"},
   {h: "زيد بن ثابت وتعلّم لغة جديدة", t: "أمر النبي ﷺ زيد بن ثابت رضي الله عنه أن يتعلم كتابة يهود، فتعلمها في نحو نصف شهر، وصار يكتب للنبي ﷺ ويقرأ له كتبهم. همة شاب جعلت المهمة الصعبة قريبة.", s: "رواه الترمذي وأحمد، وذكره البخاري تعليقاً"},
 ];
+
+/* ---------- exam timetable: first round, third semester (Jan 2027, Khartoum time) ---------- */
+const EXAM_START = "2027-01-03T00:00:00+02:00";
+const EXAMS = [
+  {d: "2027-01-03", day: "الأحد", s: "الجلسة الأولى", it: ["programming-methods", "طرائق البرمجة"], cs: ["python", "لغة برمجة 2 (بايثون)"]},
+  {d: "2027-01-04", day: "الاثنين", s: "الجلسة الثانية", all: ["english", "اللغة الإنجليزية (E103)"]},
+  {d: "2027-01-05", day: "الثلاثاء", s: "الجلسة الثانية", it: ["information-systems", "مبادئ نظم المعلومات"], cs: ["logic", "المنطق الرياضي"]},
+  {d: "2027-01-06", day: "الأربعاء", s: "الجلسة الثانية", all: ["statistics", "مقدمة الإحصاء"]},
+  {d: "2027-01-07", day: "الخميس", s: "الجلسة الثانية", all: ["islamic-thought", "الفكر الإسلامي والمفاهيم المعاصرة"]},
+  {d: "2027-01-09", day: "السبت", s: "الجلسة الثالثة", it: ["it-principles", "مبادئ تقانة المعلومات"], cs: ["data-structures", "بنية البيانات 1"]},
+  {d: "2027-01-10", day: "الأحد", s: "الجلسة الثالثة", all: ["linear-algebra", "الجبر الخطي"]},
+  {d: "2027-01-12", day: "الثلاثاء", s: "الجلسة الثانية", it: ["management", "مبادئ الإدارة"]},
+  {d: "2027-01-13", day: "الأربعاء", s: "الجلسة الثانية", cs: ["physics", "فيزياء 3"]},
+  {d: "2027-01-14", day: "الخميس", s: "الجلسة الثانية", all: ["arabic", "اللغة العربية المتخصصة"]},
+];
+const DAILY_EXTRA = [
+  {k: "آية", t: "﴿إِنَّ اللَّهَ مَعَ الصَّابِرِينَ﴾", s: "سورة البقرة، الآية 153"},
+  {k: "آية", t: "﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾", s: "سورة الرعد، الآية 28"},
+  {k: "آية", t: "﴿سَيَجْعَلُ اللَّهُ بَعْدَ عُسْرٍ يُسْرًا﴾", s: "سورة الطلاق، الآية 7"},
+  {k: "آية", t: "﴿وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا﴾", s: "سورة الطلاق، الآية 2"},
+  {k: "آية", t: "﴿وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ ۚ عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ﴾", s: "سورة هود، الآية 88"},
+  {k: "آية", t: "﴿إِنَّا لَا نُضِيعُ أَجْرَ مَنْ أَحْسَنَ عَمَلًا﴾", s: "سورة الكهف، الآية 30"},
+  {k: "آية", t: "﴿وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ وَرَسُولُهُ وَالْمُؤْمِنُونَ﴾", s: "سورة التوبة، الآية 105"},
+  {k: "آية", t: "﴿لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا﴾", s: "سورة التوبة، الآية 40"},
+  {k: "آية", t: "﴿وَاصْبِرْ وَمَا صَبْرُكَ إِلَّا بِاللَّهِ﴾", s: "سورة النحل، الآية 127"},
+  {k: "آية", t: "﴿إِنَّمَا يُوَفَّى الصَّابِرُونَ أَجْرَهُم بِغَيْرِ حِسَابٍ﴾", s: "سورة الزمر، الآية 10"},
+  {k: "آية", t: "﴿وَعَسَىٰ أَن تَكْرَهُوا شَيْئًا وَهُوَ خَيْرٌ لَّكُمْ﴾", s: "سورة البقرة، الآية 216"},
+  {k: "آية", t: "﴿قُلْ هَلْ يَسْتَوِي الَّذِينَ يَعْلَمُونَ وَالَّذِينَ لَا يَعْلَمُونَ﴾", s: "سورة الزمر، الآية 9"},
+  {k: "آية", t: "﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ﴾", s: "سورة العلق، الآية 1"},
+  {k: "آية", t: "﴿إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنفُسِهِمْ﴾", s: "سورة الرعد، الآية 11"},
+  {k: "آية", t: "﴿وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ﴾", s: "سورة الضحى، الآية 5"},
+  {k: "آية", t: "﴿ادْعُونِي أَسْتَجِبْ لَكُمْ﴾", s: "سورة غافر، الآية 60"},
+  {k: "آية", t: "﴿فَاذْكُرُونِي أَذْكُرْكُمْ﴾", s: "سورة البقرة، الآية 152"},
+  {k: "آية", t: "﴿وَتَوَكَّلْ عَلَى الْحَيِّ الَّذِي لَا يَمُوتُ﴾", s: "سورة الفرقان، الآية 58"},
+  {k: "آية", t: "﴿حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ﴾", s: "سورة آل عمران، الآية 173"},
+  {k: "دعاء", t: "﴿رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ﴾", s: "سورة البقرة، الآية 201"},
+  {k: "دعاء", t: "﴿لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ﴾", s: "سورة الأنبياء، الآية 87"},
+  {k: "دعاء", t: "«اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْجُبْنِ وَالْبُخْلِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ»", s: "رواه البخاري"},
+  {k: "دعاء", t: "«اللَّهُمَّ رَحْمَتَكَ أَرْجُو، فَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ، وَأَصْلِحْ لِي شَأْنِي كُلَّهُ، لَا إِلَهَ إِلَّا أَنْتَ»", s: "رواه أبو داود"},
+  {k: "دعاء", t: "«اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى»", s: "رواه مسلم"},
+  {k: "دعاء", t: "«يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ»", s: "رواه الترمذي"},
+  {k: "دعاء", t: "«اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ»", s: "رواه أبو داود والنسائي"},
+  {k: "ذكر", t: "«لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ» كنز من كنوز الجنة", s: "متفق عليه"},
+  {k: "حديث", t: "«إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى»", s: "متفق عليه"},
+  {k: "حديث", t: "«الْمُؤْمِنُ الْقَوِيُّ خَيْرٌ وَأَحَبُّ إِلَى اللَّهِ مِنَ الْمُؤْمِنِ الضَّعِيفِ، وَفِي كُلٍّ خَيْرٌ»", s: "رواه مسلم"},
+  {k: "حديث", t: "«مَنْ يُرِدِ اللَّهُ بِهِ خَيْرًا يُفَقِّهْهُ فِي الدِّينِ»", s: "متفق عليه"},
+  {k: "حديث", t: "«نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ: الصِّحَّةُ وَالْفَرَاغُ»", s: "رواه البخاري"},
+  {k: "حديث", t: "«اغْتَنِمْ خَمْسًا قَبْلَ خَمْسٍ: شَبَابَكَ قَبْلَ هَرَمِكَ، وَصِحَّتَكَ قَبْلَ سَقَمِكَ، وَغِنَاكَ قَبْلَ فَقْرِكَ، وَفَرَاغَكَ قَبْلَ شُغْلِكَ، وَحَيَاتَكَ قَبْلَ مَوْتِكَ»", s: "رواه الحاكم وصححه"},
+  {k: "حديث", t: "«يَسِّرُوا وَلَا تُعَسِّرُوا، وَبَشِّرُوا وَلَا تُنَفِّرُوا»", s: "متفق عليه"},
+  {k: "حديث", t: "«وَمَنْ يَتَصَبَّرْ يُصَبِّرْهُ اللَّهُ، وَمَا أُعْطِيَ أَحَدٌ عَطَاءً خَيْرًا وَأَوْسَعَ مِنَ الصَّبْرِ»", s: "متفق عليه"},
+  {k: "حديث", t: "«احْفَظِ اللَّهَ يَحْفَظْكَ، احْفَظِ اللَّهَ تَجِدْهُ تُجَاهَكَ، إِذَا سَأَلْتَ فَاسْأَلِ اللَّهَ، وَإِذَا اسْتَعَنْتَ فَاسْتَعِنْ بِاللَّهِ»", s: "رواه الترمذي"},
+  {k: "حديث", t: "«الدُّعَاءُ هُوَ الْعِبَادَةُ»", s: "رواه أبو داود والترمذي"},
+  {k: "حديث", t: "«خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ»", s: "رواه البخاري"},
+  {k: "حديث", t: "«إِنَّ اللَّهَ رَفِيقٌ يُحِبُّ الرِّفْقَ فِي الْأَمْرِ كُلِّهِ»", s: "متفق عليه"},
+  {k: "حديث", t: "«مَا يُصِيبُ الْمُسْلِمَ مِنْ نَصَبٍ وَلَا وَصَبٍ وَلَا هَمٍّ وَلَا حُزْنٍ وَلَا أَذًى وَلَا غَمٍّ، حَتَّى الشَّوْكَةِ يُشَاكُهَا، إِلَّا كَفَّرَ اللَّهُ بِهَا مِنْ خَطَايَاهُ»", s: "رواه البخاري"},
+  {k: "حديث", t: "«تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ»", s: "رواه الترمذي"},
+];
 const FOOT = "للمعلومية: هذه منصة خاصة بالدفعة لدعم الجانب الأكاديمي، مجرد تدريبات واختبارات ومراجعات لا علاقة لها بأي امتحان رسمي حالي أو سابق، فقط عبارة عن توقعات واختبارات مصممة بعناية وكفاءة عالية تليق بنا.";
 /* ---------- helpers ---------- */
 function el(tag, props, ...kids) {
@@ -263,10 +354,68 @@ function showWelcome() {
 }
 /* ---------- daily card ---------- */
 function daily() {
-  const pool = AYAT.concat(HADITH);
-  const d = new Date(), day = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())) / 86400000);
-  const x = pool[day % pool.length];
-  return el("div", {class: "daily", id: "daily"}, el("span", {class: "k"}, "رسالة اليوم"), el("p", null, x.t), el("span", {class: "src"}, x.s));
+  const pool = [...AYAT.map(x => ({k: "آية", ...x})), ...HADITH.map(x => ({k: "حديث", ...x})), ...DUA.before.concat(DUA.after).map(x => ({k: "دعاء", ...x})), ...DAILY_EXTRA];
+  const d = new Date(), day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+  const order = pool.map((_, i) => i), r = (() => { let s = 33; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+  for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  const x = pool[order[day % pool.length]];
+  return el("div", {class: "daily", id: "daily"}, el("span", {class: "k"}, `${x.k} اليوم`), el("p", null, x.t), el("span", {class: "src"}, x.s));
+}
+/* ---------- exams countdown ---------- */
+let tickId = 0;
+const DAY = 86400000;
+function examSection() {
+  const major = get("b33-major", "all");
+  let track = get("b33-track", major === "cs" ? "cs" : "it");
+  const rings = [["d", "الأيام"], ["h", "الساعات"], ["m", "الدقائق"], ["s", "الثواني"]].map(([k, label]) => {
+    const r = el("div", {class: "ring", "data-k": k});
+    r.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="trk"/><circle cx="50" cy="50" r="44" class="arc" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><b class="num" id="cd-${k}">00</b><span>${label}</span>`;
+    return r;
+  });
+  const head = el("div", {class: "cd-head"}, el("h3", null, "بداية الامتحانات إن شاء الله ", emo("🤍🚶‍♂️")), el("p", {class: "cd-date"}, "الأحد 3 يناير 2027 · الدور الأول، الفصل الثالث"));
+  const list = el("div", {class: "xl", id: "exam-list"});
+  const ttab = (k, label) => el("button", {class: "tab", type: "button", "data-track": k, "aria-pressed": String(track === k), onclick: e => { track = k; set("b33-track", k); box.querySelectorAll("[data-track]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.track === k))); fill(); }}, label);
+  const fill = () => {
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const rows = EXAMS.map(x => ({...x, c: x.all || x[track]})).filter(x => x.c);
+    let nextMarked = false;
+    list.replaceChildren(...rows.map((x, i) => {
+      const dt = new Date(x.d + "T00:00:00+02:00"), dd = new Date(x.d + "T00:00:00"); const diff = Math.round((dd - today) / DAY);
+      const state = diff < 0 ? "done" : diff === 0 ? "today" : "up";
+      const isNext = state !== "done" && !nextMarked; if (isNext) nextMarked = true;
+      const c = COURSES[x.c[0]];
+      return el("div", {class: "xr " + state + (isNext ? " next" : "")},
+        el("div", {class: "xd"}, el("b", null, ltr(x.d.slice(8).replace(/^0/, "") + "/1")), el("span", null, x.day)),
+        el("div", {class: "xm"}, el("b", null, x.c[1]), el("span", null, x.s, x.all ? " · مشتركة" : "")),
+        el("div", {class: "xs"}, state === "done" ? el("span", {class: "st ok"}, "انتهت ✓") : state === "today" ? el("span", {class: "st now"}, "اليوم، بالتوفيق") : el("span", {class: "st"}, `بعد ${diff} يوماً`),
+          c && c.trainer ? el("a", {class: "xa", href: `${x.c[0]}-trainer.html`}, "تدرّب ←") : el("span", {class: "xa off"}, "قريباً")));
+    }));
+  };
+  const box = el("section", {class: "sec exams", id: "exams"},
+    el("div", {class: "sec-h"}, el("span", {class: "tag"}, "EXAMS"), el("h2", null, "موعد الامتحانات")),
+    el("div", {class: "cd"}, head, el("div", {class: "rings"}, rings), el("p", {class: "cd-sub", id: "cd-sub"}, "")),
+    el("div", {class: "tabs"}, ttab("it", "تخصص الـ IT"), ttab("cs", "تخصص الـ CS & IS")),
+    list);
+  fill();
+  const start = new Date(EXAM_START).getTime();
+  const total0 = Math.max(1, Math.ceil((start - Date.parse("2026-12-01T00:00:00+02:00")) / DAY));
+  const tick = () => {
+    if (!document.body.contains(box)) { clearInterval(tickId); return; }
+    let ms = Math.max(0, start - Date.now());
+    const v = {d: Math.floor(ms / DAY), h: Math.floor(ms / 3600000) % 24, m: Math.floor(ms / 60000) % 60, s: Math.floor(ms / 1000) % 60};
+    const max = {d: total0, h: 24, m: 60, s: 60};
+    for (const k of ["d", "h", "m", "s"]) {
+      const n = document.getElementById("cd-" + k); if (!n) continue;
+      const txt = String(v[k]).padStart(2, "0");
+      if (n.textContent !== txt) { n.textContent = txt; n.classList.remove("flip"); void n.offsetWidth; n.classList.add("flip"); }
+      const arc = n.parentNode.querySelector(".arc"); arc.setAttribute("stroke-dashoffset", String(100 - Math.min(100, v[k] / max[k] * 100)));
+    }
+    const sub = document.getElementById("cd-sub");
+    if (sub) sub.textContent = ms > 0 ? "حتى أول امتحان في الجدول" : "بدأت الامتحانات، وفقكم الله. تابع مواعيد تخصصك بالأسفل.";
+    if (ms <= 0) box.classList.add("started");
+  };
+  clearInterval(tickId); setTimeout(tick, 0); tickId = setInterval(tick, 1000);
+  return box;
 }
 /* ---------- home ---------- */
 function topBar(cur) {
@@ -274,7 +423,8 @@ function topBar(cur) {
     el("div", {class: "brand"}, el("b", null, "Batch 33"), el("span", null, "البرنامج الأكاديمي")),
     el("nav", {class: "navb"},
       el("button", {class: "nb", type: "button", "aria-current": cur === "home" ? "page" : null, onclick: () => go("home")}, "المواد"),
-      el("button", {class: "nb", type: "button", "aria-current": cur === "faith" ? "page" : null, onclick: () => go("faith")}, emo("🤲"), " الركن الإيماني")));
+      el("button", {class: "nb", type: "button", id: "nav-exams", onclick: () => { if (cur !== "home") go("home"); setTimeout(() => document.getElementById("exams")?.scrollIntoView({behavior: "smooth"}), 60); }}, "الامتحانات"),
+      el("button", {class: "nb", type: "button", "aria-current": cur === "faith" ? "page" : null, onclick: () => go("faith")}, emo("🤲"), " الإيماني")));
 }
 function card(id) {
   const c = COURSES[id];
@@ -302,6 +452,7 @@ function showHome() {
     el("div", {class: "tabs", role: "group", "aria-label": "اختر تخصصك"}, tab("it", "IT"), tab("cs", "CS & IS"), tab("all", "كل المواد")),
     el("p", {class: "hint"}, major === "all" ? "اختر تخصصك ليظهر لك مواده مع المواد المشتركة، ويُحفظ اختيارك على جهازك." : "تظهر مواد تخصصك مع المواد المشتركة. اختر «كل المواد» لعرض الجميع."),
     shown.map(section),
+    examSection(),
     el("button", {class: "faith-cta", type: "button", id: "faith-cta", onclick: () => go("faith")}, emo("🤲"),
       el("div", null, el("b", null, "الركن الإيماني"), el("span", null, "أدعية المذاكرة، أذكار الصباح والمساء، آيات وأحاديث تعين على الصبر والاجتهاد"))),
     footer()].flat(3).filter(Boolean));
