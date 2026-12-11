@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#070d14">
+<link rel="icon" href="data:,">
+<title>Batch 33 · بنك أسئلة الجبر الخطي</title>
+<style>
+:root{color-scheme:dark;--bg:#0f191e;--card:#16242b;--ink:#dce7eb;--mute:#93a8b0;--line:#2a3e47;--main:#4fc1cb;--on-main:#062528;--soft:#1c3a42;--ok:#63d394;--okbg:#14301f;--bad:#ff8f85;--badbg:#3b1d1a;--warnbg:#33290f;--warnline:#8a6d1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.7}
+main{max-width:640px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+h1{font-size:1.45rem;margin:0 0 8px;line-height:1.5}h2{font-size:1.15rem;margin:0 0 12px;line-height:1.7}
+h1:focus,h2:focus{outline:none}
+p{margin:8px 0}.mute{color:var(--mute);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;overflow-wrap:anywhere}
+button{font:inherit;min-height:48px;min-width:48px;border-radius:12px;border:1px solid var(--main);background:var(--card);color:var(--main);padding:8px 16px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span,summary:focus-visible{outline:3px solid #e09b16;outline-offset:2px}
+button.primary{background:var(--main);color:var(--on-main);font-weight:700}
+button:disabled{opacity:.4;cursor:default}
+.stack{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.row{display:flex;gap:10px;margin-top:12px}.row>button{flex:1}
+label.check{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--line);padding:6px 0;cursor:pointer}
+label.check:last-child{border-bottom:0}
+label.check input{width:22px;height:22px;accent-color:var(--main);flex:none}
+.chips{display:flex;gap:8px}.chips button{flex:1}
+[aria-pressed="true"]{background:var(--main);color:var(--on-main)}
+.opt{display:block;width:100%;text-align:right;margin-top:10px;color:var(--ink);border-color:var(--line)}
+.opt[aria-pressed="true"]{background:var(--soft);color:var(--ink);border:2px solid var(--main);font-weight:700}
+.opt[aria-pressed="true"]::before{content:"● ";color:var(--main)}
+progress{width:100%;height:10px;accent-color:var(--main)}
+details{margin-top:16px}summary{min-height:48px;display:flex;align-items:center;cursor:pointer;color:var(--main)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px}
+.grid button{padding:0}.grid .done{background:var(--soft)}.grid [aria-current="true"]{border-width:3px;font-weight:700}
+.score{font-size:2.4rem;font-weight:700;color:var(--main);text-align:center;line-height:1.4}
+table{width:100%;border-collapse:collapse}td+td{white-space:nowrap;width:1%}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right}
+.ans{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:8px}
+.ans.good{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.ans.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+label.check.sub{padding-inline-start:34px;min-height:44px}label.check.lec span{font-weight:700}.lecbox{padding:8px 16px}.lecbox .n{color:var(--mute);font-size:.85rem;font-weight:400}
+.en{direction:ltr;text-align:left;unicode-bidi:isolate}.opt.en{text-align:left}.ans .tag{display:block;text-align:right}.ans .en{display:block}
+
+.code{direction:ltr;text-align:left;unicode-bidi:isolate;background:#0a1216;border:1px solid #22343c;color:#e6edf3;border-radius:12px;padding:12px 14px;margin:10px 0;font:14.5px/1.65 var(--mono);white-space:pre;overflow-x:auto;tab-size:4;-webkit-overflow-scrolling:touch}
+.code .kw{color:#ff7b72}.code .st{color:#a5d6ff}.code .nu{color:#79c0ff}.code .cm{color:#8b949e;font-style:italic}.code .bi{color:#d2a8ff}.code .fn{color:#ffa657}
+.m{display:inline-block;direction:ltr;unicode-bidi:isolate;white-space:normal;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:0 2px;font-family:"Cambria Math","STIX Two Math","Noto Sans Math",Cambria,"Times New Roman",serif;font-size:1.08em;line-height:1.5}
+.m sub,.m sup{font-size:.7em;line-height:0}
+.m{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.mono{direction:ltr;text-align:left!important;unicode-bidi:isolate;font-family:var(--mono);white-space:pre-wrap;font-size:15px}
+.opt.mono[aria-pressed="true"]::before{content:"● "}
+.ans .mono{display:block}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.flag{min-height:40px;padding:4px 12px;font-size:.9rem;border-color:var(--line);color:var(--mute)}
+.flag[aria-pressed="true"]{background:var(--warnbg);border-color:#d4a21b;color:#ffd37a}
+.grid .flagged{box-shadow:inset 0 -4px 0 #d4a21b}
+.timer{font-family:var(--mono);font-weight:700;color:var(--main)}.timer.low{color:var(--bad)}
+.link{display:block;text-align:center;text-decoration:none;border:1px dashed var(--main);border-radius:12px;padding:12px;color:var(--main);font-weight:700}
+.ref h3{margin:18px 0 4px;color:var(--main)}.ref .card{break-inside:avoid}
+#ref-tabs{gap:6px;flex-wrap:wrap}#ref-tabs button{min-width:36px;padding:4px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}.ovbox{background:var(--card);border-radius:14px;padding:16px;max-width:420px;width:100%}
+.small{font-size:.85rem}.chips.wrap{flex-wrap:wrap}.chips.wrap button{flex:1 0 auto;min-width:48px;padding:4px 10px}.chips button{white-space:nowrap}.dl{display:block;text-align:center;text-decoration:none;padding:12px;border-radius:12px;border:1px solid var(--main);color:var(--main);font-weight:700}
+.note{background:var(--warnbg);border-inline-start:4px solid #d4a21b;border-radius:8px;padding:6px 10px}
+@media print{html,body,body.dark{background:#fff!important;background-image:none!important;color-scheme:light!important}article.card{break-inside:avoid}:root{--bg:#fff;--card:#fff;--ink:#000;--mute:#444;--line:#bbb;--main:#0f5c66;--ok:#176b37;--okbg:#e5f4ea;--warnbg:#fff6df}body{background:#fff;color:#000}.stack,.row,.chips,button,details,progress,.noprint{display:none!important}.card{border-color:#bbb}.code{background:#f4f4f4;color:#000;white-space:pre-wrap}.code span{color:#000!important}}
+.warn{background:var(--warnbg);border:1px solid var(--warnline);border-radius:12px;padding:10px 14px}
+
+/* ---------- welcome screen ---------- */
+body.dark{background:#070d14;color:#d7e6ee;background-image:linear-gradient(rgba(56,209,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(56,209,255,.06) 1px,transparent 1px);background-size:32px 32px}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.3;pointer-events:none;display:none}
+body.dark #fx{display:block}
+body.dark main{position:relative;z-index:1}
+:root{--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.hero{display:flex;flex-direction:column;gap:14px;padding-top:8px}
+.hero>*{animation:up .6s both}
+.hero>:nth-child(2){animation-delay:.08s}.hero>:nth-child(3){animation-delay:.16s}.hero>:nth-child(4){animation-delay:.24s}
+.hero>:nth-child(5){animation-delay:.32s}.hero>:nth-child(6){animation-delay:.4s}.hero>:nth-child(7){animation-delay:.48s}.hero>:nth-child(8){animation-delay:.56s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.chip{align-self:center;display:inline-flex;align-items:center;gap:10px;border:1px solid #1f7f8c;color:#8ff3ff;background:rgba(15,92,102,.3);border-radius:999px;padding:4px 16px;font-size:.95rem}
+.dot{width:9px;height:9px;border-radius:50%;background:#37f2a0;box-shadow:0 0 10px #37f2a0;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+.hero h1{margin:0;text-align:center;line-height:1.15}
+.batch{display:block;direction:ltr;font-family:var(--mono);font-weight:800;font-size:clamp(2.8rem,17vw,5rem);background:linear-gradient(90deg,#37f2a0,#38d1ff 55%,#9a8bff);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative;letter-spacing:-1px}
+.batch::before,.batch::after{content:attr(data-text);position:absolute;inset:0;-webkit-text-fill-color:currentColor;background:none;opacity:0;pointer-events:none}
+.batch::before{color:#38d1ff;animation:glitchA 6s infinite}
+.batch::after{color:#ff5fa2;animation:glitchB 6s infinite}
+@keyframes glitchA{0%,92%,100%{opacity:0;transform:none}93%{opacity:.8;transform:translate(-3px,1px);clip-path:inset(10% 0 55% 0)}96%{opacity:.8;transform:translate(2px,-1px);clip-path:inset(60% 0 8% 0)}}
+@keyframes glitchB{0%,92%,100%{opacity:0;transform:none}94%{opacity:.7;transform:translate(3px,0);clip-path:inset(50% 0 20% 0)}97%{opacity:.7;transform:translate(-2px,1px);clip-path:inset(5% 0 70% 0)}}
+.subtitle{display:block;direction:ltr;font-family:var(--mono);font-size:1.15rem;color:#8fb3c2;margin-top:4px;letter-spacing:.3em}
+.tagline{text-align:center;color:#a9c3cf;margin:0}
+.term{direction:ltr;text-align:left;background:rgba(5,12,19,.88);border:1px solid #1d3d4b;border-radius:14px;overflow:hidden;box-shadow:0 0 28px rgba(56,209,255,.1)}
+.term-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid #1d3d4b;font-family:var(--mono);font-size:.78rem;color:#6f8f9d}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:#2a4452}.term-bar i:first-child{background:#ff5f6d}.term-bar i:nth-child(2){background:#ffbd4a}.term-bar i:nth-child(3){background:#37f2a0}
+.term-bar span{margin-left:auto}
+.term pre{margin:0;padding:14px;font-family:var(--mono);font-size:.84rem;line-height:1.75;min-height:10.6em;color:#bfe9d5;white-space:pre-wrap}
+.term pre span{display:block}.term .cmd{color:#38d1ff}.term .ok{color:#37f2a0}.term .go-line{color:#ffd166}
+.term pre .caret,.caret{display:inline-block;width:.6em;height:1.05em;background:#37f2a0;vertical-align:-3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:rgba(9,22,33,.82);border:1px solid #1d3d4b;border-radius:12px;padding:12px 6px;text-align:center}
+.stat-n{font-family:var(--mono);font-size:1.9rem;font-weight:700;color:#38d1ff;line-height:1.3}
+.stat-l{font-size:.82rem;color:#9bb5c1;line-height:1.5}
+.panel{background:rgba(9,22,33,.84);border:1px solid #1d3d4b;border-radius:14px;padding:16px}
+.panel h2{margin:0 0 6px;font-size:1.05rem;color:#e8f6fb}
+.panel p{color:#b3cbd6;margin:6px 0}
+.panel .k{font-family:var(--mono);color:#37f2a0;font-size:.8rem;letter-spacing:.08em;direction:ltr;text-align:right;display:block;margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tags span{font-size:.85rem;border:1px solid #24596a;color:#9fe6f3;background:rgba(56,209,255,.08);border-radius:8px;padding:2px 10px}
+.tags span::before{content:"#";color:#37f2a0;margin-inline-end:2px}
+button.go{background:#37f2a0;border-color:#37f2a0;color:#04210f;font-weight:800;font-size:1.05rem;box-shadow:0 0 22px rgba(55,242,160,.35);animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 34px rgba(55,242,160,.6)}}
+.foot{font-size:.85rem;color:#8aa5b2;text-align:center;margin:0}
+body.dark :focus-visible{outline-color:#ffd166}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main id="app"><noscript>هذا التطبيق يحتاج إلى تفعيل JavaScript.</noscript></main>
+<script id="bank" type="application/json">[{"id":"L01-Q001","subject":"الجبر الخطي","axis":1,"topic":"الحذف والتعويض","question":"في طريقة الحذف للنظام $3x+2y=4$ و $-2x+5y=-6$، بماذا نضرب المعادلتين لحذف $x$ بالجمع؟","options":["الأولى في $3$ والثانية في $2$","الأولى في $5$ والثانية في $2$","الأولى في $2$ والثانية في $3$","الأولى في $2$ والثانية في $5$"],"correctAnswer":2,"explanation":"بضرب الأولى في $2$ نحصل على $6x+4y=8$، وبضرب الثانية في $3$ نحصل على $-6x+15y=-18$، فيُحذف $x$ بالجمع.","sourceFile":"1000313308.jpg","pageOrSlide":"صفحة 1 من الترتيب","sourceType":"lecture"},{"id":"L01-Q002","subject":"الجبر الخطي","axis":1,"topic":"الحذف والتعويض","question":"ما قيمة $y$ في النظام $3x+2y=4$ و $-2x+5y=-6$؟","options":["$\\frac{10}{19}$","$-\\frac{26}{19}$","$\\frac{32}{19}$","$-\\frac{10}{19}$"],"correctAnswer":3,"explanation":"بعد الحذف: $19y=-10$ إذن $y=-\\frac{10}{19}$.","sourceFile":"1000313310.jpg","pageOrSlide":"صفحة 2 من الترتيب","sourceType":"lecture"},{"id":"L01-Q003","subject":"الجبر الخطي","axis":1,"topic":"الحذف والتعويض","question":"ما قيمة $x$ في النظام $3x+2y=4$ و $-2x+5y=-6$؟","options":["$\\frac{8}{19}$","$\\frac{96}{19}$","$-\\frac{32}{19}$","$\\frac{32}{19}$"],"correctAnswer":3,"explanation":"بالتعويض عن $y=-\\frac{10}{19}$ في الأولى: $3x=4+\\frac{20}{19}=\\frac{96}{19}$ إذن $x=\\frac{32}{19}$.","sourceFile":"1000313310.jpg","pageOrSlide":"صفحة 2 من الترتيب","sourceType":"lecture"},{"id":"L01-Q004","subject":"الجبر الخطي","axis":1,"topic":"الحذف والتعويض","question":"عند حل المعادلة $3x+2y=4$ بالنسبة إلى $x$ لاستخدام طريقة التعويض نحصل على:","options":["$x=\\frac{4+2y}{3}$","$x=\\frac{3-2y}{4}$","$x=4-\\frac{2y}{3}$","$x=\\frac{4-2y}{3}$"],"correctAnswer":3,"explanation":"ننقل $2y$ فنحصل على $3x=4-2y$ ثم نقسم الطرفين على معامل $x$.","sourceFile":"1000313307.jpg","pageOrSlide":"صفحة 3 من الترتيب","sourceType":"lecture"},{"id":"L01-Q005","subject":"الجبر الخطي","axis":1,"topic":"الحذف والتعويض","question":"ما حل النظام $x+y=5$ و $x-y=1$؟","options":["$x=3, y=2$","$x=2, y=3$","$x=4, y=1$","$x=6, y=-1$"],"correctAnswer":0,"explanation":"بجمع المعادلتين: $2x=6$ إذن $x=3$، ثم $y=2$.","sourceFile":"1000313308.jpg","pageOrSlide":"صفحة 1 من الترتيب","sourceType":"extra"},{"id":"L01-Q006","subject":"الجبر الخطي","axis":1,"topic":"الحذف والتعويض","question":"ما حل النظام $y=2x$ و $x+y=9$؟","options":["$x=6, y=3$","$x=3, y=6$","$x=4, y=5$","$x=\\frac{9}{2}, y=9$"],"correctAnswer":1,"explanation":"بالتعويض: $x+2x=9$ إذن $x=3$ و $y=6$.","sourceFile":"1000313307.jpg","pageOrSlide":"صفحة 3 من الترتيب","sourceType":"extra"},{"id":"L01-Q007","subject":"الجبر الخطي","axis":1,"topic":"الحذف والتعويض","question":"ما حل النظام $2x+3y=7$ و $x-y=1$؟","options":["$x=2, y=1$","$x=1, y=2$","$x=5, y=-1$","$x=3, y=2$"],"correctAnswer":0,"explanation":"من الثانية $x=y+1$، وبالتعويض: $2y+2+3y=7$ إذن $y=1$ و $x=2$.","sourceFile":"1000313308.jpg","pageOrSlide":"صفحة 1 من الترتيب","sourceType":"extra"},{"id":"L01-Q008","subject":"الجبر الخطي","axis":1,"topic":"الحذف والتعويض","question":"المعادلة بالصيغة العامة $a_{11}x_1+a_{12}x_2+b_1=0$ تُكتب بعد نقل الحد المطلق إلى الطرف الأيمن:","options":["$a_{11}x_1+a_{12}x_2=-b_1$","$a_{11}x_1+a_{12}x_2=b_1$","$a_{11}x_1-a_{12}x_2=-b_1$","$a_{11}x_1+a_{12}x_2=\\frac{1}{b_1}$"],"correctAnswer":0,"explanation":"عند نقل $b_1$ تتغير إشارته. انتبه: الملخص يكتب الصيغة العامة بـ $+b$ ثم يكتب $AX=B$، فيكون عمود $B$ في المصفوفة هو الحدود بعد نقلها.","sourceFile":"1000313308.jpg","pageOrSlide":"صفحة 1 من الترتيب","sourceType":"lecture"},{"id":"L01-Q009","subject":"الجبر الخطي","axis":2,"topic":"قاعدة كرامر والمحددات","question":"في الصورة المصفوفية $AX=B$ لنظام خطي، ماذا تسمى المصفوفة $A$؟","options":["مصفوفة المجهولات","مصفوفة المعاملات","مصفوفة الحد المطلق","مصفوفة التحويل المحايد"],"correctAnswer":1,"explanation":"$A$ مصفوفة المعاملات، و $X$ مصفوفة المجهولات، و $B$ مصفوفة الحد المطلق.","sourceFile":"1000313306.jpg","pageOrSlide":"صفحة 4 من الترتيب","sourceType":"lecture"},{"id":"L01-Q010","subject":"الجبر الخطي","axis":2,"topic":"قاعدة كرامر والمحددات","question":"حسب قاعدة كرامر لنظام من ثلاث معادلات $AX=B$، كيف نكوّن البسط في قيمة $x_2$؟","options":["محدد $A$ بعد استبدال العمود الثاني بعمود $B$","محدد $A$ بعد استبدال الصف الثاني بعمود $B$","محدد $A$ بعد استبدال العمود الأول بعمود $B$","محدد $A$ بعد حذف العمود الثاني والصف الثاني"],"correctAnswer":0,"explanation":"$x_2=\\frac{Δ_2}{Δ}$ حيث $Δ_2$ هو محدد المعاملات بعد وضع عمود الحدود المطلقة مكان العمود الثاني.","sourceFile":"1000313306.jpg","pageOrSlide":"صفحة 4 من الترتيب","sourceType":"lecture"},{"id":"L01-Q011","subject":"الجبر الخطي","axis":2,"topic":"قاعدة كرامر والمحددات","question":"متى يمكن استخدام قاعدة كرامر لإيجاد حل وحيد؟","options":["عندما $Δ=0$","عندما $Δ≠0$","عندما تكون كل الحدود المطلقة موجبة","عندما $Δ>0$ فقط"],"correctAnswer":1,"explanation":"قاعدة كرامر تقسم على $Δ$، فيجب ألا يساوي صفراً، سواء كان موجباً أو سالباً.","sourceFile":"1000313306.jpg","pageOrSlide":"صفحة 4 من الترتيب","sourceType":"lecture"},{"id":"L01-Q012","subject":"الجبر الخطي","axis":2,"topic":"قاعدة كرامر والمحددات","question":"ما فك المحدد من الرتبة الثالثة باستخدام الصف الأول؟","options":["$a_{11}M_{11}+a_{12}M_{12}+a_{13}M_{13}$","$a_{11}M_{11}-a_{12}M_{12}-a_{13}M_{13}$","$-a_{11}M_{11}+a_{12}M_{12}-a_{13}M_{13}$","$a_{11}M_{11}-a_{12}M_{12}+a_{13}M_{13}$"],"correctAnswer":3,"explanation":"إشارات الصف الأول $+,-,+$ حيث $M_{1j}$ المحدد الصغير الناتج بحذف الصف الأول والعمود $j$.","sourceFile":"1000313309.jpg","pageOrSlide":"صفحة 5 من الترتيب","sourceType":"lecture"},{"id":"L01-Q013","subject":"الجبر الخطي","axis":2,"topic":"قاعدة كرامر والمحددات","question":"عند فك محدد $3×3$ بالصف الأول، ما المحدد الصغير المضروب في $a_{12}$؟","options":["$\\det{a_{22},a_{23};a_{32},a_{33}}$","$\\det{a_{21},a_{23};a_{31},a_{33}}$","$\\det{a_{21},a_{22};a_{31},a_{32}}$","$\\det{a_{11},a_{13};a_{31},a_{33}}$"],"correctAnswer":1,"explanation":"نحذف الصف الأول والعمود الثاني فيبقى العمودان الأول والثالث من الصفين الثاني والثالث.","sourceFile":"1000313309.jpg","pageOrSlide":"صفحة 5 من الترتيب","sourceType":"lecture"},{"id":"L01-Q014","subject":"الجبر الخطي","axis":2,"topic":"قاعدة كرامر والمحددات","question":"ما قيمة المحدد $\\det{3,2;-2,5}$؟","options":["$11$","$-19$","$16$","$19$"],"correctAnswer":3,"explanation":"$3×5-2×(-2)=15+4=19$.","sourceFile":"1000313309.jpg","pageOrSlide":"صفحة 5 من الترتيب","sourceType":"extra"},{"id":"L01-Q015","subject":"الجبر الخطي","axis":2,"topic":"قاعدة كرامر والمحددات","question":"ما قيمة المحدد $\\det{1,2,0;0,1,3;2,0,1}$؟","options":["$-11$","$1$","$13$","$7$"],"correctAnswer":2,"explanation":"$1(1×1-3×0)-2(0×1-3×2)+0=1+12=13$.","sourceFile":"1000313309.jpg","pageOrSlide":"صفحة 5 من الترتيب","sourceType":"extra"},{"id":"L01-Q016","subject":"الجبر الخطي","axis":2,"topic":"قاعدة كرامر والمحددات","question":"في النظام $2x+y=5$ و $x+3y=10$، ما قيمة $x$ بقاعدة كرامر؟","options":["$3$","$1$","$-1$","$5$"],"correctAnswer":1,"explanation":"$Δ=2×3-1×1=5$ و $Δ_x=\\det{5,1;10,3}=5$ إذن $x=1$.","sourceFile":"1000313306.jpg","pageOrSlide":"صفحة 4 من الترتيب","sourceType":"extra"},{"id":"L01-Q017","subject":"الجبر الخطي","axis":2,"topic":"قاعدة كرامر والمحددات","question":"في النظام $2x+y=5$ و $x+3y=10$، ما قيمة $y$ بقاعدة كرامر؟","options":["$3$","$1$","$5$","$15$"],"correctAnswer":0,"explanation":"$Δ_y=\\det{2,5;1,10}=15$ و $Δ=5$ إذن $y=3$.","sourceFile":"1000313306.jpg","pageOrSlide":"صفحة 4 من الترتيب","sourceType":"extra"},{"id":"L01-Q018","subject":"الجبر الخطي","axis":2,"topic":"قاعدة كرامر والمحددات","question":"للنظام $3x+2y=4$ و $-2x+5y=-6$، أي محدد يمثل $Δ_x$ (بسط $x$)؟","options":["$\\det{3,4;-2,-6}$","$\\det{4,2;-6,5}$","$\\det{3,2;-2,5}$","$\\det{4,-6;2,5}$"],"correctAnswer":1,"explanation":"نضع عمود الحدود المطلقة $\\mat{4;-6}$ مكان عمود معاملات $x$.","sourceFile":"1000313306.jpg","pageOrSlide":"صفحة 4 من الترتيب","sourceType":"lecture"},{"id":"L02-Q001","subject":"الجبر الخطي","axis":1,"topic":"المتجهات والعمليات عليها","question":"ما المقصود بالفضاء النوني $R^n$؟","options":["فئة الأعداد الصحيحة الموجبة حتى $n$","فئة جميع الأقواس النونية المرتبة من الأعداد الحقيقية","فئة جميع المصفوفات المربعة من الرتبة $n$","فئة الأعداد الحقيقية التي مربعها $n$"],"correctAnswer":1,"explanation":"القوس النوني المرتب $(a_1,a_2,...,a_n)$ متتابعة من $n$ من الأعداد الحقيقية، وفئة جميعها هي $R^n$.","sourceFile":"1000313311.jpg","pageOrSlide":"صفحة 6 من الترتيب","sourceType":"lecture"},{"id":"L02-Q002","subject":"الجبر الخطي","axis":1,"topic":"المتجهات والعمليات عليها","question":"متى يتساوى المتجهان $u$ و $v$ في $R^n$؟","options":["إذا كان مجموع مركباتهما متساوياً","إذا كان لهما المقياس نفسه","إذا كانت $u_i=v_i$ لكل $i$","إذا تساوت المركبة الأولى فقط"],"correctAnswer":2,"explanation":"التساوي يعني تطابق كل مركبة مع نظيرتها: $u_1=v_1, u_2=v_2, ..., u_n=v_n$.","sourceFile":"1000313311.jpg","pageOrSlide":"صفحة 6 من الترتيب","sourceType":"lecture"},{"id":"L02-Q003","subject":"الجبر الخطي","axis":1,"topic":"المتجهات والعمليات عليها","question":"ما معكوس المتجه $u=(2,-3,0)$ بالنسبة للجمع؟","options":["$(2,3,0)$","$(-2,-3,0)$","$(-2,3,0)$","$(3,-2,0)$"],"correctAnswer":2,"explanation":"$-u=(-u_1,-u_2,...,-u_n)$، فتتغير إشارة كل مركبة.","sourceFile":"1000313312.jpg","pageOrSlide":"صفحة 7 من الترتيب","sourceType":"lecture"},{"id":"L02-Q004","subject":"الجبر الخطي","axis":1,"topic":"المتجهات والعمليات عليها","question":"إذا كان $u=(1,4,-2)$ و $v=(3,-1,5)$ فما $v-u$؟","options":["$(2,-5,7)$","$(-2,5,-7)$","$(4,3,3)$","$(2,3,3)$"],"correctAnswer":0,"explanation":"$v-u=v+(-u)=(3-1, -1-4, 5-(-2))$.","sourceFile":"1000313312.jpg","pageOrSlide":"صفحة 7 من الترتيب","sourceType":"extra"},{"id":"L02-Q005","subject":"الجبر الخطي","axis":1,"topic":"المتجهات والعمليات عليها","question":"إذا كان $u=(2,-1)$ و $v=(1,3)$ فما $3u+2v$؟","options":["$(3,2)$","$(8,-3)$","$(8,3)$","$(7,7)$"],"correctAnswer":2,"explanation":"$3u=(6,-3)$ و $2v=(2,6)$، ومجموعهما $(8,3)$.","sourceFile":"1000313312.jpg","pageOrSlide":"صفحة 7 من الترتيب","sourceType":"extra"},{"id":"L02-Q006","subject":"الجبر الخطي","axis":1,"topic":"المتجهات والعمليات عليها","question":"عند كتابة المتجه $u$ عمودياً، ما ناتج $ku$؟","options":["$\\mat{ku_1;u_2;u_3}$","$\\mat{ku_1;ku_2;ku_3}$","$\\mat{k+u_1;k+u_2;k+u_3}$","$\\mat{k^3u_1;u_2;u_3}$"],"correctAnswer":1,"explanation":"الضرب في عدد قياسي يضرب كل مركبة في $k$، سواء كُتب المتجه أفقياً أو عمودياً.","sourceFile":"1000313316.jpg","pageOrSlide":"صفحة 9 من الترتيب","sourceType":"lecture"},{"id":"L02-Q007","subject":"الجبر الخطي","axis":1,"topic":"المتجهات والعمليات عليها","question":"أي المتطابقات الآتية صحيحة لكل عددين قياسيين $k,l$ ومتجه $u$ في $R^n$؟","options":["$k(lu)=kl+u$","$k(lu)=(kl)u$","$(k+l)u=ku+kl$","$k(lu)=(k+l)u$"],"correctAnswer":1,"explanation":"هذه خاصية التجميع للضرب القياسي. وفي إحدى صفحات الملخص كُتبت $kl+u$ وهو خطأ نسخ.","sourceFile":"1000313314.jpg","pageOrSlide":"صفحة 8 من الترتيب","sourceType":"lecture"},{"id":"L02-Q008","subject":"الجبر الخطي","axis":2,"topic":"الضرب الداخلي الإقليدي","question":"ما تعريف الضرب الداخلي الإقليدي $u·v$ في $R^n$؟","options":["$(u_1v_1, u_2v_2, ..., u_nv_n)$","$(u_1+v_1)(u_2+v_2)...(u_n+v_n)$","$u_1v_1+u_2v_2+...+u_nv_n$","$u_1^2+v_1^2+...+u_n^2+v_n^2$"],"correctAnswer":2,"explanation":"نضرب المركبات المتناظرة ثم نجمع، والناتج عدد وليس متجهاً.","sourceFile":"1000313313.jpg","pageOrSlide":"صفحة 10 من الترتيب","sourceType":"lecture"},{"id":"L02-Q009","subject":"الجبر الخطي","axis":2,"topic":"الضرب الداخلي الإقليدي","question":"ما قيمة $u·v$ حيث $u=(-1,3,5,7)$ و $v=(5,4,7,6)$؟","options":["$84$","$18$","$94$","$52$"],"correctAnswer":0,"explanation":"$-5+12+35+42=84$. انتبه: الملخص كتب الناتج $18$ وهو خطأ حسابي.","sourceFile":"1000313313.jpg","pageOrSlide":"صفحة 10 من الترتيب","sourceType":"lecture"},{"id":"L02-Q010","subject":"الجبر الخطي","axis":2,"topic":"الضرب الداخلي الإقليدي","question":"أي العبارات تمثل خاصية الإبدال للضرب الداخلي الإقليدي؟","options":["$(u+v)·w=u·w+v·w$","$(ku)·v=k(u·v)$","$u·v=v·u$","$v·v≥0$"],"correctAnswer":2,"explanation":"الإبدال: ترتيب المتجهين لا يغير الناتج.","sourceFile":"1000313313.jpg","pageOrSlide":"صفحة 10 من الترتيب","sourceType":"lecture"},{"id":"L02-Q011","subject":"الجبر الخطي","axis":2,"topic":"الضرب الداخلي الإقليدي","question":"متى يكون $v·v=0$؟","options":["إذا كانت إحدى مركبات $v$ صفراً","إذا كان مجموع مركبات $v$ صفراً","إذا وفقط إذا كان $v=0$","لكل متجه $v$"],"correctAnswer":2,"explanation":"$v·v$ مجموع مربعات المركبات، فلا يساوي صفراً إلا إذا كانت كلها أصفاراً.","sourceFile":"1000313317.jpg","pageOrSlide":"صفحة 11 من الترتيب","sourceType":"lecture"},{"id":"L02-Q012","subject":"الجبر الخطي","axis":2,"topic":"الضرب الداخلي الإقليدي","question":"ما ناتج تبسيط $(3u+2v)·(4u+v)$؟","options":["$12(u·u)+5(u·v)+2(v·v)$","$7(u·u)+11(u·v)+3(v·v)$","$12(u·u)+2(v·v)$","$12(u·u)+11(u·v)+2(v·v)$"],"correctAnswer":3,"explanation":"نوزع: $12(u·u)+3(u·v)+8(v·u)+2(v·v)$، وبما أن $u·v=v·u$ نجمع $3+8=11$.","sourceFile":"1000313317.jpg","pageOrSlide":"صفحة 11 من الترتيب","sourceType":"lecture"},{"id":"L02-Q013","subject":"الجبر الخطي","axis":2,"topic":"الضرب الداخلي الإقليدي","question":"ما قيمة $(2,0,-3)·(4,7,1)$؟","options":["$11$","$-5$","$5$","$8$"],"correctAnswer":2,"explanation":"$2×4+0×7+(-3)×1=8-3=5$.","sourceFile":"1000313313.jpg","pageOrSlide":"صفحة 10 من الترتيب","sourceType":"extra"},{"id":"L02-Q014","subject":"الجبر الخطي","axis":3,"topic":"المقياس والمسافة","question":"ما المقياس (الطول) الإقليدي للمتجه $u$ في $R^n$؟","options":["$u_1^2+u_2^2+...+u_n^2$","$\\sqrt{u_1+u_2+...+u_n}$","$\\sqrt{u_1^2+u_2^2+...+u_n^2}$","$u_1+u_2+...+u_n$"],"correctAnswer":2,"explanation":"$‖u‖=(u·u)^{\\frac{1}{2}}$ أي الجذر التربيعي لمجموع مربعات المركبات.","sourceFile":"1000313315.jpg","pageOrSlide":"صفحة 12 من الترتيب","sourceType":"lecture"},{"id":"L02-Q015","subject":"الجبر الخطي","axis":3,"topic":"المقياس والمسافة","question":"ما مقياس المتجه $u=(1,3,-2,7)$؟","options":["$\\sqrt{55}$","$3\\sqrt{7}$","$63$","$7\\sqrt{3}$"],"correctAnswer":1,"explanation":"$\\sqrt{1+9+4+49}=\\sqrt{63}=3\\sqrt{7}$.","sourceFile":"1000313318.jpg","pageOrSlide":"صفحة 13 من الترتيب","sourceType":"lecture"},{"id":"L02-Q016","subject":"الجبر الخطي","axis":3,"topic":"المقياس والمسافة","question":"ما المسافة بين $u=(1,3,-2,7)$ و $v=(0,7,2,2)$؟","options":["$58$","$\\sqrt{58}$","$\\sqrt{26}$","$\\sqrt{50}$"],"correctAnswer":1,"explanation":"$u-v=(1,-4,-4,5)$ ومجموع المربعات $1+16+16+25=58$.","sourceFile":"1000313318.jpg","pageOrSlide":"صفحة 13 من الترتيب","sourceType":"lecture"},{"id":"L02-Q017","subject":"الجبر الخطي","axis":3,"topic":"المقياس والمسافة","question":"كيف تعرّف المسافة الإقليدية $d(u,v)$؟","options":["$‖u‖-‖v‖$","$‖u-v‖$","$‖u+v‖$","$u·v$"],"correctAnswer":1,"explanation":"المسافة بين النقطتين هي مقياس متجه الفرق.","sourceFile":"1000313315.jpg","pageOrSlide":"صفحة 12 من الترتيب","sourceType":"lecture"},{"id":"L02-Q018","subject":"الجبر الخطي","axis":3,"topic":"المقياس والمسافة","question":"ما مقياس المتجه $(2,-1,2)$؟","options":["$3$","$9$","$\\sqrt{5}$","$\\sqrt{3}$"],"correctAnswer":0,"explanation":"$\\sqrt{4+1+4}=\\sqrt{9}=3$.","sourceFile":"1000313315.jpg","pageOrSlide":"صفحة 12 من الترتيب","sourceType":"extra"},{"id":"L02-Q019","subject":"الجبر الخطي","axis":3,"topic":"المقياس والمسافة","question":"ما المسافة بين النقطتين $(1,2)$ و $(4,6)$؟","options":["$7$","$25$","$\\sqrt{7}$","$5$"],"correctAnswer":3,"explanation":"$\\sqrt{3^2+4^2}=\\sqrt{25}=5$.","sourceFile":"1000313315.jpg","pageOrSlide":"صفحة 12 من الترتيب","sourceType":"extra"},{"id":"L02-Q020","subject":"الجبر الخطي","axis":1,"topic":"المتجهات والعمليات عليها","question":"عندما $n=3$ يكتب عنصر الفضاء $R^3$ على صورة:","options":["زوج مرتب $(a_1,a_2)$","ثلاثي مرتب $(a_1,a_2,a_3)$","مصفوفة $3×3$","عدد حقيقي واحد"],"correctAnswer":1,"explanation":"عناصر $R^3$ ثلاثيات مرتبة من الأعداد الحقيقية، ويمكن تمثيلها هندسياً في الفراغ.","sourceFile":"1000313311.jpg","pageOrSlide":"صفحة 6 من الترتيب","sourceType":"lecture"},{"id":"L03-Q001","subject":"الجبر الخطي","axis":1,"topic":"مسلمات الفضاء الخطي ونظرياته","question":"ما العمليتان اللتان يجب تعريفهما على الفئة $V$ لتكون مرشحة لأن تكون فضاءً خطياً؟","options":["الجمع والقسمة","الضرب الداخلي والمسافة","الطرح والجذر التربيعي","الجمع والضرب في أعداد قياسية"],"correctAnswer":3,"explanation":"الفضاء الخطي فئة معرف عليها جمع العناصر وضربها في أعداد قياسية، مع تحقق المسلمات.","sourceFile":"1000313320.jpg","pageOrSlide":"صفحة 14 من الترتيب","sourceType":"lecture"},{"id":"L03-Q002","subject":"الجبر الخطي","axis":1,"topic":"مسلمات الفضاء الخطي ونظرياته","question":"ماذا تعني مسلمة الإغلاق تحت الجمع؟","options":["$u+v=v+u$ دائماً","$u+(-u)=0$","$V$ فئة منتهية العناصر","إذا كان $u,v$ من $V$ فإن $u+v$ من $V$"],"correctAnswer":3,"explanation":"الإغلاق يعني أن ناتج الجمع لا يخرج عن الفئة. أما $u+v=v+u$ فهي الإبدال.","sourceFile":"1000313320.jpg","pageOrSlide":"صفحة 14 من الترتيب","sourceType":"lecture"},{"id":"L03-Q003","subject":"الجبر الخطي","axis":1,"topic":"مسلمات الفضاء الخطي ونظرياته","question":"أي العبارات تمثل خاصية التجميع للجمع؟","options":["$u+v=v+u$","$k(u+v)=ku+kv$","$u+(v+w)=(u+v)+w$","$u+0=u$"],"correctAnswer":2,"explanation":"التجميع يغير موضع الأقواس دون تغيير ترتيب العناصر.","sourceFile":"1000313320.jpg","pageOrSlide":"صفحة 14 من الترتيب","sourceType":"lecture"},{"id":"L03-Q004","subject":"الجبر الخطي","axis":1,"topic":"مسلمات الفضاء الخطي ونظرياته","question":"أي العبارات صحيحة في كل فضاء خطي؟","options":["$(k+l)u=ku+kl$","$(k+l)u=klu$","$(k+l)u=ku+lu$","$(k+l)u=k+lu$"],"correctAnswer":2,"explanation":"توزيع الضرب القياسي على جمع الأعداد. وفي الملخص كُتبت $ku+kl$ والصحيح $ku+lu$.","sourceFile":"1000313320.jpg","pageOrSlide":"صفحة 14 من الترتيب","sourceType":"lecture"},{"id":"L03-Q005","subject":"الجبر الخطي","axis":1,"topic":"مسلمات الفضاء الخطي ونظرياته","question":"إذا كان $ku=0$ في فضاء خطي، فإن:","options":["$k=0$ و $u=0$ معاً حتماً","$k=1$","$k=0$ أو $u=0$","$u=-k$"],"correctAnswer":2,"explanation":"هذه نظرية في الملخص: لا يكون المضاعف صفرياً إلا إذا كان العدد صفراً أو المتجه صفرياً.","sourceFile":"1000313322.jpg","pageOrSlide":"صفحة 15 من الترتيب","sourceType":"lecture"},{"id":"L03-Q006","subject":"الجبر الخطي","axis":1,"topic":"مسلمات الفضاء الخطي ونظرياته","question":"ما ناتج $(-1)u$ في أي فضاء خطي؟","options":["$u$","$-u$","$0$","$u-1$"],"correctAnswer":1,"explanation":"لأن $u+(-1)u=(1+(-1))u=0u=0$، فيكون $(-1)u$ هو معكوس $u$.","sourceFile":"1000313322.jpg","pageOrSlide":"صفحة 15 من الترتيب","sourceType":"lecture"},{"id":"L03-Q007","subject":"الجبر الخطي","axis":1,"topic":"مسلمات الفضاء الخطي ونظرياته","question":"لإثبات $0u=0$ نبدأ بكتابة $0u$ على الصورة:","options":["$(1+0)u$","$0(u+u+1)$","$(0+0)u=0u+0u$","$u-0$"],"correctAnswer":2,"explanation":"بعد $0u=0u+0u$ نضيف معكوس $0u$ للطرفين فنحصل على $0u=0$.","sourceFile":"1000313322.jpg","pageOrSlide":"صفحة 15 من الترتيب","sourceType":"lecture"},{"id":"L03-Q008","subject":"الجبر الخطي","axis":1,"topic":"مسلمات الفضاء الخطي ونظرياته","question":"ما شرط العنصر الصفري $0$ في الفضاء الخطي؟","options":["$0+u=0$ لكل $u$","$u·0=u$","$0+u=u+0=u$ لكل $u$ من $V$","$0+u=-u$"],"correctAnswer":2,"explanation":"العنصر الصفري هو المحايد الجمعي.","sourceFile":"1000313320.jpg","pageOrSlide":"صفحة 14 من الترتيب","sourceType":"lecture"},{"id":"L03-Q009","subject":"الجبر الخطي","axis":2,"topic":"الفضاءات الجزئية والتركيبات الخطية","question":"حسب النظرية، ما الشرطان (لفئة غير خالية $W$ من $V$) لتكون فضاءً جزئياً؟","options":["الاستقلال الخطي وأن تكون منتهية","أن تحوي متجهين فقط وأن يكونا متساويين","أن تكون كل متجهاتها بالمقياس $1$","الإغلاق تحت الجمع وتحت الضرب القياسي"],"correctAnswer":3,"explanation":"إذا كان $u,v$ في $W$ و $k$ عدداً فيجب أن يكون $u+v$ و $ku$ في $W$.","sourceFile":"1000313319.jpg","pageOrSlide":"صفحة 16 من الترتيب","sourceType":"lecture"},{"id":"L03-Q010","subject":"الجبر الخطي","axis":2,"topic":"الفضاءات الجزئية والتركيبات الخطية","question":"متى يسمى المتجه $w$ تركيبة خطية من $v_1,v_2,...,v_r$؟","options":["إذا كان $w$ عمودياً عليها جميعاً","إذا أمكن كتابته $w=k_1v_1+k_2v_2+...+k_rv_r$","إذا كان $‖w‖$ مجموع مقاييسها","إذا كان $w=v_1v_2...v_r$"],"correctAnswer":1,"explanation":"التركيبة الخطية مجموع مضاعفات قياسية للمتجهات.","sourceFile":"1000313319.jpg","pageOrSlide":"صفحة 16 من الترتيب","sourceType":"lecture"},{"id":"L03-Q011","subject":"الجبر الخطي","axis":2,"topic":"الفضاءات الجزئية والتركيبات الخطية","question":"إذا كان $u=(1,2,-1)$ و $v=(6,4,2)$، فما التركيبة التي تعطي $w=(9,2,7)$؟","options":["$w=3u-2v$","$w=-3u+2v$","$w=2u-3v$","$w=3u+v$"],"correctAnswer":1,"explanation":"من $k_1+6k_2=9$ و $2k_1+4k_2=2$ نجد $k_1=-3, k_2=2$، وتتحقق المعادلة الثالثة $3+4=7$.","sourceFile":"1000313321.jpg","pageOrSlide":"صفحة 17 من الترتيب","sourceType":"lecture"},{"id":"L03-Q012","subject":"الجبر الخطي","axis":2,"topic":"الفضاءات الجزئية والتركيبات الخطية","question":"لماذا لا يكون $w=(4,-1,8)$ تركيبة خطية من $u=(1,2,-1)$ و $v=(6,4,2)$؟","options":["لأن مركبته الثانية سالبة","لأن $u$ و $v$ متساويان","لأن التركيبة الخطية تتطلب ثلاثة متجهات","لأن نظام المعادلات في $k_1,k_2$ متناقض"],"correctAnswer":3,"explanation":"من أول معادلتين $k_1=-\\frac{11}{4}, k_2=\\frac{9}{8}$، لكن $-k_1+2k_2=5≠8$.","sourceFile":"1000313321.jpg","pageOrSlide":"صفحة 17 من الترتيب","sourceType":"lecture"},{"id":"L03-Q013","subject":"الجبر الخطي","axis":2,"topic":"الفضاءات الجزئية والتركيبات الخطية","question":"أي الفئات الآتية فضاء جزئي من $R^2$؟","options":["$W={(x,1)}$","$W={(x,y): x≥0}$","$W={(x,y): xy=1}$","$W={(x,0)}$"],"correctAnswer":3,"explanation":"الفئة ${(x,0)}$ مغلقة تحت الجمع والضرب القياسي. أما الأخريات فيفشل فيها أحد الشرطين.","sourceFile":"1000313319.jpg","pageOrSlide":"صفحة 16 من الترتيب","sourceType":"extra"},{"id":"L03-Q014","subject":"الجبر الخطي","axis":2,"topic":"الفضاءات الجزئية والتركيبات الخطية","question":"الفئة $W={(x,y): x≥0}$ ليست فضاءً جزئياً لأنها:","options":["غير مغلقة تحت الضرب في عدد سالب","غير مغلقة تحت الجمع","لا تحوي المتجه الصفري","تحوي عدداً منتهياً من المتجهات"],"correctAnswer":0,"explanation":"مثلاً $(1,0)$ في $W$ لكن $(-1)(1,0)=(-1,0)$ ليس فيها.","sourceFile":"1000313319.jpg","pageOrSlide":"صفحة 16 من الترتيب","sourceType":"extra"},{"id":"L04-Q001","subject":"الجبر الخطي","axis":1,"topic":"الاستقلال الخطي","question":"المعادلة $k_1v_1+k_2v_2+...+k_nv_n=0$ لها دائماً على الأقل:","options":["الحل الصفري (كل $k_i=0$)","حل غير صفري","حلان مختلفان","حل فيه $k_1=1$"],"correctAnswer":0,"explanation":"بوضع كل المعاملات أصفاراً تتحقق المعادلة دائماً، ويسمى الحل التافه.","sourceFile":"1000313323.jpg","pageOrSlide":"صفحة 18 من الترتيب","sourceType":"lecture"},{"id":"L04-Q002","subject":"الجبر الخطي","axis":1,"topic":"الاستقلال الخطي","question":"متى تكون الفئة $S={v_1,...,v_n}$ مستقلة خطياً؟","options":["إذا وجد للمعادلة حل غير صفري","إذا كان للمعادلة أي حل","إذا كان الحل الصفري هو الحل الوحيد","إذا كانت المتجهات كلها متساوية"],"correctAnswer":2,"explanation":"الاستقلال يعني أن $k_1v_1+...+k_nv_n=0$ لا تتحقق إلا بأصفار. انتبه: مجرد \"وجود حل\" لا يكفي لأن الحل الصفري موجود دائماً.","sourceFile":"1000313323.jpg","pageOrSlide":"صفحة 18 من الترتيب","sourceType":"lecture"},{"id":"L04-Q003","subject":"الجبر الخطي","axis":1,"topic":"الاستقلال الخطي","question":"متى تكون فئة المتجهات غير مستقلة خطياً (مرتبطة)؟","options":["إذا لم يوجد أي حل","إذا كان الحل الصفري وحيداً","إذا كان عدد المتجهات $1$ وهو غير صفري","إذا وجدت معاملات ليست كلها أصفاراً تجعل التركيبة صفراً"],"correctAnswer":3,"explanation":"وجود حل غير تافه يعني أن أحد المتجهات يمكن التعبير عنه بالبقية.","sourceFile":"1000313323.jpg","pageOrSlide":"صفحة 18 من الترتيب","sourceType":"lecture"},{"id":"L04-Q004","subject":"الجبر الخطي","axis":1,"topic":"الاستقلال الخطي","question":"إذا كان $v_1=(2,-1,0,3)$ و $v_2=(1,2,5,-1)$ و $v_3=(7,-1,5,8)$، فأي علاقة تثبت ارتباطها؟","options":["$v_1+v_2-v_3=0$","$3v_1-v_2-v_3=0$","$2v_1+v_2-v_3=0$","$3v_1+v_2-v_3=0$"],"correctAnswer":3,"explanation":"$3v_1+v_2=(7,-1,5,8)=v_3$.","sourceFile":"1000313323.jpg","pageOrSlide":"صفحة 18 من الترتيب","sourceType":"lecture"},{"id":"L04-Q005","subject":"الجبر الخطي","axis":1,"topic":"الاستقلال الخطي","question":"لكثيرات الحدود $p_1=1-x$ و $p_2=5+3x-2x^2$ و $p_3=1+3x-x^2$، أي علاقة صحيحة؟","options":["$3p_1+p_2-2p_3=0$","$p_1-p_2+p_3=0$","$3p_1-p_2+2p_3=0$","$2p_1-p_2+3p_3=0$"],"correctAnswer":2,"explanation":"$3-5+2=0$ و $-3x-3x+6x=0$ و $2x^2-2x^2=0$، فالفئة مرتبطة خطياً.","sourceFile":"1000313324.jpg","pageOrSlide":"صفحة 19 من الترتيب","sourceType":"lecture"},{"id":"L04-Q006","subject":"الجبر الخطي","axis":1,"topic":"الاستقلال الخطي","question":"لاختبار استقلال $v_1=(1,-2,3)$ و $v_2=(5,6,-1)$ و $v_3=(3,2,1)$، ما المعادلة الناتجة من المركبة الأولى؟","options":["$k_1+5k_2+3k_3=0$","$k_1-2k_2+3k_3=0$","$-2k_1+6k_2+2k_3=0$","$3k_1-k_2+k_3=0$"],"correctAnswer":0,"explanation":"نأخذ المركبة الأولى من كل متجه ونضربها في معامله.","sourceFile":"1000313324.jpg","pageOrSlide":"صفحة 19 من الترتيب","sourceType":"lecture"},{"id":"L04-Q007","subject":"الجبر الخطي","axis":1,"topic":"الاستقلال الخطي","question":"في النظام السابق للمتجهات $(1,-2,3), (5,6,-1), (3,2,1)$، إذا وضعنا $k_3=t$ فإن:","options":["$k_1=k_2=\\frac{1}{2}t$","$k_1=k_2=-\\frac{1}{2}t$","$k_1=-2t, k_2=t$","$k_1=k_2=0$ لكل $t$"],"correctAnswer":1,"explanation":"بحل المعادلات نجد $k_1=k_2=-\\frac{t}{2}$، فتوجد حلول غير صفرية.","sourceFile":"1000313325.jpg","pageOrSlide":"صفحة 20 من الترتيب","sourceType":"lecture"},{"id":"L04-Q008","subject":"الجبر الخطي","axis":1,"topic":"الاستقلال الخطي","question":"إذن الفئة ${(1,-2,3), (5,6,-1), (3,2,1)}$:","options":["مستقلة خطياً","أساس للفضاء $R^3$","لا يمكن الحكم عليها","مرتبطة خطياً"],"correctAnswer":3,"explanation":"مثلاً عند $t=-2$: $v_1+v_2-2v_3=0$. ويؤكد ذلك أن محدد المعاملات يساوي صفراً.","sourceFile":"1000313325.jpg","pageOrSlide":"صفحة 20 من الترتيب","sourceType":"lecture"},{"id":"L04-Q009","subject":"الجبر الخطي","axis":1,"topic":"الاستقلال الخطي","question":"أي الفئات الآتية مرتبطة خطياً؟","options":["${(1,0), (0,1)}$","${(1,1), (1,-1)}$","${(2,1), (1,2)}$","${(1,2), (2,4)}$"],"correctAnswer":3,"explanation":"$(2,4)=2(1,2)$، أما الأزواج الأخرى فمحدداتها لا تساوي صفراً.","sourceFile":"1000313323.jpg","pageOrSlide":"صفحة 18 من الترتيب","sourceType":"extra"},{"id":"L04-Q010","subject":"الجبر الخطي","axis":1,"topic":"الاستقلال الخطي","question":"ما قيمة $k$ التي تجعل المتجهين $(1,3)$ و $(2,k)$ مرتبطين خطياً؟","options":["$\\frac{2}{3}$","$6$","$-6$","$5$"],"correctAnswer":1,"explanation":"يجب أن يكون المحدد صفراً: $k-6=0$.","sourceFile":"1000313323.jpg","pageOrSlide":"صفحة 18 من الترتيب","sourceType":"extra"},{"id":"L04-Q011","subject":"الجبر الخطي","axis":2,"topic":"الأساس","question":"ما الشرطان لتكون الفئة المنتهية $S$ أساساً للفضاء $V$؟","options":["$S$ مستقلة خطياً و $S$ تولّد $V$","$S$ مرتبطة خطياً و $S$ تولّد $V$","$S$ مستقلة خطياً و $S$ تحوي المتجه الصفري","$S$ تولّد $V$ وكل متجهاتها متساوية"],"correctAnswer":0,"explanation":"الأساس فئة مستقلة تنشئ (تولّد) كل الفضاء.","sourceFile":"1000313325.jpg","pageOrSlide":"صفحة 20 من الترتيب","sourceType":"lecture"},{"id":"L04-Q012","subject":"الجبر الخطي","axis":2,"topic":"الأساس","question":"ماذا يعني أن $S$ تولّد (تنشئ) الفضاء $V$؟","options":["كل متجه في $V$ ينتمي إلى $S$","$S$ تحوي عدداً لا نهائياً من المتجهات","كل متجه في $V$ تركيبة خطية من متجهات $S$","كل متجهات $S$ متعامدة"],"correctAnswer":2,"explanation":"لا يشترط أن يكون المتجه عنصراً في $S$، بل أن يُكتب تركيبةً منها. وكتابة $V⊂S$ في الملخص غير دقيقة.","sourceFile":"1000313325.jpg","pageOrSlide":"صفحة 20 من الترتيب","sourceType":"lecture"},{"id":"L04-Q013","subject":"الجبر الخطي","axis":2,"topic":"الأساس","question":"أي الفئات الآتية أساس للفضاء $R^2$؟","options":["${(1,0), (0,1)}$","${(1,2), (2,4)}$","${(1,0), (2,0)}$","${(0,0), (0,1)}$"],"correctAnswer":0,"explanation":"المتجهان $(1,0),(0,1)$ مستقلان ويولدان $R^2$، أما البقية فمرتبطة.","sourceFile":"1000313325.jpg","pageOrSlide":"صفحة 20 من الترتيب","sourceType":"extra"},{"id":"L04-Q014","subject":"الجبر الخطي","axis":2,"topic":"الأساس","question":"لماذا لا تكون الفئة ${(1,-2,3), (5,6,-1), (3,2,1)}$ أساساً للفضاء $R^3$؟","options":["لأن عدد متجهاتها ثلاثة","لأنها لا تحوي المتجه الصفري","لأن بعض مركباتها سالبة","لأنها مرتبطة خطياً"],"correctAnswer":3,"explanation":"الأساس يجب أن يكون مستقلاً خطياً، وقد وجدنا $v_1+v_2-2v_3=0$.","sourceFile":"1000313325.jpg","pageOrSlide":"صفحة 20 من الترتيب","sourceType":"lecture"},{"id":"L05-Q001","subject":"الجبر الخطي","axis":1,"topic":"الضرب الداخلي والطول والمسافة","question":"في فضاء ضرب داخلي، ما تعريف مقياس المتجه $u$؟","options":["$‖u‖=⟨u,u⟩$","$‖u‖=⟨u,u⟩^{\\frac{1}{2}}$","$‖u‖=⟨u,u⟩^2$","$‖u‖=⟨u,0⟩$"],"correctAnswer":1,"explanation":"المقياس هو الجذر التربيعي للضرب الداخلي للمتجه في نفسه.","sourceFile":"1000313326.jpg","pageOrSlide":"صفحة 21 من الترتيب","sourceType":"lecture"},{"id":"L05-Q002","subject":"الجبر الخطي","axis":1,"topic":"الضرب الداخلي والطول والمسافة","question":"في $R^2$ مع $⟨u,v⟩=3u_1v_1+2u_2v_2$، ما $‖u‖$ حيث $u=(1,0)$؟","options":["$\\sqrt{3}$","$1$","$3$","$\\sqrt{5}$"],"correctAnswer":0,"explanation":"$‖u‖=⟨u,u⟩^{\\frac{1}{2}}=\\sqrt{3×1+0}$. انتبه: المقياس يحسب من $⟨u,u⟩$ وليس $⟨u,v⟩$ كما كُتب.","sourceFile":"1000313327.jpg","pageOrSlide":"صفحة 22 من الترتيب","sourceType":"lecture"},{"id":"L05-Q003","subject":"الجبر الخطي","axis":1,"topic":"الضرب الداخلي والطول والمسافة","question":"بالضرب الداخلي $⟨u,v⟩=3u_1v_1+2u_2v_2$، ما $d(u,v)$ حيث $u=(1,0)$ و $v=(0,1)$؟","options":["$\\sqrt{5}$","$\\sqrt{2}$","$5$","$1$"],"correctAnswer":0,"explanation":"$u-v=(1,-1)$ و $⟨u-v,u-v⟩=3+2=5$.","sourceFile":"1000313327.jpg","pageOrSlide":"صفحة 22 من الترتيب","sourceType":"lecture"},{"id":"L05-Q004","subject":"الجبر الخطي","axis":1,"topic":"الضرب الداخلي والطول والمسافة","question":"بالضرب الداخلي $⟨u,v⟩=3u_1v_1+2u_2v_2$، ما قيمة $⟨(1,2),(2,-1)⟩$؟","options":["$0$","$10$","$2$","$4$"],"correctAnswer":2,"explanation":"$3×1×2+2×2×(-1)=6-4=2$.","sourceFile":"1000313327.jpg","pageOrSlide":"صفحة 22 من الترتيب","sourceType":"extra"},{"id":"L05-Q005","subject":"الجبر الخطي","axis":1,"topic":"الضرب الداخلي والطول والمسافة","question":"أي العبارات من الخواص الأساسية للطول؟","options":["$‖ku‖=k‖u‖$ لكل $k$","$‖ku‖=|k| ‖u‖$","$‖u+v‖=‖u‖+‖v‖$ دائماً","$‖u‖\u003c0$ إذا كانت المركبات سالبة"],"correctAnswer":1,"explanation":"نأخذ القيمة المطلقة لـ $k$ لأن الطول لا يكون سالباً.","sourceFile":"1000313327.jpg","pageOrSlide":"صفحة 22 من الترتيب","sourceType":"lecture"},{"id":"L05-Q006","subject":"الجبر الخطي","axis":1,"topic":"الضرب الداخلي والطول والمسافة","question":"ما متباينة المثلث؟","options":["$‖u+v‖≥‖u‖+‖v‖$","$‖u-v‖=‖u‖-‖v‖$","$‖u+v‖≤‖u‖·‖v‖$","$‖u+v‖≤‖u‖+‖v‖$"],"correctAnswer":3,"explanation":"طول ضلع المثلث لا يزيد على مجموع طولي الضلعين الآخرين.","sourceFile":"1000313327.jpg","pageOrSlide":"صفحة 22 من الترتيب","sourceType":"lecture"},{"id":"L05-Q007","subject":"الجبر الخطي","axis":1,"topic":"الضرب الداخلي والطول والمسافة","question":"ما الصيغة الصحيحة لمتباينة المثلث للمسافة؟","options":["$d(u,v)≤d(u,w)+d(w,v)$","$d(u,v)=d(u,w)+d(w,v)=0$","$d(u,v)≥d(u,w)+d(w,v)$","$d(u,v)≤d(u,w)-d(w,v)$"],"correctAnswer":0,"explanation":"المرور بنقطة ثالثة $w$ لا يقصّر الطريق. وفي الملخص كُتبت بـ $=$ و $=0$ وهو خطأ.","sourceFile":"1000313328.jpg","pageOrSlide":"صفحة 23 من الترتيب","sourceType":"lecture"},{"id":"L05-Q008","subject":"الجبر الخطي","axis":1,"topic":"الضرب الداخلي والطول والمسافة","question":"متى تكون $d(u,v)=0$؟","options":["إذا كان $⟨u,v⟩=0$","إذا كان $‖u‖=‖v‖$","إذا كان $u=-v$ دائماً","إذا وفقط إذا كان $u=v$"],"correctAnswer":3,"explanation":"المسافة بين متجهين صفر فقط عندما يكونان المتجه نفسه.","sourceFile":"1000313328.jpg","pageOrSlide":"صفحة 23 من الترتيب","sourceType":"lecture"},{"id":"L05-Q009","subject":"الجبر الخطي","axis":1,"topic":"الضرب الداخلي والطول والمسافة","question":"أي العبارات تمثل تماثل المسافة؟","options":["$d(u,v)=d(v,u)$","$d(u,v)≥0$","$d(u,u)=1$","$d(u,v)=-d(v,u)$"],"correctAnswer":0,"explanation":"المسافة من $u$ إلى $v$ تساوي المسافة من $v$ إلى $u$.","sourceFile":"1000313328.jpg","pageOrSlide":"صفحة 23 من الترتيب","sourceType":"lecture"},{"id":"L05-Q010","subject":"الجبر الخطي","axis":2,"topic":"متباينة كوشي والزاوية","question":"ما نص متباينة كوشي (شوارتز)؟","options":["$⟨u,v⟩^2≥⟨u,u⟩⟨v,v⟩$","$⟨u,v⟩≤⟨u,u⟩+⟨v,v⟩$ فقط عند $u=v$","$⟨u,v⟩^2=⟨u,u⟩⟨v,v⟩$ دائماً","$⟨u,v⟩^2≤⟨u,u⟩⟨v,v⟩$"],"correctAnswer":3,"explanation":"مربع الضرب الداخلي لا يتجاوز حاصل ضرب مربعي الطولين.","sourceFile":"1000313328.jpg","pageOrSlide":"صفحة 23 من الترتيب","sourceType":"lecture"},{"id":"L05-Q011","subject":"الجبر الخطي","axis":2,"topic":"متباينة كوشي والزاوية","question":"بأخذ الجذر التربيعي لمتباينة كوشي نحصل على:","options":["$|⟨u,v⟩|≤‖u‖+‖v‖$ دائماً","$|⟨u,v⟩|≥‖u‖ ‖v‖$","$⟨u,v⟩=‖u-v‖$","$|⟨u,v⟩|≤‖u‖ ‖v‖$"],"correctAnswer":3,"explanation":"جذر $⟨u,v⟩^2$ هو القيمة المطلقة $|⟨u,v⟩|$.","sourceFile":"1000313328.jpg","pageOrSlide":"صفحة 23 من الترتيب","sourceType":"lecture"},{"id":"L05-Q012","subject":"الجبر الخطي","axis":2,"topic":"متباينة كوشي والزاوية","question":"ما مفكوك $‖u+v‖^2$ الذي يبدأ به برهان متباينة المثلث؟","options":["$⟨u,v⟩+2⟨u,v⟩+⟨v,v⟩$","$⟨u,u⟩+⟨v,v⟩$ دائماً","$⟨u,u⟩+2⟨u,v⟩+⟨v,v⟩$","$⟨u,u⟩-2⟨u,v⟩+⟨v,v⟩$"],"correctAnswer":2,"explanation":"$⟨u+v,u+v⟩$ يوزع فيعطي الحد الأول $⟨u,u⟩$. وفي الملخص كُتب $⟨u,v⟩$ في أوله.","sourceFile":"1000313330.jpg","pageOrSlide":"صفحة 24 من الترتيب","sourceType":"lecture"},{"id":"L05-Q013","subject":"الجبر الخطي","axis":2,"topic":"متباينة كوشي والزاوية","question":"لمتجهين غير صفريين، ضمن أي مدى تقع النسبة $\\frac{⟨u,v⟩}{‖u‖ ‖v‖}$؟","options":["من $-1$ إلى $1$","من $0$ إلى $1$","من $0$ إلى $π$","أي عدد حقيقي"],"correctAnswer":0,"explanation":"من متباينة كوشي $-1≤\\frac{⟨u,v⟩}{‖u‖ ‖v‖}≤1$، لذلك تصلح لأن تكون جيب تمام.","sourceFile":"1000313330.jpg","pageOrSlide":"صفحة 24 من الترتيب","sourceType":"lecture"},{"id":"L05-Q014","subject":"الجبر الخطي","axis":2,"topic":"متباينة كوشي والزاوية","question":"ما قانون الزاوية $θ$ بين متجهين غير صفريين؟","options":["$cos θ=\\frac{⟨u,v⟩}{‖u‖ ‖v‖}$","$sin θ=\\frac{⟨u,v⟩}{‖u‖ ‖v‖}$","$cos θ=\\frac{‖u‖ ‖v‖}{⟨u,v⟩}$","$cos θ=⟨u,v⟩ ‖u‖ ‖v‖$"],"correctAnswer":0,"explanation":"حيث $0≤θ≤π$.","sourceFile":"1000313331.jpg","pageOrSlide":"صفحة 25 من الترتيب","sourceType":"lecture"},{"id":"L05-Q015","subject":"الجبر الخطي","axis":2,"topic":"متباينة كوشي والزاوية","question":"إذا كان $u=(4,3,1,-2)$ و $v=(-2,1,2,3)$، فما $⟨u,v⟩$ الإقليدي؟","options":["$-9$","$3$","$9$","$-3$"],"correctAnswer":0,"explanation":"$-8+3+2-6=-9$.","sourceFile":"1000313331.jpg","pageOrSlide":"صفحة 25 من الترتيب","sourceType":"lecture"},{"id":"L05-Q016","subject":"الجبر الخطي","axis":2,"topic":"متباينة كوشي والزاوية","question":"ما $‖v‖$ للمتجه $v=(-2,1,2,3)$؟","options":["$\\sqrt{10}$","$\\sqrt{14}$","$\\sqrt{18}$","$18$"],"correctAnswer":2,"explanation":"$4+1+4+9=18$. انتبه: الملخص كتب $\\sqrt{10}$ وهو خطأ حسابي.","sourceFile":"1000313331.jpg","pageOrSlide":"صفحة 25 من الترتيب","sourceType":"lecture"},{"id":"L05-Q017","subject":"الجبر الخطي","axis":2,"topic":"متباينة كوشي والزاوية","question":"ما $cos θ$ بين $u=(4,3,1,-2)$ و $v=(-2,1,2,3)$؟","options":["$\\frac{-9}{\\sqrt{30}\\sqrt{10}}$","$\\frac{9}{\\sqrt{30}\\sqrt{18}}$","$\\frac{-9}{30×18}$","$\\frac{-9}{\\sqrt{30}\\sqrt{18}}$"],"correctAnswer":3,"explanation":"$‖u‖=\\sqrt{30}$ و $‖v‖=\\sqrt{18}$، والناتج يقارب $-0.387$. (الملخص استخدم $\\sqrt{10}$ خطأً).","sourceFile":"1000313331.jpg","pageOrSlide":"صفحة 25 من الترتيب","sourceType":"lecture"},{"id":"L05-Q018","subject":"الجبر الخطي","axis":2,"topic":"متباينة كوشي والزاوية","question":"إذا كان $⟨u,v⟩=0$ والمتجهان غير صفريين، فما الزاوية بينهما؟","options":["$θ=\\frac{π}{2}$","$θ=0$","$θ=π$","$θ=\\frac{π}{4}$"],"correctAnswer":0,"explanation":"$cos θ=0$ مع $0≤θ≤π$ يعطي $θ=\\frac{π}{2}$.","sourceFile":"1000313331.jpg","pageOrSlide":"صفحة 25 من الترتيب","sourceType":"extra"},{"id":"L06-Q001","subject":"الجبر الخطي","axis":1,"topic":"تعريف التحويل الخطي وخواصه","question":"ما شرطا الدالة $F:V→W$ لتكون تحويلاً خطياً؟","options":["$F(u+v)=F(u)F(v)$ و $F(ku)=F(u)$","$F(u+v)=F(u)-F(v)$ و $F(ku)=k+F(u)$","$F(u+v)=F(u)+F(v)$ و $F(ku)=kF(u)$","$F(u)=u$ و $F(k)=0$"],"correctAnswer":2,"explanation":"التحويل الخطي يحافظ على الجمع وعلى الضرب القياسي.","sourceFile":"1000313332.jpg","pageOrSlide":"صفحة 26 من الترتيب","sourceType":"lecture"},{"id":"L06-Q002","subject":"الجبر الخطي","axis":1,"topic":"تعريف التحويل الخطي وخواصه","question":"التحويل $T(v)=0$ لكل $v$ يسمى:","options":["التحويل الصفري","التحويل المحايد","تحويل غير خطي","التحويل العكسي"],"correctAnswer":0,"explanation":"يرسل كل متجه إلى المتجه الصفري، وهو يحقق شرطي الخطية.","sourceFile":"1000313333.jpg","pageOrSlide":"صفحة 27 من الترتيب","sourceType":"lecture"},{"id":"L06-Q003","subject":"الجبر الخطي","axis":1,"topic":"تعريف التحويل الخطي وخواصه","question":"التحويل $T:V→V$ المعرف بـ $T(v)=v$ هو:","options":["التحويل الصفري","تحويل غير خطي","تحويل يعكس إشارة المتجه","التحويل المحايد على $V$"],"correctAnswer":3,"explanation":"يترك كل متجه كما هو.","sourceFile":"1000313333.jpg","pageOrSlide":"صفحة 27 من الترتيب","sourceType":"lecture"},{"id":"L06-Q004","subject":"الجبر الخطي","axis":1,"topic":"تعريف التحويل الخطي وخواصه","question":"إذا كان $T$ تحويلاً خطياً فإن $T(0)$ يساوي:","options":["$1$","$0$","$T(v)$","غير معرف"],"correctAnswer":1,"explanation":"$T(0)=T(0v)=0T(v)=0$.","sourceFile":"1000313334.jpg","pageOrSlide":"صفحة 28 من الترتيب","sourceType":"lecture"},{"id":"L06-Q005","subject":"الجبر الخطي","axis":1,"topic":"تعريف التحويل الخطي وخواصه","question":"إذا كان $T$ تحويلاً خطياً فإن $T(-v)$ يساوي:","options":["$T(v)$","$0$","$-T(v)$","$\\frac{1}{T(v)}$"],"correctAnswer":2,"explanation":"$T((-1)v)=(-1)T(v)$. وكُتبت في إحدى الصفحات $T(v)=-T(v)$ بسقوط إشارة السالب.","sourceFile":"1000313334.jpg","pageOrSlide":"صفحة 28 من الترتيب","sourceType":"lecture"},{"id":"L06-Q006","subject":"الجبر الخطي","axis":1,"topic":"تعريف التحويل الخطي وخواصه","question":"إذا كان $T$ خطياً فإن $T(v-w)$ يساوي:","options":["$T(v)+T(w)$","$T(w)-T(v)$","$T(v)T(-w)$","$T(v)-T(w)$"],"correctAnswer":3,"explanation":"لأن $v-w=v+(-1)w$.","sourceFile":"1000313333.jpg","pageOrSlide":"صفحة 27 من الترتيب","sourceType":"lecture"},{"id":"L06-Q007","subject":"الجبر الخطي","axis":1,"topic":"تعريف التحويل الخطي وخواصه","question":"للدالة $F:R^2→R^3$ المعرفة بـ $F(x,y)=(x,x+y,x-y)$، ما $F(3,1)$؟","options":["$(3,2,4)$","$(3,3,1)$","$(1,4,-2)$","$(3,4,2)$"],"correctAnswer":3,"explanation":"نعوض $x=3, y=1$. (في الملخص كُتب $w$ مكان المركبة الثانية $y$).","sourceFile":"1000313332.jpg","pageOrSlide":"صفحة 26 من الترتيب","sourceType":"lecture"},{"id":"L06-Q008","subject":"الجبر الخطي","axis":1,"topic":"تعريف التحويل الخطي وخواصه","question":"أي التحويلات الآتية خطي؟","options":["$T(x,y)=(x+1, y)$","$T(x,y)=(x^2, y)$","$T(x,y)=(x+y, 2x)$","$T(x,y)=(xy, x)$"],"correctAnswer":2,"explanation":"مركبات التحويل الخطي تركيبات خطية من $x,y$ بلا ثوابت مضافة ولا قوى ولا حاصل ضرب.","sourceFile":"1000313332.jpg","pageOrSlide":"صفحة 26 من الترتيب","sourceType":"extra"},{"id":"L06-Q009","subject":"الجبر الخطي","axis":1,"topic":"تعريف التحويل الخطي وخواصه","question":"لماذا لا يكون $T(x,y)=(x+1,y)$ خطياً؟","options":["لأن $T(0,0)≠(0,0)$","لأن مداه في $R^2$","لأنه يحوي متغيرين","لأن $T(0,0)=(0,0)$"],"correctAnswer":0,"explanation":"$T(0,0)=(1,0)$، والتحويل الخطي يجب أن يرسل الصفر إلى الصفر.","sourceFile":"1000313333.jpg","pageOrSlide":"صفحة 27 من الترتيب","sourceType":"extra"},{"id":"L06-Q010","subject":"الجبر الخطي","axis":1,"topic":"تعريف التحويل الخطي وخواصه","question":"إذا كان $T$ خطياً و $T(v)=(2,1)$ و $T(w)=(1,-3)$، فما $T(2v+w)$؟","options":["$(5,-1)$","$(3,-2)$","$(5,5)$","$(4,-1)$"],"correctAnswer":0,"explanation":"$2T(v)+T(w)=(4,2)+(1,-3)=(5,-1)$.","sourceFile":"1000313333.jpg","pageOrSlide":"صفحة 27 من الترتيب","sourceType":"extra"},{"id":"L06-Q011","subject":"الجبر الخطي","axis":2,"topic":"مصفوفة التحويل الخطي","question":"كيف نكوّن المصفوفة المعتادة $A$ لتحويل خطي $T$؟","options":["صفوفها $e_1, e_2, ..., e_n$","أعمدتها $T(e_1), T(e_2), ..., T(e_n)$","أعمدتها $e_1, e_2, ..., e_n$","صفوفها $T(e_1), T(e_2), ..., T(e_n)$"],"correctAnswer":1,"explanation":"نطبق التحويل على متجهات الأساس المعتاد ونضع الصور أعمدةً.","sourceFile":"1000313334.jpg","pageOrSlide":"صفحة 28 من الترتيب","sourceType":"lecture"},{"id":"L06-Q012","subject":"الجبر الخطي","axis":2,"topic":"مصفوفة التحويل الخطي","question":"للتحويل $T(x_1,x_2,x_3)=(x_1+x_2, x_1-x_2, x_3, x_1)$، ما $T(e_1)$؟","options":["$(1,-1,0,0)$","$(1,1,0,1)$","$(0,0,1,0)$","$(1,1,0,0)$"],"correctAnswer":1,"explanation":"نعوض $x_1=1$ والبقية أصفار.","sourceFile":"1000313335.jpg","pageOrSlide":"صفحة 29 من الترتيب","sourceType":"lecture"},{"id":"L06-Q013","subject":"الجبر الخطي","axis":2,"topic":"مصفوفة التحويل الخطي","question":"ما المصفوفة المعتادة للتحويل $T(x_1,x_2,x_3)=(x_1+x_2, x_1-x_2, x_3, x_1)$؟","options":["$\\mat{1,1,0;-1,1,0;0,0,1;1,0,0}$","$\\mat{1,1,0;1,-1,0;0,0,1;1,0,0}$","$\\mat{1,1,0,1;1,-1,0,0;0,0,1,0}$","$\\mat{1,1,0;1,-1,0;0,0,1;0,0,1}$"],"correctAnswer":1,"explanation":"كل صف يمثل معاملات إحدى مركبات الصورة. انتبه: صفحة التعريف كتبت المركبة الثانية $x_2-x_1$ بينما الحل ومصفوفته على $x_1-x_2$.","sourceFile":"1000313335.jpg","pageOrSlide":"صفحة 29 من الترتيب","sourceType":"lecture"},{"id":"L06-Q014","subject":"الجبر الخطي","axis":2,"topic":"مصفوفة التحويل الخطي","question":"تحويل خطي من $R^3$ إلى $R^4$، ما رتبة مصفوفته المعتادة (صفوف × أعمدة)؟","options":["$3×4$","$4×3$","$3×3$","$4×4$"],"correctAnswer":1,"explanation":"عدد الصفوف بُعد المدى $4$، وعدد الأعمدة بُعد المجال $3$.","sourceFile":"1000313335.jpg","pageOrSlide":"صفحة 29 من الترتيب","sourceType":"lecture"},{"id":"L06-Q015","subject":"الجبر الخطي","axis":2,"topic":"مصفوفة التحويل الخطي","question":"ما المصفوفة المعتادة للتحويل $T(x,y)=(2x-y, x+3y)$؟","options":["$\\mat{2,1;-1,3}$","$\\mat{-1,2;3,1}$","$\\mat{2,-1;1,3}$","$\\mat{2,-1;3,1}$"],"correctAnswer":2,"explanation":"$T(e_1)=(2,1)$ هو العمود الأول و $T(e_2)=(-1,3)$ العمود الثاني.","sourceFile":"1000313334.jpg","pageOrSlide":"صفحة 28 من الترتيب","sourceType":"extra"},{"id":"L06-Q016","subject":"الجبر الخطي","axis":2,"topic":"مصفوفة التحويل الخطي","question":"إذا كانت مصفوفة $T$ هي $\\mat{1,2;0,3}$ فما $T(1,1)$؟","options":["$(3,3)$","$(1,5)$","$(2,3)$","$(3,4)$"],"correctAnswer":0,"explanation":"$T(v)=Av$: الصف الأول $1+2=3$، والثاني $0+3=3$.","sourceFile":"1000313334.jpg","pageOrSlide":"صفحة 28 من الترتيب","sourceType":"extra"}]</script>
+<script>
+"use strict";
+const BANK = JSON.parse(document.getElementById("bank").textContent);
+const BY_ID = new Map(BANK.map(q => [q.id, q]));
+const KEY = "batch33-linear-algebra-bank-v2";
+const LECTURES = ["حل الأنظمة الخطية","الفضاء الخطي Rⁿ","الفضاء الخطي العام","الاستقلال الخطي والأساس","الضرب الداخلي: الطول والزاوية","التحويلات الخطية"];
+const TRAINER_URL = "linear-algebra-trainer.html";
+const app = document.getElementById("app");
+const lectureOf = id => Number(id.slice(1, 3));
+const axisKey = q => lectureOf(q.id) + "-" + q.axis;
+const AXES = LECTURES.map((_, i) => {
+  const m = new Map();
+  BANK.filter(q => lectureOf(q.id) === i + 1).forEach(q => m.set(q.axis, q.topic));
+  return [...m].sort((a, b) => a[0] - b[0]).map(([axis, name]) => ({key: (i + 1) + "-" + axis, lecture: i + 1, axis, name}));
+});
+const ALL_KEYS = AXES.flat().map(a => a.key);
+const AXIS_NAME = new Map(AXES.flat().map(a => [a.key, a]));
+let attempt = null;               // {items:[{id,order}], answers:[], index, flags:[], deadline}
+let timerTick = 0;
+let setup = {axes: new Set(ALL_KEYS), count: 10, timed: 0};
+let storageOk = true;
+
+/* ---------- local storage (current attempt only) ---------- */
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(attempt)); storageOk = true; }
+  catch (e) { storageOk = false; }
+}
+function clearSaved() { try { localStorage.removeItem(KEY); } catch (e) {} }
+function loadSaved() {
+  try {
+    const a = JSON.parse(localStorage.getItem(KEY));
+    const valid = a && Array.isArray(a.items) && a.items.length > 0 && Array.isArray(a.answers) &&
+      a.answers.length === a.items.length &&
+      Number.isInteger(a.index) && a.index >= 0 && a.index < a.items.length &&
+      a.items.every(it => it && BY_ID.has(it.id) && Array.isArray(it.order) && [...it.order].sort().join() === "0,1,2,3") &&
+      a.answers.every(v => v === null || [0,1,2,3].includes(v)) &&
+      (a.deadline == null || typeof a.deadline === "number");
+    if (valid && !(Array.isArray(a.flags) && a.flags.length === a.items.length)) a.flags = a.items.map(() => false);
+    return valid ? a : null;
+  } catch (e) { return null; }
+}
+
+/* ---------- logic ---------- */
+function shuffle(list) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function pick(keys, count) {
+  // distribute questions evenly across the chosen axes (round-robin)
+  const groups = shuffle([...keys]).map(k => shuffle(BANK.filter(q => axisKey(q) === k)));
+  const total = groups.reduce((s, g) => s + g.length, 0);
+  const wanted = count === "all" ? total : Math.min(count, total);
+  const out = [];
+  for (let i = 0; out.length < wanted; i++)
+    for (const g of groups) if (g[i] && out.length < wanted) out.push(g[i].id);
+  return shuffle(out);
+}
+const MIN_PER_Q = 2.4; // ساعتان لكل 50 سؤالاً
+function start(ids, timed) {
+  attempt = {items: shuffle(ids).map(id => ({id, order: shuffle([0,1,2,3])})), answers: ids.map(() => null), index: 0,
+             flags: ids.map(() => false), deadline: timed ? Date.now() + Math.round(minutesFor(timed, ids.length) * 60000) : null};
+  save();
+  showQuiz();
+}
+function grade(a) {
+  const rows = a.items.map((it, i) => {
+    const q = BY_ID.get(it.id), chosen = a.answers[i];
+    return {q, order: it.order, chosen, ok: chosen === q.correctAnswer, number: i + 1, flagged: !!(a.flags && a.flags[i])};
+  });
+  return {rows, score: rows.filter(r => r.ok).length, total: rows.length,
+          missed: rows.filter(r => !r.ok).map(r => r.q.id), flagged: rows.filter(r => r.flagged).length, skipped: rows.filter(r => r.chosen === null).length};
+}
+
+/* ---------- DOM helpers ---------- */
+const PY_KW = new Set("False None True and as break case class continue def del elif else except finally for from global if import in is lambda match not or pass raise return try while with yield".split(" "));
+const PY_BI = new Set("print input len range int float str list tuple set dict type sum max min abs pow round sorted open super isinstance issubclass enumerate zip repr".split(" "));
+function codeBlock(src) {
+  const pre = el("pre", {class: "code", dir: "ltr", lang: "en", tabindex: "0", "aria-label": "الشفرة"});
+  const re = /(#[^\n]*)|([rbfRBF]?(?:"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)/g;
+  let last = 0, m;
+  while ((m = re.exec(src))) {
+    if (m.index > last) pre.append(src.slice(last, m.index));
+    let cls = m[1] ? "cm" : m[2] ? "st" : m[3] ? "nu" : PY_KW.has(m[4]) ? "kw" : PY_BI.has(m[4]) ? "bi" : /^\s*\(/.test(src.slice(re.lastIndex)) ? "fn" : null;
+    pre.append(cls ? el("span", {class: cls}, m[0]) : m[0]);
+    last = re.lastIndex;
+  }
+  pre.append(src.slice(last));
+  return pre;
+}
+const isCode = (q, o) => q.mono && !/[\u0600-\u06FF]/.test(q.options[o]);
+const optText = (q, o) => isCode(q, o) ? q.options[o] : rich(q.options[o]);
+const optProps = (q, o) => isCode(q, o) ? {class: "opt mono", dir: "ltr"} : {class: "opt"};
+const optSpan = (q, o) => isCode(q, o) ? el("span", {class: "mono", dir: "ltr"}, q.options[o]) : el("span", null, rich(q.options[o]));
+const TIMERS = [[0, "بدون"], [10, "10 د"], [15, "15 د"], [30, "30 د"], [60, "ساعة"], ["exam", "زمن الامتحان"]];
+const minutesFor = (t, n) => t === "exam" ? n * MIN_PER_Q : Number(t) || 0;
+function timerChips(get, set) {
+  const bs = TIMERS.map(([v, label]) => btn(label, () => { set(v); bs.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.timer === String(v)))); }, {"data-timer": v, "aria-pressed": String(String(get()) === String(v))}));
+  return el("div", {class: "chips wrap timers", id: "timers"}, bs);
+}
+function ask(msg, yes, onYes) {
+  const ov = el("div", {class: "ov", role: "dialog", "aria-modal": "true"});
+  ov.append(el("div", {class: "ovbox"}, el("p", null, msg), el("div", {class: "row"},
+    btn("إلغاء", () => ov.remove(), {id: "ask-no"}), btn(yes, () => { ov.remove(); onYes(); }, {class: "primary", id: "ask-yes"}))));
+  document.body.append(ov); ov.querySelector("#ask-yes").focus();
+}
+function explain(text) {
+  const i = text.indexOf("تنبيه:");
+  if (i < 0) return [el("p", null, el("strong", null, "التفسير: "), rich(text))];
+  return [i > 0 && el("p", null, el("strong", null, "التفسير: "), rich(text.slice(0, i).trim())),
+          el("p", {class: "note"}, el("strong", null, "تنبيه: "), rich(text.slice(i + 6).trim()))];
+}
+
+// Latin terms are isolated so that "C++" and similar render correctly inside Arabic text
+function rich(text) {
+  return String(text).split("$").map((part, i) => i % 2 === 0 ? richBase(part) : mathNode(part)).flat();
+}
+// tiny math markup inside $...$ : @f{a}{b} fraction, @s{a} sqrt, @r{n}{a} nth root, @b{a} overline, _x / _{..} sub, ^x / ^{..} sup
+function mathNode(src) {
+  let p = 0;
+  function arg() { p++; const n = seq(true); p++; return n; }
+  function seq(stop) {
+    const out = []; let buf = "";
+    const flush = () => { if (buf) { out.push(document.createTextNode(buf)); buf = ""; } };
+    while (p < src.length) {
+      const c = src[p];
+      if (stop && c === "}") break;
+      if (c === "@") {
+        flush();
+        const cmd = src[p + 1]; p += 2;
+        if (cmd === "f") { const a = arg(), b = arg(); out.push(el("span", {class: "fr"}, el("span", null, a), el("span", null, b))); }
+        else if (cmd === "s") { const a = arg(); out.push(el("span", {class: "rad"}, "√", el("span", {class: "rv"}, a))); }
+        else if (cmd === "r") { const n = arg(), a = arg(); out.push(el("span", {class: "rad"}, el("sup", null, n), "√", el("span", {class: "rv"}, a))); }
+        else if (cmd === "b") { out.push(el("span", {class: "mov"}, arg())); }
+        else if (cmd === "v") { out.push(el("span", {class: "vec"}, arg())); }
+        else if (cmd === "i") { out.push(el("i", null, arg())); }
+        else buf += cmd;
+      } else if (c === "_" || c === "^") {
+        flush(); p++;
+        const a = src[p] === "{" ? arg() : [document.createTextNode(src[p++] || "")];
+        out.push(el(c === "_" ? "sub" : "sup", null, a));
+      } else { buf += c; p++; }
+    }
+    flush(); return out;
+  }
+  return el("bdi", {class: "m", dir: "ltr"}, seq(false));
+}
+function richBase(text) {
+  return String(text).split(/([A-Za-z_#\[{('"<>*.0-9][\x20-\x7E]*[A-Za-z0-9_)\]}'">+*%]|[A-Za-z_])/).map((part, i) => {
+    if (i % 2 === 0) return part;
+    const b = document.createElement("bdi"); b.dir = "ltr"; b.textContent = part; return b;
+  });
+}
+function el(tag, props, ...kids) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) node.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat(2)) if (kid != null && kid !== false) node.append(kid);
+  return node;
+}
+const btn = (label, onclick, props) => el("button", {type: "button", onclick, ...props}, label);
+let onLeave = null;
+function render(name, ...nodes) {
+  if (onLeave) { onLeave(); onLeave = null; }
+  document.body.classList.toggle("dark", name === "welcome");
+  const tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.content = name === "welcome" ? "#070d14" : "#0f191e";
+  app.dataset.screen = name;
+  app.replaceChildren(...nodes.filter(Boolean));
+  window.scrollTo(0, 0);
+  const h = app.querySelector("h1,h2");
+  if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); }
+}
+const storageWarning = () => !storageOk && el("p", {class: "warn"}, "تعذر الحفظ في هذا المتصفح: لا تحدّث الصفحة ولا تغلقها قبل إنهاء الاختبار.");
+
+/* ---------- screens ---------- */
+function showHome() {
+  const saved = loadSaved() || (storageOk ? null : attempt);
+  render("home",
+    el("h1", null, rich("Batch 33 Exam Trainer")),
+    el("p", null, "بنك أسئلة مقرر الجبر الخطي."),
+    el("div", {class: "card"},
+      el("p", null, `${BANK.length} سؤال من ${LECTURES.length} وحدات و${ALL_KEYS.length} محوراً، مع تفسير ومرجع لكل سؤال. منها ${BANK.filter(q => q.sourceType === "extra" || /تطبيق إضافي/.test(q.pageOrSlide)).length} تطبيقاً إضافياً بأرقام جديدة على طرق الملخص، وهي معلَّمة.`),
+      el("p", {class: "mute"}, "للتدريب فقط وليس امتحاناً رسمياً. المصدر ملخص طالب بخط اليد، وصُححت فيه أخطاء نُبّه إليها في التفسير، فراجع أستاذك عند أي اختلاف."),
+      el("p", {class: "mute"}, "لا حسابات ولا إرسال بيانات. تُحفظ المحاولة الجارية على هذا الجهاز والمتصفح فقط، وقد تُحذف بمسح بيانات المتصفح.")),
+    el("div", {class: "stack"},
+      saved && btn(`متابعة المحاولة المحفوظة (${saved.answers.filter(v => v !== null).length} من ${saved.items.length})`,
+        () => { attempt = saved; showQuiz(); }, {class: "primary", id: "resume"}),
+      btn(saved ? "اختبار جديد" : "ابدأ اختباراً", showSetup, {class: saved ? "" : "primary", id: "new"}),
+      btn("المرجع الكامل: كل الأسئلة مع الإجابات (للمراجعة والطباعة)", showRef, {id: "ref"}),
+      el("a", {class: "link", href: TRAINER_URL, id: "trainer"}, "مدرب الامتحان التفاعلي للمادة ←")));
+}
+
+function showSetup() {
+  const available = () => BANK.filter(q => setup.axes.has(axisKey(q))).length;
+  const info = el("p", {class: "mute", id: "info", "aria-live": "polite"});
+  const startBtn = btn("بدء الاختبار", () => {
+    if (!setup.axes.size) return;
+    const go = () => start(pick(setup.axes, setup.count), setup.timed);
+    if (loadSaved()) ask("توجد محاولة محفوظة وستُحذف. هل تبدأ اختباراً جديداً؟", "نعم، ابدأ", go); else go();
+  }, {class: "primary", id: "start"});
+  const COUNTS = [10, 25, 40, 50, "all"];
+  const chips = COUNTS.map(c => btn(c === "all" ? "الكل" : String(c), () => { setup.count = c; update(); }, {"data-count": c}));
+  const lecBoxes = [], axBoxes = [], lecNotes = [];
+  const blocks = LECTURES.map((name, li) => {
+    const lecIn = el("input", {type: "checkbox", class: "lec-box", value: li + 1, onchange: e => {
+      AXES[li].forEach(a => e.target.checked ? setup.axes.add(a.key) : setup.axes.delete(a.key)); update(); }});
+    const note = el("span", {class: "n"});
+    lecBoxes.push(lecIn); lecNotes.push(note);
+    const rows = AXES[li].map(a => {
+      const input = el("input", {type: "checkbox", class: "ax-box", "data-key": a.key, onchange: e => {
+        e.target.checked ? setup.axes.add(a.key) : setup.axes.delete(a.key); update(); }});
+      axBoxes.push(input);
+      return el("label", {class: "check sub"}, input, el("span", null, `${a.axis}. `, rich(a.name)));
+    });
+    return el("div", {class: "card lecbox", "data-lecture": li + 1},
+      el("label", {class: "check lec"}, lecIn, el("span", null, `الوحدة ${li + 1}: `, rich(name), " ", note)), rows);
+  });
+  const setAll = on => { setup.axes = new Set(on ? ALL_KEYS : []); update(); };
+  function update() {
+    const n = available();
+    if (setup.count !== "all" && n < setup.count) {
+      const fit = [50, 40, 25, 10].find(v => v <= n);
+      setup.count = fit || "all";
+    }
+    chips.forEach(c => {
+      const v = c.dataset.count;
+      c.setAttribute("aria-pressed", String(String(setup.count) === v));
+      c.disabled = v !== "all" && n < Number(v);
+    });
+    axBoxes.forEach(b => { b.checked = setup.axes.has(b.dataset.key); });
+    lecBoxes.forEach((b, li) => {
+      const on = AXES[li].filter(a => setup.axes.has(a.key)).length;
+      b.checked = on === AXES[li].length;
+      b.indeterminate = on > 0 && on < AXES[li].length;
+      const q = BANK.filter(x => lectureOf(x.id) === li + 1 && setup.axes.has(axisKey(x))).length;
+      lecNotes[li].textContent = `(${q} سؤالاً)`;
+    });
+    const used = setup.count === "all" ? n : Math.min(setup.count, n);
+    info.textContent = n ? `المتاح ${n} سؤالاً، وسيحتوي اختبارك على ${used}` + (setup.timed ? `، والزمن ${Math.round(minutesFor(setup.timed, used))} دقيقة.` : "، بلا مؤقت.") : "اختر محوراً واحداً على الأقل.";
+    startBtn.disabled = !n;
+  }
+  render("setup",
+    el("h2", null, "إعداد الاختبار"),
+    el("div", {class: "card"}, el("strong", null, "عدد الأسئلة"), el("div", {class: "chips wrap"}, chips), info,
+      el("strong", null, "المؤقت"), timerChips(() => setup.timed, v => { setup.timed = v; update(); }),
+      el("p", {class: "mute small"}, "زمن الامتحان: ساعتان لكل 50 سؤالاً، أي 2.4 دقيقة لكل سؤال.")),
+    el("div", {class: "card"}, el("strong", null, "الوحدات والمحاور"),
+      el("p", {class: "mute"}, "تحديد الوحدة يحدد كل محاوره، ويمكنك إلغاء محور بعينه."),
+      el("div", {class: "row"}, btn("تحديد الكل", () => setAll(true), {id: "all"}), btn("إلغاء الكل", () => setAll(false), {id: "none"}))),
+    ...blocks,
+    el("div", {class: "stack"}, startBtn, btn("رجوع", showHome)));
+  update();
+}
+
+function showQuiz() {
+  const i = attempt.index, item = attempt.items[i], q = BY_ID.get(item.id), total = attempt.items.length;
+  const answered = attempt.answers.filter(v => v !== null).length;
+  const go = n => { attempt.index = n; save(); showQuiz(); };
+  const options = item.order.map(original => btn(optText(q, original), e => {
+    attempt.answers[i] = original; save();
+    options.forEach(o => o.setAttribute("aria-pressed", String(o === e.currentTarget)));
+    counter.textContent = `أجبت عن ${attempt.answers.filter(v => v !== null).length} من ${total}`;
+    cells[i].classList.add("done");
+    if (!storageOk && !app.querySelector(".warn")) app.prepend(storageWarning());
+  }, {...optProps(q, original), "data-original": original, "aria-pressed": String(attempt.answers[i] === original)}));
+  const flagBtn = btn(attempt.flags[i] ? "★ معلَّم" : "☆ علّم للمراجعة", () => {
+    attempt.flags[i] = !attempt.flags[i]; save();
+    flagBtn.textContent = attempt.flags[i] ? "★ معلَّم" : "☆ علّم للمراجعة";
+    flagBtn.setAttribute("aria-pressed", String(attempt.flags[i]));
+    cells[i].classList.toggle("flagged", attempt.flags[i]);
+  }, {class: "flag", id: "flag", "aria-pressed": String(attempt.flags[i])});
+  const clock = attempt.deadline ? el("span", {class: "timer", id: "timer"}) : null;
+  const counter = el("span", {id: "answered"}, `أجبت عن ${answered} من ${total}`);
+  const cells = attempt.items.map((_, n) => btn(String(n + 1), () => go(n), {
+    class: (attempt.answers[n] !== null ? "done" : "") + (attempt.flags[n] ? " flagged" : ""), "aria-current": String(n === i),
+    "aria-label": `السؤال ${n + 1}`}));
+  render("quiz",
+    ...[storageWarning()].filter(Boolean),
+    el("p", {class: "mute"}, el("span", {id: "position"}, `السؤال ${i + 1} من ${total}`), " · ", counter, clock && " · ", clock),
+    el("progress", {max: total, value: i + 1, "aria-label": "موضع السؤال"}),
+    el("div", {class: "card", "data-id": q.id},
+      el("div", {class: "qhead"}, el("p", {class: "mute"}, `الوحدة ${lectureOf(q.id)} · `, rich(q.topic)), flagBtn),
+      el("h2", null, rich(q.question)),
+      q.code && codeBlock(q.code),
+      el("div", {role: "group", "aria-label": "الخيارات"}, options)),
+    el("div", {class: "row"},
+      btn("السابق", () => go(i - 1), {id: "prev", disabled: i === 0}),
+      btn("التالي", () => go(i + 1), {id: "next", class: "primary", disabled: i === total - 1})),
+    el("details", null, el("summary", null, "الانتقال إلى سؤال"), el("div", {class: "grid"}, cells)),
+    el("div", {class: "stack"},
+      btn("إنهاء الاختبار", showConfirm, {id: "finish", class: i === total - 1 ? "primary" : ""}),
+      btn("الرئيسية (تبقى المحاولة محفوظة)", showHome, {id: "home"})));
+  if (attempt.deadline) {
+    const tick = () => {
+      const left = attempt.deadline - Date.now();
+      if (left <= 0) { finishNow(); return; }
+      const s = Math.ceil(left / 1000);
+      clock.textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+      clock.classList.toggle("low", left < 5 * 60000);
+    };
+    tick(); timerTick = setInterval(tick, 1000);
+    onLeave = () => { clearInterval(timerTick); timerTick = 0; };
+  }
+}
+function finishNow() { const result = grade(attempt); clearSaved(); attempt = null; showResult(result, true); }
+
+function showConfirm() {
+  const left = attempt.answers.filter(v => v === null).length;
+  render("confirm",
+    el("h2", null, "تأكيد الإنهاء"),
+    el("div", {class: "card"},
+      el("p", {id: "left"}, left ? `عدد الأسئلة غير المجابة: ${left}. ستُحسب خاطئة.` : "أجبت عن جميع الأسئلة."),
+      el("p", {class: "mute"}, "بعد التأكيد لا يمكن تعديل الإجابات.")),
+    el("div", {class: "stack"},
+      btn("تأكيد وعرض النتيجة", () => { const result = grade(attempt); clearSaved(); attempt = null; showResult(result); }, {class: "primary", id: "confirm"}),
+      attempt.flags.some(Boolean) && el("p", {class: "mute"}, `لديك ${attempt.flags.filter(Boolean).length} سؤالاً معلَّماً للمراجعة.`),
+      btn("رجوع إلى الاختبار", showQuiz, {id: "back"})));
+}
+
+function retryButtons(result) {
+  return el("div", {class: "stack"},
+    result.missed.length > 0 && btn(`إعادة الخاطئة وغير المجابة (${result.missed.length})`, () => start(result.missed), {class: "primary", id: "retry-missed"}),
+    btn("إعادة كل أسئلة هذا الاختبار", () => start(result.rows.map(r => r.q.id)), {id: "retry-all"}),
+    btn("اختبار جديد", showSetup, {id: "new"}));
+}
+
+function showResult(result, timeUp) {
+  const per = new Map(), perAxis = new Map();
+  for (const r of result.rows) {
+    const n = lectureOf(r.q.id), s = per.get(n) || [0, 0];
+    s[0] += r.ok ? 1 : 0; s[1]++; per.set(n, s);
+    const k = axisKey(r.q), t = perAxis.get(k) || [0, 0];
+    t[0] += r.ok ? 1 : 0; t[1]++; perAxis.set(k, t);
+  }
+  const axisOrder = k => { const [l, a] = k.split("-").map(Number); return l * 100 + a; };
+  render("result",
+    el("h2", null, "النتيجة"),
+    timeUp && el("p", {class: "warn", id: "timeup"}, "انتهى الوقت، فصُحِّح الاختبار تلقائياً."),
+    el("div", {class: "card"},
+      el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${result.score} / ${result.total}`)),
+      el("p", {id: "percent", style: "text-align:center"}, `${Math.round(100 * result.score / result.total)}%`),
+      el("p", {class: "mute", style: "text-align:center"}, `صحيحة: ${result.score} · خاطئة: ${result.total - result.score - result.skipped} · غير مجابة: ${result.skipped}`)),
+    el("div", {class: "card"}, el("strong", null, "الأداء حسب الوحدة"),
+      el("table", null, el("tbody", null, [...per].sort((a, b) => a[0] - b[0]).map(([n, [ok, all]]) =>
+        el("tr", null, el("td", null, `${n}. `, rich(LECTURES[n - 1])), el("td", null, el("bdi", {dir: "ltr"}, `${ok} / ${all}`))))))),
+    el("div", {class: "card"}, el("strong", null, "الأداء حسب المحور"),
+      el("table", {id: "by-axis"}, el("tbody", null, [...perAxis].sort((a, b) => axisOrder(a[0]) - axisOrder(b[0])).map(([k, [ok, all]]) =>
+        el("tr", null, el("td", null, `و${k.split("-")[0]} · `, rich(AXIS_NAME.get(k).name)), el("td", null, el("bdi", {dir: "ltr"}, `${ok} / ${all}`))))))),
+    el("div", {class: "stack"}, btn("مراجعة الإجابات", () => showReview(result, false), {id: "review", class: "primary"})),
+    retryButtons(result),
+    el("p", {class: "mute"}, "لا تُحفظ النتيجة: ستفقدها عند تحديث الصفحة أو إغلاقها."));
+}
+
+function showReview(result, onlyMissed) {
+  const rows = result.rows.filter(r => onlyMissed === "flag" ? r.flagged : !onlyMissed || !r.ok);
+  const cards = rows.map(r => el("article", {class: "card", "data-id": r.q.id},
+    el("p", {class: "mute"}, `السؤال ${r.number} · ${r.ok ? "✅ صحيحة" : r.chosen === null ? "⚪ غير مجابة" : "❌ خاطئة"}${r.flagged ? " · ★ معلَّم" : ""}`),
+    el("h2", null, rich(r.q.question)),
+    r.q.code && codeBlock(r.q.code),
+    r.order.map(o => {
+      const right = o === r.q.correctAnswer, mine = o === r.chosen;
+      const tag = right && mine ? "إجابتك، وهي صحيحة ✓ " : right ? "الإجابة الصحيحة ✓ " : mine ? "إجابتك ✗ " : "";
+      return el("div", {class: "ans" + (right ? " good" : mine ? " wrong" : ""), "data-original": o},
+        tag && el("strong", {class: "tag"}, tag), optSpan(r.q, o));
+    }),
+    explain(r.q.explanation),
+    el("p", {class: "mute"}, `المرجع: ${r.q.sourceFile} · الوحدة ${lectureOf(r.q.id)} · ${r.q.pageOrSlide} · `, rich(r.q.id))));
+  const filter = (label, value, id) => btn(label, () => showReview(result, value), {"aria-pressed": String(onlyMissed === value), id});
+  render("review",
+    el("h2", null, "مراجعة الإجابات"),
+    el("div", {class: "chips"}, filter("الكل", false, "f-all"), filter("الأخطاء", true, "f-missed"), result.flagged > 0 && filter(`المعلَّمة (${result.flagged})`, "flag", "f-flag")),
+    ...(cards.length ? cards : [el("p", {class: "card"}, onlyMissed === "flag" ? "لا توجد أسئلة معلَّمة." : "لا توجد أخطاء. أحسنت!")]),
+    el("div", {class: "stack"}, btn("العودة إلى النتيجة", () => showResult(result), {id: "to-result"})),
+    retryButtons(result));
+}
+
+/* ---------- welcome screen ---------- */
+
+function showRef(chapter) {
+  if (chapter === undefined) chapter = 1;
+  const qs = BANK.filter(q => !chapter || lectureOf(q.id) === chapter);
+  const blocks = [];
+  let ax = null, ch = 0;
+  for (const q of qs) {
+    if (!chapter && lectureOf(q.id) !== ch) { ch = lectureOf(q.id); blocks.push(el("h2", {class: "chap"}, `الوحدة ${ch}: `, rich(LECTURES[ch - 1]))); }
+    if (q.axis !== ax) { ax = q.axis; blocks.push(el("h3", null, `${q.axis}. `, rich(q.topic))); }
+    blocks.push(el("article", {class: "card", "data-id": q.id},
+      el("p", {class: "mute"}, rich(q.id), ` · ${q.pageOrSlide}`),
+      el("h2", null, rich(q.question)),
+      q.code && codeBlock(q.code),
+      el("div", {class: "ans good"}, el("strong", {class: "tag"}, "الإجابة الصحيحة ✓ "),
+        optSpan(q, q.correctAnswer)),
+      explain(q.explanation)));
+  }
+  const tabs = LECTURES.map((name, i) => btn(String(i + 1), () => showRef(i + 1), {"aria-pressed": String(chapter === i + 1), "aria-label": `الوحدة ${i + 1}: ${name}`}));
+  render("ref",
+    el("h2", null, "المرجع الكامل"),
+    el("p", {class: "mute noprint"}, "كل أسئلة الوحدة مع الإجابة الصحيحة والتفسير. لتنزيل المرجع كاملاً في ملف واحد استخدم زر التنزيل بالأسفل."),
+    el("div", {class: "chips", id: "ref-tabs"}, tabs),
+    el("div", {class: "ref"}, chapter ? el("h2", null, `الوحدة ${chapter}: `, rich(LECTURES[chapter - 1]), ` (${qs.length} سؤالاً)`) : el("h2", null, `بنك أسئلة الجبر الخطي: المرجع الكامل (${qs.length} سؤالاً)`), blocks),
+    el("div", {class: "stack noprint"},
+      el("a", {class: "dl", id: "pdf", href: "linear-algebra-reference.pdf", download: "linear-algebra-reference.pdf"}, "تنزيل المرجع كاملاً PDF"),
+      btn("طباعة هذه الوحدة", () => window.print(), {id: "print"}), btn("الرئيسية", showHome)));
+}
+
+let rainRaf = 0;
+const reducedMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function startRain() {
+  const c = document.getElementById("fx");
+  if (!c || reducedMotion()) return () => {};
+  const ctx = c.getContext("2d");
+  const size = 18, glyphs = "0123456789λθΣ√π≤≥∈×·[]|+=-";
+  let drops = [], last = 0;
+  function resize() {
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    drops = Array.from({length: Math.ceil(c.width / size)}, () => Math.random() * -40);
+    ctx.font = size - 2 + "px " + getComputedStyle(document.documentElement).getPropertyValue("--mono");
+  }
+  function frame(t) {
+    rainRaf = requestAnimationFrame(frame);
+    if (t - last < 60) return;
+    last = t;
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = "rgba(0,0,0,.14)";
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "#37f2a0";
+    drops.forEach((y, i) => {
+      ctx.fillText(glyphs[Math.floor(Math.random() * glyphs.length)], i * size, y * size);
+      drops[i] = y * size > c.height && Math.random() > .96 ? 0 : y + 1;
+    });
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  rainRaf = requestAnimationFrame(frame);
+  return () => { cancelAnimationFrame(rainRaf); rainRaf = 0; window.removeEventListener("resize", resize); ctx.clearRect(0, 0, c.width, c.height); };
+}
+
+function showWelcome() {
+  const reduced = reducedMotion();
+  const lines = [
+    {c: "cmd", t: "$ batch33 --init"},
+    {c: "ok", t: `✓ units      : ${LECTURES.length}`},
+    {c: "ok", t: `✓ axes       : ${ALL_KEYS.length}`},
+    {c: "ok", t: `✓ questions  : ${BANK.length}`},
+    {c: "ok", t: "✓ accounts   : none"},
+    {c: "ok", t: "✓ tracking   : none"},
+    {c: "go-line", t: "> ready"}
+  ];
+  const caret = el("span", {class: "caret"});
+  const pre = el("pre", {"aria-hidden": "true"}, el("span", {class: "cmd"}, "$ ", caret));
+  const slot = pre.firstChild;
+  const timers = [], frames = [];
+  if (reduced) {
+    lines.forEach(L => pre.insertBefore(el("span", {class: L.c}, L.t), slot));
+  } else {
+    let li = 0, ci = 0, cur = null;
+    const tick = () => {
+      if (li >= lines.length) return;
+      const L = lines[li];
+      if (ci === 0) { cur = el("span", {class: L.c}); pre.insertBefore(cur, slot); }
+      cur.textContent = L.t.slice(0, ++ci);
+      if (ci >= L.t.length) { li++; ci = 0; timers.push(setTimeout(tick, 260)); }
+      else timers.push(setTimeout(tick, 24));
+    };
+    timers.push(setTimeout(tick, 500));
+  }
+  const stat = (n, label) => el("div", {class: "stat"}, el("div", {class: "stat-n", "data-n": n}, String(reduced ? n : 0)), el("div", {class: "stat-l"}, label));
+  const stats = el("div", {class: "stats"}, stat(BANK.length, "سؤال"), stat(LECTURES.length, "وحدات"), stat(ALL_KEYS.length, "محوراً"));
+  if (!reduced) {
+    let t0 = 0;
+    const count = t => {
+      t0 = t0 || t;
+      const p = Math.min(1, (t - t0) / 1100);
+      stats.querySelectorAll(".stat-n").forEach(n => { n.textContent = String(Math.round(Number(n.dataset.n) * (1 - Math.pow(1 - p, 3)))); });
+      if (p < 1) frames.push(requestAnimationFrame(count));
+    };
+    frames.push(requestAnimationFrame(count));
+  }
+  const tags = ["المصفوفات", "قاعدة كرامر", "Rⁿ", "الفضاء الجزئي", "الاستقلال الخطي", "الأساس", "الضرب الداخلي", "التحويلات الخطية"];
+  render("welcome",
+    el("div", {class: "hero"},
+      el("span", {class: "chip"}, el("i", {class: "dot"}), "اللجنة الأكاديمية"),
+      el("h1", null,
+        el("span", {class: "batch", "data-text": "Batch 33"}, "Batch 33"),
+        el("span", {class: "subtitle"}, "EXAM TRAINER")),
+      el("p", {class: "tagline"}, "بنك أسئلة الجبر الخطي بنظام الامتحان MCQ"),
+      el("div", {class: "term"},
+        el("div", {class: "term-bar"}, el("i"), el("i"), el("i"), el("span", null, "batch33.sh")), pre),
+      stats,
+      el("section", {class: "panel"},
+        el("span", {class: "k"}, "// SUBJECT"),
+        el("h2", null, "الجبر الخطي", el("br"), el("bdi", {dir: "ltr"}, "Linear Algebra")),
+        el("p", null, "يغطي المقرر حل الأنظمة الخطية وقاعدة كرامر، ثم الفضاءات الخطية والجزئية، والاستقلال الخطي والأساس، والطول والزاوية في فضاءات الضرب الداخلي، ثم التحويلات الخطية ومصفوفاتها."),
+        el("div", {class: "tags"}, tags.map(t => el("span", null, t)))),
+      el("section", {class: "panel"},
+        el("span", {class: "k"}, "// ABOUT"),
+        el("h2", null, "عن المشروع"),
+        el("p", null, "اختر عدد الأسئلة ثم الوحدات والمحاور، وأجب عن أسئلة اختيار من متعدد، ثم راجع إجاباتك مع التفسير ومرجع كل سؤال، وأعد الأسئلة التي أخطأت فيها."),
+        el("p", null, "إعداد اللجنة الأكاديمية، دفعة ", el("bdi", {dir: "ltr"}, "Batch 33"), ".")),
+      el("div", {class: "stack"},
+        btn(["ابدأ التدريب ", el("bdi", {dir: "ltr"}, "</>")], showHome, {class: "go", id: "enter"})),
+      el("p", {class: "foot"}, "للتدريب فقط وليس امتحاناً رسمياً. تعمل على جهازك دون إرسال بيانات.")));
+  const stopRain = startRain();
+  onLeave = () => { timers.forEach(clearTimeout); frames.forEach(cancelAnimationFrame); stopRain(); };
+}
+
+showWelcome();
+</script>
+</body>
+</html>

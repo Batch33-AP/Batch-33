@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#070d14">
+<link rel="icon" href="data:,">
+<title>Batch 33 · بنك أسئلة مبادئ الإدارة</title>
+<style>
+:root{color-scheme:dark;--bg:#0f191e;--card:#16242b;--ink:#dce7eb;--mute:#93a8b0;--line:#2a3e47;--main:#4fc1cb;--on-main:#062528;--soft:#1c3a42;--ok:#63d394;--okbg:#14301f;--bad:#ff8f85;--badbg:#3b1d1a;--warnbg:#33290f;--warnline:#8a6d1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.7}
+main{max-width:640px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+h1{font-size:1.45rem;margin:0 0 8px;line-height:1.5}h2{font-size:1.15rem;margin:0 0 12px;line-height:1.7}
+h1:focus,h2:focus{outline:none}
+p{margin:8px 0}.mute{color:var(--mute);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;overflow-wrap:anywhere}
+button{font:inherit;min-height:48px;min-width:48px;border-radius:12px;border:1px solid var(--main);background:var(--card);color:var(--main);padding:8px 16px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span,summary:focus-visible{outline:3px solid #e09b16;outline-offset:2px}
+button.primary{background:var(--main);color:var(--on-main);font-weight:700}
+button:disabled{opacity:.4;cursor:default}
+.stack{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.row{display:flex;gap:10px;margin-top:12px}.row>button{flex:1}
+label.check{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--line);padding:6px 0;cursor:pointer}
+label.check:last-child{border-bottom:0}
+label.check input{width:22px;height:22px;accent-color:var(--main);flex:none}
+.chips{display:flex;gap:8px}.chips button{flex:1}
+[aria-pressed="true"]{background:var(--main);color:var(--on-main)}
+.opt{display:block;width:100%;text-align:right;margin-top:10px;color:var(--ink);border-color:var(--line)}
+.opt[aria-pressed="true"]{background:var(--soft);color:var(--ink);border:2px solid var(--main);font-weight:700}
+.opt[aria-pressed="true"]::before{content:"● ";color:var(--main)}
+progress{width:100%;height:10px;accent-color:var(--main)}
+details{margin-top:16px}summary{min-height:48px;display:flex;align-items:center;cursor:pointer;color:var(--main)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px}
+.grid button{padding:0}.grid .done{background:var(--soft)}.grid [aria-current="true"]{border-width:3px;font-weight:700}
+.score{font-size:2.4rem;font-weight:700;color:var(--main);text-align:center;line-height:1.4}
+table{width:100%;border-collapse:collapse}td+td{white-space:nowrap;width:1%}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right}
+.ans{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:8px}
+.ans.good{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.ans.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+label.check.sub{padding-inline-start:34px;min-height:44px}label.check.lec span{font-weight:700}.lecbox{padding:8px 16px}.lecbox .n{color:var(--mute);font-size:.85rem;font-weight:400}
+.en{direction:ltr;text-align:left;unicode-bidi:isolate}.opt.en{text-align:left}.ans .tag{display:block;text-align:right}.ans .en{display:block}
+
+.code{direction:ltr;text-align:left;unicode-bidi:isolate;background:#0a1216;border:1px solid #22343c;color:#e6edf3;border-radius:12px;padding:12px 14px;margin:10px 0;font:14.5px/1.65 var(--mono);white-space:pre;overflow-x:auto;tab-size:4;-webkit-overflow-scrolling:touch}
+.code .kw{color:#ff7b72}.code .st{color:#a5d6ff}.code .nu{color:#79c0ff}.code .cm{color:#8b949e;font-style:italic}.code .bi{color:#d2a8ff}.code .fn{color:#ffa657}
+.m{display:inline-block;direction:ltr;unicode-bidi:isolate;white-space:normal;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:0 2px;font-family:"Cambria Math","STIX Two Math","Noto Sans Math",Cambria,"Times New Roman",serif;font-size:1.08em;line-height:1.5}
+.m sub,.m sup{font-size:.7em;line-height:0}
+.m{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.mono{direction:ltr;text-align:left!important;unicode-bidi:isolate;font-family:var(--mono);white-space:pre-wrap;font-size:15px}
+.opt.mono[aria-pressed="true"]::before{content:"● "}
+.ans .mono{display:block}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.flag{min-height:40px;padding:4px 12px;font-size:.9rem;border-color:var(--line);color:var(--mute)}
+.flag[aria-pressed="true"]{background:var(--warnbg);border-color:#d4a21b;color:#ffd37a}
+.grid .flagged{box-shadow:inset 0 -4px 0 #d4a21b}
+.timer{font-family:var(--mono);font-weight:700;color:var(--main)}.timer.low{color:var(--bad)}
+.link{display:block;text-align:center;text-decoration:none;border:1px dashed var(--main);border-radius:12px;padding:12px;color:var(--main);font-weight:700}
+.ref h3{margin:18px 0 4px;color:var(--main)}.ref .card{break-inside:avoid}
+#ref-tabs{gap:6px;flex-wrap:wrap}#ref-tabs button{min-width:36px;padding:4px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}.ovbox{background:var(--card);border-radius:14px;padding:16px;max-width:420px;width:100%}
+.small{font-size:.85rem}.chips.wrap{flex-wrap:wrap}.chips.wrap button{flex:1 0 auto;min-width:48px;padding:4px 10px}.chips button{white-space:nowrap}.dl{display:block;text-align:center;text-decoration:none;padding:12px;border-radius:12px;border:1px solid var(--main);color:var(--main);font-weight:700}
+.note{background:var(--warnbg);border-inline-start:4px solid #d4a21b;border-radius:8px;padding:6px 10px}
+@media print{html,body,body.dark{background:#fff!important;background-image:none!important;color-scheme:light!important}article.card{break-inside:avoid}:root{--bg:#fff;--card:#fff;--ink:#000;--mute:#444;--line:#bbb;--main:#0f5c66;--ok:#176b37;--okbg:#e5f4ea;--warnbg:#fff6df}body{background:#fff;color:#000}.stack,.row,.chips,button,details,progress,.noprint{display:none!important}.card{border-color:#bbb}.code{background:#f4f4f4;color:#000;white-space:pre-wrap}.code span{color:#000!important}}
+.warn{background:var(--warnbg);border:1px solid var(--warnline);border-radius:12px;padding:10px 14px}
+
+/* ---------- welcome screen ---------- */
+body.dark{background:#070d14;color:#d7e6ee;background-image:linear-gradient(rgba(56,209,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(56,209,255,.06) 1px,transparent 1px);background-size:32px 32px}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.3;pointer-events:none;display:none}
+body.dark #fx{display:block}
+body.dark main{position:relative;z-index:1}
+:root{--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.hero{display:flex;flex-direction:column;gap:14px;padding-top:8px}
+.hero>*{animation:up .6s both}
+.hero>:nth-child(2){animation-delay:.08s}.hero>:nth-child(3){animation-delay:.16s}.hero>:nth-child(4){animation-delay:.24s}
+.hero>:nth-child(5){animation-delay:.32s}.hero>:nth-child(6){animation-delay:.4s}.hero>:nth-child(7){animation-delay:.48s}.hero>:nth-child(8){animation-delay:.56s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.chip{align-self:center;display:inline-flex;align-items:center;gap:10px;border:1px solid #1f7f8c;color:#8ff3ff;background:rgba(15,92,102,.3);border-radius:999px;padding:4px 16px;font-size:.95rem}
+.dot{width:9px;height:9px;border-radius:50%;background:#37f2a0;box-shadow:0 0 10px #37f2a0;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+.hero h1{margin:0;text-align:center;line-height:1.15}
+.batch{display:block;direction:ltr;font-family:var(--mono);font-weight:800;font-size:clamp(2.8rem,17vw,5rem);background:linear-gradient(90deg,#37f2a0,#38d1ff 55%,#9a8bff);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative;letter-spacing:-1px}
+.batch::before,.batch::after{content:attr(data-text);position:absolute;inset:0;-webkit-text-fill-color:currentColor;background:none;opacity:0;pointer-events:none}
+.batch::before{color:#38d1ff;animation:glitchA 6s infinite}
+.batch::after{color:#ff5fa2;animation:glitchB 6s infinite}
+@keyframes glitchA{0%,92%,100%{opacity:0;transform:none}93%{opacity:.8;transform:translate(-3px,1px);clip-path:inset(10% 0 55% 0)}96%{opacity:.8;transform:translate(2px,-1px);clip-path:inset(60% 0 8% 0)}}
+@keyframes glitchB{0%,92%,100%{opacity:0;transform:none}94%{opacity:.7;transform:translate(3px,0);clip-path:inset(50% 0 20% 0)}97%{opacity:.7;transform:translate(-2px,1px);clip-path:inset(5% 0 70% 0)}}
+.subtitle{display:block;direction:ltr;font-family:var(--mono);font-size:1.15rem;color:#8fb3c2;margin-top:4px;letter-spacing:.3em}
+.tagline{text-align:center;color:#a9c3cf;margin:0}
+.term{direction:ltr;text-align:left;background:rgba(5,12,19,.88);border:1px solid #1d3d4b;border-radius:14px;overflow:hidden;box-shadow:0 0 28px rgba(56,209,255,.1)}
+.term-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid #1d3d4b;font-family:var(--mono);font-size:.78rem;color:#6f8f9d}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:#2a4452}.term-bar i:first-child{background:#ff5f6d}.term-bar i:nth-child(2){background:#ffbd4a}.term-bar i:nth-child(3){background:#37f2a0}
+.term-bar span{margin-left:auto}
+.term pre{margin:0;padding:14px;font-family:var(--mono);font-size:.84rem;line-height:1.75;min-height:10.6em;color:#bfe9d5;white-space:pre-wrap}
+.term pre span{display:block}.term .cmd{color:#38d1ff}.term .ok{color:#37f2a0}.term .go-line{color:#ffd166}
+.term pre .caret,.caret{display:inline-block;width:.6em;height:1.05em;background:#37f2a0;vertical-align:-3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:rgba(9,22,33,.82);border:1px solid #1d3d4b;border-radius:12px;padding:12px 6px;text-align:center}
+.stat-n{font-family:var(--mono);font-size:1.9rem;font-weight:700;color:#38d1ff;line-height:1.3}
+.stat-l{font-size:.82rem;color:#9bb5c1;line-height:1.5}
+.panel{background:rgba(9,22,33,.84);border:1px solid #1d3d4b;border-radius:14px;padding:16px}
+.panel h2{margin:0 0 6px;font-size:1.05rem;color:#e8f6fb}
+.panel p{color:#b3cbd6;margin:6px 0}
+.panel .k{font-family:var(--mono);color:#37f2a0;font-size:.8rem;letter-spacing:.08em;direction:ltr;text-align:right;display:block;margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tags span{font-size:.85rem;border:1px solid #24596a;color:#9fe6f3;background:rgba(56,209,255,.08);border-radius:8px;padding:2px 10px}
+.tags span::before{content:"#";color:#37f2a0;margin-inline-end:2px}
+button.go{background:#37f2a0;border-color:#37f2a0;color:#04210f;font-weight:800;font-size:1.05rem;box-shadow:0 0 22px rgba(55,242,160,.35);animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 34px rgba(55,242,160,.6)}}
+.foot{font-size:.85rem;color:#8aa5b2;text-align:center;margin:0}
+body.dark :focus-visible{outline-color:#ffd166}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main id="app"><noscript>هذا التطبيق يحتاج إلى تفعيل JavaScript.</noscript></main>
+<script id="bank" type="application/json">[{"id":"M01-Q001","subject":"مبادئ الإدارة","axis":1,"topic":"مفهوم الإدارة وأهدافها وعناصرها","question":"أي التعريفات الآتية ينسبه الملخص إلى فريدريك تايلور؟","options":["التنبؤ والتخطيط والتنظيم وإصدار الأوامر والتنسيق والرقابة","اختيار البديل الأفضل من بين البدائل المتاحة لتحقيق هدف معين","مجموعة من الأنشطة الإنسانية المستمرة التي تهدف إلى الاستفادة القصوى من الموارد البشرية والمادية المتاحة","معرفة ما يجب أن يمارسه الأفراد بدقة والتأكد من تطبيقهم لذلك بأفضل الطرق وأقل التكاليف"],"correctAnswer":3,"explanation":"ينسب الملخص إلى تايلور تعريف الإدارة بأنها معرفة ما يجب أن يمارسه الأفراد بدقة مع التأكد من تطبيقهم له بأفضل الطرق وأقل التكاليف. أما التعريف الثاني فهو تعريف فايول.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 1","sourceType":"lecture"},{"id":"M01-Q002","subject":"مبادئ الإدارة","axis":1,"topic":"مفهوم الإدارة وأهدافها وعناصرها","question":"كيف يعرّف هنري فايول الإدارة في الملخص؟","options":["معرفة ما يجب أن يمارسه الأفراد بدقة بأفضل الطرق وأقل التكاليف","قياس عنصري الحركة والوقت للوصول إلى الطريقة المثالية","تقسيم العمل بين الأفراد على أساس المؤهل العلمي","التنبؤ والتخطيط والتنظيم وإصدار الأوامر والتنسيق والرقابة"],"correctAnswer":3,"explanation":"يقصد فايول بالإدارة: التنبؤ والتخطيط والتنظيم وإصدار الأوامر والتنسيق والرقابة. أما المعرفة الدقيقة بما يجب أن يمارسه الأفراد فتعريف تايلور.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 1","sourceType":"lecture"},{"id":"M01-Q003","subject":"مبادئ الإدارة","axis":1,"topic":"مفهوم الإدارة وأهدافها وعناصرها","question":"وفق التعريف الأكثر شمولية في الملخص، تستفيد الإدارة من الموارد المتاحة لتحقيق الأهداف التنظيمية بـ:","options":["سرعة وبساطة","كفاءة وفعالية","قوة وسيطرة","مركزية وانضباط"],"correctAnswer":1,"explanation":"التعريف الشامل: مجموعة من الأنشطة الإنسانية المستمرة تعمل على الاستفادة القصوى من الموارد المتاحة لتحقيق الأهداف التنظيمية بكفاءة وفعالية.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 2","sourceType":"lecture"},{"id":"M01-Q004","subject":"مبادئ الإدارة","axis":1,"topic":"مفهوم الإدارة وأهدافها وعناصرها","question":"أي الآتي يمثل الموارد المادية التي تحتاجها الإدارة؟","options":["مجموعة العاملين بالمنظمة","الأموال والآلات والمعدات","الطرق والأساليب والمعلومات","الأفكار والشهرة"],"correctAnswer":1,"explanation":"الموارد المادية يمثلها الأموال والآلات والمعدات. العاملون موارد بشرية، أما الطرق والأساليب والمعلومات والأفكار والشهرة فموارد معنوية.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 2","sourceType":"lecture"},{"id":"M01-Q005","subject":"مبادئ الإدارة","axis":1,"topic":"مفهوم الإدارة وأهدافها وعناصرها","question":"ما معنى أن الإدارة «نشاط اجتماعي» في الملخص؟","options":["أنها تمارس في المنظمات الحكومية دون الخاصة وتقتصر على المستوى الأعلى","أنها تنتهي بمجرد تحقيق الهدف المطلوب من المنظمة بغض النظر عن العاملين فيها","أنها تعتمد على الآلات والمعدات أكثر من اعتمادها على الأفراد العاملين","وجود مجموعة أفراد يشتركون في تحقيق الهدف، وتنظم الإدارة علاقاتهم وتوجههم"],"correctAnswer":3,"explanation":"الإدارة نشاط اجتماعي لأن فيها مجموعة أفراد يشتركون في تحقيق الهدف، وهي تنظم علاقاتهم وتوجههم وترشدهم، وأنشطتها موجهة أيضاً لخدمة الناس.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 2","sourceType":"lecture"},{"id":"M01-Q006","subject":"مبادئ الإدارة","axis":1,"topic":"مفهوم الإدارة وأهدافها وعناصرها","question":"أي الآتي من أهداف الإدارة التي لخصها الملخص؟","options":["تنمية القدرات والكفاءات البشرية من أجل تحقيق أهداف المشروع","تركيز السلطة في الإدارة العليا وحدها","تقليل عدد العاملين إلى أقل حد ممكن","زيادة الأرباح مهما كان مستوى معيشة الأفراد"],"correctAnswer":0,"explanation":"من أهداف الإدارة: تنمية القدرات والكفاءات البشرية، واستخدام عناصر الإنتاج بأفضل الطرق لأكبر إنتاج بأقل تكلفة، والارتقاء بمستويات المعيشة وتحقيق الرفاهية.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 3","sourceType":"lecture"},{"id":"M01-Q007","subject":"مبادئ الإدارة","axis":2,"topic":"المستويات والمهارات والكفاءة والفعالية","question":"أي مستوى إداري يحدد السياسات والخطط والأهداف العامة ويتخذ القرارات النهائية اللازمة لسير المنشأة؟","options":["الإدارة الوسطى","الإدارة الدنيا (التشغيلية)","الإدارة العليا","الإدارة الاستشارية"],"correctAnswer":2,"explanation":"الإدارة العليا هي التي تحدد السياسات والخطط والأهداف العامة وتسن القوانين وتتخذ القرارات النهائية. الوسطى تنفذ ما تحدده العليا، والدنيا تباشر الأعمال وتشرف.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 3","sourceType":"lecture"},{"id":"M01-Q008","subject":"مبادئ الإدارة","axis":2,"topic":"المستويات والمهارات والكفاءة والفعالية","question":"المهارة التي تعني قدرة المسؤول على النظر إلى المشروع بجميع أجزائه كوحدة واحدة والموازنة بين مصالح هذه الأجزاء هي:","options":["المهارات الإنسانية","المهارات الفكرية","المهارات التكنولوجية","المهارات الفنية الحرفية"],"correctAnswer":1,"explanation":"هذا تعريف المهارات الفكرية، وتفيد المدير في اتخاذ أفضل القرارات التي تناسب المصلحة الكلية للمشروع.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 4","sourceType":"lecture"},{"id":"M01-Q009","subject":"مبادئ الإدارة","axis":2,"topic":"المستويات والمهارات والكفاءة والفعالية","question":"تشير المهارات الإنسانية في الملخص إلى:","options":["قدرة المديرين على العمل مع الآخرين ومن خلالهم وحفزهم لإثارة دوافعهم","قدرة المدير على أداء الأعمال الفنية والحرفية بنفسه دون الاعتماد على غيره","الإلمام بكل العلوم التقنية والتخصصية في المجالات التي تعمل فيها المنظمة","الموازنة بين مصالح أجزاء المشروع والنظر إليه كوحدة واحدة متكاملة"],"correctAnswer":0,"explanation":"المهارات الإنسانية هي قدرة المديرين على العمل مع الآخرين أو من خلالهم كأعضاء في مجموعة متفاعلة، وتتطلب حفز الأفراد وتشجيعهم لإثارة دوافعهم.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 4","sourceType":"lecture"},{"id":"M01-Q010","subject":"مبادئ الإدارة","axis":2,"topic":"المستويات والمهارات والكفاءة والفعالية","question":"وفق الملخص، أي الآتي لا تتطلبه المهارة التكنولوجية من المدير؟","options":["أن يكون ملماً بما يدور حوله في المنظمة","أن يعتمد على المختصين في القانون والإحصاء والمحاسبة","أن يكون مختصاً أو عالماً بأمور التكنولوجيا والعلوم الأخرى","أن يكون قادراً على الفهم وممارسة المهام بكفاءة"],"correctAnswer":2,"explanation":"ينص الملخص على أن المهارة التكنولوجية لا تعني أن يكون المدير مختصاً بالتكنولوجيا والعلوم الأخرى، بل أن يكون ملماً بما يدور حوله ومعتمداً على المختصين.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 4","sourceType":"lecture"},{"id":"M01-Q011","subject":"مبادئ الإدارة","axis":2,"topic":"المستويات والمهارات والكفاءة والفعالية","question":"تعني الكفاءة في الملخص:","options":["مدى قدرة المشروع على تحقيق أهدافه المحددة في فترة زمنية معينة","النتائج المحققة لفترة زمنية معينة مقارنة بالنتائج المطلوبة لنفس الفترة","الاستخدام الأمثل لعناصر الإنتاج والموارد المتاحة دون تبذير أو زيادة أو نقصان","التفاعل الأمثل بين مدخلات الإنتاج المختلفة لتحقيق أهداف المنظمة"],"correctAnswer":2,"explanation":"الكفاءة هي الاستخدام الأمثل للموارد دون تبذير، وتحسب بنسبة المخرجات إلى المدخلات. أما القدرة على تحقيق الأهداف فهي الفعالية.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 4","sourceType":"lecture"},{"id":"M01-Q012","subject":"مبادئ الإدارة","axis":2,"topic":"المستويات والمهارات والكفاءة والفعالية","question":"كيف تُحسب الفعالية في الملخص؟","options":["النتائج المحققة لفترة زمنية إلى النتائج المطلوب تحقيقها لنفس الفترة","المخرجات المحققة إلى المدخلات المستخدمة خلال الفترة الزمنية نفسها","المدخلات المستخدمة إلى المخرجات المحققة لنفس الفترة الزمنية","التكاليف الكلية إلى الإيرادات المتحققة لنفس الفترة الزمنية"],"correctAnswer":0,"explanation":"الفعالية = النتائج المحققة لفترة زمنية إلى النتائج المطلوب تحقيقها لنفس الفترة، بينما الكفاءة = المخرجات إلى المدخلات.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 5","sourceType":"lecture"},{"id":"M01-Q013","subject":"مبادئ الإدارة","axis":3,"topic":"الإدارة العامة وإدارة الأعمال","question":"أي الآتي من أوجه الاختلاف بين الإدارة العامة وإدارة الأعمال؟","options":["الإدارة العامة تسعى إلى خدمة المجتمع بينما تسعى إدارة الأعمال إلى تحقيق الربح","الإدارة العامة تعود ملكيتها للقطاع الخاص وإدارة الأعمال للدولة","الإدارة العامة تعمل في جو تنافسي وإدارة الأعمال في جو احتكاري","الإدارة العامة صغيرة الحجم وإدارة الأعمال ضخمة"],"correctAnswer":0,"explanation":"الإدارة العامة تسعى إلى تقديم الخدمة النافعة للمجتمع أو المواطن وتعود ملكيتها للدولة وكبيرة الحجم وتعمل في جو احتكاري، بينما تسعى إدارة الأعمال إلى الربح وتعمل في جو تنافسي.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 6","sourceType":"lecture"},{"id":"M01-Q014","subject":"مبادئ الإدارة","axis":3,"topic":"الإدارة العامة وإدارة الأعمال","question":"تستمد الإدارة العامة سلطتها من:","options":["نظامها الداخلي الذي يضعه المالك أو المساهمون","القوانين والتشريعات التي تصدرها الدولة","قرارات مجلس الإدارة وحده","عقود الشراكة بين الأفراد"],"correctAnswer":1,"explanation":"الإدارة العامة تستمد سلطتها من القوانين والتشريعات التي تصدرها الدولة، أما إدارة الأعمال فتستمدها من نظامها الداخلي الذي يضعه المالك.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 6","sourceType":"lecture"},{"id":"M01-Q015","subject":"مبادئ الإدارة","axis":3,"topic":"الإدارة العامة وإدارة الأعمال","question":"أي الآتي من أوجه الشبه بين الإدارة العامة وإدارة الأعمال؟","options":["كلاهما يعمل في نطاق علم الإدارة ويستمد منه أسسه ومبادئه","كلاهما يهدف إلى تحقيق الأرباح التي توزع على الملاك والمساهمين","كلاهما تعود ملكيته للدولة وتستمد سلطتها من التشريعات","كلاهما يعمل في جو احتكاري ولا يواجه أي منافسة"],"correctAnswer":0,"explanation":"من أوجه الشبه: كلاهما يعمل في نطاق علم الإدارة، وتجمعهما المسؤولية الاجتماعية والأخلاقية تجاه البيئة، وكلاهما ملتزم بقوانين الدولة ولوائحها.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 5","sourceType":"lecture"},{"id":"M01-Q016","subject":"مبادئ الإدارة","axis":3,"topic":"الإدارة العامة وإدارة الأعمال","question":"أي الأشكال الآتية تأخذه إدارة الأعمال حسب الملخص؟","options":["وزارة أو مؤسسة عامة تعود ملكيتها للدولة وتخضع لقوانينها","المشروع أو شركات الأشخاص والأموال","هيئة حكومية تخدم المواطنين وتعمل في جو احتكاري","مؤسسة عامة أو جهاز رقابي تابع للدولة"],"correctAnswer":1,"explanation":"تكون إدارة الأعمال في شكل المشروع أو شركات الأشخاص والأموال، أما الإدارة العامة فتكون في شكل وزارة أو مؤسسة أو هيئة.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 6","sourceType":"lecture"},{"id":"M01-Q017","subject":"مبادئ الإدارة","axis":4,"topic":"علم أم فن وعلاقة الإدارة بالعلوم","question":"وفق الملخص، ما العلاقة بين العلم والفن في الإدارة؟","options":["العلم يعني المرونة في تطبيق القواعد والأسس بحسب الظروف، أما الفن فيحدد ما يجب اتباعه والالتزام به","العلم يحدد ما يجب اتباعه والالتزام به، أما الفن فيؤكد على ظروف تلك القواعد والأسس","الإدارة علم فقط ولا مجال فيها للمواهب والخبرة الشخصية","الإدارة فن فقط ولا تعتمد على أسس وقواعد علمية"],"correctAnswer":1,"explanation":"الإدارة فن يعمل على استخدام العلم بالكفاءة والفعالية المطلوبة: العلم يحدد ما يجب اتباعه، والفن يؤكد على ظروف تطبيق القواعد والأسس.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 7","sourceType":"lecture"},{"id":"M01-Q018","subject":"مبادئ الإدارة","axis":4,"topic":"علم أم فن وعلاقة الإدارة بالعلوم","question":"أي علم يُستفاد منه في رفع الكفاية الإنتاجية بالحوافز ورفع الروح المعنوية ووضع العمل المناسب في المكان المناسب؟","options":["علم الاجتماع","علم النفس","علم القانون","علم الاقتصاد"],"correctAnswer":1,"explanation":"الملخص يذكر أن علم النفس يفيد في رفع الكفاية الإنتاجية عن طريق الحوافز ورفع الروح المعنوية ووضع العمل المناسب في المكان المناسب بما يتفق وقدرات الفرد.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 7","sourceType":"lecture"},{"id":"M01-Q019","subject":"مبادئ الإدارة","axis":4,"topic":"علم أم فن وعلاقة الإدارة بالعلوم","question":"يتمثل ارتباط علم القانون بالإدارة في:","options":["دراسة الأسواق وتوزيع السلع والخدمات ومعرفة السكان وثقافاتهم وتوزيعهم الجغرافي داخل المجتمع","دراسة السلوك الإنساني والعوامل النفسية المحددة له داخل المنظمة","التشريعات واللوائح والقواعد الخارجية والداخلية التي تنظم عمل المنظمة وتصون حقوق الأفراد","دراسة الظواهر الطبيعية والتنظيمات البيئية المحيطة بالمنشأة"],"correctAnswer":2,"explanation":"علاقة القانون بالإدارة تتمثل في التشريعات واللوائح والقواعد الخارجية والداخلية التي تنظم عمل المنظمة داخلها وخارجها وتصون حقوق الأفراد.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 8","sourceType":"lecture"},{"id":"M01-Q020","subject":"مبادئ الإدارة","axis":4,"topic":"علم أم فن وعلاقة الإدارة بالعلوم","question":"يفيد علم الاجتماع الإدارة في دراسة:","options":["الأسواق وتوزيع السلع والخدمات ومعرفة السكان وثقافاتهم وتوزيعهم الجغرافي","الحقائق النفسية والسلوك الفردي للعاملين وحوافزهم","القواعد القانونية والتشريعات التي تنظم علاقة الجماعات والأفراد داخل المنظمة وخارجها","توزيع الموارد الطبيعية النادرة بأفضل كفاية ممكنة"],"correctAnswer":0,"explanation":"علم الاجتماع يدرس المجتمع والجماعات، وهو الأساس في دراسة الأسواق وتوزيع السلع والخدمات ومعرفة السكان وثقافاتهم وتوزيعهم الجغرافي.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 7","sourceType":"lecture"},{"id":"M02-Q001","subject":"مبادئ الإدارة","axis":1,"topic":"المدرسة العلمية (تايلور)","question":"لُقّب فريدريك تايلور بأنه:","options":["أبو الإدارة الحديثة","الأب المؤسس للبيروقراطية","أبو الإدارة العلمية","أبو العلاقات الإنسانية"],"correctAnswer":2,"explanation":"يذكر الملخص أن تايلور لقب بأبي الإدارة العلمية.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 9","sourceType":"lecture"},{"id":"M02-Q002","subject":"مبادئ الإدارة","axis":1,"topic":"المدرسة العلمية (تايلور)","question":"على أي أسلوب اعتمد تايلور للوصول إلى الطريقة المثالية لإنجاز الأعمال؟","options":["دراسة الجماعات غير الرسمية وأثرها في الإنتاجية داخل بيئة العمل","تركيز السلطة في يد الإدارة العليا","الأسلوب العلمي التجريبي القائم على قياس عنصري الحركة والوقت","الاعتماد على الحوافز المعنوية دون المادية"],"correctAnswer":2,"explanation":"دعا تايلور إلى تطبيق الأسلوب العلمي التجريبي المتمثل في قياس عنصري الحركة والوقت للوصول إلى الطريقة المثالية لإنجاز الأعمال.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 9","sourceType":"lecture"},{"id":"M02-Q003","subject":"مبادئ الإدارة","axis":1,"topic":"المدرسة العلمية (تايلور)","question":"أي الآتي من مبادئ مدرسة تايلور؟","options":["وحدة الأمر ووحدة التوجيه","الفصل التام بين الممتلكات الشخصية للموظف والمال العام","الاختيار العلمي للعاملين وتدريبهم على أساس علمي","تقديم الحوافز المعنوية على الأجور"],"correctAnswer":2,"explanation":"من مساهمات تايلور الأساسية: إحلال الطرق العلمية محل البدائية، والاختيار العلمي للعاملين وتدريبهم، وتعاون الإدارة والعاملين، والتقسيم العادل للعمل. وحدة الأمر لفايول، والفصل بين المال الشخصي والعام للبيروقراطية.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 9","sourceType":"lecture"},{"id":"M02-Q004","subject":"مبادئ الإدارة","axis":1,"topic":"المدرسة العلمية (تايلور)","question":"في أي شركة كان يعمل تايلور مهندساً حسب الملخص؟","options":["شركة أمريكية للحديد والصلب","شركة فرنسية لمناجم الفحم","شركة أمريكية للسيارات","شركة ألمانية للأجهزة الحكومية"],"correctAnswer":0,"explanation":"كان تايلور يعمل مهندساً في شركة أمريكية للحديد والصلب. أما شركة مناجم الفحم الفرنسية فكان يديرها فايول.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 9","sourceType":"lecture"},{"id":"M02-Q005","subject":"مبادئ الإدارة","axis":1,"topic":"المدرسة العلمية (تايلور)","question":"ما دور المديرين في مبدأ «التقسيم العادل للعمل» عند تايلور؟","options":["مسؤوليتهم عن التنفيذ المباشر لجميع الأعمال","الاكتفاء بالإشراف على الحوافز المالية","مسؤولية المديرين عن التخطيط والتنظيم والرقابة","ترك التخطيط للعاملين وحدهم"],"correctAnswer":2,"explanation":"ينص المبدأ على التقسيم العادل للعمل مع مسؤولية المديرين عن التخطيط والتنظيم والرقابة.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 9","sourceType":"lecture"},{"id":"M02-Q006","subject":"مبادئ الإدارة","axis":2,"topic":"مدرسة فايول الإدارية","question":"من الأب المؤسس للمدرسة التي ظهرت أفكارها في كتاب «الإدارة العامة والصناعية»، وكان مديراً عاماً لإحدى شركات مناجم الفحم الفرنسية؟","options":["فريدريك تايلور","ماكس فيبر","هنري فايول","إلتون مايو"],"correctAnswer":2,"explanation":"هنري فايول مهندس فرنسي كان مديراً عاماً لإحدى شركات مناجم الفحم، وظهرت أفكاره في كتابه «الإدارة العامة والصناعية».","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 10","sourceType":"lecture"},{"id":"M02-Q007","subject":"مبادئ الإدارة","axis":2,"topic":"مدرسة فايول الإدارية","question":"قسّم فايول أوجه نشاط المنشأة إلى ستة مجموعات، فما النشاط المتعلق بالمحافظة على ممتلكات المنظمة والعاملين فيها؟","options":["النشاط الأمني","النشاط الفني","النشاط التجاري","النشاط المحاسبي"],"correctAnswer":0,"explanation":"النشاط الأمني يتعلق بالمحافظة على ممتلكات المنظمة والعاملين فيها. الفني للإنتاج، والتجاري للشراء والبيع، والمحاسبي لتسجيل العمليات.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 10","sourceType":"lecture"},{"id":"M02-Q008","subject":"مبادئ الإدارة","axis":2,"topic":"مدرسة فايول الإدارية","question":"مبدأ «وحدة الأمر» عند فايول يعني:","options":["أن تسير الأعمال والنشاط في اتجاه واحد","أن يتلقى العامل الأوامر من رئيس واحد","أن تتركز السلطة في شخص معين","أن تتسلسل السلطة من أعلى إلى أسفل الهرم"],"correctAnswer":1,"explanation":"وحدة الأمر: أن يتلقى العامل الأوامر من شخص واحد بحيث يكون لكل عامل رئيس واحد. أما سير النشاط في اتجاه واحد فهو وحدة التوجيه.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 10","sourceType":"lecture"},{"id":"M02-Q009","subject":"مبادئ الإدارة","axis":2,"topic":"مدرسة فايول الإدارية","question":"مبدأ «وحدة التوجيه» عند فايول يعني:","options":["أن يكون لكل عامل رئيس واحد","معاملة العاملين على أساس واحد","سير الأعمال والنشاط في اتجاه واحد","خضوع المصلحة الشخصية للمصلحة العامة"],"correctAnswer":2,"explanation":"وحدة التوجيه هي سير الأعمال والنشاط في اتجاه واحد. وأن يكون لكل عامل رئيس واحد هو وحدة الأمر.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 10","sourceType":"lecture"},{"id":"M02-Q010","subject":"مبادئ الإدارة","axis":2,"topic":"مدرسة فايول الإدارية","question":"ما المقصود بمبدأ «السلطة والمسؤولية» عند فايول؟","options":["السلطة تُمنح بالتساوي لجميع العاملين دون ربطها بالمسؤولية عن الأداء","المسؤولية تقع على الإدارة العليا وحدها دون بقية المستويات الإدارية","السلطة تنفصل عن المسؤولية عند التفويض، فلا يحاسب المفوَّض إليه عن نتائج المهام التي أُسندت إليه","السلطة حق إصدار الأوامر وفرض الطاعة، ولا تنفصل عن المسؤولية وهي التزام بواجب والمحاسبة عليه"],"correctAnswer":3,"explanation":"السلطة هي الحق في إصدار الأوامر والقدرة على فرض الطاعة، ولا تصدر منعزلة عن المسؤولية التي تعني التزام الشخص بواجب معين والمحاسبة عنه.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 10","sourceType":"lecture"},{"id":"M02-Q011","subject":"مبادئ الإدارة","axis":2,"topic":"مدرسة فايول الإدارية","question":"أي مبادئ فايول يعني القدرة على الإبداع والمرونة والتفكير وتقديم الجديد؟","options":["الترتيب","الاستقرار في العمل","التعاون","المبادرة"],"correctAnswer":3,"explanation":"المبادرة هي القدرة على الإبداع والمرونة والتفكير وذلك بتقديم الجديد.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 11","sourceType":"lecture"},{"id":"M02-Q012","subject":"مبادئ الإدارة","axis":2,"topic":"مدرسة فايول الإدارية","question":"مبدأ «الترتيب» عند فايول يعني أن تكون هناك:","options":["وظيفة واحدة يتناوب عليها جميع العاملين","رتبة وظيفية ثابتة لكل مستوى إداري","مهمة لكل شخص ومهمة لكل آلة من أجل تحقيق الكفاية والتنسيق","أوامر تتسلسل من أعلى إلى أسفل"],"correctAnswer":2,"explanation":"الترتيب عند فايول: أن تكون هناك مهمة لكل شخص ومهمة لكل آلة من أجل تحقيق الكفاية والتنسيق في المنظمة.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 10","sourceType":"lecture"},{"id":"M02-Q013","subject":"مبادئ الإدارة","axis":3,"topic":"المدرسة البيروقراطية","question":"من رائد الفكر البيروقراطي الألماني الجنسية؟","options":["هنري فايول","فريدريك تايلور","هربرت سايمون","ماكس فيبر"],"correctAnswer":3,"explanation":"ماكس فيبر ألماني الجنسية ورائد الفكر البيروقراطي، وهدف من نظريته وضع قواعد وأسس لتنظيم العمل في المنظمات الكبيرة كالأجهزة الحكومية.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 11","sourceType":"lecture"},{"id":"M02-Q014","subject":"مبادئ الإدارة","axis":3,"topic":"المدرسة البيروقراطية","question":"كلمة «البيروقراطية» إغريقية من «بيرو» ومعناها مكتب و«قراط» ومعناها حكم. فما معناها؟","options":["حكم الجماهير أي السلطة المستمدة من رأي العامة","حكم الأقلية أي السلطة المستمدة من الأقدمية","سلطة الخبراء أي السلطة المستمدة من الكفاءة العلمية","حكم المكتب أي السلطة المستمدة من المكتب"],"correctAnswer":3,"explanation":"يشرح الملخص أن الكلمة تعني إدارة تنظيم العمل المكتبي والإداري داخل المنظمات الحكومية، أي السلطة المستمدة من المكتب.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 11","sourceType":"lecture"},{"id":"M02-Q015","subject":"مبادئ الإدارة","axis":3,"topic":"المدرسة البيروقراطية","question":"أي الآتي من خصائص البيروقراطية؟","options":["اختيار العاملين وترقيتهم على أساس الأقدمية والعلاقات","تملك الموظف لوظيفته مدى الحياة","اتباع قواعد مرنة تتغير بحسب كل موقف","الفصل التام بين الممتلكات الشخصية والمال العام"],"correctAnswer":3,"explanation":"من خصائصها: الفصل التام بين الممتلكات الشخصية والمال العام. والاختيار والترقية فيها على أساس الكفاءة، والوظيفة ليست ملكاً لأحد، والقواعد ثابتة.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 11","sourceType":"lecture"},{"id":"M02-Q016","subject":"مبادئ الإدارة","axis":3,"topic":"المدرسة البيروقراطية","question":"أي الآتي من سلبيات البيروقراطية؟","options":["السرعة المفرطة في اتخاذ القرارات وعدم التقيد بالقواعد","الجمود وعدم المرونة وصعوبة التكيف مع التجديد والابتكار","انخفاض تكاليف الرقابة بسبب الاعتماد على القواعد المحددة","ضعف القواعد والإجراءات وكثرة الاستثناءات الشخصية"],"correctAnswer":1,"explanation":"من سلبياتها الجمود، فالنظام غير مرن وغير قابل للتكيف مع المتغيرات كالتجديد والابتكار، وارتفاع تكاليف الرقابة بسبب الاعتماد على القواعد والإجراءات المحددة.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 12","sourceType":"lecture"},{"id":"M02-Q017","subject":"مبادئ الإدارة","axis":3,"topic":"المدرسة البيروقراطية","question":"ما المقصود بـ«التجرد» كسلبية من سلبيات البيروقراطية في الملخص؟","options":["الفصل بين ملكية المنظمة وإدارتها وإسناد الإدارة لغير المالك","التحرك داخل القواعد والإجراءات والسياسات دون إمكانية الخروج منها","تجريد الموظف من وظيفته عند أول مخالفة للقواعد","عدم الاهتمام بأهداف المنظمة والتركيز على المصالح الشخصية للموظفين"],"correctAnswer":1,"explanation":"يوضح الملخص أن التجرد يعني التحرك داخل القواعد والإجراءات والسياسات بحيث لا يمكن الخروج منها.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 12","sourceType":"lecture"},{"id":"M02-Q018","subject":"مبادئ الإدارة","axis":4,"topic":"الكلاسيكية والعلاقات الإنسانية","question":"ما المقصود بصفة «الآلية» في المدرسة الكلاسيكية؟","options":["الاعتماد على الحاسب الآلي والمكائن في الإنتاج وإحلالها محل العمالة اليدوية بالكامل","النظر إلى العنصر البشري نظرة آلية والتركيز على الحوافز المالية وإهمال المعنوية","التركيز على الحوافز المعنوية وإهمال الحوافز المالية للعاملين","الاهتمام بالجماعات غير الرسمية وبيئة العمل الاجتماعية"],"correctAnswer":1,"explanation":"من صفات المدرسة الكلاسيكية الآلية: نظرت إلى العنصر البشري نظرة آلية وركزت على الحوافز المالية وأهملت الحوافز المعنوية.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 12","sourceType":"lecture"},{"id":"M02-Q019","subject":"مبادئ الإدارة","axis":4,"topic":"الكلاسيكية والعلاقات الإنسانية","question":"ترى المدرسة الكلاسيكية في صفة «السلوك الرشيد» أن الفرد في المنظمة:","options":["إنسان اقتصادي حافزه العمل والمال","كائن اجتماعي حافزه الانتماء للجماعة","باحث عن الاستقلال في اتخاذ القرارات","عنصر يعمل لإرضاء رؤسائه فقط"],"correctAnswer":0,"explanation":"ترى النظرية أن الفرد إنسان اقتصادي حافزه العمل والمال، فيعمل بأعلى فاعلية لتحقيق أقصى المكاسب المادية.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 12","sourceType":"lecture"},{"id":"M02-Q020","subject":"مبادئ الإدارة","axis":4,"topic":"الكلاسيكية والعلاقات الإنسانية","question":"اهتمت حركة العلاقات الإنسانية بدراسة:","options":["العاملين والمديرين في شكل مجموعات عمل متفاعلة، ورضا الأفراد عن وظائفهم","قياس الحركة والوقت لتحديد الطريقة المثالية لإنجاز الأعمال","القواعد الصارمة للهيكل الهرمي وتسلسل السلطة داخل المنظمة","إحلال الآلات محل العمل اليدوي لزيادة الإنتاجية"],"correctAnswer":0,"explanation":"اهتمت حركة العلاقات الإنسانية بدراسة عمل الأفراد داخل بيئة العمل في شكل مجموعات عمل متفاعلة، وبحث رضاهم عن وظائفهم.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 13","sourceType":"lecture"},{"id":"M02-Q021","subject":"مبادئ الإدارة","axis":4,"topic":"الكلاسيكية والعلاقات الإنسانية","question":"أي الآتي من اهتمامات مدرسة العلاقات الإنسانية؟","options":["الفصل بين حياة العامل الخاصة وحياته داخل المنظمة","استخدام السلطة المركزية والرقابة الصارمة لإحكام السيطرة على المرؤوسين في العمل","كثرة التعليمات واللوائح لضمان الانضباط","تحقيق التعاون والانسجام مع العمال وتنمية بيئة اجتماعية صحية في العمل"],"correctAnswer":3,"explanation":"تهتم المدرسة بتحقيق التعاون والانسجام مع العمال وتنمية البيئة الاجتماعية الصحية في العمل. والخيارات الأخرى من صفات المدرسة الكلاسيكية.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 13","sourceType":"lecture"},{"id":"M02-Q022","subject":"مبادئ الإدارة","axis":5,"topic":"نظرية النظم والإدارة بالأهداف","question":"أي عنصر من عناصر النظام يعني النتائج المحققة ومدى مسايرتها لما خُطط له، وتُعاد دورة التشغيل بتعديل المدخلات عند وجود انحرافات؟","options":["المخرجات","التغذية المرتدة","عمليات التحويل","العوامل البيئية"],"correctAnswer":1,"explanation":"التغذية المرتدة هي النتائج المحققة ومدى مسايرتها لما خطط له، وعند وجود انحرافات تعاد دورة التشغيل بالتعديل في المدخلات.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 13","sourceType":"lecture"},{"id":"M02-Q023","subject":"مبادئ الإدارة","axis":5,"topic":"نظرية النظم والإدارة بالأهداف","question":"تتمثل «المدخلات» في نظرية النظم في:","options":["السلع والخدمات التي تنتجها المنظمة وتقدمها للبيئة المحيطة","العمليات الإدارية والفنية والتكنولوجيا المستخدمة في تحويل الموارد إلى سلع وخدمات نهائية","المواد الخام والموارد البشرية والمادية والبيانات والمعلومات التي تحتاجها المنظمة","القوى الاجتماعية والاقتصادية المؤثرة في سير النظام من الخارج"],"correctAnswer":2,"explanation":"المدخلات هي المواد الخام والموارد البشرية والمادية والبيانات والمعلومات. والسلع والخدمات مخرجات، والعمليات الإدارية والفنية عمليات التحويل.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 13","sourceType":"lecture"},{"id":"M02-Q024","subject":"مبادئ الإدارة","axis":5,"topic":"نظرية النظم والإدارة بالأهداف","question":"النظام المفتوح هو الذي:","options":["لا يتعامل مع البيئة المحيطة","لا يحتاج إلى مدخلات","يتفاعل مع عناصر البيئة","لا ينتج مخرجات"],"correctAnswer":2,"explanation":"النظم المفتوحة تتفاعل مع عناصر البيئة مثل المؤسسات، أما النظم المغلقة فلا تتعامل مع البيئة.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 14","sourceType":"lecture"},{"id":"M02-Q025","subject":"مبادئ الإدارة","axis":5,"topic":"نظرية النظم والإدارة بالأهداف","question":"أي الترتيبات الآتية يمثل أول مرحلتين في الإدارة بالأهداف؟","options":["تحديد خطط العمل ثم وضع الأهداف","متابعة عمليات التنفيذ ثم وضع الأهداف","وضع الأهداف ثم تحديد خطط العمل","تقييم الأداء الكلي ثم تحديد خطط العمل"],"correctAnswer":2,"explanation":"مراحل الإدارة بالأهداف بالترتيب: وضع الأهداف، تحديد خطط العمل، متابعة عمليات التنفيذ، ثم تقييم الأداء الكلي.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 14","sourceType":"lecture"},{"id":"M02-Q026","subject":"مبادئ الإدارة","axis":5,"topic":"نظرية النظم والإدارة بالأهداف","question":"من فوائد أسلوب الإدارة بالأهداف:","options":["تضع الإدارة العليا الأهداف منفردة دون إشراك المرؤوسين","يحصر وضع الأهداف في الإدارة العليا ويستبعد مشاركة المرؤوسين","يلغي الحاجة إلى متابعة التنفيذ وتقييم الأداء الكلي","يقدم المديرون والمرؤوسون أقصى جهدهم لتحقيق أهداف ساهموا في وضعها"],"correctAnswer":3,"explanation":"من فوائده أن المديرين والمرؤوسين يبذلون أقصى جهدهم لتحقيق أهداف ساهموا في وضعها. أما ارتفاع الوقت والجهد والتكلفة عند وضع الأهداف فهو من مشكلاته.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 14","sourceType":"lecture"},{"id":"M03-Q001","subject":"مبادئ الإدارة","axis":1,"topic":"التخطيط","question":"لماذا يجب أن تسبق وظيفة التخطيط أي وظيفة إدارية أخرى؟","options":["لأنها أقل الوظائف الإدارية تكلفة وأسرعها تنفيذاً","لأنها تختص بالإدارة الدنيا وحدها دون بقية المستويات","لأنها تغني عن الرقابة وتصحح الانحرافات تلقائياً","لأنها الإطار الذي بموجبه يتم تنفيذ الوظائف الأخرى"],"correctAnswer":3,"explanation":"يذكر الملخص أن التخطيط من أهم الوظائف الإدارية ويجب أن يسبق أي وظيفة أخرى لأنه الإطار الذي بموجبه يتم تنفيذ الوظائف الأخرى.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 15","sourceType":"lecture"},{"id":"M03-Q002","subject":"مبادئ الإدارة","axis":1,"topic":"التخطيط","question":"يرى هنري فايول أن التخطيط يشمل:","options":["التنبؤ بما سيكون عليه الحال في المستقبل مع الاستعداد لهذا المستقبل","تقسيم العمل بين الأقسام والوحدات الإدارية وتحديد السلطات والمسؤوليات لكل منها","قياس الأداء الفعلي ومقارنته بالمعايير الموضوعة مسبقاً","إصدار الأوامر ومتابعة تنفيذها لدى المرؤوسين بشكل مستمر"],"correctAnswer":0,"explanation":"يعرف فايول التخطيط بأنه يشمل التنبؤ بما سيكون عليه الحال في المستقبل مع الاستعداد لهذا المستقبل.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 15","sourceType":"lecture"},{"id":"M03-Q003","subject":"مبادئ الإدارة","axis":1,"topic":"التخطيط","question":"تستغرق الخطط طويلة الأجل (الاستراتيجية) عادة:","options":["من سنتين إلى خمس سنوات","ما بين خمس وعشر سنوات أو أكثر","من سنة إلى أقل منها","أسابيع قليلة"],"correctAnswer":1,"explanation":"التخطيط طويل الأجل يستغرق ما بين خمس وعشر سنوات أو أكثر، ويسمى أحياناً التخطيط الاستراتيجي وتشترك في وضعه الإدارة العليا. ومتوسط الأجل من سنتين إلى خمس، وقصير الأجل من سنة إلى أقل.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 16","sourceType":"lecture"},{"id":"M03-Q004","subject":"مبادئ الإدارة","axis":1,"topic":"التخطيط","question":"أي الخطط توضع لإنجاز مهمة محددة في فترة زمنية محددة؟","options":["الخطة المؤقتة","الخطة المستمرة","الخطة المركزية","الخطة القومية"],"correctAnswer":0,"explanation":"الخطة المؤقتة توضع لإنجاز مهمة محددة في فترة زمنية محددة، أما المستمرة فيستمر العمل بها مدة طويلة.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 17","sourceType":"lecture"},{"id":"M03-Q005","subject":"مبادئ الإدارة","axis":1,"topic":"التخطيط","question":"الخطة اللامركزية هي:","options":["الخطة التي توضع على مستوى الإدارة العليا","الخطة التي توضع لمهمة محددة","الخطة التي يستمر العمل بها مدة طويلة","خطة كل إدارة أو قسم أو فرع يتبع المنظمة على حدة"],"correctAnswer":3,"explanation":"الخطة اللامركزية هي خطة كل إدارة على حدة أو قسم أو فرع تابع للمنظمة، أما المركزية فتوضع على مستوى الإدارة العليا.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 17","sourceType":"lecture"},{"id":"M03-Q006","subject":"مبادئ الإدارة","axis":1,"topic":"التخطيط","question":"ما المرحلة التي تلي «تحديد الهدف» في مراحل إعداد الخطة؟","options":["وضع الافتراضات","تنمية البدائل","تقييم العوامل البيئية","تطبيق الخطة عملياً"],"correctAnswer":2,"explanation":"الترتيب في الملخص: تحديد الهدف، ثم تقييم العوامل البيئية، ثم وضع الافتراضات، ثم تنمية البدائل وتقييمها واختيار الأفضل، وأخيراً تطبيق الخطة.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 17","sourceType":"lecture"},{"id":"M03-Q007","subject":"مبادئ الإدارة","axis":2,"topic":"التنظيم","question":"يعرَّف التنظيم في الملخص بأنه:","options":["التقديرات العينية لكافة الموارد التي تحتاجها الخطة","الوعاء الذي تؤدى بداخله النشاطات الإدارية المختلفة","التحقق من إتمام الأنشطة وفق ما خُطط لها","التأثير في سلوك المرؤوسين لتحقيق الأهداف"],"correctAnswer":1,"explanation":"تعريف التنظيم في الملخص: هو الوعاء الذي تؤدى بداخله النشاطات الإدارية المختلفة.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 18","sourceType":"lecture"},{"id":"M03-Q008","subject":"مبادئ الإدارة","axis":2,"topic":"التنظيم","question":"ما التنظيم غير الرسمي؟","options":["علاقات العمل الرسمية التي تمتد من المدير العام حتى أدنى مستويات التنظيم الإداري في المنظمة","الهيكل الذي يحدده قرار إنشاء المنظمة وترسمه الإدارة العليا","العلاقات الخاصة بين العاملين التي قد تنتهي بتكوين نقابات واتحادات ورابطات وجمعيات","الرسم الذي يوضح خطوط السلطة والمسؤولية بين الوحدات"],"correctAnswer":2,"explanation":"التنظيم غير الرسمي يمثل العلاقات الخاصة بين العاملين كعلاقات العمال فيما بينهم، وقد ينتهي إلى تكوين نقابات واتحادات ورابطات وجمعيات. أما الرسمي فيشمل علاقات العمل الرسمية.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 19","sourceType":"lecture"},{"id":"M03-Q009","subject":"مبادئ الإدارة","axis":2,"topic":"التنظيم","question":"يعني مبدأ التفويض في التنظيم الفعال:","options":["نقل التصرف واتخاذ القرارات من مستوى إلى مستوى أدنى، ويكون المفوَّض إليه مسؤولاً أمام من فوّضه","حصر اتخاذ القرارات المنظمة للعمل في مستوى إداري واحد دون غيره، بحيث لا تنتقل السلطة إلى المستويات الأدنى","تحديد عدد المرؤوسين الذين يمكن للرئيس الإشراف عليهم بكفاءة","تسلسل السلطة من أعلى الهرم إلى أسفله دون استثناء"],"correctAnswer":0,"explanation":"مبدأ التفويض هو نقل التصرف واتخاذ القرارات من مستوى إلى مستوى أدنى، ويصبح الشخص المفوَّض إليه مسؤولاً أمام من فوضه. وتحديد عدد المرؤوسين هو نطاق الإشراف.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 21","sourceType":"lecture"},{"id":"M03-Q010","subject":"مبادئ الإدارة","axis":2,"topic":"التنظيم","question":"وفق مبدأ «الوظائف» يسعى التنظيم إلى أن يتم حول:","options":["الوظائف أي الأعمال والأنشطة المطلوب القيام بها وليس حول الأفراد","الأفراد وقدراتهم الشخصية ومؤهلاتهم العلمية بصرف النظر عن طبيعة العمل","أقدمية العاملين وسنوات خدمتهم في المنظمة","العلاقات غير الرسمية القائمة بين العاملين داخل المنظمة"],"correctAnswer":0,"explanation":"مبدأ الوظائف: يتم التنظيم حول الوظائف، أي الأعمال والأنشطة المطلوب القيام بها وليس حول الأفراد، لكي يكون التنظيم واقعياً.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 20","sourceType":"lecture"},{"id":"M03-Q011","subject":"مبادئ الإدارة","axis":3,"topic":"التوجيه والقيادة","question":"أي الآتي من مبادئ التوجيه في الملخص؟","options":["تدرج السلطة","تجانس الأهداف","نطاق الإشراف الإداري","الترتيب"],"correctAnswer":1,"explanation":"مبادئ التوجيه في الملخص: تجانس الأهداف، ووحدة الأمر، والمعلومات، والسلطة. أما تدرج السلطة ونطاق الإشراف فمن مبادئ التنظيم.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 21","sourceType":"lecture"},{"id":"M03-Q012","subject":"مبادئ الإدارة","axis":3,"topic":"التوجيه والقيادة","question":"تُعرَّف القيادة في الملخص بأنها:","options":["العملية الخاصة بدفع وتشجيع الأفراد نحو إنجاز الأهداف من خلال التأثير فيهم","التحقق من تطبيق الخطة وتصحيح الانحرافات عند حدوثها بسرعة","إصدار الأوامر بقوة السلطة الرسمية وحدها دون تأثير في المرؤوسين","تحديد الأهداف الرئيسية والفرعية للمنظمة ورسم خطط تحقيقها"],"correctAnswer":0,"explanation":"القيادة هي العملية الخاصة بدفع وتشجيع الأفراد نحو إنجاز الأهداف من خلال التأثير فيهم، أي التأثير في سلوك المرؤوسين.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 22","sourceType":"lecture"},{"id":"M03-Q013","subject":"مبادئ الإدارة","axis":3,"topic":"التوجيه والقيادة","question":"أي الآتي من الفروق بين القائد والرئيس؟","options":["الرئيس يلهم مرؤوسيه بينما القائد يسوقهم","الرئيس يسوق مرؤوسيه بينما القائد يلهمهم","الرئيس يقول «نحن» بينما القائد يقول «أنا»","الرئيس تتسع منه المحبة والود بينما القائد يثير الخوف"],"correctAnswer":1,"explanation":"من الفروق: الرئيس يسوق مرؤوسيه بينما القائد يلهمهم، والرئيس يثير الخوف بينما تتسع من القائد المحبة والود، والرئيس يقول «أنا» بينما القائد يقول «نحن».","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 22","sourceType":"lecture"},{"id":"M03-Q014","subject":"مبادئ الإدارة","axis":3,"topic":"التوجيه والقيادة","question":"تقوم القيادة الديمقراطية على:","options":["انفراد المدير باتخاذ قراراته دون مشاركة المرؤوسين","إشراك القائد العاملين في عملية اتخاذ القرارات","عدم الاهتمام بالعمل والأفراد","الاهتمام بالإنتاج وحده"],"correctAnswer":1,"explanation":"القيادة الديمقراطية هي التي يشرك فيها القائد العاملين في عملية اتخاذ القرارات، أما الاستبدادية فيتخذ فيها المدير قراراته بمفرده.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 23","sourceType":"lecture"},{"id":"M03-Q015","subject":"مبادئ الإدارة","axis":3,"topic":"التوجيه والقيادة","question":"ما مضمون «نظرية السمات الموروثة» في القيادة؟","options":["القائد إنسان موهوب بالفطرة يتمتع بصفات قيادية وراثية","القائد هو الرئيس القادر على إشباع حاجات مرؤوسيه","القيادة تقوم على الاهتمام بالفرد والإنتاج معاً","القيادة تتحدد بالظروف المحيطة وتختلف باختلاف الموقف القائم"],"correctAnswer":0,"explanation":"تنص النظرية على أن القائد إنسان موهوب بالفطرة يتمتع بصفات قيادية وراثية تجعله رجلاً عظيماً. وإشباع حاجات المرؤوسين نظرية حاجات التابعين، والاهتمام بالفرد والإنتاج نظرية الشبكة.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 23","sourceType":"lecture"},{"id":"M03-Q016","subject":"مبادئ الإدارة","axis":3,"topic":"التوجيه والقيادة","question":"أي الآتي من أسباب فشل عملية التوجيه الإداري في ملف التوجيه والتنسيق؟","options":["إصدار أوامر واضحة وكاملة في حدود طاقة المرؤوسين وقابلة للتنفيذ","تحفيز الأفراد على الإنجاز بما يتناسب مع ما يتوقعه الرئيس منهم","ضيق وجهة النظر والتعصب والتركيز على التفاصيل وإهمال البعد الاستراتيجي","المحافظة على النظام ومكافأة المثابر لرفع الروح المعنوية لديه"],"correctAnswer":2,"explanation":"من أسباب الفشل: ضيق وجهة النظر والتعصب وعدم الفهم والتركيز على التفاصيل وإهمال البعد الاستراتيجي. أما الخيارات الأخرى فمن أسس التوجيه الناجح.","sourceFile":"ملف التوجيه والتنسيق","pageOrSlide":"صفحة 27","sourceType":"lecture"},{"id":"M03-Q017","subject":"مبادئ الإدارة","axis":4,"topic":"الحوافز والاتصال","question":"أي الآتي من الحوافز النقدية؟","options":["الرواتب أو الأجور","فرص الترقي","ضمان العمل واستقراره","صناديق الادخار والقروض"],"correctAnswer":0,"explanation":"الحوافز النقدية تشمل الرواتب أو الأجور والزيادات الدورية والمكافأة (المشاركة في الأرباح). فرص الترقي وضمان العمل حوافز معنوية، والقروض والادخار حوافز اجتماعية.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 24","sourceType":"lecture"},{"id":"M03-Q018","subject":"مبادئ الإدارة","axis":4,"topic":"الحوافز والاتصال","question":"أي الآتي من الحوافز المعنوية؟","options":["الزيادات الدورية","المشاركة في الأرباح","إشراك العاملين في الإدارة","الإعانات والقروض"],"correctAnswer":2,"explanation":"من الحوافز المعنوية: فرص الترقي، وإشراك العاملين في الإدارة، وضمان العمل واستقراره، وتحديد ساعات العمل وتحسين ظروف المناخ. الزيادات والمشاركة في الأرباح نقدية، والإعانات والقروض اجتماعية.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 24","sourceType":"lecture"},{"id":"M03-Q019","subject":"مبادئ الإدارة","axis":4,"topic":"الحوافز والاتصال","question":"ماذا تعني «نتيجة الاتصال» من عناصر الاتصال؟","options":["ردة الفعل التي يحدثها الاتصال في سلوك المستقبل وأدائه وتفكيره","مضمون الاتصال الذي يريد المرسل نقله","الأداة أو الوسيلة التي تنقل الرسالة من المرسل إلى المستقبل عبر قناة محددة","الغاية المراد تحقيقها من وراء الاتصال"],"correctAnswer":0,"explanation":"نتيجة الاتصال هي ردة الفعل التي يحدثها الاتصال وتتمثل في التغير الذي ينشأ في سلوك المستقبل وأدائه وتفكيره.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 25","sourceType":"lecture"},{"id":"M03-Q020","subject":"مبادئ الإدارة","axis":4,"topic":"الحوافز والاتصال","question":"الاتصالات الأفقية (الجانبية) هي التي:","options":["تحمل الأوامر والتعليمات من السلطة العليا إلى المستويات الأدنى","تتم خارج المنظمة بين الإدارة والجهات الرقابية والعملاء","تتم عن طريق التنظيمات غير الرسمية بين العاملين فقط","تحمل تبادل المعلومات والخبرات والاستشارات بين الإدارات المختلفة"],"correctAnswer":3,"explanation":"الاتصالات الأفقية تحمل تبادل المعلومات بين الإدارات المختلفة مثل الخبرات والاستشارات. أما الهابطة فتحمل الأوامر والتعليمات من أعلى إلى أسفل.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 26","sourceType":"lecture"},{"id":"M03-Q021","subject":"مبادئ الإدارة","axis":4,"topic":"الحوافز والاتصال","question":"الاتصالات الرسمية هي:","options":["تبادل المعلومات من خلال التنظيمات غير الرسمية بين العاملين","الاتصالات التي تتم بالكلمة المنطوقة فقط","تبادل ونشر المعلومات من خلال خطوط السلطة الرسمية","الاتصالات التي تتم خارج المنظمة"],"correctAnswer":2,"explanation":"الاتصالات الرسمية هي عملية تبادل ونشر المعلومات من خلال خطوط السلطة الرسمية، وغير الرسمية تتم من خلال التنظيمات غير الرسمية.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 25","sourceType":"lecture"},{"id":"M03-Q022","subject":"مبادئ الإدارة","axis":5,"topic":"التنسيق الإداري","question":"ما مفهوم التنسيق الإداري في ملف التنسيق؟","options":["اختيار البديل الأفضل من بين البدائل المتاحة لحل المشكلة القائمة","مقارنة الأداء الفعلي بالمعايير الموضوعة مسبقاً وتحديد الانحرافات الحاصلة والعمل على تصحيحها في الوقت المناسب","نقل المعلومات والأوامر من المرسل إلى المستقبل عبر قناة محددة","عملية تكامل بين أنشطة ووحدات المنظمة وترتيب الجهود الجماعية وتوحيدها وتوجيهها نحو تحقيق الأهداف"],"correctAnswer":3,"explanation":"التنسيق الإداري هو عملية تكامل بين أنشطة ووحدات المنظمة مع بعضها البعض وترتيب وتنظيم الجهود الجماعية وتوحيدها وتوجيهها نحو تحقيق الأهداف.","sourceFile":"ملف التوجيه والتنسيق","pageOrSlide":"صفحة 28","sourceType":"lecture"},{"id":"M03-Q023","subject":"مبادئ الإدارة","axis":5,"topic":"التنسيق الإداري","question":"أي الآتي من أهداف التنسيق الإداري؟","options":["إحداث منافسة بين الوحدات الإدارية على مصدر واحد للمواد الخام","تكرار الأنشطة بين الأقسام لضمان تنفيذها","زيادة عدد الوحدات الإدارية","منع التعارض في الاختصاصات بين الوحدات الإدارية"],"correctAnswer":3,"explanation":"من أهداف التنسيق: التوفيق بين الجهود المختلفة، ومنع التعارض في الاختصاصات، ومنع المنافسة الضارة، ومنع الازدواج في الأنشطة الإدارية.","sourceFile":"ملف التوجيه والتنسيق","pageOrSlide":"صفحة 28","sourceType":"lecture"},{"id":"M03-Q024","subject":"مبادئ الإدارة","axis":5,"topic":"التنسيق الإداري","question":"ما معنى «تسلسل الأوامر» كوسيلة من وسائل التنسيق الإداري؟","options":["تشكيل لجان مختلفة للقيام بوظيفة التنسيق بين الوحدات","تعيين مساعد يقوم بوظيفة المدير في عملية التنسيق","منسق خاص يقدم النصائح للشركة في شؤون التنسيق","كل مرؤوس مسؤول أمام رئيسه مباشرة، مما يمكّن الرئيس من التنسيق بين المرؤوسين"],"correctAnswer":3,"explanation":"تسلسل الأوامر: كل مرؤوس مسؤول أمام رئيسه مباشرة، وهذا يمكّن الرئيس من التنسيق بين المرؤوسين. وبقية الخيارات وسائل أخرى هي اللجان والمساعدون والمنسق الخاص.","sourceFile":"ملف التوجيه والتنسيق","pageOrSlide":"صفحة 29","sourceType":"lecture"},{"id":"M03-Q025","subject":"مبادئ الإدارة","axis":5,"topic":"التنسيق الإداري","question":"أي الآتي من خصائص التنسيق الإداري الجيد؟","options":["تعدد خطوط الأوامر بين الإدارات المختلفة","تعقيد وسائل الاتصال بين الوحدات والأقسام","فرض التعاون بالأوامر الإلزامية فقط","تبسيط التنظيم وتبسيط العمل بين الإدارات"],"correctAnswer":3,"explanation":"من خصائص التنسيق الجيد: تبسيط التنظيم، وتبسيط العمل بين الإدارات، ووضوح التنظيم والتخطيط، وانسجام البرامج وتكاملها، وتحسين وسائل الاتصال، وتشجيع التنسيق والتعاون الاختياري.","sourceFile":"ملف التوجيه والتنسيق","pageOrSlide":"صفحة 29","sourceType":"lecture"},{"id":"M03-Q026","subject":"مبادئ الإدارة","axis":6,"topic":"الرقابة","question":"تتمثل الرقابة الإدارية في:","options":["عملية التحقق من إتمام الأنشطة والالتزام بالأعمال التي سبق التخطيط لها لتحقيق الأهداف","تحديد الأهداف والسياسات العامة للمنظمة ورسم الخطط والبرامج اللازمة لتحقيقها في المستقبل","توزيع الاختصاصات بين الوحدات وتحديد خطوط السلطة","اختيار الأفراد وتدريبهم وتحفيزهم على الإنجاز"],"correctAnswer":0,"explanation":"الرقابة الإدارية عملية منظمة للتحقق والتأكد من إتمام الأنشطة والالتزام بالأعمال التي سبق التخطيط لها لتحقيق الأهداف التنظيمية.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 27","sourceType":"lecture"},{"id":"M03-Q027","subject":"مبادئ الإدارة","axis":6,"topic":"الرقابة","question":"ما الخطوة التي تلي «تحديد المعايير» في خطوات الرقابة؟","options":["تصحيح الانحرافات","وضع الأهداف","تقييم البدائل","قياس الأداء"],"correctAnswer":3,"explanation":"الخطوات في الملخص: تحديد المعايير، ثم قياس الأداء ومقارنته بالمعايير، ثم تصحيح الانحرافات.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 27","sourceType":"lecture"},{"id":"M03-Q028","subject":"مبادئ الإدارة","axis":6,"topic":"الرقابة","question":"الرقابة الوقائية هي التي:","options":["تراقب سير العمل أولاً بأول أثناء التنفيذ الفعلي","تتم بعد الانتهاء من العمل ومقارنة النتائج الفعلية بالمعايير الموضوعة","تسعى إلى توقع الخطأ واكتشافه قبل حدوثه والحيلولة دون وقوعه","تتم دون سابق إنذار للمرؤوسين داخل المنظمة"],"correctAnswer":2,"explanation":"الرقابة الوقائية تسعى إلى توقع الخطأ قبل حدوثه والاستعداد لمواجهته. المتزامنة تراقب أولاً بأول، واللاحقة بعد الانتهاء، والمفاجئة دون إنذار.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 28","sourceType":"lecture"},{"id":"M03-Q029","subject":"مبادئ الإدارة","axis":6,"topic":"الرقابة","question":"الرقابة الخارجية تتم من قبل:","options":["الرؤساء على اختلاف مستوياتهم الإدارية أو وحدة إدارية متخصصة في التفتيش والمتابعة داخل المنظمة","المالك ومجلس الإدارة من داخل المنظمة نفسها","أجهزة رقابية متخصصة من خارج المنظمة غالباً للدولة، كالبنك المركزي وديوان المراجعة","الإدارة الوسطى والدنيا عبر الإشراف المباشر على العاملين"],"correctAnswer":2,"explanation":"الرقابة الخارجية تتم من أجهزة رقابية متخصصة من خارج المنظمة وتكون غالباً للدولة كالبنك المركزي وديوان المراجعة، أما الداخلية فيمارسها الرؤساء أو وحدة إدارية متخصصة داخلها.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 28","sourceType":"lecture"},{"id":"M03-Q030","subject":"مبادئ الإدارة","axis":7,"topic":"اتخاذ القرارات","question":"يعرَّف القرار في الملخص بأنه:","options":["التحقق من أن كل شيء يطبق حسب الخطة الموضوعة مسبقاً","التأثير في سلوك المرؤوسين","تحديد المشكلة والفرص المتاحة","اختيار البديل الأفضل من بين البدائل المطروحة"],"correctAnswer":3,"explanation":"القرار هو اختيار البديل الأفضل من بين البدائل المطروحة.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 29","sourceType":"lecture"},{"id":"M03-Q031","subject":"مبادئ الإدارة","axis":7,"topic":"اتخاذ القرارات","question":"القرارات الاستراتيجية هي:","options":["القرارات الروتينية التي تهتم بأمور المنظمة اليومية وتتكرر باستمرار، ويتخذها عادة مديرو الإدارة الدنيا","القرارات المتعلقة بالفرد كطلب الإجازة أو الترقية","القرارات الأساسية التي توجه عادة في نطاق السلطة العليا ولا تتكرر باستمرار، مثل فتح سوق جديد","القرارات التي يتخذها المديرون في أمور سلطتهم الرسمية داخل المنظمة"],"correctAnswer":2,"explanation":"القرارات الاستراتيجية أساسية وتوجه في نطاق السلطة العليا ولا تتكرر باستمرار مثل إنتاج سلع جديدة أو فتح سوق جديد. الروتينية تشغيلية، والفردية شخصية، وما يتخذه المديرون في سلطتهم تنظيمية.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 29","sourceType":"lecture"},{"id":"M03-Q032","subject":"مبادئ الإدارة","axis":7,"topic":"اتخاذ القرارات","question":"ما أول خطوة في خطوات عملية اتخاذ القرار؟","options":["تحديد البيانات والمعلومات","وضع الحلول البديلة","متابعة تنفيذ القرار","تحديد المشكلة"],"correctAnswer":3,"explanation":"الخطوات بالترتيب: تحديد المشكلة، تحديد البيانات والمعلومات، وضع الحلول البديلة، تقييم البدائل واختيار الأمثل، ثم متابعة تنفيذ القرار.","sourceFile":"ملخص المقرر","pageOrSlide":"صفحة 30","sourceType":"lecture"},{"id":"M04-Q001","subject":"مبادئ الإدارة","axis":1,"topic":"عناصر البناء الهيكلي","question":"يُعدّ التنظيم الإداري وفق الكتاب الوظيفة الإدارية التي يتحدد من خلالها:","options":["الإطار الذي يتم بموجبه ترتيب وتنسيق جهود الأفراد والجماعات العاملة بغية تحقيق الأهداف","الأهداف المراد تحقيقها في المستقبل دون تحديد وسائل التنفيذ أو الأفراد والجماعات المكلفين بها","الموازنات التقديرية لكافة الموارد التي تحتاجها المنظمة","معايير قياس الأداء الفعلي ومقارنته بالأداء المخطط"],"correctAnswer":0,"explanation":"يعد التنظيم الإداري الوظيفة التي يتحدد من خلالها الإطار الذي يتم بموجبه ترتيب وتنسيق جهود الأفراد والجماعات العاملة بغية تحقيق الأهداف المراد إنجازها.","sourceFile":"كتاب الهيكل التنظيمي","pageOrSlide":"صفحة 159","sourceType":"lecture"},{"id":"M04-Q002","subject":"مبادئ الإدارة","axis":1,"topic":"عناصر البناء الهيكلي","question":"ما أهم العناصر الدافعة في تحقيق المنظمة لإنجاز الأهداف وفق الكتاب؟","options":["الموارد المالية","التكنولوجيا المستخدمة","العنصر البشري العامل","الهيكل التنظيمي"],"correctAnswer":2,"explanation":"ينص الكتاب على أن العنصر البشري العامل يعد من أهم العناصر الدافعة في تحقيق المنظمة لإنجاز الأهداف.","sourceFile":"كتاب الهيكل التنظيمي","pageOrSlide":"صفحة 159","sourceType":"lecture"},{"id":"M04-Q003","subject":"مبادئ الإدارة","axis":1,"topic":"عناصر البناء الهيكلي","question":"تشمل العناصر المادية للبناء الهيكلي:","options":["الأفراد العاملين بمختلف مستوياتهم ومراكزهم الوظيفية وتخصصاتهم داخل المنظمة وخارجها","جميع الموارد الطبيعية والمادية والمكائن والمعدات والأجهزة والموارد المالية","النصوص الدستورية والقوانين واللوائح والتعليمات الصادرة بحقها","الفلسفة العامة للمنظمة وقيمها وعاداتها وتقاليدها واتجاهاتها"],"correctAnswer":1,"explanation":"العناصر المادية تشمل جميع الموارد الطبيعية والمادية والمكائن والمعدات والأجهزة والموارد المالية، وتختلف كمياً ونوعياً بحسب طبيعة المنظمات.","sourceFile":"كتاب الهيكل التنظيمي","pageOrSlide":"صفحة 160","sourceType":"lecture"},{"id":"M04-Q004","subject":"مبادئ الإدارة","axis":1,"topic":"عناصر البناء الهيكلي","question":"العناصر القانونية للبناء الهيكلي تتضمن:","options":["الموارد الطبيعية والمعدات والأجهزة والموارد المالية التي تملكها المنظمة","النصوص الدستورية والقوانين المرعية والأنظمة واللوائح والقرارات والأوامر والتعليمات ذات العلاقة بالمنظمة","كافة الأفراد العاملين في المنظمة بمختلف مستوياتهم ومراكزهم الوظيفية","الفلسفة العامة للمنظمة وقيمها واتجاهاتها وعاداتها وتقاليدها المتوارثة"],"correctAnswer":1,"explanation":"العناصر القانونية تتعامل مع كافة العناصر السابقة تعاملاً رسمياً وتعمل على ترابطها، وتتضمن النصوص الدستورية والقوانين المرعية والأنظمة واللوائح والقرارات والأوامر والتعليمات ذات العلاقة بالمنظمة.","sourceFile":"كتاب الهيكل التنظيمي","pageOrSlide":"صفحة 160","sourceType":"lecture"},{"id":"M04-Q005","subject":"مبادئ الإدارة","axis":1,"topic":"عناصر البناء الهيكلي","question":"العناصر المعنوية للبناء الهيكلي تتضمن أساساً:","options":["الفلسفة العامة للمنظمة وقيمها وعاداتها وتقاليدها واتجاهاتها","الموارد المالية والأجهزة والمعدات المملوكة للمنظمة","الأنظمة واللوائح والتعليمات والقرارات الرسمية","الأفراد العاملين بمختلف مستوياتهم ومراكزهم الوظيفية داخل المنظمة"],"correctAnswer":0,"explanation":"العناصر المعنوية لا تبدو ملموسة كبقية العناصر لكن لها أثراً هادفاً في نجاح التنظيم، وتتضمن الفلسفة العامة للمنظمة وقيمها وعاداتها وتقاليدها واتجاهاتها.","sourceFile":"كتاب الهيكل التنظيمي","pageOrSlide":"صفحة 161","sourceType":"lecture"},{"id":"M04-Q006","subject":"مبادئ الإدارة","axis":2,"topic":"القوى المؤثرة في الهيكل","question":"ماذا يترتب على أن تكون المنظمة صغيرة الحجم حسب الكتاب؟","options":["صعوبة القيام بتقسيم واضح ومحدد للعمل لأن ذلك لا يبرر اقتصادياً","تعقيد الهيكل التنظيمي وزيادة درجة التخصص فيه وتعدد مستوياته الإدارية","تعدد المستويات الإدارية وتنوع الأنشطة بشكل كبير","تنوع الأنشطة وكثرتها وضرورة اعتماد مبدأ التخصص"],"correctAnswer":0,"explanation":"في المنظمة صغيرة الحجم يصعب تقسيم العمل بوضوح لأن ذلك لا يبرر اقتصادياً، أما إذا كانت كبيرة الحجم فتتنوع الأنشطة ويتطلب الأمر اعتماد مبدأ التخصص.","sourceFile":"كتاب الهيكل التنظيمي","pageOrSlide":"صفحة 162","sourceType":"lecture"},{"id":"M04-Q007","subject":"مبادئ الإدارة","axis":2,"topic":"القوى المؤثرة في الهيكل","question":"كلما زاد العمر الاقتصادي للمنظمة في السوق (حسب الكتاب):","options":["ضعفت قدرة هيكلها على الاستجابة للتغيرات البيئية المحيطة بها","قلت الحاجة إلى تحديد التخصصات وتقسيم العمل داخلها","تعمقت لديها السبل الكفيلة باستقرار هيكلها واستجابته للمتغيرات البيئية بمرونة عالية","عادت إلى الهيكل البسيط الذي بدأت به عند التأسيس"],"correctAnswer":2,"explanation":"يشبه الكتاب المنظمة بالكائن البشري في دورة الحياة، وكلما زاد عمرها الاقتصادي في السوق تعمقت لديها السبل الكفيلة باستقرار هيكلها واستجابته للمتغيرات البيئية بمرونة عالية.","sourceFile":"كتاب الهيكل التنظيمي","pageOrSlide":"صفحة 162","sourceType":"lecture"},{"id":"M04-Q008","subject":"مبادئ الإدارة","axis":2,"topic":"القوى المؤثرة في الهيكل","question":"عندما يتوزع نشاط المنظمة على منطقة جغرافية واسعة فإن الأمر يتطلب:","options":["هيكلاً بسيطاً غير معقد قادراً على تحقيق الإشراف والتنسيق الكفوئين في المناطق كافة","هيكلاً ثابتاً لا يتغير مهما اختلفت المناطق التي تخدمها","الاستغناء عن التنظيم الرسمي واعتماد العلاقات الشخصية","هيكلاً تنظيمياً معقداً ومرناً في استيعاب الآفاق التي تخدمها المنظمة"],"correctAnswer":3,"explanation":"عند توزع النشاط على منطقة جغرافية واسعة يتطلب الأمر هيكلاً معقداً ومرناً، أما المنظمة التي تعمل في نطاق واحد متجانس فيكون هيكلها بسيطاً.","sourceFile":"كتاب الهيكل التنظيمي","pageOrSlide":"صفحة 162","sourceType":"lecture"},{"id":"M04-Q009","subject":"مبادئ الإدارة","axis":2,"topic":"القوى المؤثرة في الهيكل","question":"كلما كان التخصص المراد اعتماده محدوداً فإن الهيكل التنظيمي يكون:","options":["معقداً","بسيطاً","أكثر مستويات","أكثر مركزية"],"correctAnswer":1,"explanation":"يتأثر الهيكل بدرجة التخصص: كلما كان التخصص المراد اعتماده محدوداً كان الهيكل بسيطاً، والعكس صحيح.","sourceFile":"كتاب الهيكل التنظيمي","pageOrSlide":"صفحة 163","sourceType":"lecture"},{"id":"M04-Q010","subject":"مبادئ الإدارة","axis":2,"topic":"القوى المؤثرة في الهيكل","question":"كلما ازداد تعقيد التكنولوجيا المستخدمة في المنظمة:","options":["ازداد تعقيد هيكلها التنظيمي","قلّ تعقيد هيكلها التنظيمي","لم يتأثر هيكلها التنظيمي","تحول الهيكل إلى هيكل بسيط ومرن"],"correctAnswer":0,"explanation":"التكنولوجيا تحدد طبيعة العمل ووسائل تنظيمه ونوع الوظائف وعلاقات العمل بينها، وكلما ازداد تعقيدها ازداد تعقيد الهيكل التنظيمي.","sourceFile":"كتاب الهيكل التنظيمي","pageOrSlide":"صفحة 163","sourceType":"lecture"},{"id":"M04-Q011","subject":"مبادئ الإدارة","axis":2,"topic":"القوى المؤثرة في الهيكل","question":"المنظمة التي تعمل في ظروف بيئية غير مستقرة يتسم هيكلها غالباً بـ:","options":["البساطة والاستقرار وعدم التعقيد","الثبات والجمود","التعقيد وعدم الاستقرار","قلة الأنشطة"],"correctAnswer":2,"explanation":"المنظمة في بيئة مستقرة نسبياً يكون هيكلها بسيطاً غير معقد، أما في بيئة غير مستقرة فيتسم هيكلها غالباً بالتعقيد وعدم الاستقرار.","sourceFile":"كتاب الهيكل التنظيمي","pageOrSlide":"صفحة 164","sourceType":"lecture"},{"id":"M04-Q012","subject":"مبادئ الإدارة","axis":3,"topic":"أسس تقسيم الهياكل","question":"يقوم التقسيم على أساس التخصص الوظيفي على تجميع الأنشطة بحسب:","options":["المناطق الجغرافية التي تخدمها المنظمة وتتوزع فيها فروعها المختلفة","وظائف المنشأة كالإنتاج والعمليات والتسويق والتمويل والأفراد","أنواع السلع المنتجة وخطوط الإنتاج المختلفة","أنواع العملاء والزبائن الذين تتعامل معهم المنظمة"],"correctAnswer":1,"explanation":"في التقسيم الوظيفي تُجمَّع الأنشطة بحسب وظائف المنشأة: الإنتاج والعمليات والتسويق والتمويل والأفراد، إضافة إلى الوظائف المساعدة كالبحث والتطوير والعلاقات العامة.","sourceFile":"كتاب الهيكل التنظيمي","pageOrSlide":"صفحة 164","sourceType":"lecture"},{"id":"M04-Q013","subject":"مبادئ الإدارة","axis":3,"topic":"أسس تقسيم الهياكل","question":"يقوم التقسيم على أساس المنتج (السلعة) على:","options":["تجميع الأنشطة بحسب الوظائف الرئيسية للمنظمة كالإنتاج والتسويق","تقسيم المنظمة إلى مناطق جغرافية","تقسيم العمل على أساس الوجبات الزمنية","استحداث تقسيمات متخصصة في إنتاج أو تسويق سلعة معينة"],"correctAnswer":3,"explanation":"التقسيم على أساس المنتج يقوم على استحداث تقسيمات متخصصة في إنتاج أو تسويق سلعة معينة، وهو شائع في المنظمات التي تنتج أو تبيع أنواعاً متعددة من السلع وبكميات كبيرة.","sourceFile":"كتاب الهيكل التنظيمي","pageOrSlide":"صفحة 166","sourceType":"lecture"},{"id":"M04-Q014","subject":"مبادئ الإدارة","axis":3,"topic":"أسس تقسيم الهياكل","question":"من مزايا التقسيم على أساس المنطقة الجغرافية:","options":["سهولة التنسيق والرقابة بين أنشطة الفروع المنتشرة في المناطق المختلفة من قبل الإدارة المركزية","توحيد السياسات الإدارية في جميع المناطق دون استثناء","الاستفادة الكاملة من مبدأ التخصص الوظيفي في كل منطقة","اللامركزية في اتخاذ القرارات وتنمية المهارات الإدارية والاستجابة للحاجات المحلية"],"correctAnswer":3,"explanation":"من مزايا التجميع الجغرافي اللامركزية في اتخاذ القرارات وتنمية المهارات الإدارية للعاملين في المناطق والاستجابة للظروف والحاجات المحلية. ومن مآخذه صعوبة التنسيق بين الفروع وتباين السياسات الإدارية.","sourceFile":"كتاب الهيكل التنظيمي","pageOrSlide":"صفحة 167","sourceType":"lecture"},{"id":"M04-Q015","subject":"مبادئ الإدارة","axis":3,"topic":"أسس تقسيم الهياكل","question":"ما المشكلتان اللتان تظهران بشكل كبير في التقسيم على أساس العمليات؟","options":["الاختناق والوقت الضائع","الازدواجية وتعارض الاختصاصات","ارتفاع التكاليف وضعف الرقابة","ضعف التخصص وصعوبة الإشراف"],"correctAnswer":0,"explanation":"من مزايا التقسيم على أساس العمليات الاستفادة من التخصص وتقسيم العمل وتوفير سبل الإشراف الفعال، وماخذه صعوبة وظهور مشكلتي الاختناق والوقت الضائع بشكل كبير.","sourceFile":"كتاب الهيكل التنظيمي","pageOrSlide":"صفحة 169","sourceType":"lecture"},{"id":"M04-Q016","subject":"مبادئ الإدارة","axis":3,"topic":"أسس تقسيم الهياكل","question":"تلجأ بعض المنظمات إلى التقسيم على أساس الوقت (الزمن) خصوصاً إذا أرادت:","options":["خدمة مناطق جغرافية متباعدة بفروع مستقلة في كل منها","تقسيم العمل بحسب أنواع الزبائن الذين تخدمهم المنظمة","تخصيص قسم مستقل لكل سلعة تنتجها المنظمة أو تبيعها","زيادة كفاءة استخدام المكائن والمعدات خلال وجبتين أو أكثر للعمل في اليوم الواحد"],"correctAnswer":3,"explanation":"التقسيم على أساس الوقت (الزمن) تلجأ إليه بعض المنظمات إذا أرادت زيادة كفاءة استخدام المكائن والمعدات خلال وجبتين اثنتين أو أكثر للعمل في اليوم الواحد.","sourceFile":"كتاب الهيكل التنظيمي","pageOrSlide":"صفحة 170","sourceType":"lecture"},{"id":"M04-Q017","subject":"مبادئ الإدارة","axis":3,"topic":"أسس تقسيم الهياكل","question":"يمثل التقسيم المختلط (المركب):","options":["تطبيق قاعدة واحدة فقط من قواعد التقسيم في جميع المستويات","مزيجاً مختلطاً من تطبيق القواعد المختلفة لتقسيم وتجميع الأنشطة","التقسيم بحسب الوقت وحده دون أي قاعدة أخرى","التقسيم الذي يعتمد على حجم المنظمة وعدد العاملين فيها"],"correctAnswer":1,"explanation":"التقسيم المختلط مزيج مختلط من تطبيق القواعد المختلفة لتقسيم وتجميع الأنشطة، لأنه ليس هناك نموذج تنظيمي متكامل يصلح للتطبيق في مختلف المنظمات.","sourceFile":"كتاب الهيكل التنظيمي","pageOrSlide":"صفحة 171","sourceType":"lecture"},{"id":"M04-Q018","subject":"مبادئ الإدارة","axis":4,"topic":"الخرائط والأدلة التنظيمية","question":"ما الخريطة التنظيمية حسب الكتاب؟","options":["الوثيقة الرسمية التي تتضمن رسالة المنظمة وغاياتها وأهدافها الرئيسية والفرعية ومعلومات تفصيلية عن أنشطتها","مجموعة القواعد المنظمة لسلوك العاملين وانضباطهم داخل المنظمة","بيان تفصيلي لما يجب القيام به مستقبلاً من أنشطة وبرامج","الرسم الذي يحدد بناء المنظمة ويعين وظائف الوحدات العاملة فيها وخطوط السلطة والمسؤولية التي تربط بينها"],"correctAnswer":3,"explanation":"الخريطة التنظيمية تمثل الرسم الذي يحدد بناء المنظمة ويعين وظائف الوحدات العاملة فيها وخطوط السلطة والمسؤولية التي تربط بينها. أما الوثيقة التي تتضمن الرسالة والأهداف فهي الدليل التنظيمي.","sourceFile":"كتاب الهيكل التنظيمي","pageOrSlide":"صفحة 174","sourceType":"lecture"},{"id":"M04-Q019","subject":"مبادئ الإدارة","axis":4,"topic":"الخرائط والأدلة التنظيمية","question":"من الاعتبارات الأساسية في إعداد الخرائط التنظيمية:","options":["تحميلها أكبر قدر ممكن من المعلومات والبيانات التفصيلية عن كل وحدة","عدم تحميل الخريطة معلومات وبيانات أكثر مما تستطيع أن تتحمل","إظهار أكثر من رئيس لكل مجموعة من الأفراد","إهمال ذكر تاريخ تصميمها واسم الخارطة"],"correctAnswer":1,"explanation":"من الاعتبارات: عدم تحميل الخريطة معلومات أكثر مما تتحمل والاقتصار على ما يسهل فهمه، ومراعاة وحدة الأمر بإظهار رئيس واحد لكل مجموعة، وإدراج اسم الخارطة وتاريخ تصميمها.","sourceFile":"كتاب الهيكل التنظيمي","pageOrSlide":"صفحة 176","sourceType":"lecture"},{"id":"M04-Q020","subject":"مبادئ الإدارة","axis":4,"topic":"الخرائط والأدلة التنظيمية","question":"من عيوب الخرائط التنظيمية:","options":["عدم قدرتها على الكشف عن مدى الحاجة إلى التنسيق","أنها لا توضح خطوط السلطة والمسؤولية بين الوحدات","أنها لا تصلح وثيقة للتدريب والتعريف بالتنظيم","أنها تمنع مراجعة توزيع المهام بين الوحدات"],"correctAnswer":0,"explanation":"من العيوب: عدم قدرة الخريطة على الكشف عن مدى الحاجة إلى التنسيق للاعتقاد بأنه نتيجة حتمية للتنظيم الجيد. أما توضيح خطوط السلطة والتدريب ومراجعة توزيع المهام فمن فوائدها.","sourceFile":"كتاب الهيكل التنظيمي","pageOrSlide":"صفحة 178","sourceType":"lecture"},{"id":"M04-Q021","subject":"مبادئ الإدارة","axis":4,"topic":"الخرائط والأدلة التنظيمية","question":"كيف توصف الخرائط الأفقية حسب الكتاب؟","options":["خرائط ترسم على شكل هرم رأسي يكون في قمته مجلس الإدارة دائماً وفي قاعدته العاملون","خرائط عمودية ترسم من اليمين إلى اليسار بحيث يأخذ الهرم شكلاً جانبياً","خرائط ترسم على شكل دوائر متداخلة يكون في مركزها المدير","خرائط لا تصلح للهياكل الكبيرة بسبب شكلها الجانبي"],"correctAnswer":1,"explanation":"الخرائط الأفقية هي في الواقع خرائط عمودية ترسم من اليمين إلى اليسار بحيث يأخذ الهرم شكلاً جانبياً، ومن السهل استخدامها للهياكل الكبيرة. وتستخدم الدائرية أحياناً للتغلب على مشكلة المستوى.","sourceFile":"كتاب الهيكل التنظيمي","pageOrSlide":"صفحة 179","sourceType":"lecture"},{"id":"M04-Q022","subject":"مبادئ الإدارة","axis":4,"topic":"الخرائط والأدلة التنظيمية","question":"يعتبر الدليل التنظيمي من أكثر الوثائق الرسمية أهمية في المنظمة لأنه يتضمن:","options":["رسماً هرمياً للوحدات الإدارية وخطوط السلطة بينها فقط دون تفصيل","رسالة المنظمة وغاياتها وأهدافها الرئيسية والفرعية ومعلومات تفصيلية عن أنشطتها وحجم قواها العاملة","القوانين واللوائح الصادرة عن الدولة المنظمة لعمل المنشأة","الموازنة التقديرية لكافة الموارد التي تحتاجها المنظمة وتوزيعها"],"correctAnswer":1,"explanation":"الدليل التنظيمي يتضمن رسالة المنظمة الاستراتيجية وغاياتها وأهدافها الرئيسية والفرعية، ومعلومات تفصيلية عن المنظمة ونشاطاتها وآفاق تطورها وحجم القوى العاملة ودرجة حاجتها للتدريب.","sourceFile":"كتاب الهيكل التنظيمي","pageOrSlide":"صفحة 180","sourceType":"lecture"}]</script>
+<script>
+"use strict";
+const BANK = JSON.parse(document.getElementById("bank").textContent);
+const BY_ID = new Map(BANK.map(q => [q.id, q]));
+const KEY = "batch33-management-bank-v2";
+const LECTURES = ["مفهوم الإدارة","مدارس الفكر الإداري","وظائف الإدارة","الهيكل التنظيمي"];
+const TRAINER_URL = "management-trainer.html";
+const app = document.getElementById("app");
+const lectureOf = id => Number(id.slice(1, 3));
+const axisKey = q => lectureOf(q.id) + "-" + q.axis;
+const AXES = LECTURES.map((_, i) => {
+  const m = new Map();
+  BANK.filter(q => lectureOf(q.id) === i + 1).forEach(q => m.set(q.axis, q.topic));
+  return [...m].sort((a, b) => a[0] - b[0]).map(([axis, name]) => ({key: (i + 1) + "-" + axis, lecture: i + 1, axis, name}));
+});
+const ALL_KEYS = AXES.flat().map(a => a.key);
+const AXIS_NAME = new Map(AXES.flat().map(a => [a.key, a]));
+let attempt = null;               // {items:[{id,order}], answers:[], index, flags:[], deadline}
+let timerTick = 0;
+let setup = {axes: new Set(ALL_KEYS), count: 10, timed: 0};
+let storageOk = true;
+
+/* ---------- local storage (current attempt only) ---------- */
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(attempt)); storageOk = true; }
+  catch (e) { storageOk = false; }
+}
+function clearSaved() { try { localStorage.removeItem(KEY); } catch (e) {} }
+function loadSaved() {
+  try {
+    const a = JSON.parse(localStorage.getItem(KEY));
+    const valid = a && Array.isArray(a.items) && a.items.length > 0 && Array.isArray(a.answers) &&
+      a.answers.length === a.items.length &&
+      Number.isInteger(a.index) && a.index >= 0 && a.index < a.items.length &&
+      a.items.every(it => it && BY_ID.has(it.id) && Array.isArray(it.order) && [...it.order].sort().join() === "0,1,2,3") &&
+      a.answers.every(v => v === null || [0,1,2,3].includes(v)) &&
+      (a.deadline == null || typeof a.deadline === "number");
+    if (valid && !(Array.isArray(a.flags) && a.flags.length === a.items.length)) a.flags = a.items.map(() => false);
+    return valid ? a : null;
+  } catch (e) { return null; }
+}
+
+/* ---------- logic ---------- */
+function shuffle(list) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function pick(keys, count) {
+  // distribute questions evenly across the chosen axes (round-robin)
+  const groups = shuffle([...keys]).map(k => shuffle(BANK.filter(q => axisKey(q) === k)));
+  const total = groups.reduce((s, g) => s + g.length, 0);
+  const wanted = count === "all" ? total : Math.min(count, total);
+  const out = [];
+  for (let i = 0; out.length < wanted; i++)
+    for (const g of groups) if (g[i] && out.length < wanted) out.push(g[i].id);
+  return shuffle(out);
+}
+const MIN_PER_Q = 2.4; // ساعتان لكل 50 سؤالاً
+function start(ids, timed) {
+  attempt = {items: shuffle(ids).map(id => ({id, order: shuffle([0,1,2,3])})), answers: ids.map(() => null), index: 0,
+             flags: ids.map(() => false), deadline: timed ? Date.now() + Math.round(minutesFor(timed, ids.length) * 60000) : null};
+  save();
+  showQuiz();
+}
+function grade(a) {
+  const rows = a.items.map((it, i) => {
+    const q = BY_ID.get(it.id), chosen = a.answers[i];
+    return {q, order: it.order, chosen, ok: chosen === q.correctAnswer, number: i + 1, flagged: !!(a.flags && a.flags[i])};
+  });
+  return {rows, score: rows.filter(r => r.ok).length, total: rows.length,
+          missed: rows.filter(r => !r.ok).map(r => r.q.id), flagged: rows.filter(r => r.flagged).length, skipped: rows.filter(r => r.chosen === null).length};
+}
+
+/* ---------- DOM helpers ---------- */
+const PY_KW = new Set("False None True and as break case class continue def del elif else except finally for from global if import in is lambda match not or pass raise return try while with yield".split(" "));
+const PY_BI = new Set("print input len range int float str list tuple set dict type sum max min abs pow round sorted open super isinstance issubclass enumerate zip repr".split(" "));
+function codeBlock(src) {
+  const pre = el("pre", {class: "code", dir: "ltr", lang: "en", tabindex: "0", "aria-label": "الشفرة"});
+  const re = /(#[^\n]*)|([rbfRBF]?(?:"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)/g;
+  let last = 0, m;
+  while ((m = re.exec(src))) {
+    if (m.index > last) pre.append(src.slice(last, m.index));
+    let cls = m[1] ? "cm" : m[2] ? "st" : m[3] ? "nu" : PY_KW.has(m[4]) ? "kw" : PY_BI.has(m[4]) ? "bi" : /^\s*\(/.test(src.slice(re.lastIndex)) ? "fn" : null;
+    pre.append(cls ? el("span", {class: cls}, m[0]) : m[0]);
+    last = re.lastIndex;
+  }
+  pre.append(src.slice(last));
+  return pre;
+}
+const isCode = (q, o) => q.mono && !/[\u0600-\u06FF]/.test(q.options[o]);
+const optText = (q, o) => isCode(q, o) ? q.options[o] : rich(q.options[o]);
+const optProps = (q, o) => isCode(q, o) ? {class: "opt mono", dir: "ltr"} : {class: "opt"};
+const optSpan = (q, o) => isCode(q, o) ? el("span", {class: "mono", dir: "ltr"}, q.options[o]) : el("span", null, rich(q.options[o]));
+const TIMERS = [[0, "بدون"], [10, "10 د"], [15, "15 د"], [30, "30 د"], [60, "ساعة"], ["exam", "زمن الامتحان"]];
+const minutesFor = (t, n) => t === "exam" ? n * MIN_PER_Q : Number(t) || 0;
+function timerChips(get, set) {
+  const bs = TIMERS.map(([v, label]) => btn(label, () => { set(v); bs.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.timer === String(v)))); }, {"data-timer": v, "aria-pressed": String(String(get()) === String(v))}));
+  return el("div", {class: "chips wrap timers", id: "timers"}, bs);
+}
+function ask(msg, yes, onYes) {
+  const ov = el("div", {class: "ov", role: "dialog", "aria-modal": "true"});
+  ov.append(el("div", {class: "ovbox"}, el("p", null, msg), el("div", {class: "row"},
+    btn("إلغاء", () => ov.remove(), {id: "ask-no"}), btn(yes, () => { ov.remove(); onYes(); }, {class: "primary", id: "ask-yes"}))));
+  document.body.append(ov); ov.querySelector("#ask-yes").focus();
+}
+function explain(text) {
+  const i = text.indexOf("تنبيه:");
+  if (i < 0) return [el("p", null, el("strong", null, "التفسير: "), rich(text))];
+  return [i > 0 && el("p", null, el("strong", null, "التفسير: "), rich(text.slice(0, i).trim())),
+          el("p", {class: "note"}, el("strong", null, "تنبيه: "), rich(text.slice(i + 6).trim()))];
+}
+
+// Latin terms are isolated so that "C++" and similar render correctly inside Arabic text
+function rich(text) {
+  return String(text).split("$").map((part, i) => i % 2 === 0 ? richBase(part) : mathNode(part)).flat();
+}
+// tiny math markup inside $...$ : @f{a}{b} fraction, @s{a} sqrt, @r{n}{a} nth root, @b{a} overline, _x / _{..} sub, ^x / ^{..} sup
+function mathNode(src) {
+  let p = 0;
+  function arg() { p++; const n = seq(true); p++; return n; }
+  function seq(stop) {
+    const out = []; let buf = "";
+    const flush = () => { if (buf) { out.push(document.createTextNode(buf)); buf = ""; } };
+    while (p < src.length) {
+      const c = src[p];
+      if (stop && c === "}") break;
+      if (c === "@") {
+        flush();
+        const cmd = src[p + 1]; p += 2;
+        if (cmd === "f") { const a = arg(), b = arg(); out.push(el("span", {class: "fr"}, el("span", null, a), el("span", null, b))); }
+        else if (cmd === "s") { const a = arg(); out.push(el("span", {class: "rad"}, "√", el("span", {class: "rv"}, a))); }
+        else if (cmd === "r") { const n = arg(), a = arg(); out.push(el("span", {class: "rad"}, el("sup", null, n), "√", el("span", {class: "rv"}, a))); }
+        else if (cmd === "b") { out.push(el("span", {class: "mov"}, arg())); }
+        else if (cmd === "v") { out.push(el("span", {class: "vec"}, arg())); }
+        else if (cmd === "i") { out.push(el("i", null, arg())); }
+        else buf += cmd;
+      } else if (c === "_" || c === "^") {
+        flush(); p++;
+        const a = src[p] === "{" ? arg() : [document.createTextNode(src[p++] || "")];
+        out.push(el(c === "_" ? "sub" : "sup", null, a));
+      } else { buf += c; p++; }
+    }
+    flush(); return out;
+  }
+  return el("bdi", {class: "m", dir: "ltr"}, seq(false));
+}
+function richBase(text) {
+  return String(text).split(/([A-Za-z_#\[{('"<>*.0-9][\x20-\x7E]*[A-Za-z0-9_)\]}'">+*%]|[A-Za-z_])/).map((part, i) => {
+    if (i % 2 === 0) return part;
+    const b = document.createElement("bdi"); b.dir = "ltr"; b.textContent = part; return b;
+  });
+}
+function el(tag, props, ...kids) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) node.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat(2)) if (kid != null && kid !== false) node.append(kid);
+  return node;
+}
+const btn = (label, onclick, props) => el("button", {type: "button", onclick, ...props}, label);
+let onLeave = null;
+function render(name, ...nodes) {
+  if (onLeave) { onLeave(); onLeave = null; }
+  document.body.classList.toggle("dark", name === "welcome");
+  const tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.content = name === "welcome" ? "#070d14" : "#0f191e";
+  app.dataset.screen = name;
+  app.replaceChildren(...nodes.filter(Boolean));
+  window.scrollTo(0, 0);
+  const h = app.querySelector("h1,h2");
+  if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); }
+}
+const storageWarning = () => !storageOk && el("p", {class: "warn"}, "تعذر الحفظ في هذا المتصفح: لا تحدّث الصفحة ولا تغلقها قبل إنهاء الاختبار.");
+
+/* ---------- screens ---------- */
+function showHome() {
+  const saved = loadSaved() || (storageOk ? null : attempt);
+  render("home",
+    el("h1", null, rich("Batch 33 Exam Trainer")),
+    el("p", null, "بنك أسئلة مقرر مبادئ الإدارة."),
+    el("div", {class: "card"},
+      el("p", null, `${BANK.length} سؤال من ${LECTURES.length} وحدات و${ALL_KEYS.length} محوراً، مع تفسير ومرجع لكل سؤال. كلها من المصادر المرفوعة، ولا توجد أسئلة إضافية.`),
+      el("p", {class: "mute"}, "للتدريب فقط وليس امتحاناً رسمياً. المصادر: ملخص المقرر، وفصل الهيكل التنظيمي من كتاب، وملف التوجيه والتنسيق. قد يخالف بعضها محاضراتك، فراجع أستاذك عند أي اختلاف."),
+      el("p", {class: "mute"}, "لا حسابات ولا إرسال بيانات. تُحفظ المحاولة الجارية على هذا الجهاز والمتصفح فقط، وقد تُحذف بمسح بيانات المتصفح.")),
+    el("div", {class: "stack"},
+      saved && btn(`متابعة المحاولة المحفوظة (${saved.answers.filter(v => v !== null).length} من ${saved.items.length})`,
+        () => { attempt = saved; showQuiz(); }, {class: "primary", id: "resume"}),
+      btn(saved ? "اختبار جديد" : "ابدأ اختباراً", showSetup, {class: saved ? "" : "primary", id: "new"}),
+      btn("المرجع الكامل: كل الأسئلة مع الإجابات (للمراجعة والطباعة)", showRef, {id: "ref"}),
+      el("a", {class: "link", href: TRAINER_URL, id: "trainer"}, "مدرب الامتحان التفاعلي للمادة ←")));
+}
+
+function showSetup() {
+  const available = () => BANK.filter(q => setup.axes.has(axisKey(q))).length;
+  const info = el("p", {class: "mute", id: "info", "aria-live": "polite"});
+  const startBtn = btn("بدء الاختبار", () => {
+    if (!setup.axes.size) return;
+    const go = () => start(pick(setup.axes, setup.count), setup.timed);
+    if (loadSaved()) ask("توجد محاولة محفوظة وستُحذف. هل تبدأ اختباراً جديداً؟", "نعم، ابدأ", go); else go();
+  }, {class: "primary", id: "start"});
+  const COUNTS = [10, 25, 40, 50, "all"];
+  const chips = COUNTS.map(c => btn(c === "all" ? "الكل" : String(c), () => { setup.count = c; update(); }, {"data-count": c}));
+  const lecBoxes = [], axBoxes = [], lecNotes = [];
+  const blocks = LECTURES.map((name, li) => {
+    const lecIn = el("input", {type: "checkbox", class: "lec-box", value: li + 1, onchange: e => {
+      AXES[li].forEach(a => e.target.checked ? setup.axes.add(a.key) : setup.axes.delete(a.key)); update(); }});
+    const note = el("span", {class: "n"});
+    lecBoxes.push(lecIn); lecNotes.push(note);
+    const rows = AXES[li].map(a => {
+      const input = el("input", {type: "checkbox", class: "ax-box", "data-key": a.key, onchange: e => {
+        e.target.checked ? setup.axes.add(a.key) : setup.axes.delete(a.key); update(); }});
+      axBoxes.push(input);
+      return el("label", {class: "check sub"}, input, el("span", null, `${a.axis}. `, rich(a.name)));
+    });
+    return el("div", {class: "card lecbox", "data-lecture": li + 1},
+      el("label", {class: "check lec"}, lecIn, el("span", null, `الوحدة ${li + 1}: `, rich(name), " ", note)), rows);
+  });
+  const setAll = on => { setup.axes = new Set(on ? ALL_KEYS : []); update(); };
+  function update() {
+    const n = available();
+    if (setup.count !== "all" && n < setup.count) {
+      const fit = [50, 40, 25, 10].find(v => v <= n);
+      setup.count = fit || "all";
+    }
+    chips.forEach(c => {
+      const v = c.dataset.count;
+      c.setAttribute("aria-pressed", String(String(setup.count) === v));
+      c.disabled = v !== "all" && n < Number(v);
+    });
+    axBoxes.forEach(b => { b.checked = setup.axes.has(b.dataset.key); });
+    lecBoxes.forEach((b, li) => {
+      const on = AXES[li].filter(a => setup.axes.has(a.key)).length;
+      b.checked = on === AXES[li].length;
+      b.indeterminate = on > 0 && on < AXES[li].length;
+      const q = BANK.filter(x => lectureOf(x.id) === li + 1 && setup.axes.has(axisKey(x))).length;
+      lecNotes[li].textContent = `(${q} سؤالاً)`;
+    });
+    const used = setup.count === "all" ? n : Math.min(setup.count, n);
+    info.textContent = n ? `المتاح ${n} سؤالاً، وسيحتوي اختبارك على ${used}` + (setup.timed ? `، والزمن ${Math.round(minutesFor(setup.timed, used))} دقيقة.` : "، بلا مؤقت.") : "اختر محوراً واحداً على الأقل.";
+    startBtn.disabled = !n;
+  }
+  render("setup",
+    el("h2", null, "إعداد الاختبار"),
+    el("div", {class: "card"}, el("strong", null, "عدد الأسئلة"), el("div", {class: "chips wrap"}, chips), info,
+      el("strong", null, "المؤقت"), timerChips(() => setup.timed, v => { setup.timed = v; update(); }),
+      el("p", {class: "mute small"}, "زمن الامتحان: ساعتان لكل 50 سؤالاً، أي 2.4 دقيقة لكل سؤال.")),
+    el("div", {class: "card"}, el("strong", null, "الوحدات والمحاور"),
+      el("p", {class: "mute"}, "تحديد الوحدة يحدد كل محاوره، ويمكنك إلغاء محور بعينه."),
+      el("div", {class: "row"}, btn("تحديد الكل", () => setAll(true), {id: "all"}), btn("إلغاء الكل", () => setAll(false), {id: "none"}))),
+    ...blocks,
+    el("div", {class: "stack"}, startBtn, btn("رجوع", showHome)));
+  update();
+}
+
+function showQuiz() {
+  const i = attempt.index, item = attempt.items[i], q = BY_ID.get(item.id), total = attempt.items.length;
+  const answered = attempt.answers.filter(v => v !== null).length;
+  const go = n => { attempt.index = n; save(); showQuiz(); };
+  const options = item.order.map(original => btn(optText(q, original), e => {
+    attempt.answers[i] = original; save();
+    options.forEach(o => o.setAttribute("aria-pressed", String(o === e.currentTarget)));
+    counter.textContent = `أجبت عن ${attempt.answers.filter(v => v !== null).length} من ${total}`;
+    cells[i].classList.add("done");
+    if (!storageOk && !app.querySelector(".warn")) app.prepend(storageWarning());
+  }, {...optProps(q, original), "data-original": original, "aria-pressed": String(attempt.answers[i] === original)}));
+  const flagBtn = btn(attempt.flags[i] ? "★ معلَّم" : "☆ علّم للمراجعة", () => {
+    attempt.flags[i] = !attempt.flags[i]; save();
+    flagBtn.textContent = attempt.flags[i] ? "★ معلَّم" : "☆ علّم للمراجعة";
+    flagBtn.setAttribute("aria-pressed", String(attempt.flags[i]));
+    cells[i].classList.toggle("flagged", attempt.flags[i]);
+  }, {class: "flag", id: "flag", "aria-pressed": String(attempt.flags[i])});
+  const clock = attempt.deadline ? el("span", {class: "timer", id: "timer"}) : null;
+  const counter = el("span", {id: "answered"}, `أجبت عن ${answered} من ${total}`);
+  const cells = attempt.items.map((_, n) => btn(String(n + 1), () => go(n), {
+    class: (attempt.answers[n] !== null ? "done" : "") + (attempt.flags[n] ? " flagged" : ""), "aria-current": String(n === i),
+    "aria-label": `السؤال ${n + 1}`}));
+  render("quiz",
+    ...[storageWarning()].filter(Boolean),
+    el("p", {class: "mute"}, el("span", {id: "position"}, `السؤال ${i + 1} من ${total}`), " · ", counter, clock && " · ", clock),
+    el("progress", {max: total, value: i + 1, "aria-label": "موضع السؤال"}),
+    el("div", {class: "card", "data-id": q.id},
+      el("div", {class: "qhead"}, el("p", {class: "mute"}, `الوحدة ${lectureOf(q.id)} · `, rich(q.topic)), flagBtn),
+      el("h2", null, rich(q.question)),
+      q.code && codeBlock(q.code),
+      el("div", {role: "group", "aria-label": "الخيارات"}, options)),
+    el("div", {class: "row"},
+      btn("السابق", () => go(i - 1), {id: "prev", disabled: i === 0}),
+      btn("التالي", () => go(i + 1), {id: "next", class: "primary", disabled: i === total - 1})),
+    el("details", null, el("summary", null, "الانتقال إلى سؤال"), el("div", {class: "grid"}, cells)),
+    el("div", {class: "stack"},
+      btn("إنهاء الاختبار", showConfirm, {id: "finish", class: i === total - 1 ? "primary" : ""}),
+      btn("الرئيسية (تبقى المحاولة محفوظة)", showHome, {id: "home"})));
+  if (attempt.deadline) {
+    const tick = () => {
+      const left = attempt.deadline - Date.now();
+      if (left <= 0) { finishNow(); return; }
+      const s = Math.ceil(left / 1000);
+      clock.textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+      clock.classList.toggle("low", left < 5 * 60000);
+    };
+    tick(); timerTick = setInterval(tick, 1000);
+    onLeave = () => { clearInterval(timerTick); timerTick = 0; };
+  }
+}
+function finishNow() { const result = grade(attempt); clearSaved(); attempt = null; showResult(result, true); }
+
+function showConfirm() {
+  const left = attempt.answers.filter(v => v === null).length;
+  render("confirm",
+    el("h2", null, "تأكيد الإنهاء"),
+    el("div", {class: "card"},
+      el("p", {id: "left"}, left ? `عدد الأسئلة غير المجابة: ${left}. ستُحسب خاطئة.` : "أجبت عن جميع الأسئلة."),
+      el("p", {class: "mute"}, "بعد التأكيد لا يمكن تعديل الإجابات.")),
+    el("div", {class: "stack"},
+      btn("تأكيد وعرض النتيجة", () => { const result = grade(attempt); clearSaved(); attempt = null; showResult(result); }, {class: "primary", id: "confirm"}),
+      attempt.flags.some(Boolean) && el("p", {class: "mute"}, `لديك ${attempt.flags.filter(Boolean).length} سؤالاً معلَّماً للمراجعة.`),
+      btn("رجوع إلى الاختبار", showQuiz, {id: "back"})));
+}
+
+function retryButtons(result) {
+  return el("div", {class: "stack"},
+    result.missed.length > 0 && btn(`إعادة الخاطئة وغير المجابة (${result.missed.length})`, () => start(result.missed), {class: "primary", id: "retry-missed"}),
+    btn("إعادة كل أسئلة هذا الاختبار", () => start(result.rows.map(r => r.q.id)), {id: "retry-all"}),
+    btn("اختبار جديد", showSetup, {id: "new"}));
+}
+
+function showResult(result, timeUp) {
+  const per = new Map(), perAxis = new Map();
+  for (const r of result.rows) {
+    const n = lectureOf(r.q.id), s = per.get(n) || [0, 0];
+    s[0] += r.ok ? 1 : 0; s[1]++; per.set(n, s);
+    const k = axisKey(r.q), t = perAxis.get(k) || [0, 0];
+    t[0] += r.ok ? 1 : 0; t[1]++; perAxis.set(k, t);
+  }
+  const axisOrder = k => { const [l, a] = k.split("-").map(Number); return l * 100 + a; };
+  render("result",
+    el("h2", null, "النتيجة"),
+    timeUp && el("p", {class: "warn", id: "timeup"}, "انتهى الوقت، فصُحِّح الاختبار تلقائياً."),
+    el("div", {class: "card"},
+      el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${result.score} / ${result.total}`)),
+      el("p", {id: "percent", style: "text-align:center"}, `${Math.round(100 * result.score / result.total)}%`),
+      el("p", {class: "mute", style: "text-align:center"}, `صحيحة: ${result.score} · خاطئة: ${result.total - result.score - result.skipped} · غير مجابة: ${result.skipped}`)),
+    el("div", {class: "card"}, el("strong", null, "الأداء حسب الوحدة"),
+      el("table", null, el("tbody", null, [...per].sort((a, b) => a[0] - b[0]).map(([n, [ok, all]]) =>
+        el("tr", null, el("td", null, `${n}. `, rich(LECTURES[n - 1])), el("td", null, el("bdi", {dir: "ltr"}, `${ok} / ${all}`))))))),
+    el("div", {class: "card"}, el("strong", null, "الأداء حسب المحور"),
+      el("table", {id: "by-axis"}, el("tbody", null, [...perAxis].sort((a, b) => axisOrder(a[0]) - axisOrder(b[0])).map(([k, [ok, all]]) =>
+        el("tr", null, el("td", null, `و${k.split("-")[0]} · `, rich(AXIS_NAME.get(k).name)), el("td", null, el("bdi", {dir: "ltr"}, `${ok} / ${all}`))))))),
+    el("div", {class: "stack"}, btn("مراجعة الإجابات", () => showReview(result, false), {id: "review", class: "primary"})),
+    retryButtons(result),
+    el("p", {class: "mute"}, "لا تُحفظ النتيجة: ستفقدها عند تحديث الصفحة أو إغلاقها."));
+}
+
+function showReview(result, onlyMissed) {
+  const rows = result.rows.filter(r => onlyMissed === "flag" ? r.flagged : !onlyMissed || !r.ok);
+  const cards = rows.map(r => el("article", {class: "card", "data-id": r.q.id},
+    el("p", {class: "mute"}, `السؤال ${r.number} · ${r.ok ? "✅ صحيحة" : r.chosen === null ? "⚪ غير مجابة" : "❌ خاطئة"}${r.flagged ? " · ★ معلَّم" : ""}`),
+    el("h2", null, rich(r.q.question)),
+    r.q.code && codeBlock(r.q.code),
+    r.order.map(o => {
+      const right = o === r.q.correctAnswer, mine = o === r.chosen;
+      const tag = right && mine ? "إجابتك، وهي صحيحة ✓ " : right ? "الإجابة الصحيحة ✓ " : mine ? "إجابتك ✗ " : "";
+      return el("div", {class: "ans" + (right ? " good" : mine ? " wrong" : ""), "data-original": o},
+        tag && el("strong", {class: "tag"}, tag), optSpan(r.q, o));
+    }),
+    explain(r.q.explanation),
+    el("p", {class: "mute"}, `المرجع: ${r.q.sourceFile} · الوحدة ${lectureOf(r.q.id)} · ${r.q.pageOrSlide} · `, rich(r.q.id))));
+  const filter = (label, value, id) => btn(label, () => showReview(result, value), {"aria-pressed": String(onlyMissed === value), id});
+  render("review",
+    el("h2", null, "مراجعة الإجابات"),
+    el("div", {class: "chips"}, filter("الكل", false, "f-all"), filter("الأخطاء", true, "f-missed"), result.flagged > 0 && filter(`المعلَّمة (${result.flagged})`, "flag", "f-flag")),
+    ...(cards.length ? cards : [el("p", {class: "card"}, onlyMissed === "flag" ? "لا توجد أسئلة معلَّمة." : "لا توجد أخطاء. أحسنت!")]),
+    el("div", {class: "stack"}, btn("العودة إلى النتيجة", () => showResult(result), {id: "to-result"})),
+    retryButtons(result));
+}
+
+/* ---------- welcome screen ---------- */
+
+function showRef(chapter) {
+  if (chapter === undefined) chapter = 1;
+  const qs = BANK.filter(q => !chapter || lectureOf(q.id) === chapter);
+  const blocks = [];
+  let ax = null, ch = 0;
+  for (const q of qs) {
+    if (!chapter && lectureOf(q.id) !== ch) { ch = lectureOf(q.id); blocks.push(el("h2", {class: "chap"}, `الوحدة ${ch}: `, rich(LECTURES[ch - 1]))); }
+    if (q.axis !== ax) { ax = q.axis; blocks.push(el("h3", null, `${q.axis}. `, rich(q.topic))); }
+    blocks.push(el("article", {class: "card", "data-id": q.id},
+      el("p", {class: "mute"}, rich(q.id), ` · ${q.pageOrSlide}`),
+      el("h2", null, rich(q.question)),
+      q.code && codeBlock(q.code),
+      el("div", {class: "ans good"}, el("strong", {class: "tag"}, "الإجابة الصحيحة ✓ "),
+        optSpan(q, q.correctAnswer)),
+      explain(q.explanation)));
+  }
+  const tabs = LECTURES.map((name, i) => btn(String(i + 1), () => showRef(i + 1), {"aria-pressed": String(chapter === i + 1), "aria-label": `الوحدة ${i + 1}: ${name}`}));
+  render("ref",
+    el("h2", null, "المرجع الكامل"),
+    el("p", {class: "mute noprint"}, "كل أسئلة الوحدة مع الإجابة الصحيحة والتفسير. لتنزيل المرجع كاملاً في ملف واحد استخدم زر التنزيل بالأسفل."),
+    el("div", {class: "chips", id: "ref-tabs"}, tabs),
+    el("div", {class: "ref"}, chapter ? el("h2", null, `الوحدة ${chapter}: `, rich(LECTURES[chapter - 1]), ` (${qs.length} سؤالاً)`) : el("h2", null, `بنك أسئلة مبادئ الإدارة: المرجع الكامل (${qs.length} سؤالاً)`), blocks),
+    el("div", {class: "stack noprint"},
+      el("a", {class: "dl", id: "pdf", href: "management-reference.pdf", download: "management-reference.pdf"}, "تنزيل المرجع كاملاً PDF"),
+      btn("طباعة هذه الوحدة", () => window.print(), {id: "print"}), btn("الرئيسية", showHome)));
+}
+
+let rainRaf = 0;
+const reducedMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function startRain() {
+  const c = document.getElementById("fx");
+  if (!c || reducedMotion()) return () => {};
+  const ctx = c.getContext("2d");
+  const size = 18, glyphs = "ابتثجحخدذرزسشصضطظعغفقكلمنهوي";
+  let drops = [], last = 0;
+  function resize() {
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    drops = Array.from({length: Math.ceil(c.width / size)}, () => Math.random() * -40);
+    ctx.font = size - 2 + "px " + getComputedStyle(document.documentElement).getPropertyValue("--mono");
+  }
+  function frame(t) {
+    rainRaf = requestAnimationFrame(frame);
+    if (t - last < 60) return;
+    last = t;
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = "rgba(0,0,0,.14)";
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "#37f2a0";
+    drops.forEach((y, i) => {
+      ctx.fillText(glyphs[Math.floor(Math.random() * glyphs.length)], i * size, y * size);
+      drops[i] = y * size > c.height && Math.random() > .96 ? 0 : y + 1;
+    });
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  rainRaf = requestAnimationFrame(frame);
+  return () => { cancelAnimationFrame(rainRaf); rainRaf = 0; window.removeEventListener("resize", resize); ctx.clearRect(0, 0, c.width, c.height); };
+}
+
+function showWelcome() {
+  const reduced = reducedMotion();
+  const lines = [
+    {c: "cmd", t: "$ batch33 --init"},
+    {c: "ok", t: `✓ units      : ${LECTURES.length}`},
+    {c: "ok", t: `✓ axes       : ${ALL_KEYS.length}`},
+    {c: "ok", t: `✓ questions  : ${BANK.length}`},
+    {c: "ok", t: "✓ accounts   : none"},
+    {c: "ok", t: "✓ tracking   : none"},
+    {c: "go-line", t: "> ready"}
+  ];
+  const caret = el("span", {class: "caret"});
+  const pre = el("pre", {"aria-hidden": "true"}, el("span", {class: "cmd"}, "$ ", caret));
+  const slot = pre.firstChild;
+  const timers = [], frames = [];
+  if (reduced) {
+    lines.forEach(L => pre.insertBefore(el("span", {class: L.c}, L.t), slot));
+  } else {
+    let li = 0, ci = 0, cur = null;
+    const tick = () => {
+      if (li >= lines.length) return;
+      const L = lines[li];
+      if (ci === 0) { cur = el("span", {class: L.c}); pre.insertBefore(cur, slot); }
+      cur.textContent = L.t.slice(0, ++ci);
+      if (ci >= L.t.length) { li++; ci = 0; timers.push(setTimeout(tick, 260)); }
+      else timers.push(setTimeout(tick, 24));
+    };
+    timers.push(setTimeout(tick, 500));
+  }
+  const stat = (n, label) => el("div", {class: "stat"}, el("div", {class: "stat-n", "data-n": n}, String(reduced ? n : 0)), el("div", {class: "stat-l"}, label));
+  const stats = el("div", {class: "stats"}, stat(BANK.length, "سؤال"), stat(LECTURES.length, "وحدات"), stat(ALL_KEYS.length, "محوراً"));
+  if (!reduced) {
+    let t0 = 0;
+    const count = t => {
+      t0 = t0 || t;
+      const p = Math.min(1, (t - t0) / 1100);
+      stats.querySelectorAll(".stat-n").forEach(n => { n.textContent = String(Math.round(Number(n.dataset.n) * (1 - Math.pow(1 - p, 3)))); });
+      if (p < 1) frames.push(requestAnimationFrame(count));
+    };
+    frames.push(requestAnimationFrame(count));
+  }
+  const tags = ["مفهوم الإدارة", "تايلور وفايول", "البيروقراطية", "التخطيط والتنظيم", "التوجيه والتنسيق", "الرقابة", "اتخاذ القرار", "الهيكل التنظيمي"];
+  render("welcome",
+    el("div", {class: "hero"},
+      el("span", {class: "chip"}, el("i", {class: "dot"}), "اللجنة الأكاديمية"),
+      el("h1", null,
+        el("span", {class: "batch", "data-text": "Batch 33"}, "Batch 33"),
+        el("span", {class: "subtitle"}, "EXAM TRAINER")),
+      el("p", {class: "tagline"}, "بنك أسئلة مبادئ الإدارة بنظام الامتحان MCQ"),
+      el("div", {class: "term"},
+        el("div", {class: "term-bar"}, el("i"), el("i"), el("i"), el("span", null, "batch33.sh")), pre),
+      stats,
+      el("section", {class: "panel"},
+        el("span", {class: "k"}, "// SUBJECT"),
+        el("h2", null, "مبادئ الإدارة", el("br"), el("bdi", {dir: "ltr"}, "Principles of Management")),
+        el("p", null, "يغطي المقرر مفهوم الإدارة ومهاراتها، ومدارس الفكر الإداري، ووظائف الإدارة (التخطيط والتنظيم والتوجيه والتنسيق والرقابة واتخاذ القرارات)، ثم الهيكل التنظيمي وأسس تقسيمه وخرائطه."),
+        el("div", {class: "tags"}, tags.map(t => el("span", null, t)))),
+      el("section", {class: "panel"},
+        el("span", {class: "k"}, "// ABOUT"),
+        el("h2", null, "عن المشروع"),
+        el("p", null, "اختر عدد الأسئلة ثم الوحدات والمحاور، وأجب عن أسئلة اختيار من متعدد، ثم راجع إجاباتك مع التفسير ومرجع كل سؤال، وأعد الأسئلة التي أخطأت فيها."),
+        el("p", null, "إعداد اللجنة الأكاديمية، دفعة ", el("bdi", {dir: "ltr"}, "Batch 33"), ".")),
+      el("div", {class: "stack"},
+        btn(["ابدأ التدريب ", el("bdi", {dir: "ltr"}, "</>")], showHome, {class: "go", id: "enter"})),
+      el("p", {class: "foot"}, "للتدريب فقط وليس امتحاناً رسمياً. تعمل على جهازك دون إرسال بيانات.")));
+  const stopRain = startRain();
+  onLeave = () => { timers.forEach(clearTimeout); frames.forEach(cancelAnimationFrame); stopRain(); };
+}
+
+showWelcome();
+</script>
+</body>
+</html>

@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#070d14">
+<link rel="icon" href="data:,">
+<title>Batch 33 · مدرب امتحان الفكر الإسلامي والمفاهيم المعاصرة</title>
+<style>
+:root{color-scheme:dark;--bg:#0f191e;--card:#16242b;--ink:#dce7eb;--mute:#93a8b0;--line:#2a3e47;--main:#4fc1cb;--on-main:#062528;--soft:#1c3a42;--ok:#63d394;--okbg:#14301f;--bad:#ff8f85;--badbg:#3b1d1a;--warnbg:#33290f;--warnline:#8a6d1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.7}
+main{max-width:640px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+h1{font-size:1.45rem;margin:0 0 8px;line-height:1.5}h2{font-size:1.15rem;margin:0 0 12px;line-height:1.7}
+h1:focus,h2:focus{outline:none}
+p{margin:8px 0}.mute{color:var(--mute);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;overflow-wrap:anywhere}
+button{font:inherit;min-height:48px;min-width:48px;border-radius:12px;border:1px solid var(--main);background:var(--card);color:var(--main);padding:8px 16px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span,summary:focus-visible{outline:3px solid #e09b16;outline-offset:2px}
+button.primary{background:var(--main);color:var(--on-main);font-weight:700}
+button:disabled{opacity:.4;cursor:default}
+.stack{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.row{display:flex;gap:10px;margin-top:12px}.row>button{flex:1}
+label.check{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--line);padding:6px 0;cursor:pointer}
+label.check:last-child{border-bottom:0}
+label.check input{width:22px;height:22px;accent-color:var(--main);flex:none}
+.chips{display:flex;gap:8px}.chips button{flex:1}
+[aria-pressed="true"]{background:var(--main);color:var(--on-main)}
+.opt{display:block;width:100%;text-align:right;margin-top:10px;color:var(--ink);border-color:var(--line)}
+.opt[aria-pressed="true"]{background:var(--soft);color:var(--ink);border:2px solid var(--main);font-weight:700}
+.opt[aria-pressed="true"]::before{content:"● ";color:var(--main)}
+progress{width:100%;height:10px;accent-color:var(--main)}
+details{margin-top:16px}summary{min-height:48px;display:flex;align-items:center;cursor:pointer;color:var(--main)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px}
+.grid button{padding:0}.grid .done{background:var(--soft)}.grid [aria-current="true"]{border-width:3px;font-weight:700}
+.score{font-size:2.4rem;font-weight:700;color:var(--main);text-align:center;line-height:1.4}
+table{width:100%;border-collapse:collapse}td+td{white-space:nowrap;width:1%}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right}
+.ans{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:8px}
+.ans.good{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.ans.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+label.check.sub{padding-inline-start:34px;min-height:44px}label.check.lec span{font-weight:700}.lecbox{padding:8px 16px}.lecbox .n{color:var(--mute);font-size:.85rem;font-weight:400}
+.en{direction:ltr;text-align:left;unicode-bidi:isolate}.opt.en{text-align:left}.ans .tag{display:block;text-align:right}.ans .en{display:block}
+
+.code{direction:ltr;text-align:left;unicode-bidi:isolate;background:#0a1216;border:1px solid #22343c;color:#e6edf3;border-radius:12px;padding:12px 14px;margin:10px 0;font:14.5px/1.65 var(--mono);white-space:pre;overflow-x:auto;tab-size:4;-webkit-overflow-scrolling:touch}
+.code .kw{color:#ff7b72}.code .st{color:#a5d6ff}.code .nu{color:#79c0ff}.code .cm{color:#8b949e;font-style:italic}.code .bi{color:#d2a8ff}.code .fn{color:#ffa657}
+.fillq{font-size:1.1em;line-height:2;white-space:pre-line;text-align:center}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%;vertical-align:middle;white-space:nowrap;line-height:1.5}
+.m .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.3;font-size:.95em}
+.m .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em}.m .fr>span:last-child{padding:0 .25em}
+.m .mov{display:inline-block;border-top:1.5px solid currentColor;line-height:1.15}
+.m .rad{display:inline-flex;align-items:stretch}.m .rv{border-top:1.5px solid currentColor;padding:0 .15em;margin-top:.12em}
+.m sub,.m sup{line-height:0;font-size:.72em}
+.m .vec,.m .hat{position:relative;display:inline-block}
+.m .vec::before{content:"\2192";position:absolute;top:-.7em;left:50%;transform:translateX(-50%);font-size:.65em;line-height:1}
+.m .hat::before{content:"^";position:absolute;top:-.45em;left:50%;transform:translateX(-50%);font-size:.8em;line-height:1}
+.m .int{display:inline-flex;align-items:center}.m .lim{display:inline-flex;flex-direction:column;justify-content:space-between;font-size:.6em;line-height:1.1;margin:0 .15em 0 .05em;min-height:2.4em}
+.m{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.mono{direction:ltr;text-align:left!important;unicode-bidi:isolate;font-family:var(--mono);white-space:pre-wrap;font-size:15px}
+.opt.mono[aria-pressed="true"]::before{content:"● "}
+.ans .mono{display:block}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.flag{min-height:40px;padding:4px 12px;font-size:.9rem;border-color:var(--line);color:var(--mute)}
+.flag[aria-pressed="true"]{background:var(--warnbg);border-color:#d4a21b;color:#ffd37a}
+.grid .flagged{box-shadow:inset 0 -4px 0 #d4a21b}
+.timer{font-family:var(--mono);font-weight:700;color:var(--main)}.timer.low{color:var(--bad)}
+.link{display:block;text-align:center;text-decoration:none;border:1px dashed var(--main);border-radius:12px;padding:12px;color:var(--main);font-weight:700}
+.ref h3{margin:18px 0 4px;color:var(--main)}.ref .card{break-inside:avoid}
+#ref-tabs{gap:6px}#ref-tabs button{min-width:36px;padding:4px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}.ovbox{background:var(--card);border-radius:14px;padding:16px;max-width:420px;width:100%}
+.small{font-size:.85rem}.chips.wrap{flex-wrap:wrap}.chips.wrap button{flex:1 0 auto;min-width:48px;padding:4px 10px}.chips button{white-space:nowrap}.dl{display:block;text-align:center;text-decoration:none;padding:12px;border-radius:12px;border:1px solid var(--main);color:var(--main);font-weight:700}
+.note{background:var(--warnbg);border-inline-start:4px solid #d4a21b;border-radius:8px;padding:6px 10px}
+@media print{html,body,body.dark{background:#fff!important;background-image:none!important;color-scheme:light!important}article.card{break-inside:avoid}:root{--bg:#fff;--card:#fff;--ink:#000;--mute:#444;--line:#bbb;--main:#0f5c66;--ok:#176b37;--okbg:#e5f4ea;--warnbg:#fff6df}body{background:#fff;color:#000}.stack,.row,.chips,button,details,progress,.noprint{display:none!important}.card{border-color:#bbb}.code{background:#f4f4f4;color:#000;white-space:pre-wrap}.code span{color:#000!important}}
+
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:86px;padding:10px 6px;border-color:var(--line);color:var(--ink);font-weight:700;font-size:.95rem;line-height:1.4}
+.tile .ic{font-size:1.6rem}
+.hero-card{background:linear-gradient(135deg,#1c3a42,#16242b)}
+.opt.right{background:var(--okbg);border:2px solid var(--ok);color:var(--ok);font-weight:700}
+.opt.wrongc{background:var(--badbg);border:2px solid var(--bad);color:var(--bad)}
+.opt:disabled{opacity:1}
+.fb{border-radius:12px;padding:12px 14px;margin:12px 0;border:1px solid}
+.fb.good{background:var(--okbg);border-color:var(--ok)}.fb.bad{background:var(--badbg);border-color:var(--bad)}
+.fb>strong{display:block;margin-bottom:4px}.fb.good>strong{color:var(--ok)}.fb.bad>strong{color:var(--bad)}
+.code.out{background:#0c2116;color:#b8f5c9;margin:6px 0}
+.stmt{font-size:1.1rem;line-height:1.9}
+.row .tf-yes{border-color:var(--ok);color:var(--ok);font-weight:700}.row .tf-no{border-color:var(--bad);color:var(--bad);font-weight:700}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cats .opt{margin-top:0;text-align:center}
+.picked{margin:4px 0;padding-inline-start:22px}.picked li{margin:4px 0}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.trow:last-child{border-bottom:0}.trow.sub>span:first-child{flex:1}
+button.mini{min-height:36px;padding:2px 12px;font-size:.88rem;flex:none}
+.lv{font-size:.78rem;border-radius:999px;padding:2px 10px;white-space:nowrap;flex:none}
+.lv-new{background:#22343c;color:var(--mute)}.lv-good{background:var(--okbg);color:var(--ok)}.lv-mid{background:var(--warnbg);color:#ffd37a}.lv-bad{background:var(--badbg);color:var(--bad)}
+.flash{text-align:center;min-height:170px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.flash .front{font-size:1.25rem;font-weight:700;text-align:center!important}
+.flash .backside{font-size:1.05rem;color:var(--main);font-weight:700}
+.date{font:inherit;min-height:48px;width:100%;margin:8px 0;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);color-scheme:dark}
+.book{color:var(--bad)}.real{color:var(--ok)}.lbl{font-weight:700}
+.tip{background:var(--warnbg);border-color:var(--warnline)}
+.warn{background:var(--warnbg);border:1px solid var(--warnline);border-radius:12px;padding:10px 14px}
+
+/* ---------- welcome screen ---------- */
+body.dark{background:#070d14;color:#d7e6ee;background-image:linear-gradient(rgba(56,209,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(56,209,255,.06) 1px,transparent 1px);background-size:32px 32px}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.3;pointer-events:none;display:none}
+body.dark #fx{display:block}
+body.dark main{position:relative;z-index:1}
+:root{--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.hero{display:flex;flex-direction:column;gap:14px;padding-top:8px}
+.hero>*{animation:up .6s both}
+.hero>:nth-child(2){animation-delay:.08s}.hero>:nth-child(3){animation-delay:.16s}.hero>:nth-child(4){animation-delay:.24s}
+.hero>:nth-child(5){animation-delay:.32s}.hero>:nth-child(6){animation-delay:.4s}.hero>:nth-child(7){animation-delay:.48s}.hero>:nth-child(8){animation-delay:.56s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.chip{align-self:center;display:inline-flex;align-items:center;gap:10px;border:1px solid #1f7f8c;color:#8ff3ff;background:rgba(15,92,102,.3);border-radius:999px;padding:4px 16px;font-size:.95rem}
+.dot{width:9px;height:9px;border-radius:50%;background:#37f2a0;box-shadow:0 0 10px #37f2a0;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+.hero h1{margin:0;text-align:center;line-height:1.15}
+.batch{display:block;direction:ltr;font-family:var(--mono);font-weight:800;font-size:clamp(2.8rem,17vw,5rem);background:linear-gradient(90deg,#37f2a0,#38d1ff 55%,#9a8bff);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative;letter-spacing:-1px}
+.batch::before,.batch::after{content:attr(data-text);position:absolute;inset:0;-webkit-text-fill-color:currentColor;background:none;opacity:0;pointer-events:none}
+.batch::before{color:#38d1ff;animation:glitchA 6s infinite}
+.batch::after{color:#ff5fa2;animation:glitchB 6s infinite}
+@keyframes glitchA{0%,92%,100%{opacity:0;transform:none}93%{opacity:.8;transform:translate(-3px,1px);clip-path:inset(10% 0 55% 0)}96%{opacity:.8;transform:translate(2px,-1px);clip-path:inset(60% 0 8% 0)}}
+@keyframes glitchB{0%,92%,100%{opacity:0;transform:none}94%{opacity:.7;transform:translate(3px,0);clip-path:inset(50% 0 20% 0)}97%{opacity:.7;transform:translate(-2px,1px);clip-path:inset(5% 0 70% 0)}}
+.subtitle{display:block;direction:ltr;font-family:var(--mono);font-size:1.15rem;color:#8fb3c2;margin-top:4px;letter-spacing:.3em}
+.tagline{text-align:center;color:#a9c3cf;margin:0}
+.term{direction:ltr;text-align:left;background:rgba(5,12,19,.88);border:1px solid #1d3d4b;border-radius:14px;overflow:hidden;box-shadow:0 0 28px rgba(56,209,255,.1)}
+.term-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid #1d3d4b;font-family:var(--mono);font-size:.78rem;color:#6f8f9d}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:#2a4452}.term-bar i:first-child{background:#ff5f6d}.term-bar i:nth-child(2){background:#ffbd4a}.term-bar i:nth-child(3){background:#37f2a0}
+.term-bar span{margin-left:auto}
+.term pre{margin:0;padding:14px;font-family:var(--mono);font-size:.84rem;line-height:1.75;min-height:10.6em;color:#bfe9d5;white-space:pre-wrap}
+.term pre span{display:block}.term .cmd{color:#38d1ff}.term .ok{color:#37f2a0}.term .go-line{color:#ffd166}
+.term pre .caret,.caret{display:inline-block;width:.6em;height:1.05em;background:#37f2a0;vertical-align:-3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:rgba(9,22,33,.82);border:1px solid #1d3d4b;border-radius:12px;padding:12px 6px;text-align:center}
+.stat-n{font-family:var(--mono);font-size:1.9rem;font-weight:700;color:#38d1ff;line-height:1.3}
+.stat-l{font-size:.82rem;color:#9bb5c1;line-height:1.5}
+.panel{background:rgba(9,22,33,.84);border:1px solid #1d3d4b;border-radius:14px;padding:16px}
+.panel h2{margin:0 0 6px;font-size:1.05rem;color:#e8f6fb}
+.panel p{color:#b3cbd6;margin:6px 0}
+.panel .k{font-family:var(--mono);color:#37f2a0;font-size:.8rem;letter-spacing:.08em;direction:ltr;text-align:right;display:block;margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tags span{font-size:.85rem;border:1px solid #24596a;color:#9fe6f3;background:rgba(56,209,255,.08);border-radius:8px;padding:2px 10px}
+.tags span::before{content:"#";color:#37f2a0;margin-inline-end:2px}
+button.go{background:#37f2a0;border-color:#37f2a0;color:#04210f;font-weight:800;font-size:1.05rem;box-shadow:0 0 22px rgba(55,242,160,.35);animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 34px rgba(55,242,160,.6)}}
+.foot{font-size:.85rem;color:#8aa5b2;text-align:center;margin:0}
+body.dark :focus-visible{outline-color:#ffd166}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main id="app"><noscript>هذا التطبيق يحتاج إلى تفعيل JavaScript.</noscript></main>
+<script id="bank" type="application/json">[{"id":"L01-Q001","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"التعريف والحجية","question":"الفكر لغةً هو:","options":["إعمال العقل في المعلوم للوصول إلى معرفة المجهول","نقل الأخبار والروايات عن السابقين كما هي دون إعمال للنظر فيها","حفظ النصوص","تقليد السابقين"],"correctAnswer":0,"explanation":"هذا هو التعريف اللغوي. أما اصطلاحاً فكل ما أنتجه فكر المسلمين منذ البعثة إلى اليوم.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · التعريف والحجية","sourceType":"lecture"},{"id":"L01-Q002","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"التعريف والحجية","question":"الفرق بين الدين الإسلامي والفكر الإسلامي:","options":["الدين وحي ثابت معصوم، والفكر إنتاج بشري ليس له عصمة الوحي","الفكر هو الوحي","كلاهما معصوم","الدين اجتهاد بشري متغير، والفكر وحي ثابت معصوم لا يجوز الخطأ فيه"],"correctAnswer":0,"explanation":"الدين: القرآن والسنة. والفكر: الفلسفة والكلام والفقه وأصوله والتصوف منذ عصر الصحابة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · التعريف والحجية","sourceType":"lecture"},{"id":"L01-Q003","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"التعريف والحجية","question":"من دوافع الفكر الإسلامي:","options":["الدفاع عن العقائد والرد على المخالفين","جمع المال","تقليد الأمم","ترك الاجتهاد والاكتفاء بتقليد ما قاله السابقون"],"correctAnswer":0,"explanation":"الدوافع: تفقه واستنباط، توفيق مع أفكار وافدة، دفاع عن العقائد.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · التعريف والحجية","sourceType":"lecture"},{"id":"L01-Q004","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"التعريف والحجية","question":"من الشواهد النبوية على حجية الفكر:","options":["النهي عن الاجتهاد","ترك الشورى","إقرار اجتهاد معاذ: أجتهد رأيي ولا آلو","الاكتفاء بالنقل وترك إعمال الرأي فيما لا نص فيه مطلقاً"],"correctAnswer":2,"explanation":"سأله النبي ﷺ فأجاب: كتاب الله ثم السنة ثم أجتهد رأيي، ففرح بذلك.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · التعريف والحجية","sourceType":"lecture"},{"id":"L01-Q005","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"التعريف والحجية","question":"نزل النبي ﷺ في بدر عند رأي:","options":["الحباب بن المنذر","سعد بن معاذ","أبي بكر","عمر"],"correctAnswer":0,"explanation":"قال له: «بل هو الرأي والحرب والمكيدة»، فقال النبي: «لقد أشرت بالرأي».","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · التعريف والحجية","sourceType":"lecture"},{"id":"L01-Q006","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"المجالات","question":"أعظم التفاسير القديمة التي وصلتنا وأقدمها:","options":["تفسير القرطبي «الجامع لأحكام القرآن»","تفسير ابن جرير الطبري (ت 310هـ)","تفسير الرازي","تفسير النسفي"],"correctAnswer":1,"explanation":"ومن المشهور أيضاً: ابن كثير والقرطبي والنسفي والرازي.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · المجالات","sourceType":"lecture"},{"id":"L01-Q007","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"المجالات","question":"أكثر الصحابة رواية للتفسير:","options":["أبو هريرة","علي بن أبي طالب وابن مسعود","عائشة","عمر"],"correctAnswer":1,"explanation":"ثم من التابعين: سعيد بن جبير وعطاء وعكرمة ومجاهد.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · المجالات","sourceType":"lecture"},{"id":"L01-Q008","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"المجالات","question":"أول من أمر بتدوين السنة:","options":["عمر بن الخطاب","أبو بكر","عمر بن عبد العزيز","المنصور"],"correctAnswer":2,"explanation":"بعد ظهور الوضع في الحديث. وأول تدوين لها كان الموطأ لمالك.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · المجالات","sourceType":"lecture"},{"id":"L01-Q009","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"المجالات","question":"أول كتاب في مصطلح الحديث:","options":["الكفاية","علوم الحديث المعروف بمقدمة ابن الصلاح الشهرزوري","المحدث الفاصل بين الراوي والواعي للرامهرمزي","الموطأ"],"correctAnswer":2,"explanation":"ومن مصنفاته: الكفاية للخطيب البغدادي (463هـ) ومقدمة ابن الصلاح.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · المجالات","sourceType":"lecture"},{"id":"L01-Q010","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"المجالات","question":"أول من صنف في الفقه المدون بطلب الخليفة المنصور:","options":["أبو حنيفة","الشافعي","أحمد","الإمام مالك في الموطأ"],"correctAnswer":3,"explanation":"الموطأ كتاب حديث وفقه.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · المجالات","sourceType":"lecture"},{"id":"L01-Q011","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"المجالات","question":"المذهب الذي أسسه الإمام الشافعي (ت 204هـ):","options":["الشافعي","الحنفي","المالكي","الحنبلي"],"correctAnswer":0,"explanation":"الحنفي: أبو حنيفة (150هـ)، المالكي (179هـ)، الحنبلي: أحمد (241هـ).","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · المجالات","sourceType":"lecture"},{"id":"L01-Q012","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"المجالات","question":"من الأئمة الذين اندثرت مذاهبهم لجمود تلامذتهم:","options":["أبو حنيفة النعمان وتلميذاه أبو يوسف ومحمد بن الحسن","مالك","الليث بن سعد والأوزاعي وداود الظاهري","الشافعي"],"correctAnswer":2,"explanation":"حاول ابن حزم إحياء مذهب داود الظاهري.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · المجالات","sourceType":"lecture"},{"id":"L01-Q013","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"المجالات","question":"واضع علم أصول الفقه بتدوينه كتاب «الرسالة»:","options":["أبو يوسف","مالك","الإمام الشافعي","ابن حزم"],"correctAnswer":2,"explanation":"أول من جمع المتفرقات أبو يوسف، لكن كتابه لم يصل إلينا.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · المجالات","sourceType":"lecture"},{"id":"L01-Q014","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"المجالات","question":"أقدم تسميات علم الكلام «الفقه الأكبر» وأطلقها:","options":["الأشعري","المعتزلة","الشافعي","أبو حنيفة"],"correctAnswer":3,"explanation":"ويسمى أيضاً علم التوحيد وأصول الدين والعقيدة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · المجالات","sourceType":"lecture"},{"id":"L01-Q015","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"المجالات","question":"المؤسسون الحقيقيون لعلم الكلام:","options":["الأشاعرة: أبو الحسن الأشعري والباقلاني والجويني","الحنابلة","المعتزلة: أبو الهذيل العلاف والنظام والجاحظ","الخوارج"],"correctAnswer":2,"explanation":"ثم جاء علماء الكلام على مذهب أهل السنة: الأشعري والطحاوي والماتريدي.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · المجالات","sourceType":"lecture"},{"id":"L01-Q016","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"المجالات","question":"كتاب «الإبانة في أصول الديانة» لـ:","options":["الطحاوي","أبي الحسن الأشعري","الماتريدي","الشافعي"],"correctAnswer":1,"explanation":"والعقيدة الطحاوية للطحاوي، والتوحيد للماتريدي (ت 332هـ).","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · المجالات","sourceType":"lecture"},{"id":"L01-Q017","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"المجالات","question":"ظهر علم الكلام للرد على:","options":["الخلافات في مسائل اللغة العربية وقواعد النحو والإعراب","التجار","التشكيك في عقيدة التوحيد بسلاح المنطق اليوناني","الحكام"],"correctAnswer":2,"explanation":"هجوم أتباع الديانات المنحرفة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · المجالات","sourceType":"lecture"},{"id":"L01-Q018","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"المصادر","question":"من مصادر المعرفة في الفكر الإسلامي:","options":["الخرافة والأساطير المتوارثة وأقوال الكهان والعرافين والمنجمين","الأحلام فقط","الوحي والعقل، ويضيف بعضهم الإلهام والحدس والتجربة الحسية","الظن فقط"],"correctAnswer":2,"explanation":"يأتي الوحي على رأس المصادر.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · المصادر","sourceType":"lecture"},{"id":"L01-Q019","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"المصادر","question":"كيفيات الوحي في آية الشورى (51):","options":["الرؤيا المنامية فقط دون غيرها من طرق الإعلام","الإلهام فقط","الكتابة","وحياً أو من وراء حجاب أو يرسل رسولاً"],"correctAnswer":3,"explanation":"المعنى اللغوي للوحي: الإعلام الخفي السريع.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · المصادر","sourceType":"lecture"},{"id":"L01-Q020","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"المصادر","question":"القرآن الكريم هو:","options":["الحديث القدسي","كلام الله المعجز المنزل على النبي ﷺ المنقول بالتواتر المتعبد بتلاوته","كلام جبريل عليه السلام الذي صاغه بألفاظه من عنده ونقله إلى النبي ﷺ بالمعنى","تفسير الصحابة"],"correctAnswer":1,"explanation":"نزل بلفظه ومعناه.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · المصادر","sourceType":"lecture"},{"id":"L01-Q021","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"المصادر","question":"السنة النبوية هي:","options":["ما صدر عن الرسول ﷺ غير القرآن من قول أو فعل أو تقرير","القرآن فقط","أقوال الصحابة وفتاواهم واجتهاداتهم بعد وفاة الرسول ﷺ","الإجماع"],"correctAnswer":0,"explanation":"وهي الشق الثاني من الوحي، وشقيقة القرآن.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · المصادر","sourceType":"lecture"},{"id":"L01-Q022","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"المصادر","question":"السنة بالنسبة للقرآن قد تكون:","options":["ناسخة لأحكامه دائماً، فلا يعمل بآية حتى ترد سنة تؤيدها وتقررها","مخالفة له","مفصلة لمجمل، ومقيدة لمطلق، ومخصصة لعام، ومنشئة حكماً زائداً","غير لازمة"],"correctAnswer":2,"explanation":"قال ﷺ: «ألا إني أوتيت القرآن ومثله معه».","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · المصادر","sourceType":"lecture"},{"id":"L01-Q023","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"المصادر","question":"من جحد السنة أو أنكرها فهو:","options":["مجتهد","كمن جحد القرآن يخرج من الملة","مأجور","لا شيء عليه لأن السنة ليست من الوحي"],"correctAnswer":1,"explanation":"أما الخلاف فهو في حجية حديث الآحاد في العقيدة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · المصادر","sourceType":"lecture"},{"id":"L01-Q024","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"المصادر","question":"حديث الآحاد:","options":["غير مقبول في الأحكام ولا في العقيدة باتفاق الأئمة، ولا يعمل به مطلقاً","لا يستدل به","حجة في الأحكام باتفاق الأئمة، وفي العقيدة قال بحجيته جمع غفير","خاص بالعقيدة"],"correctAnswer":2,"explanation":"الخلاف: هل يفيد العلم أم الظن فقط؟","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · المصادر","sourceType":"lecture"},{"id":"L01-Q025","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"المصادر","question":"العقل لغةً:","options":["التفكير فقط","الحبس والمنع كعقال البعير","الحفظ","الفهم"],"correctAnswer":1,"explanation":"سمي عقلاً لأنه يمنع صاحبه من التورط في الهلكة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · المصادر","sourceType":"lecture"},{"id":"L01-Q026","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"المصادر","question":"حدود العقل في المعرفة:","options":["العقل يدرك كل شيء بنفسه حتى تفاصيل الغيب واليوم الآخر دون حاجة إلى الوحي","لا يدرك شيئاً","لا قيمة له","المعرفة التامة بالله واليوم الآخر والغيب لا تكون إلا بالوحي"],"correctAnswer":3,"explanation":"العقل مناط التكليف وأداة الاجتهاد.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · المصادر","sourceType":"lecture"},{"id":"L01-Q027","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":4,"topic":"الخصائص","question":"الربانية تعني أن:","options":["غاية الإسلام الأخيرة حسن الصلة بالله ومرضاته","الإسلام لا يهتم بالإنسان وإنما يقتصر على الشعائر والطقوس الظاهرة","الدين طقوس فقط","الغاية دنيوية"],"correctAnswer":0,"explanation":"من ثمراتها: معرفة غاية الوجود، الاهتداء إلى الفطرة، سلامة النفس من التمزق، تحرير الإنسان من عبودية أنانيته.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · الخصائص","sourceType":"lecture"},{"id":"L01-Q028","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":4,"topic":"الخصائص","question":"من مظاهر الإنسانية في الإسلام:","options":["العبادات تأخذ ربع أو ثلث الفقه والباقي لأحوال الإنسان","أحكام الإسلام خاصة بالمسلمين وحدهم ولا تعنى بحقوق غيرهم من البشر","إهمال الحقوق","التفرقة بين الناس"],"correctAnswer":0,"explanation":"وتشمل: الاستخلاف في الأرض وحق الحياة والكرامة والمساواة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · الخصائص","sourceType":"lecture"},{"id":"L01-Q029","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":4,"topic":"الخصائص","question":"استدل على شمول الإسلام لكل الأزمنة بقوله تعالى:","options":["فاعلموا أن الله عزيز","ولقد يسرنا القرآن","وأقيموا الصلاة وآتوا الزكاة واركعوا مع الراكعين","وما أرسلناك إلا رحمة للعالمين"],"correctAnswer":3,"explanation":"رسالة للإنسان عقله وروحه وجسمه في كل أطوار حياته.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · الخصائص","sourceType":"lecture"},{"id":"L01-Q030","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":4,"topic":"الخصائص","question":"استدل على الوسطية بقوله تعالى:","options":["إنا أعطيناك الكوثر فصل لربك وانحر","فلا تقل لهما أف","واتقوا الله","وكذلك جعلناكم أمة وسطاً"],"correctAnswer":3,"explanation":"البقرة 143. منهج الاعتدال البعيد عن الإفراط والتفريط.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · الخصائص","sourceType":"lecture"},{"id":"L01-Q031","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":4,"topic":"الخصائص","question":"الإسلام وسط في الاعتقاد بين:","options":["السنة والشيعة","الخرافيين والماديين","العرب والعجم","الأغنياء والفقراء"],"correctAnswer":1,"explanation":"ووسط في الأخلاق بين المثاليين وغلاة الواقعيين.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · الخصائص","sourceType":"lecture"},{"id":"L01-Q032","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":4,"topic":"الخصائص","question":"من مظاهر الواقعية في الشريعة:","options":["تحريم اللهو والترويح مطلقاً ومنع الطلاق والتملك الفردي سداً للذرائع","تحريم الملكية","لم تحرم ما يحتاجه الإنسان ولم تبح ما يضره، والتيسير والتدرج","منع الطلاق"],"correctAnswer":2,"explanation":"رخصت في اللهو وأباحت الطلاق والتملك الفردي وشرعت العقوبات.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · الخصائص","sourceType":"lecture"},{"id":"L01-Q033","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":4,"topic":"الخصائص","question":"الثبات في الإسلام يكون في:","options":["كل المسائل","العقائد (الإيمانيات الست وأركان الإسلام الخمسة) والمحرمات اليقينية","شكل الشورى","الإجماع والقياس والاستحسان وشكل الشورى وسائر المصادر الاجتهادية كلها"],"correctAnswer":1,"explanation":"أما المرونة ففي المصادر الاجتهادية (إجماع، قياس، استحسان) وشكل الشورى.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · الخصائص","sourceType":"lecture"},{"id":"L01-Q034","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":5,"topic":"العبادة","question":"العبادة لغةً:","options":["الخضوع والتذلل والطاعة","الحب","الدعاء فقط","الحفظ"],"correctAnswer":0,"explanation":"ومنه «طريق معبد» أي مذلل.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · العبادة","sourceType":"lecture"},{"id":"L01-Q035","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":5,"topic":"العبادة","question":"قال ابن تيمية: الخضوع لا يسمى عبادة إلا إذا تضمن معنى:","options":["الخوف","الرجاء","الحب","الحياء"],"correctAnswer":2,"explanation":"فمن خضع مع بغضه أو إكراهه لا يكون عابداً.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · العبادة","sourceType":"lecture"},{"id":"L01-Q036","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":5,"topic":"العبادة","question":"العبادة الشرعية لا تتحقق إلا بـ:","options":["النطق بالشهادة فقط ولو مع رفض منهج الله وعدم الالتزام به","الصلاة فقط","الاستسلام التام لمنهج الله مع اقترانه بحبه","الزكاة فقط"],"correctAnswer":2,"explanation":"فمن رفض منهج الله فلا يعد عابداً وإن أقر بالعبودية.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · العبادة","sourceType":"lecture"},{"id":"L01-Q037","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":5,"topic":"العبادة","question":"شرطا صحة العبادة:","options":["الإخلاص وموافقة منهج الله (السنة)","النسب والمال","الجماعة والمكان المخصوص كالمسجد والوقت المعين","العلم والذكاء"],"correctAnswer":0,"explanation":"الدليل: «إنما الأعمال بالنيات»، و«صلوا كما رأيتموني أصلي».","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · العبادة","sourceType":"lecture"},{"id":"L01-Q038","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":5,"topic":"العبادة","question":"من زار مريضاً ليزوره إذا مرض:","options":["عمله مقبول لأن عيادة المريض قربة بكل حال","عمله غير مقبول لفقد الإخلاص","له أجران","عمله واجب"],"correctAnswer":1,"explanation":"الإخلاص مداره على نية العامل، ويجتنب الرياء.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · العبادة","sourceType":"lecture"},{"id":"L01-Q039","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":5,"topic":"العبادة","question":"العبادة المبتدعة:","options":["مقبولة","مستحبة إذا كان قصد صاحبها حسناً ولو لم يرد بها نص من الشرع","مردودة لقوله ﷺ: «من أحدث في أمرنا هذا ما ليس منه فهو رد»","واجبة"],"correctAnswer":2,"explanation":"العبادات توقيفية، ومع الرد يحمل المبتدع إثم الابتداع.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · العبادة","sourceType":"lecture"},{"id":"L01-Q040","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":5,"topic":"العبادة","question":"من أمثلة التيسير في العبادة:","options":["التيمم وقصر الصلاة وجمعها في السفر والفطر للمريض والمسافر","تشديد الصيام على المريض والمسافر ومنع القصر والجمع حتى في السفر","منع الرخص","ترك الصلاة"],"correctAnswer":0,"explanation":"«إن الله يحب أن تؤتى رخصه كما يكره أن تؤتى معصيته».","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · العبادة","sourceType":"lecture"},{"id":"L01-Q041","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":5,"topic":"العبادة","question":"قال ﷺ لنفر الرهط الثلاثة: «فمن رغب عن سنتي فليس مني» لأنهم أرادوا:","options":["الغلو في العبادة (قيام الليل أبداً وصوم الدهر واعتزال النساء)","ترك العبادة والانشغال بالدنيا والتجارة عن قيام الليل والصيام والنوافل","السفر","الجهاد"],"correctAnswer":0,"explanation":"فنهى عن التنطع وأخبر أنه يصوم ويفطر ويصلي ويرقد ويتزوج.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · العبادة","sourceType":"lecture"},{"id":"L01-Q042","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":5,"topic":"العبادة","question":"زعم «أصحاب الحقيقة» سقوط التكاليف بقوله تعالى (واعبد ربك حتى يأتيك اليقين). والرد:","options":["اليقين هنا الموت، والشريعة هي الحقيقة","اليقين هو المعرفة","التكاليف تسقط بالعلم والمعرفة إذا بلغ العبد مرتبة اليقين","تسقط عن الخواص"],"correctAnswer":0,"explanation":"فلا تسقط العبادة عن أحد حتى الأنبياء، إلا بعذر شرعي.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · العبادة","sourceType":"lecture"},{"id":"L01-Q043","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":5,"topic":"العبادة","question":"من جوانب شمول العبادة:","options":["الصلاة فقط","الصلاة والصيام فقط، أما المعاملات والعلاقات الاجتماعية وطلب العلم والعمل فلا صلة لها بالعبادة","التحاكم لشرع الله وطلب العلم والعمل والجهاد والأمر بالمعروف والعلاقات الاجتماعية","الشعائر فقط"],"correctAnswer":2,"explanation":"قال ابن تيمية: العبادة اسم جامع لكل ما يحبه الله من الأقوال والأعمال الظاهرة والباطنة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · العبادة","sourceType":"lecture"},{"id":"L01-Q044","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":5,"topic":"العبادة","question":"طلب العلم عند علمائنا:","options":["أقل من النوافل","مقدم على نوافل العبادات","غير عبادة","خاص بالفقهاء"],"correctAnswer":1,"explanation":"«من سلك طريقاً يلتمس فيه علماً سهل الله له طريقاً إلى الجنة».","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · العبادة","sourceType":"lecture"},{"id":"L01-Q045","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":5,"topic":"العبادة","question":"من شروط كون العمل عبادة:","options":["أن يكون مربحاً مادياً ويراه الناس ليقتدوا به، ولو ضيع صاحبه بعض الواجبات","أن يكون مشروعاً بنية صادقة مع الإحسان والتزام الشرع وألا يضيع الواجبات","أن يراه الناس","أن يكون سهلاً"],"correctAnswer":1,"explanation":"وتبتغي به مرضاة الله، كإعفاف النفس والسعي على الأولاد.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · العبادة","sourceType":"lecture"},{"id":"L01-Q046","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":5,"topic":"العبادة","question":"من ترك الزنا خوفاً من الأمراض فقط دون استجابة لأمر الله:","options":["يؤجر أجراً كاملاً كمن تركه لله","يأثم","لا يحصل له شيء","ينال سلامة صحته ولا أجر له"],"correctAnswer":3,"explanation":"أما من تركه استجابة لأمر الله فيؤجر مع حفظ صحته.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 1 · العبادة","sourceType":"lecture"},{"id":"L02-Q001","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"أسس النظام الاجتماعي","question":"من أسس النظام الاجتماعي الإسلامي:","options":["الطبقية والعصبية القبلية وتقديم مصلحة الفرد على مصلحة الجماعة والمجتمع","العصبية","الوحدة الإنسانية والأخوة الإيمانية والتكافل والعدالة الاجتماعية","الفردية"],"correctAnswer":2,"explanation":"هذه الأسس الأربعة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 2 · أسس النظام الاجتماعي","sourceType":"lecture"},{"id":"L02-Q002","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"أسس النظام الاجتماعي","question":"معيار التفاضل بين الناس في الإسلام:","options":["النسب","المال","اللون","التقوى"],"correctAnswer":3,"explanation":"«إن أكرمكم عند الله أتقاكم» (الحجرات 13). وأصلهم واحد (النساء 1).","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 2 · أسس النظام الاجتماعي","sourceType":"lecture"},{"id":"L02-Q003","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"أسس النظام الاجتماعي","question":"قيام النبي ﷺ لجنازة يهودي يدل على:","options":["تكريم الإنسان («أليست نفساً؟»)","شدة حزنه","تأييد دينه والإقرار بصحة ما كان عليه","طقس عام"],"correctAnswer":0,"explanation":"رواه البخاري عن جابر.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 2 · أسس النظام الاجتماعي","sourceType":"lecture"},{"id":"L02-Q004","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"أسس النظام الاجتماعي","question":"الأخوة الإيمانية أقوى من الوحدة الإنسانية لأنها:","options":["تقوم على النسب","تقوم على المصلحة","تقوم على رابطة العقيدة","تقوم على اللغة"],"correctAnswer":2,"explanation":"«إنما المؤمنون إخوة». وأول مجتمع إسلامي قام عليها بين المهاجرين والأنصار.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 2 · أسس النظام الاجتماعي","sourceType":"lecture"},{"id":"L02-Q005","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"أسس النظام الاجتماعي","question":"«مثل المؤمنين في توادهم وتراحمهم...»:","options":["كالبنيان","كالجبال","كالشجرة","كمثل الجسد الواحد"],"correctAnswer":3,"explanation":"إذا اشتكى منه عضو تداعى له سائر الجسد بالسهر والحمى.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 2 · أسس النظام الاجتماعي","sourceType":"lecture"},{"id":"L02-Q006","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"أسس النظام الاجتماعي","question":"من التدابير الوقائية لحماية الأخوة:","options":["تشجيع التنافس على الدنيا ولو أدى إلى التحاسد والتباغض بين الإخوة","السماح بالتعصب","النهي عن السخرية والتنابز والتجسس والظن والغيبة","منع الاجتماع"],"correctAnswer":2,"explanation":"ونهي عن العصبية والفرقة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 2 · أسس النظام الاجتماعي","sourceType":"lecture"},{"id":"L02-Q007","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"أسس النظام الاجتماعي","question":"آية التكافل الاجتماعي:","options":["إنا أعطيناك","فلا تقل لهما أف","وتعاونوا على البر والتقوى (المائدة 2)","الله لا إله إلا هو الحي القيوم (البقرة 255)"],"correctAnswer":2,"explanation":"والتكافل: تضامن أبناء المجتمع الواحد ومساندة بعضهم بعضاً.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 2 · أسس النظام الاجتماعي","sourceType":"lecture"},{"id":"L02-Q008","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"أسس النظام الاجتماعي","question":"ابن حزم رأى أن السلطان:","options":["لا يتدخل","يأخذ أموال الأغنياء لنفسه وحاشيته ولا يردها على الفقراء والمحتاجين","يجبر الأغنياء على القيام بفقرائهم إن لم تكف الزكوات","يمنع الصدقات"],"correctAnswer":2,"explanation":"وأجاز للجائع أخذ ما يسد حاجته ولو بالقوة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 2 · أسس النظام الاجتماعي","sourceType":"lecture"},{"id":"L02-Q009","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"أسس النظام الاجتماعي","question":"من الحقوق المعنوية في التكافل:","options":["الزكاة والصدقات والكفارات والنذور والنفقات الواجبة على الأقارب","الكفارات","النذور","رد السلام وعيادة المريض وتشميت العاطس واتباع الجنازة"],"correctAnswer":3,"explanation":"أما المادية: الزكاة والصدقات والكفارات والنذور والنفقات.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 2 · أسس النظام الاجتماعي","sourceType":"lecture"},{"id":"L02-Q010","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"نظام الأسرة","question":"الأسرة هي:","options":["الخلية الأولى والوحدة الأساسية في بناء المجتمع","المسجد","الدولة بمؤسساتها الرسمية، فهي أساس المجتمع لا الأسرة","السوق"],"correctAnswer":0,"explanation":"وعرض القرآن أحكام الزواج والطلاق والإرث مفصلة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 2 · نظام الأسرة","sourceType":"lecture"},{"id":"L02-Q011","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"نظام الأسرة","question":"«يا معشر الشباب من استطاع منكم الباءة فليتزوج» لأن الزواج:","options":["أغض للبصر وأحصن للفرج","أكثر مالاً","أيسر","أسهل"],"correctAnswer":0,"explanation":"ومن لم يستطع فعليه بالصوم فإنه له وجاء.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 2 · نظام الأسرة","sourceType":"lecture"},{"id":"L02-Q012","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"نظام الأسرة","question":"أفضل ما يُختار في الزوجة بحسب الحديث:","options":["المال","الحسب","الجمال","ذات الدين"],"correctAnswer":3,"explanation":"«فاظفر بذات الدين تربت يداك».","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 2 · نظام الأسرة","sourceType":"lecture"},{"id":"L02-Q013","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"نظام الأسرة","question":"من أهداف الأسرة:","options":["تلبية الحاجة الغريزية وبقاء النوع ونقاء النسل وتربية الأولاد","جمع الثروة والتفاخر بالأنساب والأموال والعزلة عن سائر المجتمع","التفاخر","العزلة"],"correctAnswer":0,"explanation":"والتربية أكبر أدوارها.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 2 · نظام الأسرة","sourceType":"lecture"},{"id":"L02-Q014","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"نظام الأسرة","question":"«خيركم خيركم لأهله» تدل على:","options":["أن حسن العشرة أسمى من كل رابط مادي","أن المنفعة المادية هي أساس العلاقة بين الزوجين","الحزم","التنافس"],"correctAnswer":0,"explanation":"وقال تعالى: «وعاشروهن بالمعروف».","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 2 · نظام الأسرة","sourceType":"lecture"},{"id":"L02-Q015","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"المرأة: مكانتها وحقوقها","question":"كان العرب يكرهون ولادة البنات لقوله تعالى:","options":["وإذا بشر أحدهم بالأنثى ظل وجهه مسوداً (النحل 58)","فلا تقل لهما أف ولا تنهرهما وقل لهما قولاً كريماً (الإسراء 23)","واتقوا الله","إنا أعطيناك"],"correctAnswer":0,"explanation":"وكان من أحوالهم تعدد الزوجات بلا حدود ونكاح الاستبضاع والرهط.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 2 · المرأة: مكانتها وحقوقها","sourceType":"lecture"},{"id":"L02-Q016","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"المرأة: مكانتها وحقوقها","question":"نكاح الرهط في الجاهلية:","options":["زواج الرجل من امرأة واحدة برضاها وموافقة وليها","زواج الشغار","زواج المتعة","اجتماع عشرة رجال على امرأة واحدة"],"correctAnswer":3,"explanation":"إذا حملت أرسلت إليهم جميعاً واختارت من يكون أبا الجنين.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 2 · المرأة: مكانتها وحقوقها","sourceType":"lecture"},{"id":"L02-Q017","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"المرأة: مكانتها وحقوقها","question":"قال ﷺ عن النساء:","options":["الرجال قوامون في كل شيء","إنما النساء شقائق الرجال","النساء ناقصات في الحقوق","المرأة تبع"],"correctAnswer":1,"explanation":"أكد الإسلام الأصل الواحد للرجل والمرأة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 2 · المرأة: مكانتها وحقوقها","sourceType":"lecture"},{"id":"L02-Q018","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"المرأة: مكانتها وحقوقها","question":"حارب الإسلام الوأد، وبشر النبي ﷺ من أحسن إلى بناته بـ:","options":["المال","الجنة","الجاه","الشهرة"],"correctAnswer":1,"explanation":"«من كانت له بنت فأدبها وأحسن تأديبها... كانت له ستراً من النار».","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 2 · المرأة: مكانتها وحقوقها","sourceType":"lecture"},{"id":"L02-Q019","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"المرأة: مكانتها وحقوقها","question":"ردّ القرآن مزاعم الديانات السابقة بأن المرأة سبب خطيئة آدم بأن:","options":["حواء أغوته","حواء وحدها أخطأت فأغوت آدم فأكل من الشجرة بسببها فحملت الخطيئة كاملة","الوسوسة من الشيطان وآدم وحواء أكلا من الشجرة معاً وتابا","آدم وحده أخطأ"],"correctAnswer":2,"explanation":"فهما يتحملان الخطيئة معاً، وتاب الله عليهما.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 2 · المرأة: مكانتها وحقوقها","sourceType":"lecture"},{"id":"L02-Q020","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"المرأة: مكانتها وحقوقها","question":"المرأة المسلمة في التكاليف:","options":["لا تكلف بشيء من العبادات، وإنما التكاليف كلها على الرجال وحدهم","لا تُعبد","مكلفة كالرجل، واستثنيت من الجهاد ومسؤولية الإنفاق","لا تسأل"],"correctAnswer":2,"explanation":"وبايعت النبي ﷺ كما بايعه الرجال وهاجرت وتعلمت وعلمت.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 2 · المرأة: مكانتها وحقوقها","sourceType":"lecture"},{"id":"L02-Q021","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"المرأة: مكانتها وحقوقها","question":"من سبقت زوجها وأباها إلى الإسلام:","options":["فاطمة","أم الفضل سبقت العباس، وأم حبيبة سبقت أبا سفيان","عائشة","فاطمة بنت محمد سبقت أباها، وعائشة سبقت أباها أبا بكر"],"correctAnswer":1,"explanation":"من الشواهد على استقلال المرأة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 2 · المرأة: مكانتها وحقوقها","sourceType":"lecture"},{"id":"L02-Q022","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"المرأة: مكانتها وحقوقها","question":"التعليم للمرأة في الإسلام:","options":["غير جائز لها، وإنما يقتصر علم المرأة على شؤون بيتها فقط","للرجال فقط","نافلة","فريضة عينية، وطلبن يوماً خاصاً من النبي ﷺ"],"correctAnswer":3,"explanation":"قالت امرأة: «ذهب الرجال بحديثك فاجعل لنا من نفسك يوماً».","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 2 · المرأة: مكانتها وحقوقها","sourceType":"lecture"},{"id":"L02-Q023","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"المرأة: مكانتها وحقوقها","question":"حق العمل للمرأة في الإسلام:","options":["حق عند الضرورة وليس واجباً عليها","واجب عليها كالرجل وهي المسؤولة عن الإنفاق مثله","ممنوع مطلقاً","مباح بلا ضوابط"],"correctAnswer":0,"explanation":"والرجل هو المسؤول عن الإنفاق.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 2 · المرأة: مكانتها وحقوقها","sourceType":"lecture"},{"id":"L02-Q024","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"المرأة: مكانتها وحقوقها","question":"من شروط عمل المرأة المشروع:","options":["أن يوافق طبيعتها ولا يخل بوظيفتها الأساسية وتجتنب الخلوة وتحتشم","أن يكون في بيئة مختلطة بلا ضوابط ولو أخل ذلك بوظيفتها الأساسية في الأسرة","أن يكون بلا إذن","أن يكون ليلاً"],"correctAnswer":0,"explanation":"ولا يجوز في المجالات غير الأخلاقية كالرقص وعرض الأزياء وبيع الخمور.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 2 · المرأة: مكانتها وحقوقها","sourceType":"lecture"},{"id":"L02-Q025","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"المرأة: مكانتها وحقوقها","question":"من الأعمال التي تجب على المرأة وجوباً كفائياً:","options":["التجارة","الزراعة","العمل في دوائر الدولة والتجارة والزراعة","تعليم البنات والتمريض للنساء"],"correctAnswer":3,"explanation":"أما الأعمال التي يقوم بها الرجل فتسهم فيها المرأة اختياراً.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 2 · المرأة: مكانتها وحقوقها","sourceType":"lecture"},{"id":"L02-Q026","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"المرأة: مكانتها وحقوقها","question":"من ضوابط مشاركة المرأة الاجتماعية:","options":["منع الخروج","اجتناب الخلوة ومواطن الفتنة واللباس المحتشم وغض البصر","مخالطة الرجال بلا قيد ولا ضابط ما دامت النية سليمة والمقصد حسناً","السفر وحدها"],"correctAnswer":1,"explanation":"وأن يكون حديثها في حدود المعروف.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 2 · المرأة: مكانتها وحقوقها","sourceType":"lecture"},{"id":"L02-Q027","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"المرأة: مكانتها وحقوقها","question":"اللباس الشرعي للمرأة:","options":["محدد بلون معين","ساتر لا يكشف إلا ما أباحه الشرع (كالوجه والكفين) ولا يصف ولا يشف","لباس خاص بزي واحد ولون محدد يلزم جميع النساء في كل البلاد والعصور","غير مقيد"],"correctAnswer":1,"explanation":"لم يحدد الإسلام زياً معيناً وإنما ضوابط.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 2 · المرأة: مكانتها وحقوقها","sourceType":"lecture"},{"id":"L02-Q028","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"المرأة: مكانتها وحقوقها","question":"«لا يخلون رجل بامرأة إلا مع ذي محرم» لأن الخلوة:","options":["جائزة دائماً إذا أمنت الفتنة، ولا يؤثر فيها عدد الحاضرين","ممنوعة مطلقاً","للتعليم","تفتح باب الفتنة، وتزول بتعدد الرجال والنساء"],"correctAnswer":3,"explanation":"قال النووي: النساء المجتمعات لا يمكّنّ الرجل من المفسدة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 2 · المرأة: مكانتها وحقوقها","sourceType":"lecture"},{"id":"L03-Q001","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"الحقوق المالية والسياسية","question":"للمرأة في الإسلام ذمة مالية:","options":["تابعة لزوجها","للأب فقط","غير موجودة","مستقلة عن زوجها"],"correctAnswer":3,"explanation":"ومن أمثلة ذلك: زينب بنت جحش كانت تعمل في دباغة الجلود وتتصرف في نتاجها.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 3 · الحقوق المالية والسياسية","sourceType":"lecture"},{"id":"L03-Q002","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"الحقوق المالية والسياسية","question":"كسب المال وإنفاقه في الإسلام للرجل والمرأة:","options":["للرجل فقط","محظور على المرأة كسبه وإنفاقه إلا بإذن وليها أو زوجها في كل تصرف","بإذن دائماً","سواء ضمن الضوابط الشرعية (مصدر حلال وإنفاق مشروع بلا إسراف)"],"correctAnswer":3,"explanation":"ولا يجوز لأحد أن يحجر عليها في مالها.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 3 · الحقوق المالية والسياسية","sourceType":"lecture"},{"id":"L03-Q003","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"الحقوق المالية والسياسية","question":"اشترط الماوردي الذكورة في:","options":["كل الوظائف العامة كالتعليم والتجارة والتطبيب","القضاء ووزارة التنفيذ ورئاسة الدولة","التعليم","التجارة"],"correctAnswer":1,"explanation":"واستدل بحديث «ما أفلح قوم ولوا أمرهم امرأة».","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 3 · الحقوق المالية والسياسية","sourceType":"lecture"},{"id":"L03-Q004","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"الحقوق المالية والسياسية","question":"أبو الأعلى المودودي رأى أن المرأة:","options":["تتولى كل المناصب بما فيها رئاسة الدولة ومجالس التشريع","تتولى القضاء","تتولى الوزارة","لا تفوض إليها المناصب الرئيسية ولا مجالس التشريع"],"correctAnswer":3,"explanation":"ورفض مشاركتها في المجالس التشريعية.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 3 · الحقوق المالية والسياسية","sourceType":"lecture"},{"id":"L03-Q005","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"الحقوق المالية والسياسية","question":"استدل المجيزون لحق المرأة في الانتخاب بأن الانتخاب:","options":["توكيل لمن يدافع عن حقوقها","فتنة","خلوة","ولاية عظمى لا تجوز للمرأة بحال"],"correctAnswer":0,"explanation":"بشرط التقيد بالآداب الإسلامية.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 3 · الحقوق المالية والسياسية","sourceType":"lecture"},{"id":"L03-Q006","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"الحقوق المالية والسياسية","question":"النيابة تتضمن:","options":["القضاء فقط","الإمامة العظمى ورئاسة الدولة وتولي القضاء في الخصومات","مراقبة السلطة التنفيذية والمشاركة في التشريع","الحرب"],"correctAnswer":2,"explanation":"والمراقبة أمر بالمعروف ونهي عن المنكر والمرأة فيه كالرجل.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 3 · الحقوق المالية والسياسية","sourceType":"lecture"},{"id":"L03-Q007","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"الحقوق المالية والسياسية","question":"كانت عائشة رضي الله عنها:","options":["من مجتهدات الصحابة ولها استدراكات على الصحابة","لا تفتي","راوية للحديث فقط لا تجتهد ولا تستدرك على أحد من الصحابة","غير عالمة"],"correctAnswer":0,"explanation":"جمعها الزركشي في «الإصابة لاستدراكات عائشة على الصحابة».","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 3 · الحقوق المالية والسياسية","sourceType":"lecture"},{"id":"L03-Q008","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"الحقوق المالية والسياسية","question":"أشارت أم سلمة على النبي ﷺ في:","options":["بدر","صلح الحديبية","أحد","الخندق"],"correctAnswer":1,"explanation":"أنهت تأخر الصحابة في النحر والحلق.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 3 · الحقوق المالية والسياسية","sourceType":"lecture"},{"id":"L03-Q009","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"الحقوق المالية والسياسية","question":"آراء الفقهاء في تولي المرأة القضاء:","options":["اتفقوا على الجواز مطلقاً في الحدود والقصاص وسائر الأحكام دون خلاف معتبر بين المذاهب الأربعة","اتفقوا على المنع","الأحناف: فيما عدا الحدود والقصاص، والحسن والطبري وابن حزم: مطلقاً، والجمهور: المنع","لا خلاف"],"correctAnswer":2,"explanation":"ثلاثة آراء.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 3 · الحقوق المالية والسياسية","sourceType":"lecture"},{"id":"L03-Q010","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"الحقوق المالية والسياسية","question":"الولاية العظمى (رئاسة الدولة) عند معظم الفقهاء المعاصرين:","options":["جائزة","واجبة","مكروهة","لا تجوز للمرأة"],"correctAnswer":3,"explanation":"استناداً إلى آية القوامة وحديث «لن يفلح قوم ولوا أمرهم امرأة».","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 3 · الحقوق المالية والسياسية","sourceType":"lecture"},{"id":"L03-Q011","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"الحقوق المالية والسياسية","question":"دلالة بيعة النساء للنبي ﷺ:","options":["أنها تتبع زوجها في البيعة ولا تبايع إلا بإذنه ونيابة عنه","منعها من الشورى","النساء لا يبايعن","استقلال شخصية المرأة وأنها ليست تابعاً للرجل"],"correctAnswer":3,"explanation":"آية الممتحنة 12. وهي بيعة إسلام وطاعة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 3 · الحقوق المالية والسياسية","sourceType":"lecture"},{"id":"L03-Q012","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"الملكية والنظام الاقتصادي","question":"النظام الاقتصادي الإسلامي يهدف إلى:","options":["جمع المال وتكثير الأرباح للأفراد دون اعتبار لحاجات المجتمع وعدالة التوزيع","الربح","الفردية","مجتمع الكفاية والعدل وتحقيق الرفاهية والعدالة الاجتماعية"],"correctAnswer":3,"explanation":"هو مجموعة الأصول العامة المستنبطة من القرآن والسنة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 3 · الملكية والنظام الاقتصادي","sourceType":"lecture"},{"id":"L03-Q013","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"الملكية والنظام الاقتصادي","question":"الأساس الأول للاقتصاد الإسلامي:","options":["الكون والمال لله والإنسان مستخلف فيه","المال ملك مطلق للإنسان يتصرف فيه كما يشاء","المال للدولة","المال للأغنياء"],"correctAnswer":0,"explanation":"قال تعالى: «وآتوهم من مال الله الذي آتاكم».","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 3 · الملكية والنظام الاقتصادي","sourceType":"lecture"},{"id":"L03-Q014","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"الملكية والنظام الاقتصادي","question":"علة تحريم الكنز:","options":["غلاء الأسعار الناتج عن كثرة الأموال في أيدي الناس","كثرة الأموال","قلة الأسواق","ضرره بالمصلحة العامة وإعاقته تنمية المجتمع"],"correctAnswer":3,"explanation":"قال تعالى: «كي لا يكون دولة بين الأغنياء منكم».","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 3 · الملكية والنظام الاقتصادي","sourceType":"lecture"},{"id":"L03-Q015","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"الملكية والنظام الاقتصادي","question":"أنواع الملكية في الإسلام:","options":["فردية فقط، ولا ملكية عامة ولا ملكية للدولة","عامة فقط","خاصة فقط","فردية ومشتركة وجماعية وملكية الدولة"],"correctAnswer":3,"explanation":"وكل ما هو ضروري للناس ملكية عامة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 3 · الملكية والنظام الاقتصادي","sourceType":"lecture"},{"id":"L03-Q016","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"الملكية والنظام الاقتصادي","question":"«المسلمون شركاء في ثلاث»:","options":["الذهب والفضة والنحاس","الأرض والبيت والمال","الماء والخبز والملح","الماء والكلأ والنار"],"correctAnswer":3,"explanation":"مثال للملكية العامة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 3 · الملكية والنظام الاقتصادي","sourceType":"lecture"},{"id":"L03-Q017","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"الملكية والنظام الاقتصادي","question":"من قيود الملكية الفردية:","options":["مشروعية التملك وتجنب الضرر والمحافظة على المصلحة العامة وحسن التصرف","الإطلاق، فللمالك أن يتصرف في ملكه كيف شاء ولو أضر بغيره وبالمصلحة العامة","المنع","التأميم"],"correctAnswer":0,"explanation":"فهي وظيفة اجتماعية وليست مطلقة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 3 · الملكية والنظام الاقتصادي","sourceType":"lecture"},{"id":"L03-Q018","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"الملكية والنظام الاقتصادي","question":"إذا أساء المالك التصرف في ملكه:","options":["جاز للحاكم أن يحجر عليه كسفيه مبذر","يترك","يمنع من الزواج","يعاقب بالسجن وتصادر أمواله كلها لبيت المال"],"correctAnswer":0,"explanation":"قال تعالى: «ولا تؤتوا السفهاء أموالكم التي جعل الله لكم قياماً» (النساء 5).","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 3 · الملكية والنظام الاقتصادي","sourceType":"lecture"},{"id":"L03-Q019","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"الملكية والنظام الاقتصادي","question":"الزكاة تؤخذ من:","options":["كل المال بما فيه الطعام واللباس وأثاث المنزل وأدوات الحرف دون نصاب","الراتب فقط","رأس المال الفائض عن الحاجة بعد بلوغ النصاب (والزروع من الغلة)","الأثاث"],"correctAnswer":2,"explanation":"ويستثنى الطعام واللباس وأثاث المنزل وأدوات الحرف.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 3 · الملكية والنظام الاقتصادي","sourceType":"lecture"},{"id":"L03-Q020","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"الملكية والنظام الاقتصادي","question":"قال ﷺ:","options":["إن في المال حقاً سوى الزكاة","لا حق في المال غير الزكاة","المال كله ملك صاحبه","ليس في المال حق"],"correctAnswer":0,"explanation":"فالباب مفتوح لسد الحاجات العارضة كالحروب والمجاعات.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 3 · الملكية والنظام الاقتصادي","sourceType":"lecture"},{"id":"L03-Q021","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"المشكلة الاقتصادية وحلها","question":"المشكلة الاقتصادية تتمثل في:","options":["كثرة الأموال وتكدسها في الأسواق حتى تفيض عن حاجة الناس وتفسد قيمتها","ضعف التجارة","كثرة السكان","الفقر والتخلف بسبب اختلال بين حاجات الإنسان وإمكانات تلبيتها"],"correctAnswer":3,"explanation":"وتفسرها الرأسمالية بقلة الموارد والاشتراكية بتناقض الإنتاج والتوزيع.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 3 · المشكلة الاقتصادية وحلها","sourceType":"lecture"},{"id":"L03-Q022","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"المشكلة الاقتصادية وحلها","question":"المشكلة الاقتصادية في المنظور الإسلامي ترجع إلى:","options":["قلة الموارد الطبيعية وعجز الأرض عن الوفاء بحاجات البشر المتزايدة","ظلم الإنسان لأخيه وإعراضه عن واجبه وعدم إخراج حق المال","الملكية الخاصة","التكنولوجيا"],"correctAnswer":1,"explanation":"فالله قدر في الأرض أقوات العباد (فصلت 10).","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 3 · المشكلة الاقتصادية وحلها","sourceType":"lecture"},{"id":"L03-Q023","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"المشكلة الاقتصادية وحلها","question":"من حلول الفقر في الإسلام:","options":["السؤال","الاقتراض بالربا وسؤال الناس والهجرة من البلاد بحثاً عن الرزق","الهجرة","العمل وكفالة الأقارب والزكاة وحقوق أخرى وبيت المال"],"correctAnswer":3,"explanation":"الأول من شأن الفقير، والأخير من شأن الدولة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 3 · المشكلة الاقتصادية وحلها","sourceType":"lecture"},{"id":"L03-Q024","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"المشكلة الاقتصادية وحلها","question":"قصة الأنصاري الذي جاء يسأل النبي ﷺ تدل على:","options":["إعطاؤه المال دائماً كلما سأل دون توجيهه إلى العمل والكسب","منع السؤال مطلقاً","تشجيع العمل (اذهب فاحتطب) وتمليك وسيلة الإنتاج","الصدقة الدائمة"],"correctAnswer":2,"explanation":"فصار فرداً منتجاً، وقال ﷺ إن المسألة لا تصح إلا لثلاث.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 3 · المشكلة الاقتصادية وحلها","sourceType":"lecture"},{"id":"L03-Q025","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"المشكلة الاقتصادية وحلها","question":"قال عمر رضي الله عنه:","options":["ارزقوا بلا عمل","السماء تمطر ذهباً","لا يقعد أحدكم عن طلب الرزق ويقول اللهم ارزقني","اعتمدوا على الصدقة"],"correctAnswer":2,"explanation":"فالسماء لا تمطر ذهباً ولا فضة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 3 · المشكلة الاقتصادية وحلها","sourceType":"lecture"},{"id":"L03-Q026","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"المشكلة الاقتصادية وحلها","question":"كفالة بيت المال تشمل:","options":["أهل الذمة أيضاً (كما كتب عمر بن عبد العزيز لعدي بن أرطأة)","المسلمين فقط دون أهل الذمة، فلا حق لهم في بيت مال المسلمين بحال","الأغنياء","الغرباء"],"correctAnswer":0,"explanation":"في قصة الشيخ الذمي الذي كان يسأل على أبواب الناس.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 3 · المشكلة الاقتصادية وحلها","sourceType":"lecture"},{"id":"L03-Q027","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"المشكلة الاقتصادية وحلها","question":"من الحقوق الأخرى في المال لحل الفقر:","options":["الضرائب فقط، فلا حق في المال غير ما تفرضه الدولة","الكفارات والنذور وصدقة الفطر وصدقات التطوع","القروض","الربا"],"correctAnswer":1,"explanation":"إضافة إلى الزكاة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 3 · المشكلة الاقتصادية وحلها","sourceType":"lecture"},{"id":"L04-Q001","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"مفهوم السياسة وأدلتها","question":"السياسة لغةً:","options":["الحكم بالقوة","الغلبة","القيادة فقط","القيام على الشيء بما يصلحه"],"correctAnswer":3,"explanation":"وفي الإسلام: القيام على شؤون الناس بما يصلحهم بمرجعية الكتاب والسنة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · مفهوم السياسة وأدلتها","sourceType":"lecture"},{"id":"L04-Q002","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"مفهوم السياسة وأدلتها","question":"أول رئيس للدولة الإسلامية ودستورها:","options":["أبو بكر الصديق في المدينة بعد وفاة النبي ﷺ","عمر","علي","النبي ﷺ في المدينة وصحيفة المدينة"],"correctAnswer":3,"explanation":"بدأ تأسيس الدولة بهجرته إلى المدينة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · مفهوم السياسة وأدلتها","sourceType":"lecture"},{"id":"L04-Q003","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"مفهوم السياسة وأدلتها","question":"دليل الإجماع على وجوب نصب الإمام:","options":["موت عمر","بيعة أبي بكر قبل دفن النبي ﷺ","فتح مكة","غزوة بدر"],"correctAnswer":1,"explanation":"قال ابن خلدون: نصب الإمام واجب بإجماع الصحابة والتابعين.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · مفهوم السياسة وأدلتها","sourceType":"lecture"},{"id":"L04-Q004","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"مفهوم السياسة وأدلتها","question":"القاعدة الشرعية الدالة على وجوب النظام السياسي:","options":["الأصل في الأشياء الإباحة ما لم يرد دليل","ما لا يتم الواجب إلا به فهو واجب","لا ضرر ولا ضرار","الأمور بمقاصدها"],"correctAnswer":1,"explanation":"لأن كثيراً من الأحكام تحتاج لقوة وسلطان كالحدود والجهاد وإقامة العدل.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · مفهوم السياسة وأدلتها","sourceType":"lecture"},{"id":"L04-Q005","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"مفهوم السياسة وأدلتها","question":"آية طاعة أولي الأمر:","options":["إنما المؤمنون إخوة فأصلحوا بين أخويكم واتقوا الله لعلكم ترحمون (الحجرات 10)","وأقيموا الصلاة","يا أيها الذين آمنوا أطيعوا الله وأطيعوا الرسول وأولي الأمر منكم (النساء 59)","واتقوا الله"],"correctAnswer":2,"explanation":"وهم العلماء والرؤساء فيما يأمرون به من طاعة الله.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · مفهوم السياسة وأدلتها","sourceType":"lecture"},{"id":"L04-Q006","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"أسس النظام السياسي","question":"أسس النظام السياسي الإسلامي:","options":["الوراثة والقوة والغلبة وطاعة الحاكم المطلقة دون شورى ولا محاسبة","الطبقية","الاستبداد","الحكم بما أنزل الله والشورى والعدل والمساواة والبيعة"],"correctAnswer":3,"explanation":"هذه الأسس الخمسة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · أسس النظام السياسي","sourceType":"lecture"},{"id":"L04-Q007","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"أسس النظام السياسي","question":"الشورى اصطلاحاً:","options":["تبادل أصحاب الاختصاص والمعرفة والتقوى الرأي فيما لا نص قطعي فيه","حكم الأغلبية مطلقاً في كل المسائل ولو خالف ذلك نصاً قطعياً من الكتاب والسنة","رأي الحاكم","الاقتراع العام"],"correctAnswer":0,"explanation":"وهي من أهم المبادئ الدستورية، وغايتها استطلاع رأي الأمة في المصلحة العامة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · أسس النظام السياسي","sourceType":"lecture"},{"id":"L04-Q008","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"أسس النظام السياسي","question":"آيتا الشورى الصريحتان:","options":["آل عمران 159 (وشاورهم في الأمر) والشورى 38 (وأمرهم شورى بينهم)","البقرة 255 (الله لا إله إلا هو) والحجرات 10 (إنما المؤمنون إخوة)","الفاتحة","الإخلاص"],"correctAnswer":0,"explanation":"الأولى تخاطب الرسول ﷺ، والثانية صفة للمجتمع المسلم.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · أسس النظام السياسي","sourceType":"lecture"},{"id":"L04-Q009","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"أسس النظام السياسي","question":"من الأحاديث في الشورى:","options":["ما خاب من استخار ولا ندم من استشار","اتبع هواك","لا تشاور","الأمر للحاكم"],"correctAnswer":0,"explanation":"وشاور النبي ﷺ في بدر وأحد والخندق والحديبية.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · أسس النظام السياسي","sourceType":"lecture"},{"id":"L04-Q010","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"أسس النظام السياسي","question":"كيفية الشورى في الإسلام:","options":["لم يحدد الإسلام طريقة معينة وترك ذلك للناس، ولذا تعددت طرق اختيار الخلفاء الراشدين","حددها بالانتخاب العام المباشر وجعله الطريقة الوحيدة الملزمة لاختيار الحاكم في كل عصر ومصر","حددها بالوراثة","حددها بالقرعة"],"correctAnswer":0,"explanation":"الأهم أن يكون الحكم قائماً على الشورى.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · أسس النظام السياسي","sourceType":"lecture"},{"id":"L04-Q011","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"أسس النظام السياسي","question":"من أهمية الشورى:","options":["تزيد الخلاف بين أفراد الأمة وتضعف هيبة الحاكم وتؤخر اتخاذ القرار","تضعف الحاكم","تؤخر القرار","تعصم الأمة من الاستبداد وتربي على الحوار وتحقق التنمية"],"correctAnswer":3,"explanation":"وتوفر المناخ للتعبير عن الرأي.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · أسس النظام السياسي","sourceType":"lecture"},{"id":"L04-Q012","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"أسس النظام السياسي","question":"أول السبعة الذين يظلهم الله في ظله:","options":["الشاب","الإمام العادل","المتصدق","الباكي"],"correctAnswer":1,"explanation":"وأمر القرآن بالعدل في القول والحكم حتى مع الأعداء.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · أسس النظام السياسي","sourceType":"lecture"},{"id":"L04-Q013","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"أسس النظام السياسي","question":"قال ابن تيمية: الله ينصر الدولة:","options":["المؤمنة دائماً وإن كانت ظالمة، ويخذل الكافرة وإن كانت عادلة","القوية","الغنية","العادلة وإن كانت كافرة ولا ينصر الظالمة وإن كانت مؤمنة"],"correctAnswer":3,"explanation":"وقال ابن القيم: العدل مقصود إنزال الكتب وإرسال الرسل.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · أسس النظام السياسي","sourceType":"lecture"},{"id":"L04-Q014","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"أسس النظام السياسي","question":"قصة المرأة المخزومية تدل على:","options":["جواز الشفاعة في الحدود إذا كان السارق من أشراف القوم ووجهائهم","الرحمة بالأغنياء","المساواة أمام القانون: لو أن فاطمة بنت محمد سرقت لقطعت يدها","العفو عن الشريف"],"correctAnswer":2,"explanation":"أنكر النبي ﷺ على أسامة شفاعته في حد من حدود الله.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · أسس النظام السياسي","sourceType":"lecture"},{"id":"L04-Q015","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"أسس النظام السياسي","question":"البيعة هي:","options":["التعيين بالوراثة من الحاكم لابنه دون رضا الأمة أو مراجعتها له","اتفاق بين الدول","عهد من الأمة على السمع والطاعة للحاكم بما يوافق الشريعة","اختيار الشعب فقط"],"correctAnswer":2,"explanation":"وتتضمن حق الأمة في مراجعة الحاكم والنصح له.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · أسس النظام السياسي","sourceType":"lecture"},{"id":"L04-Q016","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"أسس النظام السياسي","question":"قال أبو بكر في خطبته:","options":["إن أحسنت فأعينوني وإن أسأت فقوموني","أطيعوني في كل حال","أنا خيركم","لا تراجعوني"],"correctAnswer":0,"explanation":"«أطيعوني ما أطعت الله فيكم»، فالحكم معادلة متكافئة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · أسس النظام السياسي","sourceType":"lecture"},{"id":"L04-Q017","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"أسس النظام السياسي","question":"من شروط طاعة الأمة للحاكم:","options":["كونه غنياً","التزامه بالشريعة وعدله وألا يأمر بمعصية","كونه قوياً","كونه من قريش وغنياً وقوياً ولو أمر بمعصية"],"correctAnswer":1,"explanation":"فهي طاعة واعية وليست عمياء.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · أسس النظام السياسي","sourceType":"lecture"},{"id":"L04-Q018","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"أسس النظام السياسي","question":"«الدين النصيحة» قيل: لمن؟","options":["لله ولكتابه ولرسوله ولأئمة المسلمين وعامتهم","للحاكم وحاشيته فقط دون العلماء وعامة المسلمين وسائر الناس","للعلماء فقط","للأغنياء"],"correctAnswer":0,"explanation":"النصيحة حق للأمة وواجب عليها.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · أسس النظام السياسي","sourceType":"lecture"},{"id":"L04-Q019","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"الشورى والديمقراطية","question":"الديمقراطية بحسب التعريف الشائع هي:","options":["حكم الشعب بواسطة الشعب من أجل الشعب","حكم الفرد المطلق الذي يجمع في يده كل السلطات","حكم الدين","حكم العسكر"],"correctAnswer":0,"explanation":"وتتضمن مبدأ سيادة الشعب وأنه مصدر السلطات.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · الشورى والديمقراطية","sourceType":"lecture"},{"id":"L04-Q020","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"الشورى والديمقراطية","question":"من صيغ الديمقراطية العملية:","options":["الانتخابات والاستفتاء وحكم الأكثرية والتعددية وحرية الصحافة واستقلال القضاء","التعيين من الحاكم والوراثة وحكم الحزب الواحد ومنع الصحافة والسيطرة على القضاء","الوراثة","الإكراه"],"correctAnswer":0,"explanation":"ويرى القرضاوي أن جوهرها: اختيار الناس من يحكمهم ومحاسبته وعزله.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · الشورى والديمقراطية","sourceType":"lecture"},{"id":"L04-Q021","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"الشورى والديمقراطية","question":"الفرق بين مفهوم الأمة في الإسلام والشعب في الديمقراطية:","options":["لا فرق","الشعب أوسع من الأمة لأنه يجمع الناس كلهم بلا حدود، والأمة محصورة في إقليم واحد","الأمة تقوم على وحدة العقيدة والشعب محصور بحدود جغرافية ورابطة الدم واللغة","الأمة محلية"],"correctAnswer":2,"explanation":"فكل من اعتنق الإسلام عضو في الأمة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · الشورى والديمقراطية","sourceType":"lecture"},{"id":"L04-Q022","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"الشورى والديمقراطية","question":"أهداف الديمقراطية الغربية مقارنة بالنظام الإسلامي:","options":["روحية خالصة، بينما في الإسلام دنيوية فقط لا صلة لها بالآخرة","دنيوية، بينما في الإسلام روحية أولاً ودنيوية أيضاً","متساوية","لا أهداف"],"correctAnswer":1,"explanation":"قال ابن خلدون: الإمامة تحقيق مصالح الناس الأخروية والدنيوية.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · الشورى والديمقراطية","sourceType":"lecture"},{"id":"L04-Q023","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"الشورى والديمقراطية","question":"سلطة الأمة في الإسلام:","options":["مطلقة لا تقيدها الشريعة، بينما هي مقيدة في الديمقراطية الغربية","منعدمة","مقيدة بالشريعة، بينما هي مطلقة في الديمقراطية الغربية","للحاكم وحده"],"correctAnswer":2,"explanation":"فهي لا تتصرف إلا في حدود الكتاب والسنة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · الشورى والديمقراطية","sourceType":"lecture"},{"id":"L04-Q024","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":3,"topic":"الشورى والديمقراطية","question":"الفصل بين السلطات في الإسلام:","options":["التشريع للحاكم وحده يضع القوانين كما يشاء وهو فوق الكتاب والسنة","التشريع مصدره الكتاب والسنة والإجماع والاجتهاد وهو فوق الإمام","السلطة واحدة","لا فصل"],"correctAnswer":1,"explanation":"والإمام ملزم ومقيد به.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · الشورى والديمقراطية","sourceType":"lecture"},{"id":"L04-Q025","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":4,"topic":"العلاقات الدولية","question":"من أهداف العلاقات الدولية في الإسلام:","options":["الحرب الدائمة مع غير المسلمين والعزلة عنهم وقطع كل صلة معهم","العزلة","الغزو","تبادل المصالح والسلام العالمي والتعريف بالإسلام والدعوة"],"correctAnswer":3,"explanation":"قال تعالى: «يا أيها الناس إنا خلقناكم من ذكر وأنثى وجعلناكم شعوباً وقبائل لتعارفوا».","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · العلاقات الدولية","sourceType":"lecture"},{"id":"L04-Q026","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":4,"topic":"العلاقات الدولية","question":"الأصل في علاقة المسلمين بغيرهم:","options":["الحرب الدائمة حتى يدخل الناس جميعاً في الإسلام","السلام (وإن جنحوا للسلم فاجنح لها)","العداوة","القطيعة"],"correctAnswer":1,"explanation":"وآيات القتال محددة بأسبابها.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · العلاقات الدولية","sourceType":"lecture"},{"id":"L04-Q027","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":4,"topic":"العلاقات الدولية","question":"من أسباب القتال في الإسلام:","options":["التوسع","دفع الظلم وقطع الفتنة والدفاع عن المستضعفين","الغنائم","إكراه الناس على الدخول في الإسلام والتوسع وجمع الغنائم"],"correctAnswer":1,"explanation":"فالحرب علاج لمشكلة أكبر هي الظلم والعدوان.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · العلاقات الدولية","sourceType":"lecture"},{"id":"L04-Q028","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":4,"topic":"العلاقات الدولية","question":"وثيقة المدينة نظمت العلاقة بين:","options":["المسلمين واليهود","المسلمين والروم","المسلمين والفرس","القبائل العربية"],"correctAnswer":0,"explanation":"لتحقيق المصالح المشتركة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · العلاقات الدولية","sourceType":"lecture"},{"id":"L04-Q029","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":4,"topic":"العلاقات الدولية","question":"من وسائل التعاون الدولي:","options":["الحصار","الغزو","المعاهدات والدبلوماسية","القطيعة"],"correctAnswer":2,"explanation":"ومن أبرز المعاهدات: صلح الحديبية.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · العلاقات الدولية","sourceType":"lecture"},{"id":"L04-Q030","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":4,"topic":"العلاقات الدولية","question":"من شروط المعاهدات في الإسلام:","options":["الغدر","المشروعية والالتزام بالعهود وعدم الغدر","الظلم","الاحتلال وفرض شروط الغالب ولو بنقض العهود"],"correctAnswer":1,"explanation":"«وأوفوا بعهد الله إذا عاهدتم».","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · العلاقات الدولية","sourceType":"lecture"},{"id":"L04-Q031","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":4,"topic":"العلاقات الدولية","question":"«لكل غادر لواء يوم القيامة يعرف به» في:","options":["فضل الصبر","الشورى","الحرب","ذم الغدر"],"correctAnswer":3,"explanation":"رواه عبد الله بن عمر رضي الله عنهما.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · العلاقات الدولية","sourceType":"lecture"},{"id":"L04-Q032","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":4,"topic":"العلاقات الدولية","question":"الحصانة الدبلوماسية دليلها:","options":["غزوة تبوك","وثيقة المدينة","«لولا أن الرسل لا تقتل لضربت أعناقكما» (في رسولي مسيلمة)","صلح الحديبية حين احتجز المشركون عثمان بن عفان رضي الله عنه في مكة"],"correctAnswer":2,"explanation":"وعلى السفراء عدم التدخل في شؤون الدولة المبعوث إليها واحترام قوانينها.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 4 · العلاقات الدولية","sourceType":"lecture"},{"id":"L05-Q001","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"التعريف والمجالات والوسائل","question":"العولمة هي:","options":["التعاون الدولي المتكافئ بين الدول مع احتفاظ كل دولة بحدودها ونظامها الخاص","عملية تصير فيها بقاع العالم كياناً واحداً بلا حدود ونظام واحد يحكمه","التجارة","السفر"],"correctAnswer":1,"explanation":"وتسمى القرية الكونية.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 5 · التعريف والمجالات والوسائل","sourceType":"lecture"},{"id":"L05-Q002","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"التعريف والمجالات والوسائل","question":"المجالات الأساسية للعولمة:","options":["الدين والتعليم والأسرة والمجتمع","الاقتصاد والسياسة والتقانة","الأسرة والمجتمع","الفن والأدب"],"correctAnswer":1,"explanation":"وتتبعها الثقافة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 5 · التعريف والمجالات والوسائل","sourceType":"lecture"},{"id":"L05-Q003","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"التعريف والمجالات والوسائل","question":"عولمة الاقتصاد تعني:","options":["الاشتراكية","سيادة القيم الليبرالية الرأسمالية وتحرير الأسواق والخصخصة وإزالة التعريفة الجمركية","الاقتصاد الإسلامي","الاكتفاء الذاتي لكل دولة وحماية أسواقها المحلية بالتعريفة الجمركية وتقييد التجارة الحرة والخصخصة"],"correctAnswer":1,"explanation":"وهيمنة الأيديولوجية الرأسمالية.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 5 · التعريف والمجالات والوسائل","sourceType":"lecture"},{"id":"L05-Q004","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"التعريف والمجالات والوسائل","question":"عولمة السياسة تعني:","options":["استقلال القرار السياسي لكل دولة واحترام سيادتها التامة ورفض أي تدخل من المؤسسات الدولية في شؤونها الداخلية","حكم الفرد","العمل بالنظام الديمقراطي والتعددية والهيمنة على المؤسسات الدولية والتعدي على سيادة الدول","الشورى"],"correctAnswer":2,"explanation":"مع الخضوع للإرادة الدولية.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 5 · التعريف والمجالات والوسائل","sourceType":"lecture"},{"id":"L05-Q005","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"التعريف والمجالات والوسائل","question":"العولمة في حقيقتها بحسب المحاضرة:","options":["تقدم محض وتعاون إنساني متكافئ لا يحمل أي هيمنة أو أطماع استعمارية تجاه الشعوب","نوع متطور من الهيمنة والاستعمار الجديد يستخدم المؤسسات الدولية غطاءً","عدالة","إحسان"],"correctAnswer":1,"explanation":"بعد فشل أنماط الاستعمار التقليدية.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 5 · التعريف والمجالات والوسائل","sourceType":"lecture"},{"id":"L05-Q006","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":1,"topic":"التعريف والمجالات والوسائل","question":"من وسائل العولمة:","options":["الكتب الدينية","المساجد","الأسواق المحلية الصغيرة والحرف التقليدية والكتب الدينية والمساجد","الإعلام والاتصالات والشركات متعددة الجنسيات والمؤسسات الدولية"],"correctAnswer":3,"explanation":"كالأمم المتحدة والبنك الدولي.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 5 · التعريف والمجالات والوسائل","sourceType":"lecture"},{"id":"L05-Q007","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"العولمة في منظور الإسلام","question":"موقف الإسلام من العولمة:","options":["الانعزال","القبول المطلق بكل ما تحمله من قيم وأنظمة دون تمييز بين نافعها وضارها","الرفض المطلق","التفاعل معها ومدافعتها وتجنب شرورها والاستفادة من فرصها"],"correctAnswer":3,"explanation":"فالانعزال غير واقع.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 5 · العولمة في منظور الإسلام","sourceType":"lecture"},{"id":"L05-Q008","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"العولمة في منظور الإسلام","question":"الإسلام مع التجانس الثقافي:","options":["على حساب التنوع البشري بإلغاء الهويات وفرض ثقافة واحدة على الشعوب","دون الإضرار بالتنوع البشري واحترام خصوصيات الشعوب","مع إلغاء الهويات","بالإكراه"],"correctAnswer":1,"explanation":"«ومن آياته اختلاف ألسنتكم وألوانكم».","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 5 · العولمة في منظور الإسلام","sourceType":"lecture"},{"id":"L05-Q009","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"العولمة في منظور الإسلام","question":"موقف الإسلام من الشركات الكبرى:","options":["يحرمها تحريماً مطلقاً ولو التزمت بالعدل وتجنبت الاحتكار والظلم","لا يمنع قيامها ويحرم الاحتكار والظلم وأكل أموال الناس بالباطل","يشجع الاحتكار","يقيدها بالدولة"],"correctAnswer":1,"explanation":"وله منهجه الخاص في البيئة والإنتاج والاستهلاك.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 5 · العولمة في منظور الإسلام","sourceType":"lecture"},{"id":"L05-Q010","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"العولمة في منظور الإسلام","question":"من وسائل تحصين الأمة من آثار العولمة:","options":["الانغلاق على الذات وترك التقنية الحديثة ومقاطعة وسائل الإعلام والاتصال والاكتفاء بتقليد الآخرين فيما ينتجونه من أنظمة","إصلاح التعليم والتربية وبناء شخصية إسلامية متكاملة ووحدة اقتصادية ونهضة تقنية وإصلاح سياسي وإعلامي","التقليد","ترك التقنية"],"correctAnswer":1,"explanation":"مع نظام إعلامي متأصل بالقيم الإسلامية.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 5 · العولمة في منظور الإسلام","sourceType":"lecture"},{"id":"L05-Q011","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"العولمة في منظور الإسلام","question":"يجب استخدام وسائل الإعلام وفق:","options":["أي ضابط","أهواء الأفراد ورغباتهم وما يحقق أكبر قدر من الربح والانتشار دون أي ضابط","الربح","الضوابط والمعايير الأخلاقية الإسلامية وجعلها وسيلة بناء لا هدم"],"correctAnswer":3,"explanation":"وبما يخدم المصلحة.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 5 · العولمة في منظور الإسلام","sourceType":"lecture"},{"id":"L05-Q012","subject":"الفكر الإسلامي والمفاهيم المعاصرة","axis":2,"topic":"العولمة في منظور الإسلام","question":"قدّم الإسلام في الاقتصاد:","options":["المصلحة الخاصة للأفراد على المصلحة العامة وتحقيق الربح ولو بالاحتكار","الربح","المصلحة العامة على الخاصة ودرء المفاسد قبل وقوعها","الاحتكار"],"correctAnswer":2,"explanation":"فتتحقق السعادة للإنسانية جمعاء.","sourceFile":"مقرر الفكر الإسلامي والمفاهيم المعاصرة","pageOrSlide":"المحاضرة 5 · العولمة في منظور الإسلام","sourceType":"lecture"}]</script>
+<script id="extra" type="application/json">{"TF":[[1,"«الفكر لغةً» معناه: إعمال العقل في المعلوم للوصول إلى معرفة المجهول",true,"عبارة صحيحة كما في المقرر."],[1,"«الفكر الإسلامي» معناه: الاعتدال والتوازن بين الإفراط والتفريط",false,"الصحيح: كل ما أنتجه فكر المسلمين منذ البعثة في المعارف المتصلة بالله والكون والإنسان والحياة"],[1,"«الوحي لغةً» معناه: الإعلام الخفي السريع",true,"عبارة صحيحة كما في المقرر."],[1,"«القرآن الكريم» معناه: غاية الإسلام الأخيرة حسن الصلة بالله والحصول على مرضاته",false,"الصحيح: كلام الله المعجز المنزل على النبي ﷺ المنقول بالتواتر المتعبد بتلاوته المتحدى به"],[1,"«السنة» معناه: ما صدر عن الرسول ﷺ غير القرآن من قول أو فعل أو تقرير",true,"عبارة صحيحة كما في المقرر."],[1,"«العقل لغةً» معناه: كلام الله المعجز المنزل على النبي ﷺ المنقول بالتواتر المتعبد بتلاوته المتحدى به",false,"الصحيح: الحبس والمنع"],[1,"«الربانية» معناه: غاية الإسلام الأخيرة حسن الصلة بالله والحصول على مرضاته",true,"عبارة صحيحة كما في المقرر."],[1,"«الوسطية» معناه: الإعلام الخفي السريع",false,"الصحيح: الاعتدال والتوازن بين الإفراط والتفريط"],[1,"«الواقعية» معناه: مراعاة إمكانات الإنسان وحاجته وفطرته",true,"عبارة صحيحة كما في المقرر."],[1,"«العبادة لغةً» معناه: غاية الإسلام الأخيرة حسن الصلة بالله والحصول على مرضاته",false,"الصحيح: الخضوع والتذلل والطاعة"],[1,"«العبادة شرعاً» معناه: الخضوع التام والطاعة المطلقة والاستسلام الكامل لله مع المحبة",true,"عبارة صحيحة كما في المقرر."],[1,"«الإخلاص» معناه: الخضوع والتذلل والطاعة",false,"الصحيح: أن يكون العمل خالصاً لوجه الله"],[2,"«الوحدة الإنسانية» معناه: وحدة الأصل الذي ينتمي إليه الناس جميعاً",true,"عبارة صحيحة كما في المقرر."],[2,"«التكافل الاجتماعي» معناه: انعزال رجل وامرأة بحيث لا يراهما أحد",false,"الصحيح: تضامن أبناء المجتمع الواحد ومساندة بعضهم بعضاً"],[2,"«العدالة الاجتماعية» معناه: تمكين كل ذي قوة من العمل بقدر طاقته وكفالة العاجزين",true,"عبارة صحيحة كما في المقرر."],[2,"«الخلوة المحرمة» معناه: تضامن أبناء المجتمع الواحد ومساندة بعضهم بعضاً",false,"الصحيح: انعزال رجل وامرأة بحيث لا يراهما أحد"],[3,"«النظام الاقتصادي» معناه: مجموعة الأحكام والمبادئ المتعلقة بالإنتاج والاستثمار والتوزيع والتبادل والاستهلاك",true,"عبارة صحيحة كما في المقرر."],[3,"«الملكية المشتركة» معناه: ما لا يجوز احتكاره بل يبقى شائعاً للجميع",false,"الصحيح: ملكية منفعتها لمجموعة أفراد كشركة بينهم"],[3,"«الملكية الجماعية» معناه: ما لا يجوز احتكاره بل يبقى شائعاً للجميع",true,"عبارة صحيحة كما في المقرر."],[4,"«السياسة» معناه: عهد من الأمة على السمع والطاعة للحاكم وتفويض الأمور إليه",false,"الصحيح: القيام على الشيء بما يصلحه"],[4,"«الشورى لغةً» معناه: طلب الرأي واستخراج ما عند الآخر",true,"عبارة صحيحة كما في المقرر."],[4,"«البيعة» معناه: حكم الشعب بواسطة الشعب من أجل الشعب",false,"الصحيح: عهد من الأمة على السمع والطاعة للحاكم وتفويض الأمور إليه"],[4,"«الديمقراطية» معناه: حكم الشعب بواسطة الشعب من أجل الشعب",true,"عبارة صحيحة كما في المقرر."],[5,"«العولمة» معناه: ترابط العالم عبر وسائل الاتصال الحديثة بعيدة المدى",false,"الصحيح: تحول العالم إلى كيان واحد بلا حدود ونظام واحد يحكمه"],[5,"«القرية الكونية» معناه: ترابط العالم عبر وسائل الاتصال الحديثة بعيدة المدى",true,"عبارة صحيحة كما في المقرر."]],"FILL":[],"CMP":[["دوافع الفكر وأنواعه",["الدين","الفكر"],[["القرآن والسنة",0],["الفلسفة والكلام",1],["معصوم",0],["ليس له عصمة الوحي",1],["الفقه وأصوله",1],["وحي إلهي ثابت",0]],1],["صاحب المذهب أو الكتاب",["مالك","الشافعي","أبو حنيفة","أحمد"],[["الموطأ",0],["الرسالة",1],["الفقه الأكبر",2],["المذهب المالكي",0],["المذهب الحنبلي",3],["المذهب الشافعي",1]],1],["حق الزوج أم الزوجة؟",["للزوج","للزوجة"],[["ألا يوطئن فرشكم غيركم",0],["رزقهن وكسوتهن بالمعروف",1],["ألا يدخلن من تكرهون بيوتكم",0],["استوصوا بهن خيراً",1]],2],["نوع الملكية",["فردية","جماعية","ملكية الدولة"],[["بيت الإنسان وسيارته",0],["الماء والكلأ والنار",1],["ما يصل إلى بيت المال من خراج وزكاة",2],["ما يمنع احتكاره للجميع",1]],3],["شورى أم ديمقراطية؟",["الشورى الإسلامية","الديمقراطية الغربية"],[["سلطة الأمة مقيدة بالشريعة",0],["سلطة الشعب مطلقة",1],["الأهداف روحية ودنيوية",0],["الأهداف دنيوية مادية",1],["الأمة تقوم على وحدة العقيدة",0],["الشعب محصور بحدود جغرافية",1]],4]],"ORD":[["مراحل تدوين السنة وعلومها",["ظهور الوضع في الحديث","أمر عمر بن عبد العزيز بالتدوين","تدوين الموطأ لمالك","تدوين مسند أحمد والصحيحين","ظهور علم مصطلح الحديث"],1],["حلول الفقر",["العمل","كفالة الأقارب","الزكاة","الحقوق الأخرى (كفارات ونذور وصدقات)","بيت المال"],3],["أسس النظام السياسي",["الحكم بما أنزل الله","الشورى","العدل","المساواة","البيعة"],4],["تدرج الخلاف في علم الكلام",["هجمة الديانات المنحرفة بالمنطق اليوناني","الرد الأول (أحمد بن حنبل)","المعتزلة مؤسسو علم الكلام","الأشعري والماتريدي والطحاوي"],1]],"CARDS":[["الفكر لغةً","إعمال العقل في المعلوم للوصول إلى معرفة المجهول",1],["الفكر الإسلامي","كل ما أنتجه فكر المسلمين منذ البعثة في المعارف المتصلة بالله والكون والإنسان والحياة",1],["الوحي لغةً","الإعلام الخفي السريع",1],["القرآن الكريم","كلام الله المعجز المنزل على النبي ﷺ المنقول بالتواتر المتعبد بتلاوته المتحدى به",1],["السنة","ما صدر عن الرسول ﷺ غير القرآن من قول أو فعل أو تقرير",1],["العقل لغةً","الحبس والمنع",1],["الربانية","غاية الإسلام الأخيرة حسن الصلة بالله والحصول على مرضاته",1],["الوسطية","الاعتدال والتوازن بين الإفراط والتفريط",1],["الواقعية","مراعاة إمكانات الإنسان وحاجته وفطرته",1],["العبادة لغةً","الخضوع والتذلل والطاعة",1],["العبادة شرعاً","الخضوع التام والطاعة المطلقة والاستسلام الكامل لله مع المحبة",1],["الإخلاص","أن يكون العمل خالصاً لوجه الله",1],["الوحدة الإنسانية","وحدة الأصل الذي ينتمي إليه الناس جميعاً",2],["التكافل الاجتماعي","تضامن أبناء المجتمع الواحد ومساندة بعضهم بعضاً",2],["العدالة الاجتماعية","تمكين كل ذي قوة من العمل بقدر طاقته وكفالة العاجزين",2],["الخلوة المحرمة","انعزال رجل وامرأة بحيث لا يراهما أحد",2],["النظام الاقتصادي","مجموعة الأحكام والمبادئ المتعلقة بالإنتاج والاستثمار والتوزيع والتبادل والاستهلاك",3],["الملكية المشتركة","ملكية منفعتها لمجموعة أفراد كشركة بينهم",3],["الملكية الجماعية","ما لا يجوز احتكاره بل يبقى شائعاً للجميع",3],["السياسة","القيام على الشيء بما يصلحه",4],["الشورى لغةً","طلب الرأي واستخراج ما عند الآخر",4],["البيعة","عهد من الأمة على السمع والطاعة للحاكم وتفويض الأمور إليه",4],["الديمقراطية","حكم الشعب بواسطة الشعب من أجل الشعب",4],["العولمة","تحول العالم إلى كيان واحد بلا حدود ونظام واحد يحكمه",5],["القرية الكونية","ترابط العالم عبر وسائل الاتصال الحديثة بعيدة المدى",5],["حجية العقل والتفكير في القرآن","آيات التفكر والتدبر كقوله تعالى: «أفلا يتدبرون القرآن»، وآية «أفلا ينظرون إلى الإبل كيف خلقت».",1],["حجية الاجتهاد من السنة","حديث معاذ: أجتهد رأيي ولا آلو، ورأي الحباب بن المنذر في بدر.",1],["كيفيات الوحي","«وما كان لبشر أن يكلمه الله إلا وحياً أو من وراء حجاب أو يرسل رسولاً» (الشورى 51).",1],["الوسطية","«وكذلك جعلناكم أمة وسطاً» (البقرة 143).",1],["وظيفة الإنسان الكبرى","«وما خلقت الجن والإنس إلا ليعبدون» (الذاريات 56).",1],["الإخلاص في العبادة","«وما أمروا إلا ليعبدوا الله مخلصين له الدين» (البينة 5) وحديث «إنما الأعمال بالنيات».",1],["رد البدعة","«من أحدث في أمرنا هذا ما ليس منه فهو رد».",1],["معيار التفاضل والمساواة","«إن أكرمكم عند الله أتقاكم» (الحجرات 13).",2],["الأخوة الإيمانية","«إنما المؤمنون إخوة» (الحجرات 10).",2],["التكافل","«وتعاونوا على البر والتقوى» (المائدة 2).",2],["حق المرأة في الإرث وأهل بيتها: التقوى وكرامة المرأة","«إنما النساء شقائق الرجال».",2],["مبايعة النساء","آية الممتحنة 12: «يا أيها النبي إذا جاءك المؤمنات يبايعنك...».",3],["الملكية العامة","«المسلمون شركاء في ثلاث: الماء والكلأ والنار».",3],["تحريم الكنز وتداول المال","«كي لا يكون دولة بين الأغنياء منكم» (الحشر 7).",3],["الحجر على السفيه","«ولا تؤتوا السفهاء أموالكم التي جعل الله لكم قياماً» (النساء 5).",3],["الشورى","«وشاورهم في الأمر» (آل عمران 159) و«وأمرهم شورى بينهم» (الشورى 38).",4],["العدل","«إن الله يأمر بالعدل والإحسان» (النحل 90) و«ولا يجرمنكم شنآن قوم على ألا تعدلوا».",4],["السلام","«وإن جنحوا للسلم فاجنح لها» (الأنفال 61).",4],["الوفاء بالعهد وعدم الغدر","«وأوفوا بعهد الله إذا عاهدتم» وحديث «لكل غادر لواء يوم القيامة».",4],["التنوع الثقافي","«وجعلناكم شعوباً وقبائل لتعارفوا» (الحجرات 13).",5],["ما الفرق بين الدين الإسلامي والفكر الإسلامي؟","الدين وحي ثابت معصوم في القرآن والسنة، والفكر ما أنتجه المسلمون من فلسفة وكلام وفقه وأصوله وتصوف وليس له عصمة الوحي.",1],["عدد خصائص الفكر الإسلامي واشرح واحدة.","الربانية، الإنسانية، الشمول، الوسطية، الواقعية، الجمع بين الثبات والتطور. الربانية: غايته مرضاة الله ومصدره الوحي.",1],["اذكر مجالات الفكر الإسلامي.","التفسير، الحديث، الفقه، أصول الفقه، علم الكلام.",1],["ما شرطا قبول العبادة؟","الإخلاص لله، وموافقة المنهج الذي شرعه الله على وفق السنة بلا زيادة ولا نقصان.",1],["اذكر ثلاثة من جوانب شمول العبادة.","التحاكم لشرع الله، طلب العلم، العمل وكسب الرزق، الجهاد، الأمر بالمعروف، الامتناع عن المنكر، الأعمال الاجتماعية.",1],["اذكر أسس النظام الاجتماعي الإسلامي.","الوحدة الإنسانية، الأخوة الإيمانية، التكافل الاجتماعي، العدالة الاجتماعية.",2],["اشرح التكافل الاجتماعي وصوره.","تضامن أبناء المجتمع ومساندتهم، ومن صوره: الزكاة والصدقات (مادية)، ورد السلام وعيادة المريض (معنوية)، وكفالة اليتيم ورعاية الجار.",2],["اذكر أهداف نظام الأسرة في الإسلام.","تلبية الغريزة بالعفة، وبقاء النوع، ونقاء النسل وصيانة الأنساب، وتوفير جو صالح لتربية الأولاد.",2],["كيف كرّم الإسلام المرأة؟","ردّ إنسانيتها، حارب الوأد، دفع عنها اللعنة المنسوبة لها في خطيئة آدم، سوّاها بالرجل في التكليف، وكفل لها حقوقاً اجتماعية واقتصادية وسياسية.",2],["اذكر ضوابط عمل المرأة.","أن يوافق طبيعتها، لا يخل بوظيفتها الأساسية، تجتنب الخلوة، تحتشم، ويكون العمل مشروعاً.",2],["اذكر ضوابط مشاركة المرأة الاجتماعية.","اجتناب الخلوة، اجتناب مواطن الفتنة، اللباس المحتشم، غض البصر، وجدية اللقاء والحديث.",2],["ما أقوال العلماء في مشاركة المرأة السياسية؟","المانعون (الماوردي والمودودي) يمنعونها من الولايات والمجالس، والمجيزون (القرضاوي ودراز) يجيزون الانتخاب والنيابة والتشريع، ويمنع معظمهم الولاية العظمى.",3],["اذكر الأساس الشرعي لمشاركة المرأة في العمل السياسي.","الولاء والنصح بين المؤمنين والمؤمنات، وبيعة النساء للنبي ﷺ، ومشورة أم سلمة، وعدم وجود نص يمنعها من الشورى.",3],["اذكر الأسس الفكرية للاقتصاد الإسلامي.","الكون والمال لله والإنسان مستخلف، ومشروعية طرق الملك والإنفاق، وتحريم الكنز، وتداول المال (الإرث والزكاة والصدقات).",3],["ما قيود الملكية الفردية وواجباتها؟","القيود: مشروعية التملك، تجنب الضرر، المحافظة على المصلحة العامة، حسن التصرف. الواجبات: الإنفاق على من تجب نفقتهم، الزكاة، حقوق أخرى في المال.",3],["اذكر حلول الفقر في الإسلام.","العمل، كفالة الأقارب، الزكاة، حقوق أخرى (كفارات ونذور وصدقة فطر وتطوع)، ثم بيت المال.",3],["ما الأدلة على وجوب النظام السياسي؟","الحكم بما أنزل الله وطاعة أولي الأمر، والسنة الفعلية (دولة المدينة وصحيفتها)، والإجماع (بيعة أبي بكر)، وقاعدة ما لا يتم الواجب إلا به فهو واجب.",4],["اذكر أسس النظام السياسي الإسلامي.","الحكم بما أنزل الله، الشورى، العدل، المساواة، البيعة.",4],["اذكر أهمية الشورى.","وسيلة لأخذ آراء المختصين، توفر مناخ التعبير، تحقق التنمية، تربي الأمة على الحوار، وتعصمها من الاستبداد.",4],["قارن بين الشورى والديمقراطية.","تتفقان في اختيار الحاكم ومحاسبته وحقوق الإنسان، وتختلفان في: مفهوم الأمة، والأهداف (روحية ودنيوية)، وكون سلطة الأمة مقيدة بالشريعة.",4],["اذكر أهداف العلاقات الدولية في الإسلام ووسائلها.","تبادل المصالح، السلام العالمي، التعريف بالإسلام. ووسائلها: المعاهدات والدبلوماسية.",4],["اذكر شروط المعاهدات والحصانة الدبلوماسية.","المشروعية والوفاء بالعهد وعدم الغدر. وللسفراء حصانة فلا يقتلون، وعليهم عدم التدخل واحترام قوانين البلد.",4],["عرّف العولمة واذكر مجالاتها ووسائلها.","جعل العالم كياناً واحداً بلا حدود. مجالاتها: الاقتصاد والسياسة والتقانة. ووسائلها: الإعلام والاتصالات، الشركات متعددة الجنسيات، المؤسسات الدولية.",5],["كيف نتعامل مع ظاهرة العولمة؟","التفاعل لا الانعزال، تحصين الأمة فكرياً وثقافياً بإصلاح التعليم، وحدة اقتصادية، نهضة تقنية، إصلاح سياسي وإعلامي، والاستفادة من فرص التعريف بالإسلام.",5]],"SUM":[["الفكر الإسلامي",["تعريفه وحجيته، المجالات الخمسة (تفسير، حديث، فقه، أصول، كلام)، المصادر (الوحي والعقل)، الخصائص الست، العبادة (مفهومها، أهميتها، شرطاها، خصائصها، شمولها)."]],["النظام الاجتماعي",["أسسه الأربعة، الأسرة وأهدافها، المرأة قبل الإسلام وبعده، حقوقها الاجتماعية (تعليم، عمل، علاقات) وضوابط مشاركتها."]],["الحقوق والاقتصاد",["حقوق المرأة المالية والسياسية، آراء المانعين والمجيزين، النظام الاقتصادي، الملكية وقيودها وواجباتها، المشكلة الاقتصادية وحلولها."]],["السياسة والعلاقات الدولية",["مفهوم السياسة وأدلتها، أسسها الخمسة، الشورى والديمقراطية، المعاهدات والدبلوماسية، السلام العالمي."]],["العولمة",["تعريفها ومجالاتها وأهدافها ووسائلها، وموقف الإسلام وكيفية التعامل معها."]]],"TIPS":["الوحي: قرآن وسنة (معصوم)، أما الفكر الإسلامي فاجتهاد بشري ليس له عصمة الوحي.","المذاهب الأربعة: الحنفي (150هـ)، المالكي (179هـ)، الشافعي (204هـ)، الحنبلي (241هـ) وكلها قبل منتصف القرن الثالث.","شرطا العبادة: الإخلاص + الموافقة للشرع (السنة). والعبادة شاملة وليست الشعائر فقط.","خصائص الفكر الإسلامي ست: الربانية، الإنسانية، الشمول، الوسطية، الواقعية، الثبات والتطور.","أسس النظام الاجتماعي أربعة: الوحدة الإنسانية، الأخوة الإيمانية، التكافل، العدالة الاجتماعية.","في عمل المرأة وضوابط مشاركتها: اربط كل ضابط بدليله (الخلوة، اللباس، غض البصر).","حلول الفقر خمسة: العمل، كفالة الأقارب، الزكاة، حقوق أخرى، بيت المال.","أسس النظام السياسي خمسة: الحكم بما أنزل الله، الشورى، العدل، المساواة، البيعة.","في المقارنات (شورى/ديمقراطية) اذكر نقطة اتفاق ثم ثلاثة فروق: مفهوم الأمة، الأهداف، سلطة الأمة.","للعولمة ثلاثة مجالات (اقتصاد، سياسة، تقانة) وثلاث وسائل (إعلام، شركات، مؤسسات دولية)، وموقف الإسلام: التفاعل لا الانعزال."],"NOTES":[]}</script>
+<script>
+"use strict";
+const BANK = JSON.parse(document.getElementById("bank").textContent);
+const BY_ID = new Map(BANK.map(q => [q.id, q]));
+const KEY = "batch33-islamic-thought-trainer-v2";
+const LECTURES = ["الفكر الإسلامي: تعريفه وخصائصه والعبادة", "النظام الاجتماعي والأسرة والمرأة", "الحقوق المالية والسياسية للمرأة والنظام الاقتصادي", "السياسة والعلاقات الدولية", "العولمة"];
+const app = document.getElementById("app");
+const lectureOf = id => Number(id.slice(1, 3));
+const axisKey = q => lectureOf(q.id) + "-" + q.axis;
+const AXES = LECTURES.map((_, i) => {
+  const m = new Map();
+  BANK.filter(q => lectureOf(q.id) === i + 1).forEach(q => m.set(q.axis, q.topic));
+  return [...m].sort((a, b) => a[0] - b[0]).map(([axis, name]) => ({key: (i + 1) + "-" + axis, lecture: i + 1, axis, name}));
+});
+const ALL_KEYS = AXES.flat().map(a => a.key);
+const AXIS_NAME = new Map(AXES.flat().map(a => [a.key, a]));
+let attempt = null;               // {items:[{id,order}], answers:[], index, flags:[], deadline}
+let timerTick = 0;
+let setup = {axes: new Set(ALL_KEYS), count: 10, timed: 0};
+let storageOk = true;
+
+/* ---------- local storage (current attempt only) ---------- */
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(attempt)); storageOk = true; }
+  catch (e) { storageOk = false; }
+}
+function clearSaved() { try { localStorage.removeItem(KEY); } catch (e) {} }
+function loadSaved() {
+  try {
+    const a = JSON.parse(localStorage.getItem(KEY));
+    const valid = a && Array.isArray(a.items) && a.items.length > 0 && Array.isArray(a.answers) &&
+      a.answers.length === a.items.length &&
+      Number.isInteger(a.index) && a.index >= 0 && a.index < a.items.length &&
+      a.items.every(it => it && BY_ID.has(it.id) && Array.isArray(it.order) && [...it.order].sort().join() === "0,1,2,3") &&
+      a.answers.every(v => v === null || [0,1,2,3].includes(v)) &&
+      (a.deadline == null || typeof a.deadline === "number");
+    if (valid && !(Array.isArray(a.flags) && a.flags.length === a.items.length)) a.flags = a.items.map(() => false);
+    return valid ? a : null;
+  } catch (e) { return null; }
+}
+
+/* ---------- logic ---------- */
+function shuffle(list) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function pick(keys, count) {
+  // distribute questions evenly across the chosen axes (round-robin)
+  const groups = shuffle([...keys]).map(k => shuffle(BANK.filter(q => axisKey(q) === k)));
+  const total = groups.reduce((s, g) => s + g.length, 0);
+  const wanted = count === "all" ? total : Math.min(count, total);
+  const out = [];
+  for (let i = 0; out.length < wanted; i++)
+    for (const g of groups) if (g[i] && out.length < wanted) out.push(g[i].id);
+  return shuffle(out);
+}
+const MIN_PER_Q = 2.4; // ساعتان لكل 50 سؤالاً
+function start(ids, timed) {
+  attempt = {items: shuffle(ids).map(id => ({id, order: shuffle([0,1,2,3])})), answers: ids.map(() => null), index: 0,
+             flags: ids.map(() => false), deadline: timed ? Date.now() + Math.round(minutesFor(timed, ids.length) * 60000) : null};
+  save();
+  showQuiz();
+}
+function grade(a) {
+  const rows = a.items.map((it, i) => {
+    const q = BY_ID.get(it.id), chosen = a.answers[i];
+    return {q, order: it.order, chosen, ok: chosen === q.correctAnswer, number: i + 1, flagged: !!(a.flags && a.flags[i])};
+  });
+  return {rows, score: rows.filter(r => r.ok).length, total: rows.length,
+          missed: rows.filter(r => !r.ok).map(r => r.q.id), flagged: rows.filter(r => r.flagged).length, skipped: rows.filter(r => r.chosen === null).length};
+}
+
+/* ---------- DOM helpers ---------- */
+const PY_KW = new Set("False None True and as break case class continue def del elif else except finally for from global if import in is lambda match not or pass raise return try while with yield".split(" "));
+const PY_BI = new Set("print input len range int float str list tuple set dict type sum max min abs pow round sorted open super isinstance issubclass enumerate zip repr".split(" "));
+function codeBlock(src) {
+  const pre = el("pre", {class: "code", dir: "ltr", lang: "en", tabindex: "0", "aria-label": "الشفرة"});
+  const re = /(#[^\n]*)|([rbfRBF]?(?:"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)/g;
+  let last = 0, m;
+  while ((m = re.exec(src))) {
+    if (m.index > last) pre.append(src.slice(last, m.index));
+    let cls = m[1] ? "cm" : m[2] ? "st" : m[3] ? "nu" : PY_KW.has(m[4]) ? "kw" : PY_BI.has(m[4]) ? "bi" : /^\s*\(/.test(src.slice(re.lastIndex)) ? "fn" : null;
+    pre.append(cls ? el("span", {class: cls}, m[0]) : m[0]);
+    last = re.lastIndex;
+  }
+  pre.append(src.slice(last));
+  return pre;
+}
+const isCode = (q, o) => q.mono && !/[\u0600-\u06FF]/.test(q.options[o]);
+const optText = (q, o) => isCode(q, o) ? q.options[o] : rich(q.options[o]);
+const optProps = (q, o) => isCode(q, o) ? {class: "opt mono", dir: "ltr"} : {class: "opt"};
+const optSpan = (q, o) => isCode(q, o) ? el("span", {class: "mono", dir: "ltr"}, q.options[o]) : el("span", null, rich(q.options[o]));
+const TIMERS = [[0, "بدون"], [10, "10 د"], [15, "15 د"], [30, "30 د"], [60, "ساعة"], ["exam", "زمن الامتحان"]];
+const minutesFor = (t, n) => t === "exam" ? n * MIN_PER_Q : Number(t) || 0;
+function timerChips(get, set) {
+  const bs = TIMERS.map(([v, label]) => btn(label, () => { set(v); bs.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.timer === String(v)))); }, {"data-timer": v, "aria-pressed": String(String(get()) === String(v))}));
+  return el("div", {class: "chips wrap timers", id: "timers"}, bs);
+}
+function ask(msg, yes, onYes) {
+  const ov = el("div", {class: "ov", role: "dialog", "aria-modal": "true"});
+  ov.append(el("div", {class: "ovbox"}, el("p", null, msg), el("div", {class: "row"},
+    btn("إلغاء", () => ov.remove(), {id: "ask-no"}), btn(yes, () => { ov.remove(); onYes(); }, {class: "primary", id: "ask-yes"}))));
+  document.body.append(ov); ov.querySelector("#ask-yes").focus();
+}
+function explain(text) {
+  const i = text.indexOf("تنبيه:");
+  if (i < 0) return [el("p", null, el("strong", null, "التفسير: "), rich(text))];
+  return [i > 0 && el("p", null, el("strong", null, "التفسير: "), rich(text.slice(0, i).trim())),
+          el("p", {class: "note"}, el("strong", null, "تنبيه: "), rich(text.slice(i + 6).trim()))];
+}
+
+// Latin terms are isolated so that "C++" and similar render correctly inside Arabic text
+function rich(text) {
+  return String(text).split("$").map((part, i) => i % 2 === 0 ? richBase(part) : mathNode(part)).flat();
+}
+// tiny math markup inside $...$ : @f{a}{b} fraction, @s{a} sqrt, @r{n}{a} nth root, @b{a} overline, _x / _{..} sub, ^x / ^{..} sup
+function mathNode(src) {
+  let p = 0;
+  function arg() { p++; const n = seq(true); p++; return n; }
+  function seq(stop) {
+    const out = []; let buf = "";
+    const flush = () => { if (buf) { out.push(document.createTextNode(buf)); buf = ""; } };
+    while (p < src.length) {
+      const c = src[p];
+      if (stop && c === "}") break;
+      if (c === "@") {
+        flush();
+        const cmd = src[p + 1]; p += 2;
+        if (cmd === "f") { const a = arg(), b = arg(); out.push(el("span", {class: "fr"}, el("span", null, a), el("span", null, b))); }
+        else if (cmd === "s") { const a = arg(); out.push(el("span", {class: "rad"}, "\u221a", el("span", {class: "rv"}, a))); }
+        else if (cmd === "r") { const n = arg(), a = arg(); out.push(el("span", {class: "rad"}, el("sup", null, n), "\u221a", el("span", {class: "rv"}, a))); }
+        else if (cmd === "b") { out.push(el("span", {class: "mov"}, arg())); }
+        else if (cmd === "v") { out.push(el("span", {class: "vec"}, arg())); }
+        else if (cmd === "h") { out.push(el("span", {class: "hat"}, arg())); }
+        else if (cmd === "i") { const lo = arg(), up = arg(); out.push(el("span", {class: "int"}, "\u222b", el("span", {class: "lim"}, el("span", null, up), el("span", null, lo)))); }
+        else buf += cmd;
+      } else if (c === "_" || c === "^") {
+        flush(); p++;
+        const a = src[p] === "{" ? arg() : [document.createTextNode(src[p++] || "")];
+        out.push(el(c === "_" ? "sub" : "sup", null, a));
+      } else { buf += c; p++; }
+    }
+    flush(); return out;
+  }
+  return el("span", {class: "m"}, seq(false));
+}
+function richBase(text) {
+  return String(text).split(/([A-Za-z_#\[{('"<>*.0-9][\x20-\x7E]*[A-Za-z0-9_)\]}'">+*%]|[A-Za-z_])/).map((part, i) => {
+    if (i % 2 === 0) return part;
+    const b = document.createElement("bdi"); b.dir = "ltr"; b.textContent = part; return b;
+  });
+}
+function el(tag, props, ...kids) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) node.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat(2)) if (kid != null && kid !== false) node.append(kid);
+  return node;
+}
+const btn = (label, onclick, props) => el("button", {type: "button", onclick, ...props}, label);
+let onLeave = null;
+function render(name, ...nodes) {
+  if (onLeave) { onLeave(); onLeave = null; }
+  document.body.classList.toggle("dark", name === "welcome");
+  const tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.content = name === "welcome" ? "#070d14" : "#0f191e";
+  app.dataset.screen = name;
+  app.replaceChildren(...nodes.flat(2).filter(Boolean));
+  window.scrollTo(0, 0);
+  const h = app.querySelector("h1,h2");
+  if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); }
+}
+const storageWarning = () => !storageOk && el("p", {class: "warn"}, "تعذر الحفظ في هذا المتصفح: لا تحدّث الصفحة ولا تغلقها قبل إنهاء الاختبار.");
+
+/* ==================== مدرب الامتحان ==================== */
+const X = JSON.parse(document.getElementById("extra").textContent); // {TF, FILL, CMP, ORD, CARDS, SUM, TIPS, NOTES}
+const BANK_URL = "islamic-thought-bank.html";
+const pct = a => a == null ? "—" : Math.round(a * 100) + "%";
+
+/* ---------- storage ---------- */
+let ST = {q: {}, cards: {}, examDate: null, sessions: 0};
+try {
+  const s = JSON.parse(localStorage.getItem(KEY) || "null");
+  if (s && typeof s === "object") {
+    if (s.q && typeof s.q === "object") for (const [id, v] of Object.entries(s.q))
+      if (BY_ID.has(id) && Array.isArray(v) && v.length === 2 && v.every(Number.isInteger)) ST.q[id] = v;
+    if (s.cards && typeof s.cards === "object") for (const [k, v] of Object.entries(s.cards)) if ([1, 2, 3].includes(v)) ST.cards[k] = v;
+    if (typeof s.examDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.examDate)) ST.examDate = s.examDate;
+    if (Number.isInteger(s.sessions)) ST.sessions = s.sessions;
+  }
+} catch (e) {}
+function persist() { try { localStorage.setItem(KEY, JSON.stringify(ST)); storageOk = true; } catch (e) { storageOk = false; } }
+function rec(id, ok) { const s = ST.q[id] || (ST.q[id] = [0, 0]); s[0]++; if (ok) s[1]++; persist(); }
+const EXAM_KEY = KEY + "-exam";
+function saveExam(z) { try { localStorage.setItem(EXAM_KEY, JSON.stringify(z)); } catch (e) {} }
+function clearExam() { try { localStorage.removeItem(EXAM_KEY); } catch (e) {} }
+function loadExam() {
+  try {
+    const z = JSON.parse(localStorage.getItem(EXAM_KEY));
+    const ok = z && Array.isArray(z.items) && z.items.length > 0 && z.items.every(it => it && BY_ID.has(it.id) && Array.isArray(it.order) && [...it.order].sort().join() === "0,1,2,3") &&
+      Array.isArray(z.answers) && z.answers.length === z.items.length && z.answers.every(v => v === null || [0, 1, 2, 3].includes(v)) &&
+      Number.isInteger(z.index) && z.index >= 0 && z.index < z.items.length && (z.deadline == null || typeof z.deadline === "number");
+    return ok ? z : null;
+  } catch (e) { return null; }
+}
+
+/* ---------- stats ---------- */
+function statOf(filter) {
+  let n = 0, c = 0, k = 0, seen = 0;
+  for (const q of BANK) if (filter(q)) { k++; const s = ST.q[q.id]; if (s) { n += s[0]; c += s[1]; seen++; } }
+  return {n, c, k, seen, acc: n ? c / n : null};
+}
+function level(s) {
+  if (s.n < 3) return ["جديد", "lv-new"];
+  return s.acc >= .8 ? ["قوي", "lv-good"] : s.acc >= .5 ? ["متوسط", "lv-mid"] : ["ضعيف", "lv-bad"];
+}
+const weight = q => { const s = ST.q[q.id]; return s ? 1 + 3 * (1 - s[1] / s[0]) + (s[0] < 2 ? .4 : 0) : 1.6; };
+function sample(pool, k, focus) {
+  return pool.map(q => ({q, key: Math.pow(Math.random(), 1 / (focus ? weight(q) : 1))}))
+    .sort((a, b) => b.key - a.key).slice(0, k).map(x => x.q);
+}
+function axisRank() {
+  return AXES.flat().map(a => {
+    const s = statOf(q => axisKey(q) === a.key);
+    return {...a, s, score: s.n < 3 ? .45 - s.seen / 100 : s.acc};
+  }).sort((x, y) => x.score - y.score);
+}
+
+/* ---------- small UI helpers ---------- */
+const back = () => btn("الرئيسية", showHome, {class: "", id: "home-btn"});
+const bar = (i, n) => el("progress", {max: n, value: i, "aria-label": "التقدم"});
+function feedback(ok, ...body) {
+  return el("div", {class: "fb " + (ok ? "good" : "bad"), role: "status"}, el("strong", null, ok ? "✔ إجابة صحيحة" : "✘ إجابة خاطئة"), ...body);
+}
+let SEL = {ch: new Set(LECTURES.map((_, i) => i + 1)), n: 10, focus: true, examN: 25, timed: "exam"};
+function chapterChips(onchange) {
+  return el("div", {class: "chips wrap", id: "ch-chips"}, LECTURES.map((name, i) =>
+    btn(`م${i + 1}`, () => { const c = i + 1; if (SEL.ch.has(c)) { if (SEL.ch.size > 1) SEL.ch.delete(c); } else SEL.ch.add(c); onchange(); },
+      {"aria-pressed": String(SEL.ch.has(i + 1)), title: name, "aria-label": `المحاضرة ${i + 1}: ${name}`})));
+}
+const chapterLegend = () => el("p", {class: "mute small"}, LECTURES.map((n, i) => `م${i + 1} ${n}`).join(" · "));
+
+/* ---------- home ---------- */
+function daysLeft() {
+  if (!ST.examDate) return null;
+  const d = new Date(ST.examDate + "T00:00:00"), t = new Date(); t.setHours(0, 0, 0, 0);
+  return Math.round((d - t) / 86400000);
+}
+function showHome() {
+  const all = statOf(() => true), dl = daysLeft(), saved = loadExam();
+  const tiles = [
+    ["📝", "تدريب مخصص", () => showSetup("practice")],
+    ["⏱", "محاكي الامتحان", () => showSetup("exam")],
+    ["🎯", "تحدي 10 أسئلة", () => startPractice(sample(BANK, 10, true), "تحدي 10 أسئلة", BANK)],
+    ["🧩", "أكمل البيت", startFill],
+    ["✅", "صح أم خطأ", startTF],
+    ["🔀", "ميّز المتشابهات", showCmpList],
+    ["🔢", "رتّب الخطوات", showOrdList],
+    ["🃏", "بطاقات المفاهيم", () => startCards(0)],
+    ["📊", "قوتي وضعفي", showStats],
+    ["📅", "خطة حتى الامتحان", showPlan],
+    ["📚", "ملخص ونصائح", showSummary],
+    ["⚠️", "تنبيهات المقرر", showNotes],
+  ].filter(([, t]) => !((t === "أكمل البيت" && !X.FILL.length) || (t === "صح أم خطأ" && !X.TF.length) || (t === "تنبيهات المقرر" && !X.NOTES.length) || (t === "ميّز المتشابهات" && !X.CMP.length) || (t === "رتّب الخطوات" && !X.ORD.length)));
+  render("home",
+    el("h1", null, "مدرب امتحان الفكر الإسلامي والمفاهيم المعاصرة"),
+    el("div", {class: "card hero-card"},
+      el("p", null, `${BANK.length} سؤالاً من ${LECTURES.length} محاضرات، مع ${X.TF.length} عبارة صح وخطأ${X.FILL.length ? ` و${X.FILL.length} بيتاً لإكماله` : ""} و${X.CARDS.length} بطاقة.`),
+      el("p", {class: "mute", id: "progress-line"}, all.n ? `أجبت ${all.n} مرة، ودقتك ${pct(all.acc)}، وغطيت ${all.seen} من ${BANK.length} سؤالاً.` : "لم تبدأ بعد. ابدأ بتدريب سريع."),
+      dl != null && el("p", {class: "mute"}, dl > 0 ? `باقي على امتحانك ${dl} يوماً.` : dl === 0 ? "امتحانك اليوم. بالتوفيق!" : "مرّ موعد الامتحان المحفوظ، حدّثه من الخطة."),
+      btn("⚡ تدريب سريع: 10 أسئلة تركز على ضعفك", () => startPractice(sample(BANK, 10, true), "تدريب سريع", BANK), {class: "primary", id: "quick"})),
+    saved && btn(`متابعة الامتحان المحفوظ (${saved.answers.filter(v => v !== null).length} من ${saved.items.length})`, () => { Z = saved; showExamQ(); }, {class: "primary", id: "resume"}),
+    el("div", {class: "tiles"}, tiles.map(([ic, t, f]) => btn([el("span", {class: "ic", "aria-hidden": "true"}, ic), t], f, {class: "tile"}))),
+    el("div", {class: "card tip"}, el("strong", null, "💡 نصيحة: "), rich(X.TIPS[Math.floor(Math.random() * X.TIPS.length)])),
+    el("a", {class: "link", href: BANK_URL, id: "bank-link"}, "بنك الأسئلة الكامل بنظام MCQ ←"),
+    el("p", {class: "mute small"}, "للتدريب فقط. تُحفظ نتائجك على هذا الجهاز فقط ولا تُرسل إلى أي مكان."),
+    !storageOk && el("p", {class: "warn"}, "تعذر الحفظ في هذا المتصفح، فلن تُحفظ نتائجك."));
+}
+
+/* ---------- setup ---------- */
+function showSetup(mode) {
+  const ex = mode === "exam";
+  const pool = () => BANK.filter(q => SEL.ch.has(lectureOf(q.id)));
+  const counts = ex ? [25, 40, 50] : [10, 20, 40, "all"];
+  const key = ex ? "examN" : "n";
+  const info = el("p", {class: "mute", id: "info", "aria-live": "polite"});
+  const chips = counts.map(c => btn(c === "all" ? "الكل" : String(c), () => { SEL[key] = c; upd(); }, {"data-count": c}));
+  const focus = el("input", {type: "checkbox", id: "focus", checked: SEL.focus, onchange: e => { SEL.focus = e.target.checked; }});
+  let chWrap = el("div");
+  function upd() {
+    const n = pool().length, want = SEL[key] === "all" ? n : Math.min(SEL[key], n);
+    chips.forEach(c => c.setAttribute("aria-pressed", String(String(SEL[key]) === c.dataset.count)));
+    chWrap.replaceChildren(chapterChips(upd));
+    info.textContent = `المتاح ${n} سؤالاً، وسيحتوي ${ex ? "الامتحان" : "التدريب"} على ${want}` + (ex ? (SEL.timed ? `، والزمن ${Math.round(minutesFor(SEL.timed, want))} دقيقة.` : "، بلا مؤقت.") : ".");
+  }
+  render("setup",
+    el("h2", null, ex ? "محاكي الامتحان" : "تدريب مخصص"),
+    el("p", {class: "mute"}, ex ? "مثل الامتحان الحقيقي: بلا تصحيح أثناء الحل، والنتيجة والمراجعة في النهاية." : "تصحيح فوري مع التفسير بعد كل إجابة."),
+    el("div", {class: "card"}, el("strong", null, "المحاضرات"), chWrap, chapterLegend()),
+    el("div", {class: "card"}, el("strong", null, "عدد الأسئلة"), el("div", {class: "chips"}, chips), info,
+      ex ? el("div", null, el("strong", null, "المؤقت"), timerChips(() => SEL.timed, v => { SEL.timed = v; upd(); }), el("p", {class: "mute small"}, "زمن الامتحان: ساعتان لكل 50 سؤالاً."))
+         : el("label", {class: "check"}, focus, el("span", null, "ركّز على الأسئلة التي أخطأت فيها أو لم تحلها"))),
+    el("div", {class: "stack"}, btn("ابدأ", () => {
+      const p = pool(), n = SEL[key] === "all" ? p.length : Math.min(SEL[key], p.length);
+      if (ex) startExam(shuffle(p).slice(0, n), SEL.timed); else startPractice(sample(p, n, SEL.focus), "تدريب مخصص", p);
+    }, {class: "primary", id: "start"}), back()));
+  upd();
+}
+
+/* ---------- practice (instant feedback) ---------- */
+let P = null;
+function startPractice(qs, title, pool) {
+  if (!qs.length) return;
+  P = {title, pool: pool || qs, list: shuffle(qs).map(q => ({q, order: shuffle([0, 1, 2, 3]), a: null})), i: 0};
+  ST.sessions++; persist();
+  showPracticeQ();
+}
+function questionCard(q, extra) {
+  return el("div", {class: "card", "data-id": q.id},
+    el("p", {class: "mute"}, `المحاضرة ${lectureOf(q.id)} · `, rich(q.topic)),
+    el("h2", null, rich(q.question)), q.code && codeBlock(q.code), extra);
+}
+function showPracticeQ() {
+  const it = P.list[P.i], q = it.q, n = P.list.length, last = P.i === n - 1;
+  const fbBox = el("div", {id: "fb"});
+  const nextBtn = btn(last ? "النتيجة" : "التالي", () => { if (last) showPracticeResult(); else { P.i++; showPracticeQ(); } }, {class: "primary", id: "next", disabled: it.a === null});
+  const opts = it.order.map(o => btn(optText(q, o), () => {
+    if (it.a !== null) return;
+    it.a = o; rec(q.id, o === q.correctAnswer); paint();
+  }, {...optProps(q, o), "data-original": o}));
+  function paint() {
+    if (it.a === null) return;
+    opts.forEach(b => { const o = Number(b.dataset.original); b.disabled = true;
+      if (o === q.correctAnswer) b.classList.add("right"); else if (o === it.a) b.classList.add("wrongc"); });
+    fbBox.replaceChildren(feedback(it.a === q.correctAnswer, ...explain(q.explanation), el("p", {class: "mute small"}, `المرجع: ${q.pageOrSlide} · `, rich(q.id))));
+    nextBtn.disabled = false;
+  }
+  render("practice",
+    el("p", {class: "mute"}, `${P.title} · السؤال ${P.i + 1} من ${n}`), bar(P.i + 1, n),
+    questionCard(q, el("div", {role: "group", "aria-label": "الخيارات"}, opts)), fbBox,
+    el("div", {class: "row"}, btn("إنهاء", showPracticeResult, {id: "end"}), nextBtn));
+  paint();
+}
+function showPracticeResult() {
+  const done = P.list.filter(it => it.a !== null), ok = done.filter(it => it.a === it.q.correctAnswer).length;
+  const wrong = done.filter(it => it.a !== it.q.correctAnswer).map(it => it.q);
+  render("presult",
+    el("h2", null, "نتيجة التدريب"),
+    el("div", {class: "card"}, el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${ok} / ${done.length}`)),
+      el("p", {style: "text-align:center"}, done.length ? `${Math.round(100 * ok / done.length)}%` : "لم تُجب عن أي سؤال.")),
+    el("div", {class: "stack"},
+      wrong.length > 0 && btn(`أعد الأسئلة الخاطئة (${wrong.length})`, () => startPractice(wrong, "إعادة الخاطئة"), {class: "primary", id: "retry"}),
+      btn("جولة جديدة بنفس الإعداد", () => startPractice(sample(P.pool, P.list.length, true), P.title, P.pool), {id: "again"}),
+      back()));
+}
+
+/* ---------- exam simulator ---------- */
+let Z = null, examTick = 0;
+function startExam(qs, timed) {
+  Z = {items: qs.map(q => ({id: q.id, order: shuffle([0, 1, 2, 3])})), answers: qs.map(() => null), index: 0,
+       deadline: timed ? Date.now() + Math.round(minutesFor(timed, qs.length) * 60000) : null};
+  saveExam(Z); showExamQ();
+}
+function showExamQ() {
+  const i = Z.index, it = Z.items[i], q = BY_ID.get(it.id), n = Z.items.length;
+  const go = k => { Z.index = k; saveExam(Z); showExamQ(); };
+  const cells = Z.items.map((_, k) => btn(String(k + 1), () => go(k), {class: Z.answers[k] !== null ? "done" : "", "aria-current": String(k === i), "aria-label": `السؤال ${k + 1}`}));
+  const counter = el("span", {id: "answered"}, `أجبت عن ${Z.answers.filter(v => v !== null).length} من ${n}`);
+  const opts = it.order.map(o => btn(optText(q, o), e => {
+    Z.answers[i] = o; saveExam(Z);
+    opts.forEach(b => b.setAttribute("aria-pressed", String(b === e.currentTarget)));
+    cells[i].classList.add("done"); counter.textContent = `أجبت عن ${Z.answers.filter(v => v !== null).length} من ${n}`;
+  }, {...optProps(q, o), "data-original": o, "aria-pressed": String(Z.answers[i] === o)}));
+  const clock = Z.deadline ? el("span", {class: "timer", id: "timer"}) : null;
+  render("exam",
+    el("p", {class: "mute"}, `السؤال ${i + 1} من ${n} · `, counter, clock && " · ", clock), bar(i + 1, n),
+    questionCard(q, el("div", {role: "group", "aria-label": "الخيارات"}, opts)),
+    el("div", {class: "row"}, btn("السابق", () => go(i - 1), {id: "prev", disabled: i === 0}), btn("التالي", () => go(i + 1), {id: "next", class: "primary", disabled: i === n - 1})),
+    el("details", null, el("summary", null, "الانتقال إلى سؤال"), el("div", {class: "grid"}, cells)),
+    el("div", {class: "stack"}, btn("إنهاء الامتحان وتصحيحه", () => {
+      const left = Z.answers.filter(v => v === null).length;
+      if (!left) finishExam(false); else ask(`لم تُجب عن ${left} سؤالاً وستُحسب خاطئة. هل تنهي الامتحان؟`, "نعم، أنهِ", () => finishExam(false));
+    }, {id: "finish", class: i === n - 1 ? "primary" : ""}), btn("الرئيسية (يبقى الامتحان محفوظاً)", showHome, {id: "home-btn"})));
+  if (Z.deadline) {
+    const tick = () => {
+      const left = Z.deadline - Date.now();
+      if (left <= 0) { finishExam(true); return; }
+      const s = Math.ceil(left / 1000);
+      clock.textContent = `⏱ ${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+      clock.classList.toggle("low", left < 5 * 60000);
+    };
+    tick(); examTick = setInterval(tick, 1000);
+    onLeave = () => { clearInterval(examTick); examTick = 0; };
+  }
+}
+function finishExam(timeUp) {
+  const rows = Z.items.map((it, k) => { const q = BY_ID.get(it.id); return {q, order: it.order, chosen: Z.answers[k], ok: Z.answers[k] === q.correctAnswer, number: k + 1}; });
+  rows.forEach(r => rec(r.q.id, r.ok));
+  clearExam(); Z = null;
+  showExamResult(rows, timeUp);
+}
+function showExamResult(rows, timeUp) {
+  const ok = rows.filter(r => r.ok).length, n = rows.length, skipped = rows.filter(r => r.chosen === null).length;
+  const per = new Map(), perAx = new Map();
+  for (const r of rows) {
+    const c = lectureOf(r.q.id), a = axisKey(r.q);
+    const s = per.get(c) || [0, 0]; s[0] += r.ok; s[1]++; per.set(c, s);
+    const t = perAx.get(a) || [0, 0]; t[0] += r.ok; t[1]++; perAx.set(a, t);
+  }
+  const weak = [...perAx].filter(([, v]) => v[0] < v[1]).sort((x, y) => x[1][0] / x[1][1] - y[1][0] / y[1][1]).slice(0, 5);
+  const p = Math.round(100 * ok / n);
+  const wrongQ = rows.filter(r => !r.ok).map(r => r.q);
+  render("eresult",
+    el("h2", null, "نتيجة المحاكي"),
+    timeUp && el("p", {class: "warn", id: "timeup"}, "انتهى الوقت، فصُحِّح الامتحان تلقائياً."),
+    el("div", {class: "card"}, el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${ok} / ${n}`)),
+      el("p", {style: "text-align:center"}, `${p}% · ${p >= 85 ? "ممتاز، أنت جاهز!" : p >= 70 ? "جيد جداً، راجع أخطاءك." : p >= 50 ? "جيد، ركّز على المواضع أدناه." : "تحتاج مراجعة، ابدأ بالمواضع الضعيفة."}`),
+      el("p", {class: "mute", style: "text-align:center"}, `صحيحة ${ok} · خاطئة ${n - ok - skipped} · غير مجابة ${skipped}`)),
+    el("div", {class: "card"}, el("strong", null, "حسب المحاضرة"), el("table", null, el("tbody", null,
+      [...per].sort((a, b) => a[0] - b[0]).map(([c, [o, t]]) => el("tr", null, el("td", null, `${c}. `, rich(LECTURES[c - 1])), el("td", null, el("bdi", {dir: "ltr"}, `${o} / ${t}`))))))),
+    weak.length > 0 && el("div", {class: "card"}, el("strong", null, "مواضع تحتاج مراجعة"),
+      weak.map(([k, [o, t]]) => el("div", {class: "trow"}, el("span", null, rich(AXIS_NAME.get(k).name), el("span", {class: "mute small"}, ` · م${k.split("-")[0]} · ${o} من ${t}`)),
+        btn("تدرّب", () => startPractice(BANK.filter(q => axisKey(q) === k), AXIS_NAME.get(k).name), {class: "mini"})))),
+    el("div", {class: "stack"},
+      btn("مراجعة الإجابات", () => showExamReview(rows, true), {class: "primary", id: "review"}),
+      wrongQ.length > 0 && btn(`تدرّب على أخطائي (${wrongQ.length})`, () => startPractice(wrongQ, "أخطاء المحاكي"), {id: "retry"}),
+      btn("امتحان جديد", () => showSetup("exam")), back()));
+}
+function showExamReview(rows, onlyWrong) {
+  const list = rows.filter(r => !onlyWrong || !r.ok);
+  render("ereview",
+    el("h2", null, "مراجعة الإجابات"),
+    el("div", {class: "chips"}, btn("الأخطاء", () => showExamReview(rows, true), {"aria-pressed": String(onlyWrong)}), btn("الكل", () => showExamReview(rows, false), {"aria-pressed": String(!onlyWrong)})),
+    ...(list.length ? list.map(r => el("article", {class: "card"},
+      el("p", {class: "mute"}, `السؤال ${r.number} · ${r.ok ? "✅ صحيحة" : r.chosen === null ? "⚪ غير مجابة" : "❌ خاطئة"}`),
+      el("h2", null, rich(r.q.question)), r.q.code && codeBlock(r.q.code),
+      r.order.map(o => { const right = o === r.q.correctAnswer, mine = o === r.chosen;
+        return el("div", {class: "ans" + (right ? " good" : mine ? " wrong" : "")}, (right || mine) && el("strong", {class: "tag"}, right && mine ? "إجابتك، وهي صحيحة ✓" : right ? "الإجابة الصحيحة ✓" : "إجابتك ✗"), optSpan(r.q, o)); }),
+      explain(r.q.explanation), el("p", {class: "mute small"}, `المرجع: ${r.q.pageOrSlide} · `, rich(r.q.id)))) : [el("p", {class: "card"}, "لا توجد أخطاء. أحسنت!")]),
+    el("div", {class: "stack"}, back()));
+}
+
+/* ---------- true / false ---------- */
+function startTF() {
+  const list = shuffle(X.TF).slice(0, 15);
+  let i = 0, score = 0;
+  const step = () => {
+    if (i >= list.length) return render("tfres", el("h2", null, "صح أم خطأ"),
+      el("div", {class: "card"}, el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${score} / ${list.length}`))),
+      el("div", {class: "stack"}, btn("جولة جديدة", startTF, {class: "primary"}), back()));
+    const [ch, s, truth, fix] = list[i];
+    const fb = el("div", {id: "fb"});
+    const answer = v => {
+      if (fb.childNodes.length) return;
+      const ok = v === truth; if (ok) score++;
+      btns.forEach(b => b.disabled = true);
+      fb.append(feedback(ok, el("p", null, truth ? "العبارة صحيحة. " : "العبارة خاطئة. ", rich(fix))),
+        el("div", {class: "stack"}, btn(i === list.length - 1 ? "النتيجة" : "التالي", () => { i++; step(); }, {class: "primary", id: "next"})));
+    };
+    const btns = [btn("✔ صح", () => answer(true), {class: "tf-yes", id: "tf-yes"}), btn("✘ خطأ", () => answer(false), {class: "tf-no", id: "tf-no"})];
+    render("tf", el("p", {class: "mute"}, `صح أم خطأ · ${i + 1} من ${list.length} · المحاضرة ${ch}`), bar(i + 1, list.length),
+      el("div", {class: "card"}, el("h2", {class: "stmt"}, rich(s)), el("div", {class: "row"}, btns)), fb, el("div", {class: "stack"}, back()));
+  };
+  step();
+}
+
+/* ---------- fill the code ---------- */
+function startFill() {
+  const list = shuffle(X.FILL).slice(0, 8);
+  let i = 0, score = 0;
+  const step = () => {
+    if (i >= list.length) return render("fillres", el("h2", null, "أكمل البيت"),
+      el("div", {class: "card"}, el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${score} / ${list.length}`))),
+      el("div", {class: "stack"}, btn("جولة جديدة", startFill, {class: "primary"}), back()));
+    const [ch, code, opts, out, exp] = list[i];
+    const order = shuffle([0, 1, 2, 3]);
+    const fb = el("div", {id: "fb"});
+    const pre = el("div", {class: "card fillq"}, rich(code));
+    const bs = order.map(o => btn(rich(opts[o]), e => {
+      if (fb.childNodes.length) return;
+      const ok = o === 0; if (ok) score++;
+      bs.forEach(b => { b.disabled = true; if (Number(b.dataset.o) === 0) b.classList.add("right"); else if (b === e.currentTarget) b.classList.add("wrongc"); });
+      pre.replaceWith(el("div", {class: "card fillq"}, rich(code.replace("____", opts[0]))));
+      fb.append(feedback(ok, el("p", null, rich(exp))),
+        el("div", {class: "stack"}, btn(i === list.length - 1 ? "النتيجة" : "التالي", () => { i++; step(); }, {class: "primary", id: "next"})));
+    }, {class: "opt", "data-o": o}));
+    render("fill", el("p", {class: "mute"}, `أكمل البيت · ${i + 1} من ${list.length} · المحاضرة ${ch}`), bar(i + 1, list.length),
+      el("div", {class: "card"}, el("h2", null, "اختر الشطر الذي يكمل البيت"), pre, bs), fb, el("div", {class: "stack"}, back()));
+  };
+  step();
+}
+
+/* ---------- compare (similar concepts) ---------- */
+function showCmpList() {
+  render("cmplist", el("h2", null, "ميّز المتشابهات"), el("p", {class: "mute"}, "يظهر لك وصف، واختر إلى أي مفهوم ينتمي. هذه أكثر النقاط التي تختلط في الامتحان."),
+    X.CMP.map((s, k) => btn([rich(s[0]), el("span", {class: "mute small"}, ` · م${s[3]}`)], () => playCmp(k), {class: "opt"})), el("div", {class: "stack"}, back()));
+}
+function playCmp(k) {
+  const [title, cats, items0] = X.CMP[k];
+  const items = shuffle(items0);
+  let i = 0, score = 0;
+  const step = () => {
+    if (i >= items.length) return render("cmpres", el("h2", null, rich(title)),
+      el("div", {class: "card"}, el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${score} / ${items.length}`))),
+      el("div", {class: "stack"}, btn("إعادة", () => playCmp(k), {class: "primary"}), btn("مجموعة أخرى", showCmpList), back()));
+    const [text, ans] = items[i];
+    let busy = false;
+    const bs = cats.map((c, ci) => btn(rich(c), e => {
+      if (busy) return; busy = true;
+      if (ci === ans) score++;
+      bs.forEach((b, bi) => { b.disabled = true; if (bi === ans) b.classList.add("right"); else if (bi === ci) b.classList.add("wrongc"); });
+      setTimeout(() => { i++; step(); }, ci === ans ? 700 : 1500);
+    }, {class: "opt cat"}));
+    render("cmp", el("p", {class: "mute"}, `${title} · ${i + 1} من ${items.length}`), bar(i + 1, items.length),
+      el("div", {class: "card"}, el("h2", {class: "stmt"}, rich(text)), el("div", {class: "cats"}, bs)), el("div", {class: "stack"}, back()));
+  };
+  step();
+}
+
+/* ---------- order steps ---------- */
+function showOrdList() {
+  render("ordlist", el("h2", null, "رتّب الخطوات"), el("p", {class: "mute"}, "اضغط الخطوات بالترتيب الصحيح."),
+    X.ORD.map((s, k) => btn([rich(s[0]), el("span", {class: "mute small"}, ` · م${s[2]}`)], () => playOrd(k), {class: "opt"})), el("div", {class: "stack"}, back()));
+}
+function playOrd(k) {
+  const [title, steps] = X.ORD[k];
+  let mix; do { mix = shuffle(steps.map((_, j) => j)); } while (mix.every((x, j) => x === j));
+  const picked = [];
+  const draw = () => {
+    const done = picked.length === steps.length, ok = done && picked.every((x, j) => x === j);
+    render("ord", el("h2", null, rich(title)),
+      el("div", {class: "card"}, el("p", {class: "mute small"}, "ترتيبك:"),
+        el("ol", {class: "picked", id: "picked"}, picked.length ? picked.map(j => el("li", null, rich(steps[j]))) : el("li", {class: "mute"}, "—"))),
+      !done ? el("div", {class: "card"}, mix.filter(j => !picked.includes(j)).map(j => btn(rich(steps[j]), () => { picked.push(j); draw(); }, {class: "opt step", "data-j": j})),
+          el("div", {class: "row"}, btn("↩ تراجع", () => { picked.pop(); draw(); }, {disabled: !picked.length, id: "undo"})))
+        : el("div", {class: "fb " + (ok ? "good" : "bad"), id: "ordres"}, el("strong", null, ok ? "✔ ترتيب صحيح!" : "✘ الترتيب غير صحيح. الترتيب الصحيح:"),
+          !ok && el("ol", null, steps.map(s => el("li", null, rich(s))))),
+      el("div", {class: "stack"}, done && btn("مرة أخرى", () => playOrd(k), {class: "primary"}), btn("تمرين آخر", showOrdList), back()));
+  };
+  draw();
+}
+
+/* ---------- flash cards (Leitner boxes 1..3) ---------- */
+function startCards(ch) {
+  const pool = X.CARDS.filter(c => !ch || c[2] === ch);
+  const w = c => ({1: 3, 2: 1.5, 3: .5})[ST.cards[c[0]] || 1];
+  const list = pool.map(c => ({c, key: Math.pow(Math.random(), 1 / w(c))})).sort((a, b) => b.key - a.key).slice(0, 12).map(x => x.c);
+  let i = 0, known = 0, shown = false;
+  const draw = () => {
+    if (i >= list.length) return render("cardres", el("h2", null, "بطاقات المفاهيم"),
+      el("div", {class: "card"}, el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${known} / ${list.length}`)),
+        el("p", {style: "text-align:center"}, "البطاقات التي لم تعرفها ستظهر أكثر في الجولات القادمة.")),
+      el("div", {class: "stack"}, btn("جولة جديدة", () => startCards(ch), {class: "primary"}), back()));
+    const [front, backTxt, c] = list[i];
+    render("cards",
+      el("div", {class: "chips wrap"}, btn("الكل", () => startCards(0), {"aria-pressed": String(!ch)}), LECTURES.map((_, k) => btn(`م${k + 1}`, () => startCards(k + 1), {"aria-pressed": String(ch === k + 1)}))),
+      el("p", {class: "mute"}, `بطاقة ${i + 1} من ${list.length} · المحاضرة ${c}`), bar(i + 1, list.length),
+      el("div", {class: "card flash"}, el("div", {class: "front"}, rich(front)), shown && el("div", {class: "backside"}, rich(backTxt))),
+      shown ? el("div", {class: "row"}, btn("لم أعرفها ✘", () => mark(false), {id: "no"}), btn("عرفتها ✔", () => mark(true), {class: "primary", id: "yes"}))
+            : el("div", {class: "stack"}, btn("اكشف المعنى", () => { shown = true; draw(); }, {class: "primary", id: "reveal"})),
+      el("div", {class: "stack"}, back()));
+  };
+  const mark = ok => { const k = list[i][0]; ST.cards[k] = ok ? Math.min(3, (ST.cards[k] || 1) + 1) : 1; persist(); if (ok) known++; i++; shown = false; draw(); };
+  draw();
+}
+
+/* ---------- strengths & weaknesses ---------- */
+function showStats() {
+  const all = statOf(() => true);
+  render("stats", el("h2", null, "قوتي وضعفي"),
+    el("div", {class: "card"}, el("p", null, all.n ? `إجمالي الإجابات ${all.n}، والدقة العامة ${pct(all.acc)}، وغطيت ${all.seen} من ${BANK.length} سؤالاً.` : "لا توجد بيانات بعد. تدرّب أولاً وستظهر هنا نقاط قوتك وضعفك.")),
+    LECTURES.map((name, li) => {
+      const s = statOf(q => lectureOf(q.id) === li + 1), lv = level(s);
+      return el("div", {class: "card"},
+        el("div", {class: "trow"}, el("strong", null, `م${li + 1}. `, rich(name)), el("span", {class: "lv " + lv[1]}, lv[0])),
+        el("p", {class: "mute small"}, `${s.k} سؤالاً · دقة ${pct(s.acc)}`),
+        AXES[li].map(a => { const t = statOf(q => axisKey(q) === a.key), l2 = level(t);
+          return el("div", {class: "trow sub"}, el("span", null, rich(a.name), el("span", {class: "mute small"}, ` · ${pct(t.acc)}`)), el("span", {class: "lv " + l2[1]}, l2[0]),
+            btn("تدرّب", () => startPractice(BANK.filter(q => axisKey(q) === a.key), a.name), {class: "mini"})); }));
+    }),
+    el("div", {class: "stack"}, btn("مسح نتائجي من هذا الجهاز", () => ask("سيتم مسح كل نتائجك وبطاقاتك من هذا الجهاز. هل أنت متأكد؟", "نعم، امسح", () => { ST = {q: {}, cards: {}, examDate: ST.examDate, sessions: 0}; persist(); showStats(); }), {id: "reset"}), back()));
+}
+
+/* ---------- study plan ---------- */
+function showPlan() {
+  const input = el("input", {type: "date", id: "exam-date", value: ST.examDate || "", class: "date"});
+  const dl = daysLeft();
+  const rank = axisRank();
+  let plan = null;
+  if (dl != null && dl >= 0) {
+    const days = Math.max(1, Math.min(dl, 14));
+    const study = Math.max(1, days - (days >= 3 ? 1 : 0));
+    const perDay = Math.ceil(rank.length / study);
+    plan = [];
+    for (let d = 0; d < study; d++) plan.push({axes: rank.slice(d * perDay, (d + 1) * perDay)});
+    if (days >= 3) plan.push({exam: true});
+  }
+  render("plan", el("h2", null, "خطة حتى الامتحان"),
+    el("div", {class: "card"}, el("label", {for: "exam-date"}, el("strong", null, "تاريخ الامتحان")), input,
+      el("div", {class: "row"}, btn("احفظ التاريخ", () => { ST.examDate = input.value || null; persist(); showPlan(); }, {class: "primary", id: "save-date"})),
+      el("p", {class: "mute small"}, "تُرتَّب المحاور من الأضعف إلى الأقوى حسب نتائجك، والمحاور التي لم تتدرب عليها تُعد ضعيفة.")),
+    dl == null ? el("p", {class: "card"}, "أدخل تاريخ امتحانك لتظهر لك خطة يومية.")
+      : dl < 0 ? el("p", {class: "card"}, "التاريخ المحفوظ مضى. أدخل تاريخاً جديداً.")
+      : el("div", {id: "plan"},
+          el("p", {class: "mute"}, dl === 0 ? "امتحانك اليوم: راجع الملخص وتنبيهات المقرر ثم حل تدريباً سريعاً." : `باقي ${dl} يوماً. ${dl > 14 ? "هذه خطة أول 14 يوماً، وكررها بعد ذلك." : ""}`),
+          plan.map((d, k) => el("div", {class: "card day"},
+            el("div", {class: "trow"}, el("strong", null, k === 0 ? "اليوم" : `اليوم ${k + 1}`),
+              d.exam ? btn("ابدأ المحاكي", () => { SEL.ch = new Set(LECTURES.map((_, i) => i + 1)); SEL.examN = 50; showSetup("exam"); }, {class: "mini"})
+                     : btn("ابدأ", () => startPractice(BANK.filter(q => d.axes.some(a => a.key === axisKey(q))).sort(() => Math.random() - .5).slice(0, 15), `خطة اليوم ${k + 1}`), {class: "mini", "data-day": k})),
+            d.exam ? el("p", null, "محاكي امتحان كامل: 50 سؤالاً في ساعتين، ثم راجع أخطاءك.")
+                   : el("ul", null, d.axes.map(a => el("li", null, `م${a.lecture} · `, rich(a.name), el("span", {class: "mute small"}, ` · ${a.s.n < 3 ? "جديد" : pct(a.s.acc)}`))))))),
+    el("div", {class: "stack"}, back()));
+}
+
+/* ---------- summary & book notes ---------- */
+function showSummary() {
+  render("summary", el("h2", null, "ملخص ونصائح"),
+    X.SUM.map(([t, pts], k) => el("div", {class: "card"}, el("strong", null, rich(t)), el("ul", null, pts.map(p => el("li", null, rich(p)))))),
+    el("div", {class: "card tip"}, el("strong", null, "💡 نصائح للامتحان"), el("ul", null, X.TIPS.map(t => el("li", null, rich(t))))),
+    el("div", {class: "stack"}, (X.NOTES.length ? btn("تنبيهات المقرر", showNotes) : null), back()));
+}
+function showNotes() {
+  render("notes", el("h2", null, "تنبيهات المقرر"),
+    el("p", {class: "mute"}, "مواضع في المقرر تحتاج انتباهاً. اعرف ما في المقرر، واعرف الصحيح، تحسباً لأي صيغة في الامتحان."),
+    X.NOTES.map(([t, book, real]) => el("div", {class: "card"}, el("strong", null, rich(t)),
+      el("p", {class: "book"}, el("span", {class: "lbl"}, "في المقرر: "), rich(book)),
+      el("p", {class: "real"}, el("span", {class: "lbl"}, "الصحيح: "), rich(real)))),
+    el("div", {class: "stack"}, back()));
+}
+
+/* ---------- welcome ---------- */
+let rainRaf = 0;
+const reducedMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function startRain() {
+  const c = document.getElementById("fx");
+  if (!c || reducedMotion()) return () => {};
+  const ctx = c.getContext("2d");
+  const size = 18, glyphs = "ابتثجحخدذرزسشصضطظعغفقكلمنهوي";
+  let drops = [], last = 0;
+  function resize() {
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    drops = Array.from({length: Math.ceil(c.width / size)}, () => Math.random() * -40);
+    ctx.font = size - 2 + "px " + getComputedStyle(document.documentElement).getPropertyValue("--mono");
+  }
+  function frame(t) {
+    rainRaf = requestAnimationFrame(frame);
+    if (t - last < 60) return;
+    last = t;
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = "rgba(0,0,0,.14)";
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "#37f2a0";
+    drops.forEach((y, i) => {
+      ctx.fillText(glyphs[Math.floor(Math.random() * glyphs.length)], i * size, y * size);
+      drops[i] = y * size > c.height && Math.random() > .96 ? 0 : y + 1;
+    });
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  rainRaf = requestAnimationFrame(frame);
+  return () => { cancelAnimationFrame(rainRaf); rainRaf = 0; window.removeEventListener("resize", resize); ctx.clearRect(0, 0, c.width, c.height); };
+}
+
+function showWelcome() {
+  const reduced = reducedMotion();
+  const lines = [
+    {c: "cmd", t: "$ batch33 --init"},
+    {c: "ok", t: `✓ units      : ${LECTURES.length}`},
+    {c: "ok", t: `✓ axes       : ${ALL_KEYS.length}`},
+    {c: "ok", t: `✓ questions  : ${BANK.length}`},
+    {c: "ok", t: `✓ reviewed   : ${BANK.length}`},
+    {c: "ok", t: `✓ modes      : 12`},
+    {c: "ok", t: "✓ accounts   : none"},
+    {c: "ok", t: "✓ tracking   : none"},
+    {c: "go-line", t: "> ready"}
+  ];
+  const caret = el("span", {class: "caret"});
+  const pre = el("pre", {"aria-hidden": "true"}, el("span", {class: "cmd"}, "$ ", caret));
+  const slot = pre.firstChild;
+  const timers = [], frames = [];
+  if (reduced) {
+    lines.forEach(L => pre.insertBefore(el("span", {class: L.c}, L.t), slot));
+  } else {
+    let li = 0, ci = 0, cur = null;
+    const tick = () => {
+      if (li >= lines.length) return;
+      const L = lines[li];
+      if (ci === 0) { cur = el("span", {class: L.c}); pre.insertBefore(cur, slot); }
+      cur.textContent = L.t.slice(0, ++ci);
+      if (ci >= L.t.length) { li++; ci = 0; timers.push(setTimeout(tick, 260)); }
+      else timers.push(setTimeout(tick, 24));
+    };
+    timers.push(setTimeout(tick, 500));
+  }
+  const stat = (n, label) => el("div", {class: "stat"}, el("div", {class: "stat-n", "data-n": n}, String(reduced ? n : 0)), el("div", {class: "stat-l"}, label));
+  const stats = el("div", {class: "stats"}, stat(BANK.length, "سؤال"), stat(LECTURES.length, "محاضرات"), stat(ALL_KEYS.length, "محوراً"));
+  if (!reduced) {
+    let t0 = 0;
+    const count = t => {
+      t0 = t0 || t;
+      const p = Math.min(1, (t - t0) / 1100);
+      stats.querySelectorAll(".stat-n").forEach(n => { n.textContent = String(Math.round(Number(n.dataset.n) * (1 - Math.pow(1 - p, 3)))); });
+      if (p < 1) frames.push(requestAnimationFrame(count));
+    };
+    frames.push(requestAnimationFrame(count));
+  }
+  const tags = ["الفكر الإسلامي", "العبادة", "النظام الاجتماعي", "الأسرة", "المرأة", "النظام الاقتصادي", "السياسة", "العلاقات الدولية", "العولمة"];
+  render("welcome",
+    el("div", {class: "hero"},
+      el("span", {class: "chip"}, el("i", {class: "dot"}), "اللجنة الأكاديمية"),
+      el("h1", null,
+        el("span", {class: "batch", "data-text": "Batch 33"}, "Batch 33"),
+        el("span", {class: "subtitle"}, "ISLAMIC THOUGHT")),
+      el("p", {class: "tagline"}, "مدرب امتحان الفكر الإسلامي والمفاهيم المعاصرة التفاعلي"),
+      el("div", {class: "term"},
+        el("div", {class: "term-bar"}, el("i"), el("i"), el("i"), el("span", null, "batch33.sh")), pre),
+      stats,
+      el("section", {class: "panel"},
+        el("span", {class: "k"}, "// SUBJECT"),
+        el("h2", null, "الفكر الإسلامي والمفاهيم المعاصرة", el("br"), el("bdi", {dir: "ltr"}, "Islamic Thought")),
+        el("p", null, `يعرّف المقرر بالفكر الإسلامي ومصادره وخصائصه والعبادة، ثم النظام الاجتماعي والأسرة والمرأة، والنظام الاقتصادي، والسياسة والعلاقات الدولية، وينتهي بالعولمة من المنظور الإسلامي، موزعة على ${LECTURES.length} محاضرات و${ALL_KEYS.length} محوراً.`),
+        el("div", {class: "tags"}, tags.map(t => el("span", null, t)))),
+      el("section", {class: "panel"},
+        el("span", {class: "k"}, "// ABOUT"),
+        el("h2", null, "عن المشروع"),
+        el("p", null, "تدريب ذكي يركز على أخطائك، ومحاكي امتحان بزمن حقيقي، وأقسام: تحدي 10 أسئلة، صح أم خطأ، ميّز المتشابهات، رتّب الخطوات، بطاقات المفاهيم، ملخص ونصائح، قوتي وضعفي، وخطة يومية حتى الامتحان."),
+        el("p", null, "إعداد اللجنة الأكاديمية، دفعة ", el("bdi", {dir: "ltr"}, "Batch 33"), ".")),
+      el("div", {class: "stack"},
+        btn(["ابدأ التدريب ", el("bdi", {dir: "ltr"}, "ف")], showHome, {class: "go", id: "enter"})),
+      el("p", {class: "foot"}, "للتدريب فقط وليس امتحاناً رسمياً. تعمل على جهازك دون إرسال بيانات.")));
+  const stopRain = startRain();
+  onLeave = () => { timers.forEach(clearTimeout); frames.forEach(cancelAnimationFrame); stopRain(); };
+}
+
+showWelcome();
+</script>
+</body>
+</html>

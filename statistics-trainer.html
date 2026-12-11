@@ -328,6 +328,7 @@ const storageWarning = () => !storageOk && el("p", {class: "warn"}, "تعذر ا
 
 /* ==================== مدرب الامتحان ==================== */
 const X = JSON.parse(document.getElementById("extra").textContent); // {TF, FILL, CMP, ORD, CARDS, SUM, TIPS, NOTES}
+const BANK_URL = "statistics-bank.html";
 const pct = a => a == null ? "—" : Math.round(a * 100) + "%";
 
 /* ---------- storage ---------- */
@@ -426,6 +427,7 @@ function showHome() {
     saved && btn(`متابعة الامتحان المحفوظ (${saved.answers.filter(v => v !== null).length} من ${saved.items.length})`, () => { Z = saved; showExamQ(); }, {class: "primary", id: "resume"}),
     el("div", {class: "tiles"}, tiles.map(([ic, t, f]) => btn([el("span", {class: "ic", "aria-hidden": "true"}, ic), t], f, {class: "tile"}))),
     el("div", {class: "card tip"}, el("strong", null, "💡 نصيحة: "), rich(X.TIPS[Math.floor(Math.random() * X.TIPS.length)])),
+    el("a", {class: "link", href: BANK_URL, id: "bank-link"}, "بنك الأسئلة الكامل بنظام MCQ ←"),
     el("p", {class: "mute small"}, "للتدريب فقط. تُحفظ نتائجك على هذا الجهاز فقط ولا تُرسل إلى أي مكان."),
     !storageOk && el("p", {class: "warn"}, "تعذر الحفظ في هذا المتصفح، فلن تُحفظ نتائجك."));
 }

@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#070d14">
+<link rel="icon" href="data:,">
+<title>Batch 33 · بنك أسئلة الإحصاء</title>
+<style>
+:root{color-scheme:dark;--bg:#0f191e;--card:#16242b;--ink:#dce7eb;--mute:#93a8b0;--line:#2a3e47;--main:#4fc1cb;--on-main:#062528;--soft:#1c3a42;--ok:#63d394;--okbg:#14301f;--bad:#ff8f85;--badbg:#3b1d1a;--warnbg:#33290f;--warnline:#8a6d1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.7}
+main{max-width:640px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+h1{font-size:1.45rem;margin:0 0 8px;line-height:1.5}h2{font-size:1.15rem;margin:0 0 12px;line-height:1.7}
+h1:focus,h2:focus{outline:none}
+p{margin:8px 0}.mute{color:var(--mute);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;overflow-wrap:anywhere}
+button{font:inherit;min-height:48px;min-width:48px;border-radius:12px;border:1px solid var(--main);background:var(--card);color:var(--main);padding:8px 16px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span,summary:focus-visible{outline:3px solid #e09b16;outline-offset:2px}
+button.primary{background:var(--main);color:var(--on-main);font-weight:700}
+button:disabled{opacity:.4;cursor:default}
+.stack{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.row{display:flex;gap:10px;margin-top:12px}.row>button{flex:1}
+label.check{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--line);padding:6px 0;cursor:pointer}
+label.check:last-child{border-bottom:0}
+label.check input{width:22px;height:22px;accent-color:var(--main);flex:none}
+.chips{display:flex;gap:8px}.chips button{flex:1}
+[aria-pressed="true"]{background:var(--main);color:var(--on-main)}
+.opt{display:block;width:100%;text-align:right;margin-top:10px;color:var(--ink);border-color:var(--line)}
+.opt[aria-pressed="true"]{background:var(--soft);color:var(--ink);border:2px solid var(--main);font-weight:700}
+.opt[aria-pressed="true"]::before{content:"● ";color:var(--main)}
+progress{width:100%;height:10px;accent-color:var(--main)}
+details{margin-top:16px}summary{min-height:48px;display:flex;align-items:center;cursor:pointer;color:var(--main)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px}
+.grid button{padding:0}.grid .done{background:var(--soft)}.grid [aria-current="true"]{border-width:3px;font-weight:700}
+.score{font-size:2.4rem;font-weight:700;color:var(--main);text-align:center;line-height:1.4}
+table{width:100%;border-collapse:collapse}td+td{white-space:nowrap;width:1%}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right}
+.ans{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:8px}
+.ans.good{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.ans.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+label.check.sub{padding-inline-start:34px;min-height:44px}label.check.lec span{font-weight:700}.lecbox{padding:8px 16px}.lecbox .n{color:var(--mute);font-size:.85rem;font-weight:400}
+.en{direction:ltr;text-align:left;unicode-bidi:isolate}.opt.en{text-align:left}.ans .tag{display:block;text-align:right}.ans .en{display:block}
+
+.code{direction:ltr;text-align:left;unicode-bidi:isolate;background:#0a1216;border:1px solid #22343c;color:#e6edf3;border-radius:12px;padding:12px 14px;margin:10px 0;font:14.5px/1.65 var(--mono);white-space:pre;overflow-x:auto;tab-size:4;-webkit-overflow-scrolling:touch}
+.code .kw{color:#ff7b72}.code .st{color:#a5d6ff}.code .nu{color:#79c0ff}.code .cm{color:#8b949e;font-style:italic}.code .bi{color:#d2a8ff}.code .fn{color:#ffa657}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%;vertical-align:middle;white-space:nowrap;line-height:1.5}
+.m .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.3;font-size:.95em}
+.m .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em}.m .fr>span:last-child{padding:0 .25em}
+.m .mov{display:inline-block;border-top:1.5px solid currentColor;line-height:1.15}
+.m .rad{display:inline-flex;align-items:stretch}.m .rv{border-top:1.5px solid currentColor;padding:0 .15em;margin-top:.12em}
+.m sub,.m sup{line-height:0;font-size:.72em}
+.m{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.mono{direction:ltr;text-align:left!important;unicode-bidi:isolate;font-family:var(--mono);white-space:pre-wrap;font-size:15px}
+.opt.mono[aria-pressed="true"]::before{content:"● "}
+.ans .mono{display:block}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.flag{min-height:40px;padding:4px 12px;font-size:.9rem;border-color:var(--line);color:var(--mute)}
+.flag[aria-pressed="true"]{background:var(--warnbg);border-color:#d4a21b;color:#ffd37a}
+.grid .flagged{box-shadow:inset 0 -4px 0 #d4a21b}
+.timer{font-family:var(--mono);font-weight:700;color:var(--main)}.timer.low{color:var(--bad)}
+.link{display:block;text-align:center;text-decoration:none;border:1px dashed var(--main);border-radius:12px;padding:12px;color:var(--main);font-weight:700}
+.ref h3{margin:18px 0 4px;color:var(--main)}.ref .card{break-inside:avoid}
+#ref-tabs{gap:6px;flex-wrap:wrap}#ref-tabs button{min-width:36px;padding:4px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}.ovbox{background:var(--card);border-radius:14px;padding:16px;max-width:420px;width:100%}
+.small{font-size:.85rem}.chips.wrap{flex-wrap:wrap}.chips.wrap button{flex:1 0 auto;min-width:48px;padding:4px 10px}.chips button{white-space:nowrap}.dl{display:block;text-align:center;text-decoration:none;padding:12px;border-radius:12px;border:1px solid var(--main);color:var(--main);font-weight:700}
+.note{background:var(--warnbg);border-inline-start:4px solid #d4a21b;border-radius:8px;padding:6px 10px}
+@media print{html,body,body.dark{background:#fff!important;background-image:none!important;color-scheme:light!important}article.card{break-inside:avoid}:root{--bg:#fff;--card:#fff;--ink:#000;--mute:#444;--line:#bbb;--main:#0f5c66;--ok:#176b37;--okbg:#e5f4ea;--warnbg:#fff6df}body{background:#fff;color:#000}.stack,.row,.chips,button,details,progress,.noprint{display:none!important}.card{border-color:#bbb}.code{background:#f4f4f4;color:#000;white-space:pre-wrap}.code span{color:#000!important}}
+.warn{background:var(--warnbg);border:1px solid var(--warnline);border-radius:12px;padding:10px 14px}
+
+/* ---------- welcome screen ---------- */
+body.dark{background:#070d14;color:#d7e6ee;background-image:linear-gradient(rgba(56,209,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(56,209,255,.06) 1px,transparent 1px);background-size:32px 32px}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.3;pointer-events:none;display:none}
+body.dark #fx{display:block}
+body.dark main{position:relative;z-index:1}
+:root{--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.hero{display:flex;flex-direction:column;gap:14px;padding-top:8px}
+.hero>*{animation:up .6s both}
+.hero>:nth-child(2){animation-delay:.08s}.hero>:nth-child(3){animation-delay:.16s}.hero>:nth-child(4){animation-delay:.24s}
+.hero>:nth-child(5){animation-delay:.32s}.hero>:nth-child(6){animation-delay:.4s}.hero>:nth-child(7){animation-delay:.48s}.hero>:nth-child(8){animation-delay:.56s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.chip{align-self:center;display:inline-flex;align-items:center;gap:10px;border:1px solid #1f7f8c;color:#8ff3ff;background:rgba(15,92,102,.3);border-radius:999px;padding:4px 16px;font-size:.95rem}
+.dot{width:9px;height:9px;border-radius:50%;background:#37f2a0;box-shadow:0 0 10px #37f2a0;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+.hero h1{margin:0;text-align:center;line-height:1.15}
+.batch{display:block;direction:ltr;font-family:var(--mono);font-weight:800;font-size:clamp(2.8rem,17vw,5rem);background:linear-gradient(90deg,#37f2a0,#38d1ff 55%,#9a8bff);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative;letter-spacing:-1px}
+.batch::before,.batch::after{content:attr(data-text);position:absolute;inset:0;-webkit-text-fill-color:currentColor;background:none;opacity:0;pointer-events:none}
+.batch::before{color:#38d1ff;animation:glitchA 6s infinite}
+.batch::after{color:#ff5fa2;animation:glitchB 6s infinite}
+@keyframes glitchA{0%,92%,100%{opacity:0;transform:none}93%{opacity:.8;transform:translate(-3px,1px);clip-path:inset(10% 0 55% 0)}96%{opacity:.8;transform:translate(2px,-1px);clip-path:inset(60% 0 8% 0)}}
+@keyframes glitchB{0%,92%,100%{opacity:0;transform:none}94%{opacity:.7;transform:translate(3px,0);clip-path:inset(50% 0 20% 0)}97%{opacity:.7;transform:translate(-2px,1px);clip-path:inset(5% 0 70% 0)}}
+.subtitle{display:block;direction:ltr;font-family:var(--mono);font-size:1.15rem;color:#8fb3c2;margin-top:4px;letter-spacing:.3em}
+.tagline{text-align:center;color:#a9c3cf;margin:0}
+.term{direction:ltr;text-align:left;background:rgba(5,12,19,.88);border:1px solid #1d3d4b;border-radius:14px;overflow:hidden;box-shadow:0 0 28px rgba(56,209,255,.1)}
+.term-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid #1d3d4b;font-family:var(--mono);font-size:.78rem;color:#6f8f9d}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:#2a4452}.term-bar i:first-child{background:#ff5f6d}.term-bar i:nth-child(2){background:#ffbd4a}.term-bar i:nth-child(3){background:#37f2a0}
+.term-bar span{margin-left:auto}
+.term pre{margin:0;padding:14px;font-family:var(--mono);font-size:.84rem;line-height:1.75;min-height:10.6em;color:#bfe9d5;white-space:pre-wrap}
+.term pre span{display:block}.term .cmd{color:#38d1ff}.term .ok{color:#37f2a0}.term .go-line{color:#ffd166}
+.term pre .caret,.caret{display:inline-block;width:.6em;height:1.05em;background:#37f2a0;vertical-align:-3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:rgba(9,22,33,.82);border:1px solid #1d3d4b;border-radius:12px;padding:12px 6px;text-align:center}
+.stat-n{font-family:var(--mono);font-size:1.9rem;font-weight:700;color:#38d1ff;line-height:1.3}
+.stat-l{font-size:.82rem;color:#9bb5c1;line-height:1.5}
+.panel{background:rgba(9,22,33,.84);border:1px solid #1d3d4b;border-radius:14px;padding:16px}
+.panel h2{margin:0 0 6px;font-size:1.05rem;color:#e8f6fb}
+.panel p{color:#b3cbd6;margin:6px 0}
+.panel .k{font-family:var(--mono);color:#37f2a0;font-size:.8rem;letter-spacing:.08em;direction:ltr;text-align:right;display:block;margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tags span{font-size:.85rem;border:1px solid #24596a;color:#9fe6f3;background:rgba(56,209,255,.08);border-radius:8px;padding:2px 10px}
+.tags span::before{content:"#";color:#37f2a0;margin-inline-end:2px}
+button.go{background:#37f2a0;border-color:#37f2a0;color:#04210f;font-weight:800;font-size:1.05rem;box-shadow:0 0 22px rgba(55,242,160,.35);animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 34px rgba(55,242,160,.6)}}
+.foot{font-size:.85rem;color:#8aa5b2;text-align:center;margin:0}
+body.dark :focus-visible{outline-color:#ffd166}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main id="app"><noscript>هذا التطبيق يحتاج إلى تفعيل JavaScript.</noscript></main>
+<script id="bank" type="application/json">[{"id":"L01-Q001","subject":"الإحصاء","axis":1,"topic":"الإحصاء والبيانات والمعلومات","question":"ما تعريف علم الإحصاء وفق المحاضرة؟","options":["علم يهتم بجمع البيانات فقط دون تحليلها أو تفسيرها","علم يختص بحل المعادلات والمسائل الجبرية","علم يقتصر على رسم الجداول والأشكال البيانية","علم رياضي يهتم بجمع البيانات وتنظيمها وتحليلها وتفسيرها وصولاً إلى اتخاذ القرار"],"correctAnswer":3,"explanation":"يعرّف الدفتر الإحصاء بأنه علم رياضي يجمع البيانات وينظمها ويحللها ويفسرها وصولاً إلى اتخاذ القرار، فهو لا يتوقف عند الجمع أو الرسم.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 933","sourceType":"lecture"},{"id":"L01-Q002","subject":"الإحصاء","axis":1,"topic":"الإحصاء والبيانات والمعلومات","question":"ما اسم فرع الإحصاء الذي يهتم بتلخيص البيانات ووصفها؟","options":["الإحصاء الاستنتاجي","اختبار الفرضيات","التقدير","الإحصاء الوصفي"],"correctAnswer":3,"explanation":"الإحصاء الوصفي (Descriptive) يلخص البيانات ويصفها. أما الاستنتاجي (الاستدلالي) فيستخدم العينة للوصول إلى استنتاجات عن المجتمع، ومن أدواته التقدير واختبار الفرضيات.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 933","sourceType":"lecture"},{"id":"L01-Q003","subject":"الإحصاء","axis":1,"topic":"الإحصاء والبيانات والمعلومات","question":"أي مما يلي يُعد من أدوات الإحصاء الوصفي؟","options":["اختبار الفرضيات","الانحراف المعياري","تقدير خصائص المجتمع من العينة","تعميم نتيجة العينة على مجتمع أكبر"],"correctAnswer":1,"explanation":"من أمثلة الإحصاء الوصفي: المتوسط الحسابي والوسيط والمنوال والمدى والتباين والانحراف المعياري والجداول. أما التقدير واختبار الفرضيات والتعميم من العينة فمن الإحصاء الاستنتاجي.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 933","sourceType":"lecture"},{"id":"L01-Q004","subject":"الإحصاء","axis":1,"topic":"الإحصاء والبيانات والمعلومات","question":"ماذا يفعل الإحصاء الاستنتاجي (الاستدلالي)؟","options":["يكتفي بحساب المتوسط والوسيط لبيانات المجتمع كلها","يستخدم بيانات العينة للوصول إلى استنتاجات عن مجتمع أكبر","يقتصر على عرض البيانات في جداول ورسوم","يجمع البيانات الخام دون أي معالجة"],"correctAnswer":1,"explanation":"الإحصاء الاستنتاجي يستخدم بيانات العينة للوصول إلى استنتاجات عن مجتمع أكبر، عبر «التقدير واختبار الفرضيات» كما في الدفتر.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 933","sourceType":"lecture"},{"id":"L01-Q005","subject":"الإحصاء","axis":1,"topic":"الإحصاء والبيانات والمعلومات","question":"أي مما يلي يُعد «معلومة» وليس «بيانات خام»؟","options":["درجة طالب واحد مسجلة كما هي","القيمة 55 كما سُجلت","قائمة الدرجات 60 و65 و72 كما جُمعت","متوسط درجات الطلاب في الاختبار"],"correctAnswer":3,"explanation":"البيانات حقائق وقيم خام، والمعلومات هي البيانات بعد تنظيمها ومعالجتها بحيث يمكن الاستفادة منها. المتوسط ناتج معالجة الدرجات فهو معلومة.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 933","sourceType":"lecture"},{"id":"L01-Q006","subject":"الإحصاء","axis":2,"topic":"مقاييس النزعة المركزية والتشتت","question":"إذا كانت أكبر قيمة في البيانات 99 وأصغر قيمة 40 فإن المدى يساوي:","options":["59","139","69","49"],"correctAnswer":0,"explanation":"المدى هو الفرق بين أكبر قيمة وأصغر قيمة: $R=x_{max}−x_{min}=99−40=59$. (كُتب 98 سهواً في أحد أسطر الدفتر، والناتج 59 صحيح.)","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 934","sourceType":"lecture"},{"id":"L01-Q007","subject":"الإحصاء","axis":2,"topic":"مقاييس النزعة المركزية والتشتت","question":"عند ترتيب بيانات عددها زوجي n، كيف يُحسب الوسيط؟","options":["القيمة الواقعة في الموضع $@f{n+1}{2}$","القيمة الأكثر تكراراً بين القيم","الوسط الحسابي للقيمتين الواقعتين في الموضعين $@f{n}{2}$ و $@f{n}{2}+1$","الفرق بين أكبر قيمة وأصغر قيمة"],"correctAnswer":2,"explanation":"عندما يكون عدد البيانات زوجياً توجد قيمتان في المنتصف، والوسيط هو متوسطهما. أما عند العدد الفردي فالوسيط هو القيمة في الموضع $@f{n+1}{2}$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 937","sourceType":"lecture"},{"id":"L01-Q008","subject":"الإحصاء","axis":2,"topic":"مقاييس النزعة المركزية والتشتت","question":"بيانات عددها 100 مرتبة، والقيمتان في الموضعين 50 و51 هما 67 و67. فالوسيط يساوي:","options":["134","67","50.5","33.5"],"correctAnswer":1,"explanation":"الوسيط هو متوسط القيمتين الواقعتين في المنتصف: $@f{67+67}{2}=67$. (الموضعان هما 50 و51، وقد كُتب 52 سهواً في الدفتر.)","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 937","sourceType":"lecture"},{"id":"L01-Q009","subject":"الإحصاء","axis":2,"topic":"مقاييس النزعة المركزية والتشتت","question":"إذا ظهرت القيمتان 60 و65 بأعلى تكرار متساوٍ في البيانات فإنها تُوصف بأنها:","options":["ثنائية المنوال","عديمة المنوال","أحادية المنوال","ذات منوال واحد هو 62.5"],"correctAnswer":0,"explanation":"المنوال هو القيمة الأكثر تكراراً. عند وجود قيمتين بأعلى تكرار متساوٍ تكون البيانات ثنائية المنوال، كما في مثال الدفتر (60 و65).","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 935","sourceType":"lecture"},{"id":"L01-Q010","subject":"الإحصاء","axis":2,"topic":"مقاييس النزعة المركزية والتشتت","question":"الربيع الثالث هو القيمة التي يقع تحتها تقريباً:","options":["25% من البيانات","50% من البيانات","75% من البيانات","10% من البيانات"],"correctAnswer":2,"explanation":"الربيع الأول يقع تحته نحو 25% من البيانات، والربيع الثاني هو الوسيط (50%)، والربيع الثالث يقع تحته نحو 75%.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 937","sourceType":"lecture"},{"id":"L01-Q011","subject":"الإحصاء","axis":2,"topic":"مقاييس النزعة المركزية والتشتت","question":"عند اعتبار البيانات عينة من مجتمع أكبر، يصبح مقام الانحراف المعياري:","options":["$n$","$n+1$","$n−1$","$2n$"],"correctAnswer":2,"explanation":"للمجتمع (Population) المقام n، أما للعينة (Sample) فالمقام n − 1.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 936","sourceType":"lecture"},{"id":"L01-Q012","subject":"الإحصاء","axis":2,"topic":"مقاييس النزعة المركزية والتشتت","question":"إذا كان $Σ(x−@b{x})^2=15392.44$ لمئة قيمة اعتُبرت المجتمع كاملاً، فإن الانحراف المعياري S تقريباً:","options":["12.41","12.47","153.92","1.54"],"correctAnswer":0,"explanation":"للمجتمع: $S=@s{@f{15392.44}{100}}=@s{153.9244}≈12.41$. أما لو اعتُبرت عينة فالمقام 99 والناتج نحو 12.47. والعدد 153.92 هو التباين.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 936","sourceType":"lecture"},{"id":"L01-Q013","subject":"الإحصاء","axis":3,"topic":"الجداول والتمثيل البياني","question":"جدول تكراري لدرجات الطلاب: تكرارات الفئات 40–49 و50–59 و60–69 و70–79 و80–89 و90–99 هي 6 و17 و38 و21 و13 و5. ما الفئة المنوالية؟","options":["60–69","50–59","70–79","40–49"],"correctAnswer":0,"explanation":"الفئة المنوالية هي الفئة ذات أكبر تكرار، وهو 38 في الفئة 60–69.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 938","sourceType":"lecture"},{"id":"L01-Q014","subject":"الإحصاء","axis":3,"topic":"الجداول والتمثيل البياني","question":"في الجدول نفسه (المجموع 100)، نسبة الطلاب الحاصلين على 50 فأكثر تساوي:","options":["6%","94%","77%","88%"],"correctAnswer":1,"explanation":"عدد من حصلوا على أقل من 50 هو 6، فالباقي 100 − 6 = 94 طالباً، أي 94%.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 935","sourceType":"lecture"},{"id":"L01-Q015","subject":"الإحصاء","axis":3,"topic":"الجداول والتمثيل البياني","question":"في المدرج التكراري، ماذا يمثل ارتفاع كل مستطيل؟","options":["تكرار الفئة","مركز الفئة","الحد الأعلى للفئة","عرض الفئة"],"correctAnswer":0,"explanation":"المحور الأفقي في المدرج هو الفئات والمحور الرأسي هو التكرار، فارتفاع المستطيل يساوي تكرار الفئة (مثلاً الفئة 50–59 ارتفاعها 17).","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 938","sourceType":"lecture"},{"id":"L01-Q016","subject":"الإحصاء","axis":3,"topic":"الجداول والتمثيل البياني","question":"كيف يُرسم المضلع التكراري؟","options":["بخط يربط بين الحدود العليا للفئات فقط","بخط منكسر يربط بين مراكز الفئات وتكراراتها","بمستطيلات متلاصقة ارتفاعها التكرار","بدائرة مقسمة إلى قطاعات بحسب النسب"],"correctAnswer":1,"explanation":"المضلع التكراري خط منكسر يربط بين مراكز الفئات والتكرارات. أما المستطيلات المتلاصقة فهي المدرج التكراري.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 939","sourceType":"lecture"},{"id":"L01-Q017","subject":"الإحصاء","axis":3,"topic":"الجداول والتمثيل البياني","question":"ماذا تمثل نقطة تقاطع المنحنيين التكراريين الصاعد والنازل؟","options":["المنوال","الوسيط","المدى","الوسط الهندسي"],"correctAnswer":1,"explanation":"نقطة تقاطع المنحنى الصاعد والنازل هي نقطة الوسيط.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 939","sourceType":"lecture"},{"id":"L01-Q018","subject":"الإحصاء","axis":3,"topic":"الجداول والتمثيل البياني","question":"ماذا يوضح المنحنى التكراري الصاعد؟","options":["عدد القيم الأكبر من القيمة المحددة","عدد القيم الأقل من القيمة المحددة","تكرار كل فئة منفصلة فقط","مراكز الفئات فقط"],"correctAnswer":1,"explanation":"المنحنى الصاعد يوضح عدد القيم الأقل من القيمة، أما النازل فيوضح عدد القيم الأكبر منها.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 939","sourceType":"lecture"},{"id":"L02-Q001","subject":"الإحصاء","axis":1,"topic":"الوسط الحسابي والوسط المفترض","question":"ما قانون الوسط الحسابي لقيم $x_1، x_2، …، x_n$؟","options":["$@b{x}=@f{n}{Σx_i}$","$@b{x}=@f{Σx_i^2}{n}$","$@b{x}=@f{Σx_i}{n}$","$@b{x}=Σx_i·n$"],"correctAnswer":2,"explanation":"الوسط الحسابي هو مجموع القيم مقسوماً على عددها: $@b{x}=@f{Σx_i}{n}$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 941","sourceType":"lecture"},{"id":"L02-Q002","subject":"الإحصاء","axis":1,"topic":"الوسط الحسابي والوسط المفترض","question":"الوسط الحسابي للقيم 2 و4 و6 و8 و10 يساوي:","options":["6","5","30","8"],"correctAnswer":0,"explanation":"نجمع القيم ونقسم على عددها: $@b{x}=@f{2+4+6+8+10}{5}=@f{30}{5}=6$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 941","sourceType":"lecture"},{"id":"L02-Q003","subject":"الإحصاء","axis":1,"topic":"الوسط الحسابي والوسط المفترض","question":"ماذا يرمز الحرف n في قانون الوسط الحسابي؟","options":["مجموع القيم","الوسط الحسابي","عدد القيم","قيمة واحدة من القيم"],"correctAnswer":2,"explanation":"في الدفتر: $x_i$ قيمة رقم i، و n عدد القيم، و Σ رمز المجموع، و $@b{x}$ الوسط الحسابي.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 941","sourceType":"lecture"},{"id":"L02-Q004","subject":"الإحصاء","axis":1,"topic":"الوسط الحسابي والوسط المفترض","question":"ما قانون الوسط الحسابي بطريقة الوسط المفترض A حيث $d_i=x_i−A$؟","options":["$@b{x}=A·@f{Σd_i}{n}$","$@b{x}=@f{Σd_i}{A}$","$@b{x}=A+@f{Σd_i}{n}$","$@b{x}=A+Σd_i·n$"],"correctAnswer":2,"explanation":"في طريقة الوسط المفترض نحسب انحراف كل قيمة عن A ثم نضيف متوسط الانحرافات إلى A: $@b{x}=A+@f{Σd_i}{n}$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 940","sourceType":"lecture"},{"id":"L02-Q005","subject":"الإحصاء","axis":1,"topic":"الوسط الحسابي والوسط المفترض","question":"للقيم 2 و4 و6 و8 و10 واختيار A = 5 تكون الانحرافات d = −3 و−1 و1 و3 و5. ما مجموعها Σd؟","options":["0","30","5","1"],"correctAnswer":2,"explanation":"$−3−1+1+3+5=5$، ثم $@b{d}=@f{5}{5}=1$ و $@b{x}=5+1=6$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 940","sourceType":"lecture"},{"id":"L02-Q006","subject":"الإحصاء","axis":1,"topic":"الوسط الحسابي والوسط المفترض","question":"متى تفيد طريقة الوسط المفترض أكثر؟","options":["عندما تكون الأرقام كبيرة فنحسب فروقاً صغيرة بدل جمع أرقام كبيرة","عندما تكون القيم قليلة وصغيرة جداً","عندما لا نعرف عدد القيم","عندما يكون المطلوب هو المنوال"],"correctAnswer":0,"explanation":"ينص الدفتر على أن الوسط المفترض يُستخدم عند التعامل مع أرقام كبيرة، فنختار قيمة قريبة منها (مثل A = 65) ونحسب الفروق عنها.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 941","sourceType":"lecture"},{"id":"L02-Q007","subject":"الإحصاء","axis":1,"topic":"الوسط الحسابي والوسط المفترض","question":"مجموع انحرافات القيم عن وسطها الحسابي الحقيقي $Σ(x_i−@b{x})$ يساوي:","options":["الانحراف المعياري","التباين","صفراً","عدد القيم"],"correctAnswer":2,"explanation":"مجموع الانحرافات عن الوسط الحقيقي يساوي صفراً، لأن الوسط الحسابي هو النقطة التي تتوازن حولها البيانات.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 940","sourceType":"lecture"},{"id":"L02-Q008","subject":"الإحصاء","axis":2,"topic":"الوسطان الهندسي والتوافقي والانحراف المعياري","question":"ما الوسط الهندسي G لقيم عددها n؟","options":["مجموع القيم مقسوماً على عددها","عدد القيم مقسوماً على مجموع مقلوباتها","الجذر النوني لحاصل ضرب القيم","القيمة الوسطى بعد ترتيب القيم"],"correctAnswer":2,"explanation":"الوسط الهندسي: نضرب جميع القيم ثم نأخذ الجذر ذا الرتبة n. المجموع على العدد هو الوسط الحسابي، والعدد على مجموع المقلوبات هو الوسط التوافقي.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 940","sourceType":"lecture"},{"id":"L02-Q009","subject":"الإحصاء","axis":2,"topic":"الوسطان الهندسي والتوافقي والانحراف المعياري","question":"الوسط الهندسي للقيم 2 و4 و8 يساوي:","options":["4","8","4.67","3.43"],"correctAnswer":0,"explanation":"$G=@r{3}{2×4×8}=@r{3}{64}=4$ لأن عدد القيم 3. (كُتب في الدفتر $@s{64}=8$ سهواً، فالجذر التربيعي لا يصح إلا مع قيمتين.)","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 940","sourceType":"lecture"},{"id":"L02-Q010","subject":"الإحصاء","axis":2,"topic":"الوسطان الهندسي والتوافقي والانحراف المعياري","question":"الوسط الهندسي للقيمتين 2 و8 يساوي:","options":["5","4","16","3.2"],"correctAnswer":1,"explanation":"$G=@s{2×8}=@s{16}=4$. العدد 5 هو الوسط الحسابي، و3.2 هو الوسط التوافقي.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 940","sourceType":"lecture"},{"id":"L02-Q011","subject":"الإحصاء","axis":2,"topic":"الوسطان الهندسي والتوافقي والانحراف المعياري","question":"ما قانون الوسط التوافقي H لقيم عددها n؟","options":["$H=@f{x_1+x_2+…+x_n}{n}$","$H=@r{n}{x_1·x_2·…·x_n}$","$H=@f{n}{@f{1}{x_1}+@f{1}{x_2}+…+@f{1}{x_n}}$","$H=@f{n}{x_1+x_2+…+x_n}$"],"correctAnswer":2,"explanation":"الوسط التوافقي: العدد n في البسط، وفي المقام نجمع مقلوبات القيم.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 942","sourceType":"lecture"},{"id":"L02-Q012","subject":"الإحصاء","axis":2,"topic":"الوسطان الهندسي والتوافقي والانحراف المعياري","question":"الوسط التوافقي للقيمتين 2 و4 يساوي تقريباً:","options":["2.83","3","3.5","2.67"],"correctAnswer":3,"explanation":"بالتعويض في القانون: $H=@f{2}{@f{1}{2}+@f{1}{4}}=@f{2}{@f{3}{4}}=@f{8}{3}≈2.67$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 942","sourceType":"lecture"},{"id":"L02-Q013","subject":"الإحصاء","axis":2,"topic":"الوسطان الهندسي والتوافقي والانحراف المعياري","question":"ما الترتيب الصحيح للأوساط الثلاثة للقيمتين 2 و4؟","options":["$@b{x}\u003cG\u003cH$","$G\u003cH\u003c@b{x}$","$H\u003c@b{x}\u003cG$","$H\u003cG\u003c@b{x}$"],"correctAnswer":3,"explanation":"للقيمتين 2 و4: H ≈ 2.67 و G = √8 ≈ 2.83 و $@b{x}=3$. فالعلاقة العامة $H≤G≤@b{x}$ تتحقق.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 942","sourceType":"lecture"},{"id":"L02-Q014","subject":"الإحصاء","axis":2,"topic":"الوسطان الهندسي والتوافقي والانحراف المعياري","question":"الانحراف المعياري للقيم 2 و4 و6 و8 و10 (وسطها 6) يساوي تقريباً:","options":["8","40","2.83","6.32"],"correctAnswer":2,"explanation":"مربعات الانحرافات: 16 و4 و0 و4 و16 ومجموعها 40، فـ $S=@s{@f{40}{5}}=@s{8}≈2.83$. العدد 8 هو التباين.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 942","sourceType":"lecture"},{"id":"L03-Q001","subject":"الإحصاء","axis":1,"topic":"الوسط من جدول تكراري","question":"من الجدول التكراري: x = 2 و4 و6 و8 و10 وتكراراتها f = 1 و2 و3 و2 و1، ما الوسط الحسابي؟","options":["5.4","10.8","9","6"],"correctAnswer":3,"explanation":"$Σfx=2+8+18+16+10=54$ و $Σf=9$، فـ $@b{x}=@f{54}{9}=6$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 944","sourceType":"lecture"},{"id":"L03-Q002","subject":"الإحصاء","axis":1,"topic":"الوسط من جدول تكراري","question":"في الجدول نفسه، ما قيمة fx للصف x = 10 و f = 1؟","options":["16","11","1","10"],"correctAnswer":3,"explanation":"$fx=10×1=10$. (كُتب 16 سهواً في الدفتر، لكن المجموع 54 يتسق مع القيمة 10.)","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 944","sourceType":"lecture"},{"id":"L03-Q003","subject":"الإحصاء","axis":1,"topic":"الوسط من جدول تكراري","question":"ما قانون الوسط الحسابي من جدول تكراري؟","options":["$@b{x}=@f{Σf}{Σfx}$","$@b{x}=@f{Σx}{Σf}$","$@b{x}=Σf·Σx$","$@b{x}=@f{Σfx}{Σf}$"],"correctAnswer":3,"explanation":"نضرب كل قيمة في تكرارها (fx) ونجمع، ثم نقسم على مجموع التكرارات: $@b{x}=@f{Σfx}{Σf}$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 944","sourceType":"lecture"},{"id":"L03-Q004","subject":"الإحصاء","axis":1,"topic":"الوسط من جدول تكراري","question":"إذا كانت مراكز الفئات 45 و55 و65 و75 و85 و95 وتكراراتها 6 و17 و38 و21 و13 و5، فإن Σfx يساوي:","options":["6355","6830","5250","7125"],"correctAnswer":1,"explanation":"الحواصل: 270 و935 و2470 و1575 و1105 و475، ومجموعها 6830.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 943","sourceType":"lecture"},{"id":"L03-Q005","subject":"الإحصاء","axis":1,"topic":"الوسط من جدول تكراري","question":"في المثال نفسه (Σf = 100)، الوسط الحسابي للبيانات المبوبة يساوي:","options":["683","68.3","65","6.83"],"correctAnswer":1,"explanation":"بالتعويض في القانون: $@b{x}=@f{6830}{100}=68.3$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 943","sourceType":"lecture"},{"id":"L03-Q006","subject":"الإحصاء","axis":1,"topic":"الوسط من جدول تكراري","question":"المجموعتان 4 و5 و6 و 1 و5 و9 لهما الوسط الحسابي نفسه 5. ما المقياس الذي نحتاجه لإظهار الفرق بينهما؟","options":["الوسيط","التشتت (الانحراف المعياري)","المنوال","الوسط الحسابي"],"correctAnswer":1,"explanation":"المجموعة الثانية قيمها أبعد عن 5، والوسط وحده لا يُظهر ذلك، فنحتاج إلى مقياس التشتت.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 945","sourceType":"lecture"},{"id":"L03-Q007","subject":"الإحصاء","axis":1,"topic":"الوسط من جدول تكراري","question":"في الجدول التكراري مع الوسط المفترض A = 65، ما انحراف المركز 45؟","options":["$−20$","$20$","110","$−10$"],"correctAnswer":0,"explanation":"$d=45−65=−20$. وبقية الانحرافات في الدفتر: 30 و20 و10 و0 و $−10$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 943","sourceType":"lecture"},{"id":"L03-Q008","subject":"الإحصاء","axis":2,"topic":"التشتت والترميز","question":"ما انحرافات القيم 1 و5 و9 عن وسطها 5؟","options":["$−4$ و0 و4","16 و0 و16","1 و5 و9","$−2$ و0 و2"],"correctAnswer":0,"explanation":"الانحرافات هي $1−5=−4$ و $5−5=0$ و $9−5=4$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 945","sourceType":"lecture"},{"id":"L03-Q009","subject":"الإحصاء","axis":2,"topic":"التشتت والترميز","question":"لماذا نربع الانحرافات عند حساب الانحراف المعياري؟","options":["لتصغير القيم الكبيرة فقط","لتحويل النتيجة إلى نسبة مئوية","لأن الوسط الحسابي يتغير بعد التربيع","حتى لا تلغي الانحرافات السالبة الموجبة عند الجمع"],"correctAnswer":3,"explanation":"مجموع الانحرافات الأصلية يساوي صفراً، لذلك نربعها لتصبح كلها موجبة قبل الجمع.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 945","sourceType":"lecture"},{"id":"L03-Q010","subject":"الإحصاء","axis":2,"topic":"التشتت والترميز","question":"تباين المجموعة 1 و5 و9 (مجموع مربعات الانحرافات 32) يساوي تقريباً:","options":["3.27","10.67","32","5.33"],"correctAnswer":1,"explanation":"بالتعويض في القانون: $σ^2=@f{16+0+16}{3}=@f{32}{3}≈10.67$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 945","sourceType":"lecture"},{"id":"L03-Q011","subject":"الإحصاء","axis":2,"topic":"التشتت والترميز","question":"الانحراف المعياري للمجموعة 1 و5 و9 يساوي تقريباً:","options":["10.67","5.66","3.27","1.63"],"correctAnswer":2,"explanation":"الانحراف المعياري هو جذر التباين: $σ=@s{@f{32}{3}}≈3.27$. والتباين هو مربع الانحراف المعياري.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 945","sourceType":"lecture"},{"id":"L03-Q012","subject":"الإحصاء","axis":2,"topic":"التشتت والترميز","question":"الانحراف المعياري للمجموعة 4 و5 و6 يساوي تقريباً:","options":["0.67","1.5","0.82","8.16"],"correctAnswer":2,"explanation":"الانحرافات $−1$ و0 و1 ومجموع مربعاتها 2، فالتباين $@f{2}{3}≈0.667$ والانحراف $@s{@f{2}{3}}≈0.82$. (كُتبت في الدفتر 1.5 و8.16 وهما خطأ.) فالمجموعة الثانية أكثر تشتتاً.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 945","sourceType":"lecture"},{"id":"L03-Q013","subject":"الإحصاء","axis":2,"topic":"التشتت والترميز","question":"في طريقة الترميز: A = 100 و c = 2 و $u=@f{x−A}{c}$. ما القيمة المرمّزة للقيمة 104؟","options":["4","52","2","0.2"],"correctAnswer":2,"explanation":"بالتعويض في القانون: $u=@f{104−100}{2}=2$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 946","sourceType":"lecture"},{"id":"L03-Q014","subject":"الإحصاء","axis":2,"topic":"التشتت والترميز","question":"بالترميز: A = 100 و c = 2 و Σfu = 5 و Σf = 5، فإن الوسط $@b{x}$ يساوي:","options":["101","105","110","102"],"correctAnswer":3,"explanation":"$@b{x}=A+c·@f{Σfu}{Σf}=100+2×@f{5}{5}=102$. ويمكن التحقق: $@f{98+100+102+104+106}{5}=102$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 946","sourceType":"lecture"},{"id":"L04-Q001","subject":"الإحصاء","axis":1,"topic":"أساسيات الاحتمال","question":"عند تساوي إمكانية النتائج، كيف يُحسب احتمال الحدث A؟","options":["$P(A)=@f{n(S)}{n(A)}$","$P(A)=n(A)·n(S)$","$P(A)=n(S)−n(A)$","$P(A)=@f{n(A)}{n(S)}$"],"correctAnswer":3,"explanation":"احتمال الحدث هو عدد النتائج المحققة له مقسوماً على العدد الكلي للنتائج الممكنة.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 947","sourceType":"lecture"},{"id":"L04-Q002","subject":"الإحصاء","axis":1,"topic":"أساسيات الاحتمال","question":"عند رمي عملة معدنية عادلة مرة واحدة، فإن $P(H)$ يساوي:","options":["0.5","1","0","0.25"],"correctAnswer":0,"explanation":"فضاء العينة $S={H,T}$ فـ $n(S)=2$ و $P(H)=@f{1}{2}=0.5$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 947","sourceType":"lecture"},{"id":"L04-Q003","subject":"الإحصاء","axis":1,"topic":"أساسيات الاحتمال","question":"أي قيمة مما يلي لا يمكن أن تكون احتمالاً لحدث؟","options":["0","1.3","1","0.5"],"correctAnswer":1,"explanation":"حدود الاحتمال $0≤P(A)≤1$. القيمة 0 للحدث المستحيل و1 للحدث المؤكد.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 949","sourceType":"lecture"},{"id":"L04-Q004","subject":"الإحصاء","axis":1,"topic":"أساسيات الاحتمال","question":"إذا كان احتمال نجاح مشروع 0.7 فإن احتمال عدم نجاحه يساوي:","options":["0.3","0.7","1.7","0.07"],"correctAnswer":0,"explanation":"احتمال الحدث المتمم $P(@b{A})=1−P(A)=1−0.7=0.3$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 949","sourceType":"lecture"},{"id":"L04-Q005","subject":"الإحصاء","axis":1,"topic":"أساسيات الاحتمال","question":"ما قيمة احتمال فضاء العينة $P(S)$؟","options":["0","0.5","$n(S)$","1"],"correctAnswer":3,"explanation":"فضاء العينة يحتوي على جميع النتائج الممكنة، فاحتمال وقوع إحداها مؤكد: $P(S)=1$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 949","sourceType":"lecture"},{"id":"L04-Q006","subject":"الإحصاء","axis":1,"topic":"أساسيات الاحتمال","question":"عند رمي حجر نرد عادي، احتمال ظهور عدد زوجي يساوي:","options":["$@f{1}{3}$","$@f{1}{6}$","$@f{1}{2}$","$@f{2}{3}$"],"correctAnswer":2,"explanation":"الحدث $A={2,4,6}$ فـ $P(A)=@f{3}{6}=@f{1}{2}$ أي 50%.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 950","sourceType":"lecture"},{"id":"L04-Q007","subject":"الإحصاء","axis":1,"topic":"أساسيات الاحتمال","question":"عند رمي حجر نرد عادي، احتمال ظهور عدد أكبر من 4 يساوي:","options":["$@f{1}{6}$","$@f{1}{3}$","$@f{1}{2}$","$@f{2}{3}$"],"correctAnswer":1,"explanation":"الحدث $A={5,6}$ فـ $P(A)=@f{2}{6}=@f{1}{3}$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 950","sourceType":"lecture"},{"id":"L04-Q008","subject":"الإحصاء","axis":2,"topic":"الاتحاد والتقاطع","question":"ماذا يعني الرمز $A∪B$؟","options":["وقوع A و B معاً","عدم وقوع الحدث A","وقوع A أو B أو كليهما","وقوع A فقط دون B"],"correctAnswer":2,"explanation":"الاتحاد $A∪B$ يعني أن يحدث A أو B أو كلاهما، أما وقوعهما معاً فهو التقاطع $A∩B$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 948","sourceType":"lecture"},{"id":"L04-Q009","subject":"الإحصاء","axis":2,"topic":"الاتحاد والتقاطع","question":"إذا كان $A={1,2,3}$ و $B={3,4,5}$ فإن $A∪B$ يساوي:","options":["{1,2,3,4,5}","{3}","{1,2,4,5}","{1,2,3,3,4,5}"],"correctAnswer":0,"explanation":"الاتحاد هو المجموعتان معاً مع عدم تكرار العنصر المشترك.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 948","sourceType":"lecture"},{"id":"L04-Q010","subject":"الإحصاء","axis":2,"topic":"الاتحاد والتقاطع","question":"بالحدثين نفسيهما $A={1,2,3}$ و $B={3,4,5}$ فإن التقاطع $A∩B$ يساوي:","options":["{3}","{1,2,3,4,5}","{1,2,4,5}","∅ (لا يوجد عنصر مشترك)"],"correctAnswer":0,"explanation":"التقاطع هو العناصر المشتركة بين الحدثين، وهي هنا العنصر 3 فقط.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 948","sourceType":"lecture"},{"id":"L04-Q011","subject":"الإحصاء","axis":2,"topic":"الاتحاد والتقاطع","question":"ما قانون احتمال اتحاد حدثين؟","options":["$P(A∪B)=P(A)+P(B)+P(A∩B)$","$P(A∪B)=P(A)+P(B)−P(A∩B)$","$P(A∪B)=P(A)·P(B)$","$P(A∪B)=P(A)−P(B)$"],"correctAnswer":1,"explanation":"احتمال الاتحاد = احتمال A + احتمال B − احتمال التقاطع.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 948","sourceType":"lecture"},{"id":"L04-Q012","subject":"الإحصاء","axis":2,"topic":"الاتحاد والتقاطع","question":"لماذا نطرح $P(A∩B)$ في قانون الاتحاد؟","options":["لأن الجزء المشترك بين الحدثين يُحسب مرتين","لأن الاتحاد يعني عدم وقوع الحدثين","لأن الاحتمال لا يجوز أن يزيد على 0.5","لأن التقاطع يساوي دائماً صفراً"],"correctAnswer":0,"explanation":"الجزء المشترك يُحسب مرة مع A ومرة مع B، فنطرحه مرة واحدة.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 948","sourceType":"lecture"},{"id":"L04-Q013","subject":"الإحصاء","axis":2,"topic":"الاتحاد والتقاطع","question":"إذا كان $P(A)=0.5$ و $P(B)=0.4$ و $P(A∩B)=0.2$ فإن $P(A∪B)$ يساوي:","options":["0.9","0.7","1.1","0.3"],"correctAnswer":1,"explanation":"بالتعويض في القانون: $P(A∪B)=0.5+0.4−0.2=0.7$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 948","sourceType":"lecture"},{"id":"L04-Q014","subject":"الإحصاء","axis":2,"topic":"الاتحاد والتقاطع","question":"عند رمي عملة، الحدثان $E_1={H}$ و $E_2={T}$. فإن $P(E_1∩E_2)$ و $P(E_1∪E_2)$ على الترتيب:","options":["1 و0","0 و1","0.5 و0.5","0.25 و1"],"correctAnswer":1,"explanation":"لا يمكن ظهور الصورة والكتابة معاً فالتقاطع احتماله 0. وأحدهما سيظهر حتماً فالاتحاد احتماله 1 (وهما حدثان متنافيان).","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 950","sourceType":"lecture"},{"id":"L05-Q001","subject":"الإحصاء","axis":1,"topic":"الكرات الملونة والاحتمال المشروط","question":"صندوق فيه 3 كرات من النوع K و5 من النوع W و4 من النوع B (المجموع 12). احتمال سحب كرة واحدة من النوع K يساوي:","options":["$@f{1}{4}$","$@f{3}{5}$","$@f{1}{3}$","$@f{5}{12}$"],"correctAnswer":0,"explanation":"بالتعويض في القانون: $P(K)=@f{n(K)}{n(S)}=@f{3}{12}=@f{1}{4}$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 951","sourceType":"lecture"},{"id":"L05-Q002","subject":"الإحصاء","axis":1,"topic":"الكرات الملونة والاحتمال المشروط","question":"في الصندوق نفسه (3 K و5 W و4 B)، سُحبت كرة K ولم تُرجَع. احتمال أن تكون الكرة الثانية من النوع W:","options":["$@f{5}{12}$","$@f{4}{11}$","$@f{5}{11}$","$@f{5}{10}$"],"correctAnswer":2,"explanation":"بعد سحب كرة بقيت 11 كرة، وعدد كرات W ما زال 5، فـ $P(W∣K)=@f{5}{11}$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 951","sourceType":"lecture"},{"id":"L05-Q003","subject":"الإحصاء","axis":1,"topic":"الكرات الملونة والاحتمال المشروط","question":"في الصندوق نفسه، احتمال سحب كرة K ثم كرة W دون إرجاع يساوي:","options":["$@f{5}{44}$","$@f{5}{48}$","$@f{5}{11}$","$@f{1}{3}$"],"correctAnswer":0,"explanation":"$P(K∩W)=P(K)·P(W∣K)=@f{3}{12}×@f{5}{11}=@f{15}{132}=@f{5}{44}$. أما $@f{5}{48}$ فهو الناتج لو أُرجعت الكرة.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 951","sourceType":"lecture"},{"id":"L05-Q004","subject":"الإحصاء","axis":1,"topic":"الكرات الملونة والاحتمال المشروط","question":"في الصندوق نفسه، احتمال سحب كرة من النوع W أو من النوع B يساوي:","options":["$@f{9}{11}$","$@f{5}{36}$","$@f{3}{4}$","$@f{1}{2}$"],"correctAnswer":2,"explanation":"بالتعويض في القانون: $P(W∪B)=@f{5+4}{12}=@f{9}{12}=@f{3}{4}$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 951","sourceType":"lecture"},{"id":"L05-Q005","subject":"الإحصاء","axis":1,"topic":"الكرات الملونة والاحتمال المشروط","question":"في الصندوق نفسه، احتمال سحب K ثم W ثم B دون إرجاع يساوي:","options":["$@f{1}{22}$","$@f{5}{144}$","$@f{5}{121}$","$@f{1}{11}$"],"correctAnswer":0,"explanation":"بالتعويض في القانون: $P(K∩W∩B)=@f{3}{12}×@f{5}{11}×@f{4}{10}=@f{60}{1320}=@f{1}{22}$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 953","sourceType":"lecture"},{"id":"L05-Q006","subject":"الإحصاء","axis":1,"topic":"الكرات الملونة والاحتمال المشروط","question":"في الصندوق نفسه، لحساب احتمال سحب W أو B وهما حدثان متنافيان نقوم بـ:","options":["ضرب احتمال W في احتمال B","طرح احتمال B من احتمال W","قسمة احتمال W على احتمال B","جمع احتمال W واحتمال B"],"correctAnswer":3,"explanation":"كلمة «أو» مع حدثين متنافيين تعني جمع احتماليهما. أما كلمة «ثم» (حدث بعد حدث) فتعني ضرب الاحتمالات.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 951","sourceType":"lecture"},{"id":"L05-Q007","subject":"الإحصاء","axis":2,"topic":"الأحداث وقانونا دي مورغان","question":"إذا كان $P(A∪B)=@f{3}{4}$ و $P(A)=@f{1}{2}$ و $P(@b{B})=@f{5}{8}$، فإن $P(@b{A})$ يساوي:","options":["$@f{3}{4}$","$@f{1}{8}$","$@f{1}{2}$","$@f{5}{8}$"],"correctAnswer":2,"explanation":"بالتعويض في القانون: $P(@b{A})=1−P(A)=1−@f{1}{2}=@f{1}{2}$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 953","sourceType":"lecture"},{"id":"L05-Q008","subject":"الإحصاء","axis":2,"topic":"الأحداث وقانونا دي مورغان","question":"بالمعطيات نفسها ($P(A∪B)=@f{3}{4}$ و $P(A)=@f{1}{2}$ و $P(@b{B})=@f{5}{8}$)، فإن $P(B)$ يساوي:","options":["$@f{5}{8}$","$@f{1}{4}$","$@f{1}{8}$","$@f{3}{8}$"],"correctAnswer":3,"explanation":"بالتعويض في القانون: $P(B)=1−P(@b{B})=1−@f{5}{8}=@f{3}{8}$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 953","sourceType":"lecture"},{"id":"L05-Q009","subject":"الإحصاء","axis":2,"topic":"الأحداث وقانونا دي مورغان","question":"بالمعطيات نفسها، فإن $P(A∩B)$ يساوي:","options":["$@f{3}{8}$","$@f{1}{4}$","$@f{7}{8}$","$@f{1}{8}$"],"correctAnswer":3,"explanation":"بالتعويض في القانون: $P(A∩B)=P(A)+P(B)−P(A∪B)=@f{4}{8}+@f{3}{8}−@f{6}{8}=@f{1}{8}$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 952","sourceType":"lecture"},{"id":"L05-Q010","subject":"الإحصاء","axis":2,"topic":"الأحداث وقانونا دي مورغان","question":"وفق قانون دي مورغان الأول، $@b{A∪B}$ (متمم الاتحاد) يساوي:","options":["$@b{A}∪@b{B}$","$@b{A∩B}$","$A∩B$","$@b{A}∩@b{B}$"],"correctAnswer":3,"explanation":"القانون الأول: متمم الاتحاد = تقاطع المتممين. والقانون الثاني: متمم التقاطع = اتحاد المتممين.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 952","sourceType":"lecture"},{"id":"L05-Q011","subject":"الإحصاء","axis":2,"topic":"الأحداث وقانونا دي مورغان","question":"بالمعطيات نفسها ($P(A∪B)=@f{3}{4}$)، فإن $P(@b{A∪B})$ يساوي:","options":["$@f{3}{4}$","$@f{7}{8}$","$@f{1}{8}$","$@f{1}{4}$"],"correctAnswer":3,"explanation":"$P(@b{A∪B})=1−P(A∪B)=1−@f{3}{4}=@f{1}{4}$، وهو احتمال عدم وقوع A ولا B.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 952","sourceType":"lecture"},{"id":"L05-Q012","subject":"الإحصاء","axis":2,"topic":"الأحداث وقانونا دي مورغان","question":"بالمعطيات نفسها ($P(A∩B)=@f{1}{8}$)، فإن $P(@b{A∩B})$ يساوي:","options":["$@f{7}{8}$","$@f{1}{8}$","$@f{1}{4}$","$@f{3}{4}$"],"correctAnswer":0,"explanation":"بالتعويض في القانون: $P(@b{A∩B})=1−P(A∩B)=1−@f{1}{8}=@f{7}{8}$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 952","sourceType":"lecture"},{"id":"L06-Q001","subject":"الإحصاء","axis":1,"topic":"توزيع مجموع نردين","question":"عند رمي حجر نرد مرتين وتسجيل النتيجتين بالترتيب، عدد النتائج الممكنة $n(S)$ يساوي:","options":["12","6","21","36"],"correctAnswer":3,"explanation":"لكل رمية 6 نتائج، فالعدد الكلي $6×6=36$. والنتيجتان (1,2) و(2,1) مختلفتان.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 954","sourceType":"lecture"},{"id":"L06-Q002","subject":"الإحصاء","axis":1,"topic":"توزيع مجموع نردين","question":"إذا كان X مجموع نتيجتي الرميتين لحجر نرد، فما أصغر وأكبر قيمة ممكنة لـ X؟","options":["1 و6","2 و11","2 و12","1 و12"],"correctAnswer":2,"explanation":"أصغر مجموع $1+1=2$ وأكبر مجموع $6+6=12$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 954","sourceType":"lecture"},{"id":"L06-Q003","subject":"الإحصاء","axis":1,"topic":"توزيع مجموع نردين","question":"عدد الطرق للحصول على المجموع $X=5$ عند رمي نردين هو:","options":["5","6","4","3"],"correctAnswer":2,"explanation":"الطرق: (1,4) و(2,3) و(3,2) و(4,1)، فالعدد 4 و $P(X=5)=@f{4}{36}$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 955","sourceType":"lecture"},{"id":"L06-Q004","subject":"الإحصاء","axis":1,"topic":"توزيع مجموع نردين","question":"أي مجموع له أكبر احتمال عند رمي نردين؟","options":["6","8","12","7"],"correctAnswer":3,"explanation":"للمجموع 7 ست طرق من 36، وهو الأكبر. أما 6 و8 فلكل منهما 5 طرق، وللمجموع 12 طريقة واحدة.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 954","sourceType":"lecture"},{"id":"L06-Q005","subject":"الإحصاء","axis":1,"topic":"توزيع مجموع نردين","question":"إذا رُمي النردان 3600 مرة، فالعدد المتوقع لظهور المجموع 5 هو:","options":["100","900","400","36"],"correctAnswer":2,"explanation":"العدد المتوقع = الاحتمال × العدد الكلي: $@f{4}{36}×3600=400$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 955","sourceType":"lecture"},{"id":"L06-Q006","subject":"الإحصاء","axis":1,"topic":"توزيع مجموع نردين","question":"ما مجموع كل احتمالات جدول توزيع المجموع X؟","options":["36","11","12","1"],"correctAnswer":3,"explanation":"مجموع احتمالات جميع النتائج الممكنة يساوي 1، وهنا $@f{1+2+3+4+5+6+5+4+3+2+1}{36}=@f{36}{36}=1$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 954","sourceType":"lecture"},{"id":"L06-Q007","subject":"الإحصاء","axis":2,"topic":"توزيع المعاينة لمتوسطات العينات","question":"البيانات 2 و4 و6 و8 و10. نسحب عينة حجمها 2 بدون إرجاع. عدد العينات الممكنة:","options":["10","5","20","25"],"correctAnswer":0,"explanation":"عدد طرق اختيار قيمتين من خمس دون ترتيب هو 10: (2,4) و(2,6) و(2,8) و(2,10) و(4,6) و(4,8) و(4,10) و(6,8) و(6,10) و(8,10).","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 955","sourceType":"lecture"},{"id":"L06-Q008","subject":"الإحصاء","axis":2,"topic":"توزيع المعاينة لمتوسطات العينات","question":"متوسط العينة (8، 10) يساوي:","options":["18","8","9","10"],"correctAnswer":2,"explanation":"$@f{8+10}{2}=9$. وأوساط العينات العشر هي: 3 و4 و5 و5 و6 و6 و7 و7 و8 و9.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 955","sourceType":"lecture"},{"id":"L06-Q009","subject":"الإحصاء","axis":2,"topic":"توزيع المعاينة لمتوسطات العينات","question":"متوسط متوسطات العينات العشر (مجموعها 60) يساوي:","options":["60","6","10","8"],"correctAnswer":1,"explanation":"بالتعويض في القانون: $μ_{@b{x}}=@f{Σ@b{x}_i}{n}=@f{60}{10}=6$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 956","sourceType":"lecture"},{"id":"L06-Q010","subject":"الإحصاء","axis":2,"topic":"توزيع المعاينة لمتوسطات العينات","question":"ما علاقة متوسط متوسطات العينات بمتوسط المجتمع الأصلي (2 و4 و6 و8 و10) هنا؟","options":["متوسط العينات أكبر من متوسط المجتمع","متساويان وكلاهما 6","متوسط العينات أصغر من متوسط المجتمع","لا علاقة بينهما"],"correctAnswer":1,"explanation":"متوسط المجتمع $@f{30}{5}=6$ ويساوي متوسط متوسطات العينات 6.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 956","sourceType":"lecture"},{"id":"L06-Q011","subject":"الإحصاء","axis":2,"topic":"توزيع المعاينة لمتوسطات العينات","question":"الانحراف المعياري لتوزيع متوسطات العينات العشر (مجموع مربعات الفروق عن 6 يساوي 30) يساوي تقريباً:","options":["1.73","2.83","3","0.58"],"correctAnswer":0,"explanation":"$σ_{@b{x}}=@s{@f{30}{10}}=@s{3}≈1.73$. والعدد 2.83 هو الانحراف المعياري للمجتمع الأصلي.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 956","sourceType":"lecture"},{"id":"L06-Q012","subject":"الإحصاء","axis":2,"topic":"توزيع المعاينة لمتوسطات العينات","question":"عند حساب الانحراف المعياري لتوزيع المتوسطات، ما الخطوة التي تأتي بعد طرح 6 من كل متوسط عينة؟","options":["تربيع الفروق","أخذ الجذر التربيعي","القسمة على 10","جمع المتوسطات"],"correctAnswer":0,"explanation":"خطوات الدفتر: حساب متوسط كل عينة، طرح 6، تربيع الفروق، جمع المربعات، القسمة على عدد العينات 10، ثم أخذ الجذر.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 956","sourceType":"lecture"},{"id":"L07-Q001","subject":"الإحصاء","axis":1,"topic":"الاستقلال والاحتمال الشرطي وبايز","question":"إذا كان احتمال إصابة الهدف من الأول $P(H)=@f{1}{4}$ ومن الثاني $P(T)=@f{2}{7}$ وهما مستقلان، فاحتمال إصابة الهدف إذا صوّب عليه الاثنان $P(H∪T)$ يساوي:","options":["$@f{15}{28}$","$@f{1}{14}$","$@f{13}{28}$","$@f{11}{28}$"],"correctAnswer":2,"explanation":"بالتعويض في القانون: $P(H∪T)=@f{1}{4}+@f{2}{7}−(@f{1}{4}×@f{2}{7})=@f{7+8−2}{28}=@f{13}{28}$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 957","sourceType":"lecture"},{"id":"L07-Q002","subject":"الإحصاء","axis":1,"topic":"الاستقلال والاحتمال الشرطي وبايز","question":"للحدثين المستقلين نفسيهما، فإن $P(H∩T)$ يساوي:","options":["$@f{15}{28}$","$@f{1}{4}$","$@f{2}{7}$","$@f{1}{14}$"],"correctAnswer":3,"explanation":"للأحداث المستقلة $P(H∩T)=P(H)·P(T)=@f{1}{4}×@f{2}{7}=@f{2}{28}=@f{1}{14}$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 957","sourceType":"lecture"},{"id":"L07-Q003","subject":"الإحصاء","axis":1,"topic":"الاستقلال والاحتمال الشرطي وبايز","question":"ما قانون الاحتمال الشرطي $P(A∣E)$؟","options":["$@f{P(E)}{P(A∩E)}$","$@f{P(A∩E)}{P(E)}$","$P(A)·P(E)$","$P(A)+P(E)−P(A∩E)$"],"correctAnswer":1,"explanation":"الاحتمال الشرطي لـ A بشرط E هو احتمال التقاطع مقسوماً على احتمال الشرط E.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 957","sourceType":"lecture"},{"id":"L07-Q004","subject":"الإحصاء","axis":1,"topic":"الاستقلال والاحتمال الشرطي وبايز","question":"من قانون الاحتمال الشرطي، يكون $P(A∩E)$ يساوي:","options":["$P(E)·P(A∣E)$","$P(E)+P(A∣E)$","$@f{P(E)}{P(A∣E)}$","$P(A∣E)−P(E)$"],"correctAnswer":0,"explanation":"بضرب طرفي قانون الاحتمال الشرطي في $P(E)$ نحصل على $P(A∩E)=P(E)·P(A∣E)$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 957","sourceType":"lecture"},{"id":"L07-Q005","subject":"الإحصاء","axis":1,"topic":"الاستقلال والاحتمال الشرطي وبايز","question":"صندوقان: الأول (A₁) فيه حمراء 5 وزرقاء 7 وبيضاء 3، والثاني (A₂) فيه حمراء 2 وزرقاء 4 وبيضاء 6. يُختار صندوق عشوائياً باحتمال $@f{1}{2}$ ثم تُسحب كرة. احتمال أن تكون زرقاء $P(B)$ يساوي:","options":["$@f{11}{27}$","$@f{1}{2}$","$@f{2}{5}$","$@f{7}{15}$"],"correctAnswer":2,"explanation":"بالتعويض في القانون: $P(B)=@f{1}{2}×@f{7}{15}+@f{1}{2}×@f{4}{12}=@f{7}{30}+@f{5}{30}=@f{12}{30}=@f{2}{5}$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 958","sourceType":"lecture"},{"id":"L07-Q006","subject":"الإحصاء","axis":1,"topic":"الاستقلال والاحتمال الشرطي وبايز","question":"الصيغة الصحيحة لحساب $P(B)$ في المسألة السابقة (قانون الاحتمال الكلي) هي:","options":["$P(A_1)+P(A_2)+P(B)$","$P(A_1)·P(B∣A_1)+P(A_2)·P(B∣A_2)$","$P(B∣A_1)·P(B∣A_2)$","$P(A_1)·P(A_2)·P(B)$"],"correctAnswer":1,"explanation":"الكرة الزرقاء تأتي إما من A₁ أو من A₂، فنجمع احتمال كل مسار: اختيار الصندوق ثم سحب الزرقاء منه.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 958","sourceType":"lecture"},{"id":"L07-Q007","subject":"الإحصاء","axis":1,"topic":"الاستقلال والاحتمال الشرطي وبايز","question":"ما صيغة بايز لحساب $P(A_1∣B)$ في المسألة نفسها؟","options":["$@f{P(B)}{P(A_1)·P(B∣A_1)}$","$P(A_1)·P(B)$","$P(A_1)+P(B∣A_1)$","$@f{P(A_1)·P(B∣A_1)}{P(B)}$"],"correctAnswer":3,"explanation":"$P(A_1∣B)=@f{P(A_1∩B)}{P(B)}$ و $P(A_1∩B)=P(A_1)·P(B∣A_1)$، والمقام $P(B)$ هو مجموع مسارات سحب الكرة الزرقاء.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 958","sourceType":"lecture"},{"id":"L07-Q008","subject":"الإحصاء","axis":1,"topic":"الاستقلال والاحتمال الشرطي وبايز","question":"في المسألة نفسها، إذا خرجت الكرة زرقاء، فاحتمال أنها من الصندوق الأول $P(A_1∣B)$ يساوي:","options":["$@f{7}{15}$","$@f{7}{30}$","$@f{1}{2}$","$@f{7}{12}$"],"correctAnswer":3,"explanation":"$P(A_1∣B)=@f{@f{7}{30}}{@f{12}{30}}=@f{7}{12}$ (تطبيق مباشر لصيغة بايز على أرقام المثال).","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 958","sourceType":"lecture"},{"id":"L07-Q009","subject":"الإحصاء","axis":1,"topic":"الاستقلال والاحتمال الشرطي وبايز","question":"عند إضافة صندوق ثالث A₃ فيه حمراء 1 وزرقاء 8 وبيضاء 9 وجعل احتمال كل صندوق $@f{1}{3}$، يصبح $P(B)$ يساوي:","options":["$@f{56}{135}$","$@f{2}{5}$","$@f{1}{3}$","$@f{19}{45}$"],"correctAnswer":0,"explanation":"بالتعويض في القانون: $P(B)=@f{1}{3}(@f{7}{15}+@f{4}{12}+@f{8}{18})=@f{1}{3}×@f{56}{45}=@f{56}{135}$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 959","sourceType":"lecture"},{"id":"L07-Q010","subject":"الإحصاء","axis":2,"topic":"التوزيع ذو الحدين","question":"عند رمي عملة 3 مرات متتالية، عدد عناصر فضاء العينة $n(S)$ يساوي:","options":["6","9","3","8"],"correctAnswer":3,"explanation":"$2×2×2=8$ نتائج: HHH وHHT وHTH وTHH وTTT وTTH وTHT وHTT.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 959","sourceType":"lecture"},{"id":"L07-Q011","subject":"الإحصاء","axis":2,"topic":"التوزيع ذو الحدين","question":"عند رمي عملة 3 مرات، عدد النتائج التي تظهر فيها صورتان بالضبط هو:","options":["2","3","1","4"],"correctAnswer":1,"explanation":"هي HHT وHTH وTHH، أي $C(3,2)=3$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 959","sourceType":"lecture"},{"id":"L07-Q012","subject":"الإحصاء","axis":2,"topic":"التوزيع ذو الحدين","question":"احتمال ظهور صورتين بالضبط عند رمي عملة عادلة 3 مرات يساوي:","options":["$@f{1}{4}$","$@f{1}{2}$","$@f{3}{4}$","$@f{3}{8}$"],"correctAnswer":3,"explanation":"بالتعويض في القانون: $P(2)=C(3,2)·p^2·q^{3−2}=3×(@f{1}{2})^2×@f{1}{2}=@f{3}{8}$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 959","sourceType":"lecture"},{"id":"L07-Q013","subject":"الإحصاء","axis":2,"topic":"التوزيع ذو الحدين","question":"ما قانون ذات الحدين لاحتمال x نجاحاً في n محاولة؟","options":["$p^x·q^x$","$C(n,x)·p^x·q^{n−x}$","$C(n,x)·p^n·q^x$","$n·p^x·q^{n−x}$"],"correctAnswer":1,"explanation":"قانون ذات الحدين: $P(x)=C(n,x)·p^x·q^{n−x}$ حيث p احتمال النجاح و q احتمال الفشل.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 959","sourceType":"lecture"},{"id":"L07-Q014","subject":"الإحصاء","axis":2,"topic":"التوزيع ذو الحدين","question":"عند رمي عملة 30 مرة، يُكتب احتمال ظهور 20 صورة بالصيغة $C(30,20)·p^{20}·q^{k}$. ما قيمة k؟","options":["10","20","30","50"],"correctAnswer":0,"explanation":"أس q يساوي $n−x=30−20=10$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 959","sourceType":"lecture"},{"id":"L07-Q015","subject":"الإحصاء","axis":2,"topic":"التوزيع ذو الحدين","question":"ماذا يمثل الرمز q في قانون ذات الحدين؟","options":["احتمال النجاح في المحاولة الواحدة","احتمال الفشل في المحاولة الواحدة","عدد المحاولات","عدد مرات النجاح"],"correctAnswer":1,"explanation":"q هو احتمال الفشل في المحاولة الواحدة، وهو $q=1−p$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 959","sourceType":"lecture"},{"id":"L07-Q016","subject":"الإحصاء","axis":2,"topic":"التوزيع ذو الحدين","question":"احتمال ظهور ثلاث صور HHH عند رمي عملة عادلة 3 مرات يساوي:","options":["$@f{3}{8}$","$@f{1}{8}$","$@f{1}{2}$","$@f{1}{6}$"],"correctAnswer":1,"explanation":"نتيجة واحدة من 8 نتائج متساوية الإمكانية: $@f{1}{8}$.","sourceFile":"ملخص الإحصاء المكتوب بخط اليد","pageOrSlide":"الصورة 959","sourceType":"lecture"}]</script>
+<script>
+"use strict";
+const BANK = JSON.parse(document.getElementById("bank").textContent);
+const BY_ID = new Map(BANK.map(q => [q.id, q]));
+const KEY = "batch33-statistics-bank-v2";
+const LECTURES = ["الإحصاء الوصفي","الوسط الحسابي والوسطان الهندسي والتوافقي","الوسط من جدول والتشتت والترميز","الاحتمالات","الاحتمال المشروط والأحداث","توزيع الاحتمال والمعاينة","الاستقلال وبايز وذات الحدين"];
+const TRAINER_URL = "statistics-trainer.html";
+const app = document.getElementById("app");
+const lectureOf = id => Number(id.slice(1, 3));
+const axisKey = q => lectureOf(q.id) + "-" + q.axis;
+const AXES = LECTURES.map((_, i) => {
+  const m = new Map();
+  BANK.filter(q => lectureOf(q.id) === i + 1).forEach(q => m.set(q.axis, q.topic));
+  return [...m].sort((a, b) => a[0] - b[0]).map(([axis, name]) => ({key: (i + 1) + "-" + axis, lecture: i + 1, axis, name}));
+});
+const ALL_KEYS = AXES.flat().map(a => a.key);
+const AXIS_NAME = new Map(AXES.flat().map(a => [a.key, a]));
+let attempt = null;               // {items:[{id,order}], answers:[], index, flags:[], deadline}
+let timerTick = 0;
+let setup = {axes: new Set(ALL_KEYS), count: 10, timed: 0};
+let storageOk = true;
+
+/* ---------- local storage (current attempt only) ---------- */
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(attempt)); storageOk = true; }
+  catch (e) { storageOk = false; }
+}
+function clearSaved() { try { localStorage.removeItem(KEY); } catch (e) {} }
+function loadSaved() {
+  try {
+    const a = JSON.parse(localStorage.getItem(KEY));
+    const valid = a && Array.isArray(a.items) && a.items.length > 0 && Array.isArray(a.answers) &&
+      a.answers.length === a.items.length &&
+      Number.isInteger(a.index) && a.index >= 0 && a.index < a.items.length &&
+      a.items.every(it => it && BY_ID.has(it.id) && Array.isArray(it.order) && [...it.order].sort().join() === "0,1,2,3") &&
+      a.answers.every(v => v === null || [0,1,2,3].includes(v)) &&
+      (a.deadline == null || typeof a.deadline === "number");
+    if (valid && !(Array.isArray(a.flags) && a.flags.length === a.items.length)) a.flags = a.items.map(() => false);
+    return valid ? a : null;
+  } catch (e) { return null; }
+}
+
+/* ---------- logic ---------- */
+function shuffle(list) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function pick(keys, count) {
+  // distribute questions evenly across the chosen axes (round-robin)
+  const groups = shuffle([...keys]).map(k => shuffle(BANK.filter(q => axisKey(q) === k)));
+  const total = groups.reduce((s, g) => s + g.length, 0);
+  const wanted = count === "all" ? total : Math.min(count, total);
+  const out = [];
+  for (let i = 0; out.length < wanted; i++)
+    for (const g of groups) if (g[i] && out.length < wanted) out.push(g[i].id);
+  return shuffle(out);
+}
+const MIN_PER_Q = 2.4; // ساعتان لكل 50 سؤالاً
+function start(ids, timed) {
+  attempt = {items: shuffle(ids).map(id => ({id, order: shuffle([0,1,2,3])})), answers: ids.map(() => null), index: 0,
+             flags: ids.map(() => false), deadline: timed ? Date.now() + Math.round(minutesFor(timed, ids.length) * 60000) : null};
+  save();
+  showQuiz();
+}
+function grade(a) {
+  const rows = a.items.map((it, i) => {
+    const q = BY_ID.get(it.id), chosen = a.answers[i];
+    return {q, order: it.order, chosen, ok: chosen === q.correctAnswer, number: i + 1, flagged: !!(a.flags && a.flags[i])};
+  });
+  return {rows, score: rows.filter(r => r.ok).length, total: rows.length,
+          missed: rows.filter(r => !r.ok).map(r => r.q.id), flagged: rows.filter(r => r.flagged).length, skipped: rows.filter(r => r.chosen === null).length};
+}
+
+/* ---------- DOM helpers ---------- */
+const PY_KW = new Set("False None True and as break case class continue def del elif else except finally for from global if import in is lambda match not or pass raise return try while with yield".split(" "));
+const PY_BI = new Set("print input len range int float str list tuple set dict type sum max min abs pow round sorted open super isinstance issubclass enumerate zip repr".split(" "));
+function codeBlock(src) {
+  const pre = el("pre", {class: "code", dir: "ltr", lang: "en", tabindex: "0", "aria-label": "الشفرة"});
+  const re = /(#[^\n]*)|([rbfRBF]?(?:"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)/g;
+  let last = 0, m;
+  while ((m = re.exec(src))) {
+    if (m.index > last) pre.append(src.slice(last, m.index));
+    let cls = m[1] ? "cm" : m[2] ? "st" : m[3] ? "nu" : PY_KW.has(m[4]) ? "kw" : PY_BI.has(m[4]) ? "bi" : /^\s*\(/.test(src.slice(re.lastIndex)) ? "fn" : null;
+    pre.append(cls ? el("span", {class: cls}, m[0]) : m[0]);
+    last = re.lastIndex;
+  }
+  pre.append(src.slice(last));
+  return pre;
+}
+const isCode = (q, o) => q.mono && !/[\u0600-\u06FF]/.test(q.options[o]);
+const optText = (q, o) => isCode(q, o) ? q.options[o] : rich(q.options[o]);
+const optProps = (q, o) => isCode(q, o) ? {class: "opt mono", dir: "ltr"} : {class: "opt"};
+const optSpan = (q, o) => isCode(q, o) ? el("span", {class: "mono", dir: "ltr"}, q.options[o]) : el("span", null, rich(q.options[o]));
+const TIMERS = [[0, "بدون"], [10, "10 د"], [15, "15 د"], [30, "30 د"], [60, "ساعة"], ["exam", "زمن الامتحان"]];
+const minutesFor = (t, n) => t === "exam" ? n * MIN_PER_Q : Number(t) || 0;
+function timerChips(get, set) {
+  const bs = TIMERS.map(([v, label]) => btn(label, () => { set(v); bs.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.timer === String(v)))); }, {"data-timer": v, "aria-pressed": String(String(get()) === String(v))}));
+  return el("div", {class: "chips wrap timers", id: "timers"}, bs);
+}
+function ask(msg, yes, onYes) {
+  const ov = el("div", {class: "ov", role: "dialog", "aria-modal": "true"});
+  ov.append(el("div", {class: "ovbox"}, el("p", null, msg), el("div", {class: "row"},
+    btn("إلغاء", () => ov.remove(), {id: "ask-no"}), btn(yes, () => { ov.remove(); onYes(); }, {class: "primary", id: "ask-yes"}))));
+  document.body.append(ov); ov.querySelector("#ask-yes").focus();
+}
+function explain(text) {
+  const i = text.indexOf("تنبيه:");
+  if (i < 0) return [el("p", null, el("strong", null, "التفسير: "), rich(text))];
+  return [i > 0 && el("p", null, el("strong", null, "التفسير: "), rich(text.slice(0, i).trim())),
+          el("p", {class: "note"}, el("strong", null, "تنبيه: "), rich(text.slice(i + 6).trim()))];
+}
+
+// Latin terms are isolated so that "C++" and similar render correctly inside Arabic text
+function rich(text) {
+  return String(text).split("$").map((part, i) => i % 2 === 0 ? richBase(part) : mathNode(part)).flat();
+}
+// tiny math markup inside $...$ : @f{a}{b} fraction, @s{a} sqrt, @r{n}{a} nth root, @b{a} overline, _x / _{..} sub, ^x / ^{..} sup
+function mathNode(src) {
+  let p = 0;
+  function arg() { p++; const n = seq(true); p++; return n; }
+  function seq(stop) {
+    const out = []; let buf = "";
+    const flush = () => { if (buf) { out.push(document.createTextNode(buf)); buf = ""; } };
+    while (p < src.length) {
+      const c = src[p];
+      if (stop && c === "}") break;
+      if (c === "@") {
+        flush();
+        const cmd = src[p + 1]; p += 2;
+        if (cmd === "f") { const a = arg(), b = arg(); out.push(el("span", {class: "fr"}, el("span", null, a), el("span", null, b))); }
+        else if (cmd === "s") { const a = arg(); out.push(el("span", {class: "rad"}, "\u221a", el("span", {class: "rv"}, a))); }
+        else if (cmd === "r") { const n = arg(), a = arg(); out.push(el("span", {class: "rad"}, el("sup", null, n), "\u221a", el("span", {class: "rv"}, a))); }
+        else if (cmd === "b") { out.push(el("span", {class: "mov"}, arg())); }
+        else buf += cmd;
+      } else if (c === "_" || c === "^") {
+        flush(); p++;
+        const a = src[p] === "{" ? arg() : [document.createTextNode(src[p++] || "")];
+        out.push(el(c === "_" ? "sub" : "sup", null, a));
+      } else { buf += c; p++; }
+    }
+    flush(); return out;
+  }
+  return el("span", {class: "m"}, seq(false));
+}
+function richBase(text) {
+  return String(text).split(/([A-Za-z_#\[{('"<>*.0-9][\x20-\x7E]*[A-Za-z0-9_)\]}'">+*%]|[A-Za-z_])/).map((part, i) => {
+    if (i % 2 === 0) return part;
+    const b = document.createElement("bdi"); b.dir = "ltr"; b.textContent = part; return b;
+  });
+}
+function el(tag, props, ...kids) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) node.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat(2)) if (kid != null && kid !== false) node.append(kid);
+  return node;
+}
+const btn = (label, onclick, props) => el("button", {type: "button", onclick, ...props}, label);
+let onLeave = null;
+function render(name, ...nodes) {
+  if (onLeave) { onLeave(); onLeave = null; }
+  document.body.classList.toggle("dark", name === "welcome");
+  const tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.content = name === "welcome" ? "#070d14" : "#0f191e";
+  app.dataset.screen = name;
+  app.replaceChildren(...nodes.filter(Boolean));
+  window.scrollTo(0, 0);
+  const h = app.querySelector("h1,h2");
+  if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); }
+}
+const storageWarning = () => !storageOk && el("p", {class: "warn"}, "تعذر الحفظ في هذا المتصفح: لا تحدّث الصفحة ولا تغلقها قبل إنهاء الاختبار.");
+
+/* ---------- screens ---------- */
+function showHome() {
+  const saved = loadSaved() || (storageOk ? null : attempt);
+  render("home",
+    el("h1", null, rich("Batch 33 Exam Trainer")),
+    el("p", null, "بنك أسئلة مقرر الإحصاء."),
+    el("div", {class: "card"},
+      el("p", null, `${BANK.length} سؤالاً من ${LECTURES.length} محاضرات و${ALL_KEYS.length} محوراً. الأسئلة والتفسير بالعربية، ولكل سؤال مرجع برقم صورة الدفتر.`),
+      el("p", {class: "mute"}, "للتدريب فقط وليس امتحاناً رسمياً. صيغت الأسئلة من ملخص مكتوب بخط اليد، وصُححت فيه بعض الأخطاء الحسابية، فراجع محاضرتك عند أي اختلاف."),
+      el("p", {class: "mute"}, "لا حسابات ولا إرسال بيانات. تُحفظ المحاولة الجارية على هذا الجهاز والمتصفح فقط، وقد تُحذف بمسح بيانات المتصفح.")),
+    el("div", {class: "stack"},
+      saved && btn(`متابعة المحاولة المحفوظة (${saved.answers.filter(v => v !== null).length} من ${saved.items.length})`,
+        () => { attempt = saved; showQuiz(); }, {class: "primary", id: "resume"}),
+      btn(saved ? "اختبار جديد" : "ابدأ اختباراً", showSetup, {class: saved ? "" : "primary", id: "new"}),
+      btn("المرجع الكامل: كل الأسئلة مع الإجابات (للمراجعة والطباعة)", showRef, {id: "ref"}),
+      el("a", {class: "link", href: TRAINER_URL, id: "trainer"}, "مدرب الامتحان التفاعلي للمادة ←")));
+}
+
+function showSetup() {
+  const available = () => BANK.filter(q => setup.axes.has(axisKey(q))).length;
+  const info = el("p", {class: "mute", id: "info", "aria-live": "polite"});
+  const startBtn = btn("بدء الاختبار", () => {
+    if (!setup.axes.size) return;
+    const go = () => start(pick(setup.axes, setup.count), setup.timed);
+    if (loadSaved()) ask("توجد محاولة محفوظة وستُحذف. هل تبدأ اختباراً جديداً؟", "نعم، ابدأ", go); else go();
+  }, {class: "primary", id: "start"});
+  const COUNTS = [10, 25, 40, 50, "all"];
+  const chips = COUNTS.map(c => btn(c === "all" ? "الكل" : String(c), () => { setup.count = c; update(); }, {"data-count": c}));
+  const lecBoxes = [], axBoxes = [], lecNotes = [];
+  const blocks = LECTURES.map((name, li) => {
+    const lecIn = el("input", {type: "checkbox", class: "lec-box", value: li + 1, onchange: e => {
+      AXES[li].forEach(a => e.target.checked ? setup.axes.add(a.key) : setup.axes.delete(a.key)); update(); }});
+    const note = el("span", {class: "n"});
+    lecBoxes.push(lecIn); lecNotes.push(note);
+    const rows = AXES[li].map(a => {
+      const input = el("input", {type: "checkbox", class: "ax-box", "data-key": a.key, onchange: e => {
+        e.target.checked ? setup.axes.add(a.key) : setup.axes.delete(a.key); update(); }});
+      axBoxes.push(input);
+      return el("label", {class: "check sub"}, input, el("span", null, `${a.axis}. `, rich(a.name)));
+    });
+    return el("div", {class: "card lecbox", "data-lecture": li + 1},
+      el("label", {class: "check lec"}, lecIn, el("span", null, `المحاضرة ${li + 1}: `, rich(name), " ", note)), rows);
+  });
+  const setAll = on => { setup.axes = new Set(on ? ALL_KEYS : []); update(); };
+  function update() {
+    const n = available();
+    if (setup.count !== "all" && n < setup.count) {
+      const fit = [50, 40, 25, 10].find(v => v <= n);
+      setup.count = fit || "all";
+    }
+    chips.forEach(c => {
+      const v = c.dataset.count;
+      c.setAttribute("aria-pressed", String(String(setup.count) === v));
+      c.disabled = v !== "all" && n < Number(v);
+    });
+    axBoxes.forEach(b => { b.checked = setup.axes.has(b.dataset.key); });
+    lecBoxes.forEach((b, li) => {
+      const on = AXES[li].filter(a => setup.axes.has(a.key)).length;
+      b.checked = on === AXES[li].length;
+      b.indeterminate = on > 0 && on < AXES[li].length;
+      const q = BANK.filter(x => lectureOf(x.id) === li + 1 && setup.axes.has(axisKey(x))).length;
+      lecNotes[li].textContent = `(${q} سؤالاً)`;
+    });
+    const used = setup.count === "all" ? n : Math.min(setup.count, n);
+    info.textContent = n ? `المتاح ${n} سؤالاً، وسيحتوي اختبارك على ${used}` + (setup.timed ? `، والزمن ${Math.round(minutesFor(setup.timed, used))} دقيقة.` : "، بلا مؤقت.") : "اختر محوراً واحداً على الأقل.";
+    startBtn.disabled = !n;
+  }
+  render("setup",
+    el("h2", null, "إعداد الاختبار"),
+    el("div", {class: "card"}, el("strong", null, "عدد الأسئلة"), el("div", {class: "chips wrap"}, chips), info,
+      el("strong", null, "المؤقت"), timerChips(() => setup.timed, v => { setup.timed = v; update(); }),
+      el("p", {class: "mute small"}, "زمن الامتحان: ساعتان لكل 50 سؤالاً، أي 2.4 دقيقة لكل سؤال.")),
+    el("div", {class: "card"}, el("strong", null, "المحاضرات والمحاور"),
+      el("p", {class: "mute"}, "تحديد المحاضرة يحدد كل محاوره، ويمكنك إلغاء محور بعينه."),
+      el("div", {class: "row"}, btn("تحديد الكل", () => setAll(true), {id: "all"}), btn("إلغاء الكل", () => setAll(false), {id: "none"}))),
+    ...blocks,
+    el("div", {class: "stack"}, startBtn, btn("رجوع", showHome)));
+  update();
+}
+
+function showQuiz() {
+  const i = attempt.index, item = attempt.items[i], q = BY_ID.get(item.id), total = attempt.items.length;
+  const answered = attempt.answers.filter(v => v !== null).length;
+  const go = n => { attempt.index = n; save(); showQuiz(); };
+  const options = item.order.map(original => btn(optText(q, original), e => {
+    attempt.answers[i] = original; save();
+    options.forEach(o => o.setAttribute("aria-pressed", String(o === e.currentTarget)));
+    counter.textContent = `أجبت عن ${attempt.answers.filter(v => v !== null).length} من ${total}`;
+    cells[i].classList.add("done");
+    if (!storageOk && !app.querySelector(".warn")) app.prepend(storageWarning());
+  }, {...optProps(q, original), "data-original": original, "aria-pressed": String(attempt.answers[i] === original)}));
+  const flagBtn = btn(attempt.flags[i] ? "★ معلَّم" : "☆ علّم للمراجعة", () => {
+    attempt.flags[i] = !attempt.flags[i]; save();
+    flagBtn.textContent = attempt.flags[i] ? "★ معلَّم" : "☆ علّم للمراجعة";
+    flagBtn.setAttribute("aria-pressed", String(attempt.flags[i]));
+    cells[i].classList.toggle("flagged", attempt.flags[i]);
+  }, {class: "flag", id: "flag", "aria-pressed": String(attempt.flags[i])});
+  const clock = attempt.deadline ? el("span", {class: "timer", id: "timer"}) : null;
+  const counter = el("span", {id: "answered"}, `أجبت عن ${answered} من ${total}`);
+  const cells = attempt.items.map((_, n) => btn(String(n + 1), () => go(n), {
+    class: (attempt.answers[n] !== null ? "done" : "") + (attempt.flags[n] ? " flagged" : ""), "aria-current": String(n === i),
+    "aria-label": `السؤال ${n + 1}`}));
+  render("quiz",
+    ...[storageWarning()].filter(Boolean),
+    el("p", {class: "mute"}, el("span", {id: "position"}, `السؤال ${i + 1} من ${total}`), " · ", counter, clock && " · ", clock),
+    el("progress", {max: total, value: i + 1, "aria-label": "موضع السؤال"}),
+    el("div", {class: "card", "data-id": q.id},
+      el("div", {class: "qhead"}, el("p", {class: "mute"}, `المحاضرة ${lectureOf(q.id)} · `, rich(q.topic)), flagBtn),
+      el("h2", null, rich(q.question)),
+      q.code && codeBlock(q.code),
+      el("div", {role: "group", "aria-label": "الخيارات"}, options)),
+    el("div", {class: "row"},
+      btn("السابق", () => go(i - 1), {id: "prev", disabled: i === 0}),
+      btn("التالي", () => go(i + 1), {id: "next", class: "primary", disabled: i === total - 1})),
+    el("details", null, el("summary", null, "الانتقال إلى سؤال"), el("div", {class: "grid"}, cells)),
+    el("div", {class: "stack"},
+      btn("إنهاء الاختبار", showConfirm, {id: "finish", class: i === total - 1 ? "primary" : ""}),
+      btn("الرئيسية (تبقى المحاولة محفوظة)", showHome, {id: "home"})));
+  if (attempt.deadline) {
+    const tick = () => {
+      const left = attempt.deadline - Date.now();
+      if (left <= 0) { finishNow(); return; }
+      const s = Math.ceil(left / 1000);
+      clock.textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+      clock.classList.toggle("low", left < 5 * 60000);
+    };
+    tick(); timerTick = setInterval(tick, 1000);
+    onLeave = () => { clearInterval(timerTick); timerTick = 0; };
+  }
+}
+function finishNow() { const result = grade(attempt); clearSaved(); attempt = null; showResult(result, true); }
+
+function showConfirm() {
+  const left = attempt.answers.filter(v => v === null).length;
+  render("confirm",
+    el("h2", null, "تأكيد الإنهاء"),
+    el("div", {class: "card"},
+      el("p", {id: "left"}, left ? `عدد الأسئلة غير المجابة: ${left}. ستُحسب خاطئة.` : "أجبت عن جميع الأسئلة."),
+      el("p", {class: "mute"}, "بعد التأكيد لا يمكن تعديل الإجابات.")),
+    el("div", {class: "stack"},
+      btn("تأكيد وعرض النتيجة", () => { const result = grade(attempt); clearSaved(); attempt = null; showResult(result); }, {class: "primary", id: "confirm"}),
+      attempt.flags.some(Boolean) && el("p", {class: "mute"}, `لديك ${attempt.flags.filter(Boolean).length} سؤالاً معلَّماً للمراجعة.`),
+      btn("رجوع إلى الاختبار", showQuiz, {id: "back"})));
+}
+
+function retryButtons(result) {
+  return el("div", {class: "stack"},
+    result.missed.length > 0 && btn(`إعادة الخاطئة وغير المجابة (${result.missed.length})`, () => start(result.missed), {class: "primary", id: "retry-missed"}),
+    btn("إعادة كل أسئلة هذا الاختبار", () => start(result.rows.map(r => r.q.id)), {id: "retry-all"}),
+    btn("اختبار جديد", showSetup, {id: "new"}));
+}
+
+function showResult(result, timeUp) {
+  const per = new Map(), perAxis = new Map();
+  for (const r of result.rows) {
+    const n = lectureOf(r.q.id), s = per.get(n) || [0, 0];
+    s[0] += r.ok ? 1 : 0; s[1]++; per.set(n, s);
+    const k = axisKey(r.q), t = perAxis.get(k) || [0, 0];
+    t[0] += r.ok ? 1 : 0; t[1]++; perAxis.set(k, t);
+  }
+  const axisOrder = k => { const [l, a] = k.split("-").map(Number); return l * 100 + a; };
+  render("result",
+    el("h2", null, "النتيجة"),
+    timeUp && el("p", {class: "warn", id: "timeup"}, "انتهى الوقت، فصُحِّح الاختبار تلقائياً."),
+    el("div", {class: "card"},
+      el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${result.score} / ${result.total}`)),
+      el("p", {id: "percent", style: "text-align:center"}, `${Math.round(100 * result.score / result.total)}%`),
+      el("p", {class: "mute", style: "text-align:center"}, `صحيحة: ${result.score} · خاطئة: ${result.total - result.score - result.skipped} · غير مجابة: ${result.skipped}`)),
+    el("div", {class: "card"}, el("strong", null, "الأداء حسب المحاضرة"),
+      el("table", null, el("tbody", null, [...per].sort((a, b) => a[0] - b[0]).map(([n, [ok, all]]) =>
+        el("tr", null, el("td", null, `${n}. `, rich(LECTURES[n - 1])), el("td", null, el("bdi", {dir: "ltr"}, `${ok} / ${all}`))))))),
+    el("div", {class: "card"}, el("strong", null, "الأداء حسب المحور"),
+      el("table", {id: "by-axis"}, el("tbody", null, [...perAxis].sort((a, b) => axisOrder(a[0]) - axisOrder(b[0])).map(([k, [ok, all]]) =>
+        el("tr", null, el("td", null, `م${k.split("-")[0]} · `, rich(AXIS_NAME.get(k).name)), el("td", null, el("bdi", {dir: "ltr"}, `${ok} / ${all}`))))))),
+    el("div", {class: "stack"}, btn("مراجعة الإجابات", () => showReview(result, false), {id: "review", class: "primary"})),
+    retryButtons(result),
+    el("p", {class: "mute"}, "لا تُحفظ النتيجة: ستفقدها عند تحديث الصفحة أو إغلاقها."));
+}
+
+function showReview(result, onlyMissed) {
+  const rows = result.rows.filter(r => onlyMissed === "flag" ? r.flagged : !onlyMissed || !r.ok);
+  const cards = rows.map(r => el("article", {class: "card", "data-id": r.q.id},
+    el("p", {class: "mute"}, `السؤال ${r.number} · ${r.ok ? "✅ صحيحة" : r.chosen === null ? "⚪ غير مجابة" : "❌ خاطئة"}${r.flagged ? " · ★ معلَّم" : ""}`),
+    el("h2", null, rich(r.q.question)),
+    r.q.code && codeBlock(r.q.code),
+    r.order.map(o => {
+      const right = o === r.q.correctAnswer, mine = o === r.chosen;
+      const tag = right && mine ? "إجابتك، وهي صحيحة ✓ " : right ? "الإجابة الصحيحة ✓ " : mine ? "إجابتك ✗ " : "";
+      return el("div", {class: "ans" + (right ? " good" : mine ? " wrong" : ""), "data-original": o},
+        tag && el("strong", {class: "tag"}, tag), optSpan(r.q, o));
+    }),
+    explain(r.q.explanation),
+    el("p", {class: "mute"}, `المرجع: ${r.q.sourceFile} · المحاضرة ${lectureOf(r.q.id)} · ${r.q.pageOrSlide} · `, rich(r.q.id))));
+  const filter = (label, value, id) => btn(label, () => showReview(result, value), {"aria-pressed": String(onlyMissed === value), id});
+  render("review",
+    el("h2", null, "مراجعة الإجابات"),
+    el("div", {class: "chips"}, filter("الكل", false, "f-all"), filter("الأخطاء", true, "f-missed"), result.flagged > 0 && filter(`المعلَّمة (${result.flagged})`, "flag", "f-flag")),
+    ...(cards.length ? cards : [el("p", {class: "card"}, onlyMissed === "flag" ? "لا توجد أسئلة معلَّمة." : "لا توجد أخطاء. أحسنت!")]),
+    el("div", {class: "stack"}, btn("العودة إلى النتيجة", () => showResult(result), {id: "to-result"})),
+    retryButtons(result));
+}
+
+/* ---------- welcome screen ---------- */
+
+function showRef(chapter) {
+  if (chapter === undefined) chapter = 1;
+  const qs = BANK.filter(q => !chapter || lectureOf(q.id) === chapter);
+  const blocks = [];
+  let ax = null, ch = 0;
+  for (const q of qs) {
+    if (!chapter && lectureOf(q.id) !== ch) { ch = lectureOf(q.id); blocks.push(el("h2", {class: "chap"}, `المحاضرة ${ch}: `, rich(LECTURES[ch - 1]))); }
+    if (q.axis !== ax) { ax = q.axis; blocks.push(el("h3", null, `${q.axis}. `, rich(q.topic))); }
+    blocks.push(el("article", {class: "card", "data-id": q.id},
+      el("p", {class: "mute"}, rich(q.id), ` · ${q.pageOrSlide}`),
+      el("h2", null, rich(q.question)),
+      q.code && codeBlock(q.code),
+      el("div", {class: "ans good"}, el("strong", {class: "tag"}, "الإجابة الصحيحة ✓ "),
+        optSpan(q, q.correctAnswer)),
+      explain(q.explanation)));
+  }
+  const tabs = LECTURES.map((name, i) => btn(String(i + 1), () => showRef(i + 1), {"aria-pressed": String(chapter === i + 1), "aria-label": `المحاضرة ${i + 1}: ${name}`}));
+  render("ref",
+    el("h2", null, "المرجع الكامل"),
+    el("p", {class: "mute noprint"}, "كل أسئلة المحاضرة مع الإجابة الصحيحة والتفسير. لتنزيل المرجع كاملاً في ملف واحد استخدم زر التنزيل بالأسفل."),
+    el("div", {class: "chips", id: "ref-tabs"}, tabs),
+    el("div", {class: "ref"}, chapter ? el("h2", null, `المحاضرة ${chapter}: `, rich(LECTURES[chapter - 1]), ` (${qs.length} سؤالاً)`) : el("h2", null, `بنك أسئلة الإحصاء: المرجع الكامل (${qs.length} سؤالاً)`), blocks),
+    el("div", {class: "stack noprint"},
+      el("a", {class: "dl", id: "pdf", href: "statistics-reference.pdf", download: "statistics-reference.pdf"}, "تنزيل المرجع كاملاً PDF"),
+      btn("طباعة هذه المحاضرة", () => window.print(), {id: "print"}), btn("الرئيسية", showHome)));
+}
+
+let rainRaf = 0;
+const reducedMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function startRain() {
+  const c = document.getElementById("fx");
+  if (!c || reducedMotion()) return () => {};
+  const ctx = c.getContext("2d");
+  const size = 18, glyphs = "0123456789σμΣ√∪∩≤≥%+=−×";
+  let drops = [], last = 0;
+  function resize() {
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    drops = Array.from({length: Math.ceil(c.width / size)}, () => Math.random() * -40);
+    ctx.font = size - 2 + "px " + getComputedStyle(document.documentElement).getPropertyValue("--mono");
+  }
+  function frame(t) {
+    rainRaf = requestAnimationFrame(frame);
+    if (t - last < 60) return;
+    last = t;
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = "rgba(0,0,0,.14)";
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "#37f2a0";
+    drops.forEach((y, i) => {
+      ctx.fillText(glyphs[Math.floor(Math.random() * glyphs.length)], i * size, y * size);
+      drops[i] = y * size > c.height && Math.random() > .96 ? 0 : y + 1;
+    });
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  rainRaf = requestAnimationFrame(frame);
+  return () => { cancelAnimationFrame(rainRaf); rainRaf = 0; window.removeEventListener("resize", resize); ctx.clearRect(0, 0, c.width, c.height); };
+}
+
+function showWelcome() {
+  const reduced = reducedMotion();
+  const lines = [
+    {c: "cmd", t: "$ batch33 --init"},
+    {c: "ok", t: `✓ units      : ${LECTURES.length}`},
+    {c: "ok", t: `✓ axes       : ${ALL_KEYS.length}`},
+    {c: "ok", t: `✓ questions  : ${BANK.length}`},
+    {c: "ok", t: "✓ accounts   : none"},
+    {c: "ok", t: "✓ tracking   : none"},
+    {c: "go-line", t: "> ready"}
+  ];
+  const caret = el("span", {class: "caret"});
+  const pre = el("pre", {"aria-hidden": "true"}, el("span", {class: "cmd"}, "$ ", caret));
+  const slot = pre.firstChild;
+  const timers = [], frames = [];
+  if (reduced) {
+    lines.forEach(L => pre.insertBefore(el("span", {class: L.c}, L.t), slot));
+  } else {
+    let li = 0, ci = 0, cur = null;
+    const tick = () => {
+      if (li >= lines.length) return;
+      const L = lines[li];
+      if (ci === 0) { cur = el("span", {class: L.c}); pre.insertBefore(cur, slot); }
+      cur.textContent = L.t.slice(0, ++ci);
+      if (ci >= L.t.length) { li++; ci = 0; timers.push(setTimeout(tick, 260)); }
+      else timers.push(setTimeout(tick, 24));
+    };
+    timers.push(setTimeout(tick, 500));
+  }
+  const stat = (n, label) => el("div", {class: "stat"}, el("div", {class: "stat-n", "data-n": n}, String(reduced ? n : 0)), el("div", {class: "stat-l"}, label));
+  const stats = el("div", {class: "stats"}, stat(BANK.length, "سؤال"), stat(LECTURES.length, "محاضرات"), stat(ALL_KEYS.length, "محوراً"));
+  if (!reduced) {
+    let t0 = 0;
+    const count = t => {
+      t0 = t0 || t;
+      const p = Math.min(1, (t - t0) / 1100);
+      stats.querySelectorAll(".stat-n").forEach(n => { n.textContent = String(Math.round(Number(n.dataset.n) * (1 - Math.pow(1 - p, 3)))); });
+      if (p < 1) frames.push(requestAnimationFrame(count));
+    };
+    frames.push(requestAnimationFrame(count));
+  }
+  const tags = ["Mean", "Median", "Mode", "Std Dev", "Variance", "Probability", "Union", "Bayes", "Binomial", "Sampling"];
+  render("welcome",
+    el("div", {class: "hero"},
+      el("span", {class: "chip"}, el("i", {class: "dot"}), "اللجنة الأكاديمية"),
+      el("h1", null,
+        el("span", {class: "batch", "data-text": "Batch 33"}, "Batch 33"),
+        el("span", {class: "subtitle"}, "EXAM TRAINER")),
+      el("p", {class: "tagline"}, "بنك أسئلة الإحصاء بنظام الامتحان MCQ"),
+      el("div", {class: "term"},
+        el("div", {class: "term-bar"}, el("i"), el("i"), el("i"), el("span", null, "batch33.sh")), pre),
+      stats,
+      el("section", {class: "panel"},
+        el("span", {class: "k"}, "// SUBJECT"),
+        el("h2", null, "الإحصاء", el("br"), el("bdi", {dir: "ltr"}, "Statistics")),
+        el("p", null, `يغطي المقرر تعريف الإحصاء والبيانات، ومقاييس النزعة المركزية والتشتت والجداول والرسوم، ثم الأوساط والانحراف المعياري والترميز، وبعدها الاحتمالات والأحداث والاحتمال الشرطي وبايز وتوزيعات المعاينة والتوزيع ذو الحدين، موزعة على ${LECTURES.length} محاضرات و${ALL_KEYS.length} محوراً.`),
+        el("div", {class: "tags"}, tags.map(t => el("span", null, t)))),
+      el("section", {class: "panel"},
+        el("span", {class: "k"}, "// ABOUT"),
+        el("h2", null, "عن المشروع"),
+        el("p", null, "اختر عدد الأسئلة ثم المحاضرات والمحاور، وأجب عن أسئلة اختيار من متعدد، ثم راجع إجاباتك مع التفسير ومرجع كل سؤال، وأعد الأسئلة التي أخطأت فيها."),
+        el("p", null, "إعداد اللجنة الأكاديمية، دفعة ", el("bdi", {dir: "ltr"}, "Batch 33"), ".")),
+      el("div", {class: "stack"},
+        btn(["ابدأ التدريب ", el("bdi", {dir: "ltr"}, "</>")], showHome, {class: "go", id: "enter"})),
+      el("p", {class: "foot"}, "للتدريب فقط وليس امتحاناً رسمياً. تعمل على جهازك دون إرسال بيانات.")));
+  const stopRain = startRain();
+  onLeave = () => { timers.forEach(clearTimeout); frames.forEach(cancelAnimationFrame); stopRain(); };
+}
+
+showWelcome();
+</script>
+</body>
+</html>

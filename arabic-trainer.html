@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#070d14">
+<link rel="icon" href="data:,">
+<title>Batch 33 · مدرب امتحان اللغة العربية المتخصصة</title>
+<style>
+:root{color-scheme:dark;--bg:#0f191e;--card:#16242b;--ink:#dce7eb;--mute:#93a8b0;--line:#2a3e47;--main:#4fc1cb;--on-main:#062528;--soft:#1c3a42;--ok:#63d394;--okbg:#14301f;--bad:#ff8f85;--badbg:#3b1d1a;--warnbg:#33290f;--warnline:#8a6d1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.7}
+main{max-width:640px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+h1{font-size:1.45rem;margin:0 0 8px;line-height:1.5}h2{font-size:1.15rem;margin:0 0 12px;line-height:1.7}
+h1:focus,h2:focus{outline:none}
+p{margin:8px 0}.mute{color:var(--mute);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;overflow-wrap:anywhere}
+button{font:inherit;min-height:48px;min-width:48px;border-radius:12px;border:1px solid var(--main);background:var(--card);color:var(--main);padding:8px 16px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span,summary:focus-visible{outline:3px solid #e09b16;outline-offset:2px}
+button.primary{background:var(--main);color:var(--on-main);font-weight:700}
+button:disabled{opacity:.4;cursor:default}
+.stack{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.row{display:flex;gap:10px;margin-top:12px}.row>button{flex:1}
+label.check{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--line);padding:6px 0;cursor:pointer}
+label.check:last-child{border-bottom:0}
+label.check input{width:22px;height:22px;accent-color:var(--main);flex:none}
+.chips{display:flex;gap:8px}.chips button{flex:1}
+[aria-pressed="true"]{background:var(--main);color:var(--on-main)}
+.opt{display:block;width:100%;text-align:right;margin-top:10px;color:var(--ink);border-color:var(--line)}
+.opt[aria-pressed="true"]{background:var(--soft);color:var(--ink);border:2px solid var(--main);font-weight:700}
+.opt[aria-pressed="true"]::before{content:"● ";color:var(--main)}
+progress{width:100%;height:10px;accent-color:var(--main)}
+details{margin-top:16px}summary{min-height:48px;display:flex;align-items:center;cursor:pointer;color:var(--main)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px}
+.grid button{padding:0}.grid .done{background:var(--soft)}.grid [aria-current="true"]{border-width:3px;font-weight:700}
+.score{font-size:2.4rem;font-weight:700;color:var(--main);text-align:center;line-height:1.4}
+table{width:100%;border-collapse:collapse}td+td{white-space:nowrap;width:1%}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right}
+.ans{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:8px}
+.ans.good{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.ans.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+label.check.sub{padding-inline-start:34px;min-height:44px}label.check.lec span{font-weight:700}.lecbox{padding:8px 16px}.lecbox .n{color:var(--mute);font-size:.85rem;font-weight:400}
+.en{direction:ltr;text-align:left;unicode-bidi:isolate}.opt.en{text-align:left}.ans .tag{display:block;text-align:right}.ans .en{display:block}
+
+.code{direction:ltr;text-align:left;unicode-bidi:isolate;background:#0a1216;border:1px solid #22343c;color:#e6edf3;border-radius:12px;padding:12px 14px;margin:10px 0;font:14.5px/1.65 var(--mono);white-space:pre;overflow-x:auto;tab-size:4;-webkit-overflow-scrolling:touch}
+.code .kw{color:#ff7b72}.code .st{color:#a5d6ff}.code .nu{color:#79c0ff}.code .cm{color:#8b949e;font-style:italic}.code .bi{color:#d2a8ff}.code .fn{color:#ffa657}
+.fillq{font-size:1.1em;line-height:2;white-space:pre-line;text-align:center}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%;vertical-align:middle;white-space:nowrap;line-height:1.5}
+.m .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.3;font-size:.95em}
+.m .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em}.m .fr>span:last-child{padding:0 .25em}
+.m .mov{display:inline-block;border-top:1.5px solid currentColor;line-height:1.15}
+.m .rad{display:inline-flex;align-items:stretch}.m .rv{border-top:1.5px solid currentColor;padding:0 .15em;margin-top:.12em}
+.m sub,.m sup{line-height:0;font-size:.72em}
+.m .vec,.m .hat{position:relative;display:inline-block}
+.m .vec::before{content:"\2192";position:absolute;top:-.7em;left:50%;transform:translateX(-50%);font-size:.65em;line-height:1}
+.m .hat::before{content:"^";position:absolute;top:-.45em;left:50%;transform:translateX(-50%);font-size:.8em;line-height:1}
+.m .int{display:inline-flex;align-items:center}.m .lim{display:inline-flex;flex-direction:column;justify-content:space-between;font-size:.6em;line-height:1.1;margin:0 .15em 0 .05em;min-height:2.4em}
+.m{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.mono{direction:ltr;text-align:left!important;unicode-bidi:isolate;font-family:var(--mono);white-space:pre-wrap;font-size:15px}
+.opt.mono[aria-pressed="true"]::before{content:"● "}
+.ans .mono{display:block}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.flag{min-height:40px;padding:4px 12px;font-size:.9rem;border-color:var(--line);color:var(--mute)}
+.flag[aria-pressed="true"]{background:var(--warnbg);border-color:#d4a21b;color:#ffd37a}
+.grid .flagged{box-shadow:inset 0 -4px 0 #d4a21b}
+.timer{font-family:var(--mono);font-weight:700;color:var(--main)}.timer.low{color:var(--bad)}
+.link{display:block;text-align:center;text-decoration:none;border:1px dashed var(--main);border-radius:12px;padding:12px;color:var(--main);font-weight:700}
+.ref h3{margin:18px 0 4px;color:var(--main)}.ref .card{break-inside:avoid}
+#ref-tabs{gap:6px}#ref-tabs button{min-width:36px;padding:4px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}.ovbox{background:var(--card);border-radius:14px;padding:16px;max-width:420px;width:100%}
+.small{font-size:.85rem}.chips.wrap{flex-wrap:wrap}.chips.wrap button{flex:1 0 auto;min-width:48px;padding:4px 10px}.chips button{white-space:nowrap}.dl{display:block;text-align:center;text-decoration:none;padding:12px;border-radius:12px;border:1px solid var(--main);color:var(--main);font-weight:700}
+.note{background:var(--warnbg);border-inline-start:4px solid #d4a21b;border-radius:8px;padding:6px 10px}
+@media print{html,body,body.dark{background:#fff!important;background-image:none!important;color-scheme:light!important}article.card{break-inside:avoid}:root{--bg:#fff;--card:#fff;--ink:#000;--mute:#444;--line:#bbb;--main:#0f5c66;--ok:#176b37;--okbg:#e5f4ea;--warnbg:#fff6df}body{background:#fff;color:#000}.stack,.row,.chips,button,details,progress,.noprint{display:none!important}.card{border-color:#bbb}.code{background:#f4f4f4;color:#000;white-space:pre-wrap}.code span{color:#000!important}}
+
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:86px;padding:10px 6px;border-color:var(--line);color:var(--ink);font-weight:700;font-size:.95rem;line-height:1.4}
+.tile .ic{font-size:1.6rem}
+.hero-card{background:linear-gradient(135deg,#1c3a42,#16242b)}
+.opt.right{background:var(--okbg);border:2px solid var(--ok);color:var(--ok);font-weight:700}
+.opt.wrongc{background:var(--badbg);border:2px solid var(--bad);color:var(--bad)}
+.opt:disabled{opacity:1}
+.fb{border-radius:12px;padding:12px 14px;margin:12px 0;border:1px solid}
+.fb.good{background:var(--okbg);border-color:var(--ok)}.fb.bad{background:var(--badbg);border-color:var(--bad)}
+.fb>strong{display:block;margin-bottom:4px}.fb.good>strong{color:var(--ok)}.fb.bad>strong{color:var(--bad)}
+.code.out{background:#0c2116;color:#b8f5c9;margin:6px 0}
+.stmt{font-size:1.1rem;line-height:1.9}
+.row .tf-yes{border-color:var(--ok);color:var(--ok);font-weight:700}.row .tf-no{border-color:var(--bad);color:var(--bad);font-weight:700}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cats .opt{margin-top:0;text-align:center}
+.picked{margin:4px 0;padding-inline-start:22px}.picked li{margin:4px 0}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.trow:last-child{border-bottom:0}.trow.sub>span:first-child{flex:1}
+button.mini{min-height:36px;padding:2px 12px;font-size:.88rem;flex:none}
+.lv{font-size:.78rem;border-radius:999px;padding:2px 10px;white-space:nowrap;flex:none}
+.lv-new{background:#22343c;color:var(--mute)}.lv-good{background:var(--okbg);color:var(--ok)}.lv-mid{background:var(--warnbg);color:#ffd37a}.lv-bad{background:var(--badbg);color:var(--bad)}
+.flash{text-align:center;min-height:170px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.flash .front{font-size:1.25rem;font-weight:700;text-align:center!important}
+.flash .backside{font-size:1.05rem;color:var(--main);font-weight:700}
+.date{font:inherit;min-height:48px;width:100%;margin:8px 0;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);color-scheme:dark}
+.book{color:var(--bad)}.real{color:var(--ok)}.lbl{font-weight:700}
+.tip{background:var(--warnbg);border-color:var(--warnline)}
+.warn{background:var(--warnbg);border:1px solid var(--warnline);border-radius:12px;padding:10px 14px}
+
+/* ---------- welcome screen ---------- */
+body.dark{background:#070d14;color:#d7e6ee;background-image:linear-gradient(rgba(56,209,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(56,209,255,.06) 1px,transparent 1px);background-size:32px 32px}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.3;pointer-events:none;display:none}
+body.dark #fx{display:block}
+body.dark main{position:relative;z-index:1}
+:root{--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.hero{display:flex;flex-direction:column;gap:14px;padding-top:8px}
+.hero>*{animation:up .6s both}
+.hero>:nth-child(2){animation-delay:.08s}.hero>:nth-child(3){animation-delay:.16s}.hero>:nth-child(4){animation-delay:.24s}
+.hero>:nth-child(5){animation-delay:.32s}.hero>:nth-child(6){animation-delay:.4s}.hero>:nth-child(7){animation-delay:.48s}.hero>:nth-child(8){animation-delay:.56s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.chip{align-self:center;display:inline-flex;align-items:center;gap:10px;border:1px solid #1f7f8c;color:#8ff3ff;background:rgba(15,92,102,.3);border-radius:999px;padding:4px 16px;font-size:.95rem}
+.dot{width:9px;height:9px;border-radius:50%;background:#37f2a0;box-shadow:0 0 10px #37f2a0;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+.hero h1{margin:0;text-align:center;line-height:1.15}
+.batch{display:block;direction:ltr;font-family:var(--mono);font-weight:800;font-size:clamp(2.8rem,17vw,5rem);background:linear-gradient(90deg,#37f2a0,#38d1ff 55%,#9a8bff);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative;letter-spacing:-1px}
+.batch::before,.batch::after{content:attr(data-text);position:absolute;inset:0;-webkit-text-fill-color:currentColor;background:none;opacity:0;pointer-events:none}
+.batch::before{color:#38d1ff;animation:glitchA 6s infinite}
+.batch::after{color:#ff5fa2;animation:glitchB 6s infinite}
+@keyframes glitchA{0%,92%,100%{opacity:0;transform:none}93%{opacity:.8;transform:translate(-3px,1px);clip-path:inset(10% 0 55% 0)}96%{opacity:.8;transform:translate(2px,-1px);clip-path:inset(60% 0 8% 0)}}
+@keyframes glitchB{0%,92%,100%{opacity:0;transform:none}94%{opacity:.7;transform:translate(3px,0);clip-path:inset(50% 0 20% 0)}97%{opacity:.7;transform:translate(-2px,1px);clip-path:inset(5% 0 70% 0)}}
+.subtitle{display:block;direction:ltr;font-family:var(--mono);font-size:1.15rem;color:#8fb3c2;margin-top:4px;letter-spacing:.3em}
+.tagline{text-align:center;color:#a9c3cf;margin:0}
+.term{direction:ltr;text-align:left;background:rgba(5,12,19,.88);border:1px solid #1d3d4b;border-radius:14px;overflow:hidden;box-shadow:0 0 28px rgba(56,209,255,.1)}
+.term-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid #1d3d4b;font-family:var(--mono);font-size:.78rem;color:#6f8f9d}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:#2a4452}.term-bar i:first-child{background:#ff5f6d}.term-bar i:nth-child(2){background:#ffbd4a}.term-bar i:nth-child(3){background:#37f2a0}
+.term-bar span{margin-left:auto}
+.term pre{margin:0;padding:14px;font-family:var(--mono);font-size:.84rem;line-height:1.75;min-height:10.6em;color:#bfe9d5;white-space:pre-wrap}
+.term pre span{display:block}.term .cmd{color:#38d1ff}.term .ok{color:#37f2a0}.term .go-line{color:#ffd166}
+.term pre .caret,.caret{display:inline-block;width:.6em;height:1.05em;background:#37f2a0;vertical-align:-3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:rgba(9,22,33,.82);border:1px solid #1d3d4b;border-radius:12px;padding:12px 6px;text-align:center}
+.stat-n{font-family:var(--mono);font-size:1.9rem;font-weight:700;color:#38d1ff;line-height:1.3}
+.stat-l{font-size:.82rem;color:#9bb5c1;line-height:1.5}
+.panel{background:rgba(9,22,33,.84);border:1px solid #1d3d4b;border-radius:14px;padding:16px}
+.panel h2{margin:0 0 6px;font-size:1.05rem;color:#e8f6fb}
+.panel p{color:#b3cbd6;margin:6px 0}
+.panel .k{font-family:var(--mono);color:#37f2a0;font-size:.8rem;letter-spacing:.08em;direction:ltr;text-align:right;display:block;margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tags span{font-size:.85rem;border:1px solid #24596a;color:#9fe6f3;background:rgba(56,209,255,.08);border-radius:8px;padding:2px 10px}
+.tags span::before{content:"#";color:#37f2a0;margin-inline-end:2px}
+button.go{background:#37f2a0;border-color:#37f2a0;color:#04210f;font-weight:800;font-size:1.05rem;box-shadow:0 0 22px rgba(55,242,160,.35);animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 34px rgba(55,242,160,.6)}}
+.foot{font-size:.85rem;color:#8aa5b2;text-align:center;margin:0}
+body.dark :focus-visible{outline-color:#ffd166}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main id="app"><noscript>هذا التطبيق يحتاج إلى تفعيل JavaScript.</noscript></main>
+<script id="bank" type="application/json">[{"id":"L01-Q001","subject":"اللغة العربية المتخصصة","axis":1,"topic":"أحداث القصة","question":"ما سبب صنع نوح عليه السلام للفلك؟","options":["للهرب من قومه","لحبه البحر","لجمع الحيوانات فقط","بأمر الله ووحيه"],"correctAnswer":3,"explanation":"قال تعالى: «واصنع الفلك بأعيننا ووحينا». فالصنع كان امتثالاً لأمر الله.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 1 · أحداث القصة","sourceType":"lecture"},{"id":"L01-Q002","subject":"اللغة العربية المتخصصة","axis":1,"topic":"أحداث القصة","question":"كيف كان موقف قوم نوح وهو يصنع الفلك؟","options":["أعانوه","سخروا منه","تجاهلوه","صدقوه"],"correctAnswer":1,"explanation":"كلما مر عليه ملأ من قومه سخروا منه، فرد: «إن تسخروا منا فإنا نسخر منكم».","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 1 · أحداث القصة","sourceType":"lecture"},{"id":"L01-Q003","subject":"اللغة العربية المتخصصة","axis":1,"topic":"أحداث القصة","question":"ماذا قال ابن نوح حين دعاه أبوه للركوب؟","options":["سأركب فوراً","لا أخاف الماء","سآوي إلى جبل يعصمني من الماء","سأركب معك يا أبي حتى ينجيني الله"],"correctAnswer":2,"explanation":"رفض الابن بسبب إصراره على الكفر، فأجابه نوح: «لا عاصم اليوم من أمر الله إلا من رحم».","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 1 · أحداث القصة","sourceType":"lecture"},{"id":"L01-Q004","subject":"اللغة العربية المتخصصة","axis":1,"topic":"أحداث القصة","question":"ما الذي حال بين نوح وابنه؟","options":["الريح","الظلام","امتلاء السفينة","الموج"],"correctAnswer":3,"explanation":"«وحال بينهما الموج فكان من المغرقين».","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 1 · أحداث القصة","sourceType":"lecture"},{"id":"L01-Q005","subject":"اللغة العربية المتخصصة","axis":1,"topic":"أحداث القصة","question":"أين استقرت السفينة بعد الطوفان؟","options":["على جبل أحد","على جبل الطور","على الجودي","على جبل لبنان"],"correctAnswer":2,"explanation":"«واستوت على الجودي»، وقيل «بعدًا للقوم الظالمين».","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 1 · أحداث القصة","sourceType":"lecture"},{"id":"L01-Q006","subject":"اللغة العربية المتخصصة","axis":1,"topic":"أحداث القصة","question":"ما موقع الآيات المقررة من القرآن الكريم؟","options":["سورة هود، الآيات 36 - 44","سورة نوح، الآيات من 1 إلى 28","سورة الأعراف","سورة يوسف"],"correctAnswer":0,"explanation":"النص من سورة هود (الآيات 36-44).","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 1 · أحداث القصة","sourceType":"lecture"},{"id":"L01-Q007","subject":"اللغة العربية المتخصصة","axis":1,"topic":"أحداث القصة","question":"ماذا أُوحي إلى نوح في بداية الآيات؟","options":["أن يبني بيتاً","أن يهاجر","أن يقاتل قومه حتى يؤمنوا بالله وحده","أنه لن يؤمن من قومه إلا من قد آمن"],"correctAnswer":3,"explanation":"«وأوحي إلى نوح أنه لن يؤمن من قومك إلا من قد آمن فلا تبتئس».","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 1 · أحداث القصة","sourceType":"lecture"},{"id":"L01-Q008","subject":"اللغة العربية المتخصصة","axis":2,"topic":"معاني الكلمات","question":"معنى «فار التنور»:","options":["تفجر الماء من سطح الأرض","اشتعلت النار في تنور الخبز بالبيت","هبت الريح","نزل المطر فقط"],"correctAnswer":0,"explanation":"فار التنور: تفجر الماء من الأرض علامة على بدء الطوفان.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 1 · معاني الكلمات","sourceType":"lecture"},{"id":"L01-Q009","subject":"اللغة العربية المتخصصة","axis":2,"topic":"معاني الكلمات","question":"معنى «لا تبتئس»:","options":["لا تخف","لا يشتد حزنك","لا تتأخر","لا تسأل"],"correctAnswer":1,"explanation":"ابتأس: اشتد حزنه.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 1 · معاني الكلمات","sourceType":"lecture"},{"id":"L01-Q010","subject":"اللغة العربية المتخصصة","axis":2,"topic":"معاني الكلمات","question":"معنى «غيض الماء»:","options":["غار في جوف الأرض","ارتفع","تبخر بفعل حرارة الشمس","تجمد"],"correctAnswer":0,"explanation":"غيض الماء: نقص وغار في جوف الأرض.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 1 · معاني الكلمات","sourceType":"lecture"},{"id":"L01-Q011","subject":"اللغة العربية المتخصصة","axis":2,"topic":"معاني الكلمات","question":"المقصود بـ «إلا من سبق عليه القول منهم»:","options":["قومه جميعاً","المؤمنون","زوجته وابنه","الحيوانات"],"correctAnswer":2,"explanation":"سبق عليهم القول بالهلاك لكفرهم.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 1 · معاني الكلمات","sourceType":"lecture"},{"id":"L01-Q012","subject":"اللغة العربية المتخصصة","axis":2,"topic":"معاني الكلمات","question":"معنى «يا سماء أقلعي»:","options":["أمطري","اتسعي","اظلمي","كفي عن الأمطار"],"correctAnswer":3,"explanation":"أقلع المطر: كف وتوقف.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 1 · معاني الكلمات","sourceType":"lecture"},{"id":"L01-Q013","subject":"اللغة العربية المتخصصة","axis":2,"topic":"معاني الكلمات","question":"معنى «في معزل»:","options":["في السفينة بين المؤمنين مع أبيه","في الجبل","في القرية","في مكان منعزل عن أبيه"],"correctAnswer":3,"explanation":"كان الابن بعيداً عن أبيه.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 1 · معاني الكلمات","sourceType":"lecture"},{"id":"L01-Q014","subject":"اللغة العربية المتخصصة","axis":2,"topic":"معاني الكلمات","question":"«بعدًا للقوم الظالمين» تعني:","options":["سفراً بعيداً عن ديارهم إلى أرض أخرى","غربة","ضعفاً","هلاكاً يبعدهم عن رحمة الله"],"correctAnswer":3,"explanation":"دعاء بالهلاك والإبعاد عن رحمة الله.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 1 · معاني الكلمات","sourceType":"lecture"},{"id":"L01-Q015","subject":"اللغة العربية المتخصصة","axis":3,"topic":"البلاغة والتعليق","question":"لماذا استُخدم الفعل المضارع في «ويصنع الفلك»؟","options":["لاستحضار الموقف كأنه مشاهد","للدلالة على أن الصنع سيقع في المستقبل","للأمر","للنفي"],"correctAnswer":0,"explanation":"المضارع يحضر الحدث أمام القارئ.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 1 · البلاغة والتعليق","sourceType":"lecture"},{"id":"L01-Q016","subject":"اللغة العربية المتخصصة","axis":3,"topic":"البلاغة والتعليق","question":"«وهي تجري بهم في موج كالجبال» فيها:","options":["استعارة مكنية","تشبيه يصور هول الموج","كناية","طباق"],"correctAnswer":1,"explanation":"شبه الموج بالجبال في العلو والضخامة.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 1 · البلاغة والتعليق","sourceType":"lecture"},{"id":"L01-Q017","subject":"اللغة العربية المتخصصة","axis":3,"topic":"البلاغة والتعليق","question":"لماذا جاء «وقيل يا أرض ابلعي ماءك...» موجزاً؟","options":["لأن نفاذ أمر الله يقتضي الإيجاز","لضعف الأسلوب","لقلة الألفاظ المناسبة للتعبير عن الطوفان","للتكرار"],"correctAnswer":0,"explanation":"التفصيل في السرد، والإيجاز عند نفاذ أمر الله.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 1 · البلاغة والتعليق","sourceType":"lecture"},{"id":"L01-Q018","subject":"اللغة العربية المتخصصة","axis":3,"topic":"البلاغة والتعليق","question":"لماذا جاء الفعل ماضياً في «جاء أمرنا وفار التنور»؟","options":["لأنه حدث قديم انقضى ولا صلة له بالحاضر","أمر صدر للطبيعة فاستجابت فوراً","للتوكيد فقط","لتمييز الزمن"],"correctAnswer":1,"explanation":"الماضي حكاية لاستجابة الطبيعة الفورية.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 1 · البلاغة والتعليق","sourceType":"lecture"},{"id":"L02-Q001","subject":"اللغة العربية المتخصصة","axis":1,"topic":"الكاتب والمناسبة","question":"من كاتب رسالة «صفة الإمام العادل» ولمن كتبها؟","options":["عمر إلى الحسن","الحسن إلى معاوية","الحسن البصري إلى عمر بن عبد العزيز","أحمد حسن الزيات إلى عمر بن عبد العزيز"],"correctAnswer":2,"explanation":"كتبها الحسن البصري بطلب من الخليفة عمر بن عبد العزيز.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 2 · الكاتب والمناسبة","sourceType":"lecture"},{"id":"L02-Q002","subject":"اللغة العربية المتخصصة","axis":1,"topic":"الكاتب والمناسبة","question":"ما سبب كتابة الرسالة؟","options":["خلاف بينهما","شكوى رفعها الحسن من ظلم الولاة وجورهم على الرعية","حث على الحرب","طلب عمر أن يكتب له الحسن صفة الإمام العادل"],"correctAnswer":3,"explanation":"كان عمر يكتب إلى الوعاظ والزهاد أن يكتبوا إليه بعظاتهم.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 2 · الكاتب والمناسبة","sourceType":"lecture"},{"id":"L02-Q003","subject":"اللغة العربية المتخصصة","axis":1,"topic":"الكاتب والمناسبة","question":"سنة وفاة الحسن البصري:","options":["21هـ","132هـ","90هـ","110هـ"],"correctAnswer":3,"explanation":"ولد سنة 21هـ بالمدينة وتوفي سنة 110هـ.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 2 · الكاتب والمناسبة","sourceType":"lecture"},{"id":"L02-Q004","subject":"اللغة العربية المتخصصة","axis":1,"topic":"الكاتب والمناسبة","question":"كان الحسن البصري:","options":["عالماً زاهداً خطيباً بليغاً","قائد جيش","شاعراً مداحاً يتكسب بشعره من الخلفاء","وزيراً"],"correctAnswer":0,"explanation":"عمل كاتباً لبعض الولاة ثم تفرغ للوعظ في البصرة.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 2 · الكاتب والمناسبة","sourceType":"lecture"},{"id":"L02-Q005","subject":"اللغة العربية المتخصصة","axis":2,"topic":"الصور الست","question":"لماذا شبه الحسن الإمام العادل بالراعي الشفيق؟","options":["لأنه يسافر","لأنه يملك إبلاً","لأنه يحمي رعيته من الهلاك","لأنه يعيش في الصحراء مع الإبل والغنم"],"correctAnswer":2,"explanation":"الراعي يرتاد المراعي ويحمي من السباع والحر والبرد.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 2 · الصور الست","sourceType":"lecture"},{"id":"L02-Q006","subject":"اللغة العربية المتخصصة","axis":2,"topic":"الصور الست","question":"ماذا أراد بتشبيه الإمام بالقلب بين الجوارح؟","options":["أنه أقوى عضو","صلاح الأمة بصلاح الإمام","أنه طبيب","أن الناس لا يحتاجون إماماً"],"correctAnswer":1,"explanation":"تصلح الجوارح بصلاحه وتفسد بفساده (إشارة لحديث المضغة).","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 2 · الصور الست","sourceType":"lecture"},{"id":"L02-Q007","subject":"اللغة العربية المتخصصة","axis":2,"topic":"الصور الست","question":"الصورة الرابعة للإمام العادل:","options":["الراعي الشفيق الذي يرتاد المراعي","الأب","وصي اليتامى وخازن المساكين","القلب"],"correctAnswer":2,"explanation":"يحفظ للمساكين قوتهم وأموالهم ويردها عند الضرورة.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 2 · الصور الست","sourceType":"lecture"},{"id":"L02-Q008","subject":"اللغة العربية المتخصصة","axis":2,"topic":"الصور الست","question":"الصورة السادسة للإمام العادل:","options":["الأم الحنون البرة الرفيقة بولدها","الواسطة بين الله وعباده","الراعي","كافل اليتامى"],"correctAnswer":1,"explanation":"يتبع الحق ويدعو الناس إليه.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 2 · الصور الست","sourceType":"lecture"},{"id":"L02-Q009","subject":"اللغة العربية المتخصصة","axis":2,"topic":"الصور الست","question":"عدد صور الإمام العادل في الشرح:","options":["ست صور","ثلاث","أربع","عشر"],"correctAnswer":0,"explanation":"راعٍ، أب، أم، وصي اليتامى، قلب، واسطة.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 2 · الصور الست","sourceType":"lecture"},{"id":"L02-Q010","subject":"اللغة العربية المتخصصة","axis":2,"topic":"الصور الست","question":"ما ترتيب التدرج في التشبيهات؟","options":["الأم ثم الأب ثم الراعي ثم القلب ثم الواسطة","الأب ثم الراعي","الراعي ثم الأب ثم الأم ثم الواسطة","القلب ثم الراعي"],"correctAnswer":2,"explanation":"تدرج من الراعي (أقل شفقة) إلى أعلى درجات الشفقة.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 2 · الصور الست","sourceType":"lecture"},{"id":"L02-Q011","subject":"اللغة العربية المتخصصة","axis":3,"topic":"الأسلوب والنصائح","question":"التحذير الذي وجهه الحسن للإمام بشأن المستكبرين:","options":["ألا يسلطهم على المستضعفين","أن يقربهم","أن يجعلهم قادة على الجند والولايات","أن يتجاهلهم"],"correctAnswer":0,"explanation":"لأنهم لا يرقبون في مؤمن إلاً ولا ذمة، فيتحمل آثامهم.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 2 · الأسلوب والنصائح","sourceType":"lecture"},{"id":"L02-Q012","subject":"اللغة العربية المتخصصة","axis":3,"topic":"الأسلوب والنصائح","question":"بمَ شبّه الحسن نفسه في ختام رسالته؟","options":["بالراعي","بالأب","بالقاضي","بالطبيب المداوي"],"correctAnswer":3,"explanation":"كمداوي حبيبه يسقيه الأدوية الكريهة رجاء العافية.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 2 · الأسلوب والنصائح","sourceType":"lecture"},{"id":"L02-Q013","subject":"اللغة العربية المتخصصة","axis":3,"topic":"الأسلوب والنصائح","question":"فائدة تكرار «الإمام العدل يا أمير المؤمنين» في أول كل فقرة:","options":["إظهار ضعف الأسلوب وقلة المعاني عند الكاتب","التسلية","التنبيه إلى أمر جديد جدير بالإصغاء","الحشو"],"correctAnswer":2,"explanation":"التكرار للتنبيه والانتباه.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 2 · الأسلوب والنصائح","sourceType":"lecture"},{"id":"L02-Q014","subject":"اللغة العربية المتخصصة","axis":3,"topic":"الأسلوب والنصائح","question":"من سمات أسلوب الرسالة:","options":["الإيجاز الشديد والأسلوب الإنشائي والألفاظ العامية","العامية","الشعر","الازدواج والطباق والإطناب والأسلوب الخبري"],"correctAnswer":3,"explanation":"عبارات جزلة تقوم على الازدواج وتزين المعاني بالصور والمقابلات.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 2 · الأسلوب والنصائح","sourceType":"lecture"},{"id":"L02-Q015","subject":"اللغة العربية المتخصصة","axis":3,"topic":"الأسلوب والنصائح","question":"ما الغرض من تذكير الحسن عمر بالموت وما بعده؟","options":["حثه على العدل وتقوى الله","تخويفه من الناس ومن ثورة الرعية عليه","الزهد في العلم","جمع المال"],"correctAnswer":0,"explanation":"التذكير بالموت يردع عن الظلم.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 2 · الأسلوب والنصائح","sourceType":"lecture"},{"id":"L02-Q016","subject":"اللغة العربية المتخصصة","axis":3,"topic":"الأسلوب والنصائح","question":"ما حكمة الحدود كما بين الحسن؟","options":["جمع المال","زجر عن الخبائث والفواحش","إرهاب الناس وإظهار سطوة الحاكم عليهم","تقوية الجيش"],"correctAnswer":1,"explanation":"وأسوأ ما في الحاكم أن يأمر بالمعروف ولا يفعله.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 2 · الأسلوب والنصائح","sourceType":"lecture"},{"id":"L03-Q001","subject":"اللغة العربية المتخصصة","axis":1,"topic":"الشاعر والمناسبة","question":"لقب حافظ إبراهيم:","options":["أمير الشعراء","شاعر العرب","شاعر الرسالة","شاعر النيل"],"correctAnswer":3,"explanation":"حافظ إبراهيم (1872 - 1932م) من أعلام مدرسة الإحياء والبعث.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 3 · الشاعر والمناسبة","sourceType":"lecture"},{"id":"L03-Q002","subject":"اللغة العربية المتخصصة","axis":1,"topic":"الشاعر والمناسبة","question":"ما سبب نظم القصيدة؟","options":["وصف مرض","الدفاع عن العربية حين اتُهمت بالعجز والقصور","رثاء","مدح خليفة المسلمين والإشادة بإنجازاته في مصر"],"correctAnswer":1,"explanation":"اشتدت الحملة ضدها ودعا بعضهم لاستبدالها بالعامية أو الأجنبية.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 3 · الشاعر والمناسبة","sourceType":"lecture"},{"id":"L03-Q003","subject":"اللغة العربية المتخصصة","axis":1,"topic":"الشاعر والمناسبة","question":"من معاصر حافظ إبراهيم؟","options":["المتنبي","أحمد شوقي","الزيات","الحسن البصري"],"correctAnswer":1,"explanation":"عاصر حافظ أحمد شوقي.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 3 · الشاعر والمناسبة","sourceType":"lecture"},{"id":"L03-Q004","subject":"اللغة العربية المتخصصة","axis":1,"topic":"الشاعر والمناسبة","question":"ينتمي حافظ إبراهيم إلى:","options":["مدرسة الإحياء والبعث","مدرسة الشعر الحر (شعر التفعيلة)","المهجر","الرومانسية"],"correctAnswer":0,"explanation":"يمثل الاتجاه الإسلامي المحافظ في الشعر الحديث.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 3 · الشاعر والمناسبة","sourceType":"lecture"},{"id":"L03-Q005","subject":"اللغة العربية المتخصصة","axis":2,"topic":"الأفكار والشرح","question":"من المقصود بـ «الغواص» في القصيدة؟","options":["الصيادون","العلماء والمتخصصون","التجار","السباحون"],"correctAnswer":1,"explanation":"اللغة بحر تكمن فيه الدرر، فهل سأل العلماء عن صدفاتها؟","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 3 · الأفكار والشرح","sourceType":"lecture"},{"id":"L03-Q006","subject":"اللغة العربية المتخصصة","axis":2,"topic":"الأفكار والشرح","question":"العاطفة في القصيدة:","options":["دينية ووطنية صادقة","هجاء","غزل","حماسة قتالية في وصف المعارك"],"correctAnswer":0,"explanation":"تموج بالحب والغيرة على العربية والأمة.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 3 · الأفكار والشرح","sourceType":"lecture"},{"id":"L03-Q007","subject":"اللغة العربية المتخصصة","axis":2,"topic":"الأفكار والشرح","question":"الخياران في ختام القصيدة:","options":["السفر أو الإقامة","السلم مع الغرب أو الحرب عليه دفاعاً عن الأرض","بعث اللغة وإحياؤها أو موتها بلا قيامة","المدح أو الهجاء"],"correctAnswer":2,"explanation":"موت العربية موت للأمة الإسلامية كلها.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 3 · الأفكار والشرح","sourceType":"lecture"},{"id":"L03-Q008","subject":"اللغة العربية المتخصصة","axis":2,"topic":"الأفكار والشرح","question":"قال الشاعر إن أمم الغرب عزت بسبب:","options":["عدد جيوشها","عز لغاتها","أموالها","موقعها"],"correctAnswer":1,"explanation":"«وكم عز أقوام بعز لغات».","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 3 · الأفكار والشرح","sourceType":"lecture"},{"id":"L03-Q009","subject":"اللغة العربية المتخصصة","axis":2,"topic":"الأفكار والشرح","question":"كثرة الأساليب الإنشائية (استفهام، تعجب، نداء...) هدفها:","options":["التعقيد","إثارة المشاعر والحض على نصرة اللغة","الإيجاز","تقرير الحقائق العلمية في هدوء وحياد تام"],"correctAnswer":1,"explanation":"الأسلوب سهل واضح والإنشاء يثير الشعور.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 3 · الأفكار والشرح","sourceType":"lecture"},{"id":"L03-Q010","subject":"اللغة العربية المتخصصة","axis":3,"topic":"الصور والمحسنات","question":"«أنا البحر في أحشائه الدر كامن» من نوع:","options":["استعارة تصريحية","كناية","طباق","تشبيه بليغ"],"correctAnswer":3,"explanation":"شبهت نفسها بالبحر الذي يخفي كنوزاً (وجه الشبه محذوف).","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 3 · الصور والمحسنات","sourceType":"lecture"},{"id":"L03-Q011","subject":"اللغة العربية المتخصصة","axis":3,"topic":"الصور والمحسنات","question":"«وأدت بناتي» من نوع:","options":["استعارة تصريحية","استعارة مكنية","تشبيه بليغ","جناس"],"correctAnswer":0,"explanation":"شبه ألفاظها بالبنات وصرح بالمشبه به.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 3 · الصور والمحسنات","sourceType":"lecture"},{"id":"L03-Q012","subject":"اللغة العربية المتخصصة","axis":3,"topic":"الصور والمحسنات","question":"«رموني بعقم» من نوع:","options":["استعارة مكنية","استعارة تصريحية","طباق","سجع"],"correctAnswer":0,"explanation":"شبه اللغة بإنسان وحذف المشبه به وترك لازمه.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 3 · الصور والمحسنات","sourceType":"lecture"},{"id":"L03-Q013","subject":"اللغة العربية المتخصصة","axis":3,"topic":"الصور والمحسنات","question":"«فجاءت كثوب ضم سبعين رقعة» من نوع:","options":["تشبيه بليغ","كناية","تشبيه تمثيلي","استعارة مكنية"],"correctAnswer":2,"explanation":"صورة مركبة للغة الهجينة المختلطة بالأجنبي.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 3 · الصور والمحسنات","sourceType":"lecture"},{"id":"L03-Q014","subject":"اللغة العربية المتخصصة","axis":3,"topic":"الصور والمحسنات","question":"الطباق في القصيدة:","options":["كامن / بحر","ولدت / وأدت","نادى / قومي","الغرب / الغواص"],"correctAnswer":1,"explanation":"ومن الطباق أيضاً: حياة / ممات.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 3 · الصور والمحسنات","sourceType":"lecture"},{"id":"L03-Q015","subject":"اللغة العربية المتخصصة","axis":3,"topic":"الصور والمحسنات","question":"«رجعت لنفسي فاتهمت حصاتي» فيه:","options":["تشبيه تمثيلي","كناية","جناس","تشخيص للغة العربية"],"correctAnswer":3,"explanation":"جعل اللغة إنساناً يتحدث ويشكو.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 3 · الصور والمحسنات","sourceType":"lecture"},{"id":"L04-Q001","subject":"اللغة العربية المتخصصة","axis":1,"topic":"الكاتب والفكرة","question":"مؤسس مجلة «الرسالة»:","options":["حافظ إبراهيم","المتنبي","أحمد حسن الزيات","الحسن البصري"],"correctAnswer":2,"explanation":"الزيات (1885 - 1968م) نال جائزة الدولة التقديرية عام 1962م.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 4 · الكاتب والفكرة","sourceType":"lecture"},{"id":"L04-Q002","subject":"اللغة العربية المتخصصة","axis":1,"topic":"الكاتب والفكرة","question":"الفكرة العامة للنص:","options":["الإسلام قوة متكاملة في العقل والبيان والعمل والروح","فضل الشعر العربي وأثره في نشر الإسلام بين الأمم المختلفة","التاريخ","الزهد"],"correctAnswer":0,"explanation":"أربع قوى: الرأس واللسان واليد والروح.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 4 · الكاتب والفكرة","sourceType":"lecture"},{"id":"L04-Q003","subject":"اللغة العربية المتخصصة","axis":1,"topic":"الكاتب والفكرة","question":"يرى الكاتب أن من لم يكن قوي البأس والإرادة والعدة:","options":["مسلم من غير إسلام","كافر خارج عن ملة الإسلام","عالم","شاعر"],"correctAnswer":0,"explanation":"«كان مسلماً من غير إسلام وعربياً من غير عروبة».","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 4 · الكاتب والفكرة","sourceType":"lecture"},{"id":"L04-Q004","subject":"اللغة العربية المتخصصة","axis":2,"topic":"أنواع القوة","question":"الإسلام قوة في الرأس لأنه:","options":["يمنع التفكير","يفرض توحيد الله بالحجة وتعميق الإيمان بالتفكر","يقوم على الحفظ والتلقين دون إعمال العقل أو النظر في الأدلة","يرفض الدليل"],"correctAnswer":1,"explanation":"تصحيح الشرع بالدليل وتوسيع النص بالرأي.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 4 · أنواع القوة","sourceType":"lecture"},{"id":"L04-Q005","subject":"اللغة العربية المتخصصة","axis":2,"topic":"أنواع القوة","question":"الإسلام قوة في اللسان لأن:","options":["اللغة سهلة","البلاغة معجزته: قوة في الفكرة والعاطفة والعبارة","الصوت جميل","الخطابة وحدها تكفي لنشر الدعوة دون حاجة إلى فكرة أو عاطفة"],"correctAnswer":1,"explanation":"البلاغة أداة الإسلام ومعجزته.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 4 · أنواع القوة","sourceType":"lecture"},{"id":"L04-Q006","subject":"اللغة العربية المتخصصة","axis":2,"topic":"أنواع القوة","question":"لماذا لا يكفي العقل واللسان وحدهما؟","options":["إذا أظلم الحس وتحكمت النفس احتاج الحق قوة اليد تحميه","لضعفهما","لأن اليد أسرع في الإنجاز من العقل واللسان، فهي وحدها تكفي لنصرة الحق","لأن الحرب تفضل"],"correctAnswer":0,"explanation":"قوة العضل ذائد عن كلمته ومنفذ لحكمه.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 4 · أنواع القوة","sourceType":"lecture"},{"id":"L04-Q007","subject":"اللغة العربية المتخصصة","axis":2,"topic":"أنواع القوة","question":"الغاية من إعداد العدة والخيل:","options":["التوسع في الأرض وبسط النفوذ","إرهاب العدو المعتدي","الغنائم","التدريب فقط"],"correctAnswer":1,"explanation":"وأن يقابلوا اعتداء المعتدين بمثله.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 4 · أنواع القوة","sourceType":"lecture"},{"id":"L04-Q008","subject":"اللغة العربية المتخصصة","axis":2,"topic":"أنواع القوة","question":"القوة المزدوجة هي:","options":["قوة العقل التي تقنع الناس وقوة اللسان التي تؤثر في نفوسهم بالبيان","قوة الحرب والسلم","قوة تهاجم البغي في الناس وقوة تدافع الأثرة والطغيان في النفس","قوة المال والجاه"],"correctAnswer":2,"explanation":"قوة فيها قوتان.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 4 · أنواع القوة","sourceType":"lecture"},{"id":"L04-Q009","subject":"اللغة العربية المتخصصة","axis":2,"topic":"أنواع القوة","question":"القوة التي يأمر بها الإسلام هي قوة:","options":["السفه والقسوة","الطغيان","الحكمة والرحمة والعدل","الجور"],"correctAnswer":2,"explanation":"لا قوة السفه والقسوة والجور.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 4 · أنواع القوة","sourceType":"lecture"},{"id":"L04-Q010","subject":"اللغة العربية المتخصصة","axis":2,"topic":"أنواع القوة","question":"الإسلام قوة في الروح لأنه يمحصها:","options":["بالصيام والقيام والاعتكاف والتأمل","بالمال","بالسفر","بالقتال وإعداد العدة والخيل لإرهاب العدو"],"correctAnswer":0,"explanation":"العبادات تهذب النفس وتكسب الروح قوة.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 4 · أنواع القوة","sourceType":"lecture"},{"id":"L04-Q011","subject":"اللغة العربية المتخصصة","axis":3,"topic":"الفنون البلاغية","question":"«أخضعوا لسيوفهم رقاب كسرى وقيصر» من نوع:","options":["طباق","جناس","استعارة تصريحية","كناية عن القوة"],"correctAnswer":3,"explanation":"ومثلها «رفعوا عروشهم على نواصي الشرق والغرب» كناية عن الرفعة والتمكين.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 4 · الفنون البلاغية","sourceType":"lecture"},{"id":"L04-Q012","subject":"اللغة العربية المتخصصة","axis":3,"topic":"الفنون البلاغية","question":"«ذو القوة المتين / ذو العزيمة الأمين» مثال على:","options":["السجع","الطباق","الجناس","التشبيه"],"correctAnswer":0,"explanation":"ومنه: العقل بسلطانه / اللسان ببيانه.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 4 · الفنون البلاغية","sourceType":"lecture"},{"id":"L04-Q013","subject":"اللغة العربية المتخصصة","axis":3,"topic":"الفنون البلاغية","question":"«قوة الحكمة والرحمة والعدل لا قوة السفه والقسوة والجور» فيه:","options":["جناس","استعارة","تورية","مقابلة"],"correctAnswer":3,"explanation":"مقابلة بين معانٍ متضادة.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 4 · الفنون البلاغية","sourceType":"lecture"},{"id":"L05-Q001","subject":"اللغة العربية المتخصصة","axis":1,"topic":"الخطبة وأسسها","question":"مكان إلقاء الخطبة:","options":["عرفة في السنة العاشرة للهجرة","المسجد النبوي","بدر","مكة عند الكعبة في السنة الثامنة للهجرة"],"correctAnswer":0,"explanation":"في نحو مائة ألف من المسلمين، وكان يبلغ عنه ربيعة بن أمية بن خلف.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 5 · الخطبة وأسسها","sourceType":"lecture"},{"id":"L05-Q002","subject":"اللغة العربية المتخصصة","axis":1,"topic":"الخطبة وأسسها","question":"الآية التي نزلت في ذلك اليوم:","options":["اليوم أكملت لكم دينكم","اقرأ باسم ربك الذي خلق","إنا فتحنا لك","يا أيها المدثر"],"correctAnswer":0,"explanation":"سورة المائدة، الآية 3.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 5 · الخطبة وأسسها","sourceType":"lecture"},{"id":"L05-Q003","subject":"اللغة العربية المتخصصة","axis":1,"topic":"الخطبة وأسسها","question":"تعد الخطبة:","options":["وصية في أحكام المال والميراث فقط","خطبة جمعة","الدستور الإسلامي الجامع","دعاء"],"correctAnswer":2,"explanation":"لما اشتملت عليه من ضوابط وموجهات.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 5 · الخطبة وأسسها","sourceType":"lecture"},{"id":"L05-Q004","subject":"اللغة العربية المتخصصة","axis":2,"topic":"الأحكام والحقوق","question":"أول ربا وضعه النبي صلى الله عليه وسلم:","options":["ربا أبي بكر","ربا عمر","ربا عبد الرحمن بن عوف رضي الله عنه","ربا العباس بن عبد المطلب"],"correctAnswer":3,"explanation":"«وإن ربا الجاهلية موضوع، وإن أول ربا أبدأ به ربا عمي العباس».","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 5 · الأحكام والحقوق","sourceType":"lecture"},{"id":"L05-Q005","subject":"اللغة العربية المتخصصة","axis":2,"topic":"الأحكام والحقوق","question":"أول دم وضعه من دماء الجاهلية:","options":["دم أبي لهب","دم حمزة","دم حمزة بن عبد المطلب عم النبي صلى الله عليه وسلم","دم عامر بن ربيعة بن الحارث بن عبد المطلب"],"correctAnswer":3,"explanation":"ثارات الجاهلية موضوعة.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 5 · الأحكام والحقوق","sourceType":"lecture"},{"id":"L05-Q006","subject":"اللغة العربية المتخصصة","axis":2,"topic":"الأحكام والحقوق","question":"المآثر التي أبقاها من الجاهلية:","options":["الأنساب والتفاخر بالأحساب","الربا","السدانة والسقاية","الثأر"],"correctAnswer":2,"explanation":"السدانة: خدمة الكعبة. والسقاية: سقي الحجاج.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 5 · الأحكام والحقوق","sourceType":"lecture"},{"id":"L05-Q007","subject":"اللغة العربية المتخصصة","axis":2,"topic":"الأحكام والحقوق","question":"دية القتل شبه العمد (ما قتل بالعصا والحجر):","options":["مائة بعير","ألف دينار","خمسون بعيراً","عشرة"],"correctAnswer":0,"explanation":"ومن زاد فهو من أهل الجاهلية.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 5 · الأحكام والحقوق","sourceType":"lecture"},{"id":"L05-Q008","subject":"اللغة العربية المتخصصة","axis":2,"topic":"الأحكام والحقوق","question":"عدد الشهور الحرم:","options":["ثلاثة","شهران","شهر واحد","أربعة"],"correctAnswer":3,"explanation":"ثلاثة متواليات: ذو القعدة وذو الحجة والمحرم، وواحد فرد: رجب.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 5 · الأحكام والحقوق","sourceType":"lecture"},{"id":"L05-Q009","subject":"اللغة العربية المتخصصة","axis":2,"topic":"الأحكام والحقوق","question":"لماذا اعتبر النسيء زيادة في الكفر؟","options":["لأنه سفر","لأنه تجارة كانوا يمارسونها في الأشهر الحرم بالحرم","لأنه ربا","لأنهم يحلون ما حرم الله بتأخير حرمة الشهر"],"correctAnswer":3,"explanation":"النسيء: تأخير حرمة الشهر الحرام إلى غيره.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 5 · الأحكام والحقوق","sourceType":"lecture"},{"id":"L05-Q010","subject":"اللغة العربية المتخصصة","axis":2,"topic":"الأحكام والحقوق","question":"من حقوق الزوج على زوجته:","options":["أن تنفق على البيت","أن تعمل بلا إذنه","ألا توطئ فراشه غيره","أن تدخل من تشاء"],"correctAnswer":2,"explanation":"ولا تدخل أحداً يكرهه إلا بإذنه ولا تأتي بفاحشة مبينة.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 5 · الأحكام والحقوق","sourceType":"lecture"},{"id":"L05-Q011","subject":"اللغة العربية المتخصصة","axis":2,"topic":"الأحكام والحقوق","question":"من حقوق الزوجة على زوجها:","options":["أن يضربها","أن يهجرها دائماً","أن يمنعها الميراث والمهر وسائر حقوقها","رزقها وكسوتها بالمعروف"],"correctAnswer":3,"explanation":"«فاتقوا الله في النساء واستوصوا بهن خيراً».","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 5 · الأحكام والحقوق","sourceType":"lecture"},{"id":"L05-Q012","subject":"اللغة العربية المتخصصة","axis":2,"topic":"الأحكام والحقوق","question":"معيار التفاضل بين الناس:","options":["النسب","المال","اللون","التقوى"],"correctAnswer":3,"explanation":"«أكرمكم عند الله أتقاكم، وليس لعربي على عجمي فضل إلا بالتقوى».","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 5 · الأحكام والحقوق","sourceType":"lecture"},{"id":"L05-Q013","subject":"اللغة العربية المتخصصة","axis":2,"topic":"الأحكام والحقوق","question":"ما تركه النبي صلى الله عليه وسلم لئلا نضل بعده؟","options":["كتاب الله","السيرة","الإجماع","الشعر"],"correctAnswer":0,"explanation":"«ما إن أخذتم به لم تضلوا بعده: كتاب الله».","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 5 · الأحكام والحقوق","sourceType":"lecture"},{"id":"L05-Q014","subject":"اللغة العربية المتخصصة","axis":2,"topic":"الأحكام والحقوق","question":"حكم الوصية في الخطبة:","options":["الوصية مطلقة","تجوز لكل وارث وفي أي قدر من المال يختاره الموصي","محرمة","لا وصية لوارث ولا وصية في أكثر من الثلث"],"correctAnswer":3,"explanation":"لأن الله قسم لكل وارث نصيبه.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 5 · الأحكام والحقوق","sourceType":"lecture"},{"id":"L05-Q015","subject":"اللغة العربية المتخصصة","axis":3,"topic":"المفردات","question":"معنى «موضوع»:","options":["موجود","مكتوب","موضوع للمناقشة","ساقط وباطل"],"correctAnswer":3,"explanation":"ربا الجاهلية موضوع: أي باطل.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 5 · المفردات","sourceType":"lecture"},{"id":"L05-Q016","subject":"اللغة العربية المتخصصة","axis":3,"topic":"المفردات","question":"«يومكم هذا» و«بلدكم هذا» يقصد بهما:","options":["يوم عرفة والمدينة المنورة","يوم النحر ومكة المكرمة","الجمعة ومنى","رمضان ومكة"],"correctAnswer":1,"explanation":"«موقفي هذا»: يوم عرفة.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 5 · المفردات","sourceType":"lecture"},{"id":"L05-Q017","subject":"اللغة العربية المتخصصة","axis":3,"topic":"المفردات","question":"«العواني» جمع عانية وهي:","options":["الخادمة التي تعمل في بيت زوجها مقابل أجر معلوم","الأسيرة، كناية عن الضعف والحاجة للرعاية","الضيفة","الجارية"],"correctAnswer":1,"explanation":"إنما النساء عندكم عوانٍ.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 5 · المفردات","sourceType":"lecture"},{"id":"L05-Q018","subject":"اللغة العربية المتخصصة","axis":3,"topic":"المفردات","question":"«القود» معناها:","options":["الدية (المال الذي يدفع لأهل القتيل)","القصاص (قتل القاتل)","القيادة","العفو"],"correctAnswer":1,"explanation":"والعمد قود.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 5 · المفردات","sourceType":"lecture"},{"id":"L06-Q001","subject":"اللغة العربية المتخصصة","axis":1,"topic":"الحقائق الكونية","question":"من العالم الياباني الذي دهشته آية «ثم استوى إلى السماء وهي دخان»؟","options":["فرانك بريس","يوشيدي كوزاي","بالمر","هيل"],"correctAnswer":1,"explanation":"كشفت صور الأقمار تكون النجوم من كتل دخانية.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 6 · الحقائق الكونية","sourceType":"lecture"},{"id":"L06-Q002","subject":"اللغة العربية المتخصصة","axis":1,"topic":"الحقائق الكونية","question":"الرتق والفتق فُسّر بأنه:","options":["نشأة الكون من سحابة غازية انفصلت إلى مجرات ونجوم","نزول المطر","حركة الأرض","تكون الجبال من انشقاق قشرة الأرض وتراكم الصخور فوقها"],"correctAnswer":0,"explanation":"ذُكر ذلك في مؤتمر الشباب الإسلامي بالرياض 1979م.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 6 · الحقائق الكونية","sourceType":"lecture"},{"id":"L06-Q003","subject":"اللغة العربية المتخصصة","axis":1,"topic":"الحقائق الكونية","question":"«والسماء بنيناها بأيد وإنا لموسعون» يدل على:","options":["توسع الكون وتباعد المجرات","نشأة الكون من سحابة دخانية واحدة","خلق الأرض","الغلاف الجوي"],"correctAnswer":0,"explanation":"سورة الذاريات، الآية 47.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 6 · الحقائق الكونية","sourceType":"lecture"},{"id":"L06-Q004","subject":"اللغة العربية المتخصصة","axis":1,"topic":"الحقائق الكونية","question":"«وجعلنا من الماء كل شيء حي» يدل على:","options":["أن الماء يتبخر","أن الماء أصل الحياة","نزول المطر","الأنهار"],"correctAnswer":1,"explanation":"الأنبياء: 30. التفاعلات الخلوية لا تتم إلا في وسط مائي.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 6 · الحقائق الكونية","sourceType":"lecture"},{"id":"L06-Q005","subject":"اللغة العربية المتخصصة","axis":1,"topic":"الحقائق الكونية","question":"تجري الشمس في الفضاء بسرعة:","options":["1000 ميل في الساعة تقريباً","93 مليون ميل","43,200 ميل في الساعة","300 ألف كم/ث"],"correctAnswer":2,"explanation":"أثبت العلم أن الشمس تتحرك في الفضاء.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 6 · الحقائق الكونية","sourceType":"lecture"},{"id":"L06-Q006","subject":"اللغة العربية المتخصصة","axis":1,"topic":"الحقائق الكونية","question":"«الغلاف الجوي» يقابل قوله تعالى:","options":["ألم نجعل الأرض مهاداً والجبال أوتاداً","وجعلنا السماء سقفاً محفوظاً","والشمس تجري","وأرسلنا الرياح لواقح"],"correctAnswer":1,"explanation":"يحمي الأرض من الأشعة الضارة والنيازك.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 6 · الحقائق الكونية","sourceType":"lecture"},{"id":"L06-Q007","subject":"اللغة العربية المتخصصة","axis":2,"topic":"الأرض والبحار","question":"لماذا شُبهت الجبال بالأوتاد؟","options":["لأنها ثابتة","لأنها صلبة","لأنها تمنع الرياح الشديدة من الوصول إلى السهول والوديان","لأن لها جذوراً مغروسة نحو ثلثي ارتفاعها تثبت القشرة"],"correctAnswer":3,"explanation":"كما أشار فرانك بريس وبالمر وسياردو.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 6 · الأرض والبحار","sourceType":"lecture"},{"id":"L06-Q008","subject":"اللغة العربية المتخصصة","axis":2,"topic":"الأرض والبحار","question":"«وهي تمر مر السحاب» تفسر بـ:","options":["الزلازل","حركة الأرض التي تحمل الجبال","الصفائح المستقلة التي تتصادم فتحدث الزلازل","الرياح"],"correctAnswer":1,"explanation":"الجبال تبدو ساكنة وهي تتحرك مع دوران الأرض.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 6 · الأرض والبحار","sourceType":"lecture"},{"id":"L06-Q009","subject":"اللغة العربية المتخصصة","axis":2,"topic":"الأرض والبحار","question":"«مرج البحرين يلتقيان بينهما برزخ لا يبغيان» يدل على:","options":["اندماج البحرين وامتزاج مائهما بالكامل","نهر عذب","حاجز مائي يحفظ لكل بحر خصائصه","جزيرة"],"correctAnswer":2,"explanation":"ملوحة وكثافة وحرارة لكل بحر.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 6 · الأرض والبحار","sourceType":"lecture"},{"id":"L06-Q010","subject":"اللغة العربية المتخصصة","axis":2,"topic":"الأرض والبحار","question":"أخفض بقعة على اليابسة (الروم: 2-3):","options":["البحر الأحمر","المتوسط","البحر الميت","الخليج"],"correctAnswer":2,"explanation":"«غلبت الروم في أدنى الأرض».","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 6 · الأرض والبحار","sourceType":"lecture"},{"id":"L06-Q011","subject":"اللغة العربية المتخصصة","axis":2,"topic":"الأرض والبحار","question":"«أو كظلمات في بحر لجي» تدل على:","options":["الأمطار","أمواج داخلية تفصل طبقات المياه المظلمة","الرياح","المد والجزر الناتجان عن جاذبية القمر للمياه"],"correctAnswer":1,"explanation":"كشفتها الغواصات الحديثة.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 6 · الأرض والبحار","sourceType":"lecture"},{"id":"L06-Q012","subject":"اللغة العربية المتخصصة","axis":3,"topic":"الإنسان والحياة","question":"«وأرسلنا الرياح لواقح»:","options":["تلقيح النباتات بحبوب اللقاح","جلب المطر فقط دون أي أثر في النبات","تكسير الصخور","تبريد الجو"],"correctAnswer":0,"explanation":"فتثمر بإذن الله.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 6 · الإنسان والحياة","sourceType":"lecture"},{"id":"L06-Q013","subject":"اللغة العربية المتخصصة","axis":3,"topic":"الإنسان والحياة","question":"«كلما نضجت جلودهم بدلناهم جلوداً غيرها» يدل على:","options":["تركز مستقبلات الألم في الجلد","قوة الجلد","تغير لون الجلد عند تعرضه للحرارة الشديدة","نمو الشعر"],"correctAnswer":0,"explanation":"أثبت علم التشريح ذلك.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 6 · الإنسان والحياة","sourceType":"lecture"},{"id":"L06-Q014","subject":"اللغة العربية المتخصصة","axis":3,"topic":"الإنسان والحياة","question":"الظلمات الثلاث المحيطة بالجنين:","options":["ظلمة الليل وظلمة البحر وظلمة السحاب المتراكم","الدم والماء والتراب","العين والأذن والقلب","الأغشية الجنينية وجدار الرحم وجدار البطن"],"correctAnswer":3,"explanation":"«في ظلمات ثلاث».","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 6 · الإنسان والحياة","sourceType":"lecture"},{"id":"L06-Q015","subject":"اللغة العربية المتخصصة","axis":3,"topic":"الإنسان والحياة","question":"«ثلاث مائة سنين وازدادوا تسعاً» تعادل:","options":["300 سنة شمسية = 309 قمرية","300 سنة قمرية = 309 سنوات شمسية","309 شمسية","350 قمرية"],"correctAnswer":0,"explanation":"دقة حسابية بين التقويمين.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 6 · الإنسان والحياة","sourceType":"lecture"},{"id":"L06-Q016","subject":"اللغة العربية المتخصصة","axis":3,"topic":"الإنسان والحياة","question":"ضيق الصدر عند الصعود في السماء يفسره:","options":["شدة الحر وارتفاع درجة الحرارة في الأعالي","الظلام","الخوف","انخفاض الضغط الجوي ونقص الأكسجين"],"correctAnswer":3,"explanation":"«كأنما يصعد في السماء».","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 6 · الإنسان والحياة","sourceType":"lecture"},{"id":"L07-Q001","subject":"اللغة العربية المتخصصة","axis":1,"topic":"الشاعر والقصيدة","question":"المتنبي: أحمد بن الحسين الجعفي الكندي، عاش في:","options":["الجاهلي","العصر الأموي في دمشق (661م - 750م)","الحديث","العصر العباسي (915م - 965م)"],"correctAnswer":3,"explanation":"أحد أعظم شعراء العربية.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 7 · الشاعر والقصيدة","sourceType":"lecture"},{"id":"L07-Q002","subject":"اللغة العربية المتخصصة","axis":1,"topic":"الشاعر والقصيدة","question":"أين نظم المتنبي قصيدة الحمى؟","options":["بغداد","في مصر حين أصابته الحمى","في حلب حين كان في بلاط سيف الدولة","مكة"],"correctAnswer":1,"explanation":"بدأها بمخاطبة صديقيه اللذين يلومانه على كثرة الأسفار.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 7 · الشاعر والقصيدة","sourceType":"lecture"},{"id":"L07-Q003","subject":"اللغة العربية المتخصصة","axis":1,"topic":"الشاعر والقصيدة","question":"«ذراني والفلاة بلا دليل» تدل على:","options":["ضياعه في الصحراء بعد أن أضعفه المرض","اعتياده السفر منفرداً في الصحراء","شجاعته على الأعداء","بحثه عن الماء"],"correctAnswer":1,"explanation":"الفلاة: الصحراء، والهجير: شدة الحر.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 7 · الشاعر والقصيدة","sourceType":"lecture"},{"id":"L07-Q004","subject":"اللغة العربية المتخصصة","axis":2,"topic":"صور الحمى","question":"تشبيه الحمى بالزائرة التي تأتي ليلاً يوحي بـ:","options":["قسوتها","سرعتها","خفائها وتسللها","ملازمتها نهاراً"],"correctAnswer":2,"explanation":"فتاة حيية لا تزور إلا في الظلام.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 7 · صور الحمى","sourceType":"lecture"},{"id":"L07-Q005","subject":"اللغة العربية المتخصصة","axis":2,"topic":"صور الحمى","question":"المطارف والحشايا هما:","options":["الأطعمة الشهية والأشربة الباردة","الأسلحة","الثياب الفاخرة والفرش الوثيرة","الأدوية"],"correctAnswer":2,"explanation":"بذلها للحمى فرفضتها وباتت في عظامه.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 7 · صور الحمى","sourceType":"lecture"},{"id":"L07-Q006","subject":"اللغة العربية المتخصصة","axis":2,"topic":"صور الحمى","question":"«يضيق الجلد عن نفسي وعنها» يشير إلى:","options":["تغير لون الجلد واصفراره بسبب المرض","حاجته للراحة","شدة الألم حتى يضيق الجسد به","ضعف الجلد"],"correctAnswer":2,"explanation":"فتوسعه بأنواع السقام.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 7 · صور الحمى","sourceType":"lecture"},{"id":"L07-Q007","subject":"اللغة العربية المتخصصة","axis":2,"topic":"صور الحمى","question":"«كأن الصبح يطردها فتجري مدامعها» يقصد به:","options":["بكاء الشاعر","العرق المتصبب عند انحسار الحمى كأنه دموعها","قطرات المطر التي تتساقط على الشاعر مع طلوع الصبح","الدموع الحقيقية"],"correctAnswer":1,"explanation":"شبه الصبح بإنسان يطردها فتفر وهي تبكي.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 7 · صور الحمى","sourceType":"lecture"},{"id":"L07-Q008","subject":"اللغة العربية المتخصصة","axis":2,"topic":"صور الحمى","question":"المقصود بـ «بنات الدهر»:","options":["مصائب الزمان وشدائده","النساء","الليالي والأيام المتعاقبة","الأولاد"],"correctAnswer":0,"explanation":"يتعجب كيف وصلت الحمى إليه وسط زحام المصائب.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 7 · صور الحمى","sourceType":"lecture"},{"id":"L07-Q009","subject":"اللغة العربية المتخصصة","axis":2,"topic":"صور الحمى","question":"«جرحت مجرحاً لم يبق فيه مكان للسيوف ولا السهام» تدل على:","options":["شجاعته","قوة الحمى","شدة المرض وأن جسده أثقلته الجراح","قتال الأعداء وكثرة المعارك التي خاضها"],"correctAnswer":2,"explanation":"لم يبق موضع لطعنة سيف أو رمية سهم.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 7 · صور الحمى","sourceType":"lecture"},{"id":"L07-Q010","subject":"اللغة العربية المتخصصة","axis":2,"topic":"صور الحمى","question":"«ويصدق وعدها والصدق شر» تدل على:","options":["كذب الحمى في مواعيدها وتأخرها عنه","وعد الصديق","صدق الشاعر","أن صدقها يجلب الكروب والآلام"],"correctAnswer":3,"explanation":"تأتي في موعدها بدقة.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 7 · صور الحمى","sourceType":"lecture"},{"id":"L07-Q011","subject":"اللغة العربية المتخصصة","axis":3,"topic":"اللغة والنحو","question":"إعراب «حياءً» في «كأن بها حياءً»:","options":["خبر كأن","مفعول به","اسم كأن منصوب","حال"],"correctAnswer":2,"explanation":"علامة نصبه الفتحة الظاهرة.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 7 · اللغة والنحو","sourceType":"lecture"},{"id":"L07-Q012","subject":"اللغة العربية المتخصصة","axis":3,"topic":"اللغة والنحو","question":"إعراب «المطارف» في «بذلت لها المطارف»:","options":["فاعل","مبتدأ","مضاف إليه","مفعول به منصوب"],"correctAnswer":3,"explanation":"بذلتُ فعل وفاعل، والمطارف مفعول به.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 7 · اللغة والنحو","sourceType":"lecture"},{"id":"L07-Q013","subject":"اللغة العربية المتخصصة","axis":3,"topic":"اللغة والنحو","question":"«لم يبق»:","options":["فعل مضارع مجزوم بحذف حرف العلة","فعل مضارع مرفوع بالضمة المقدرة","منصوب","مبني"],"correctAnswer":0,"explanation":"لم: حرف جزم.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 7 · اللغة والنحو","sourceType":"lecture"},{"id":"L07-Q014","subject":"اللغة العربية المتخصصة","axis":3,"topic":"اللغة والنحو","question":"مفرد «الحشايا»:","options":["حشو","حاشية","حشيّة","حشا"],"correctAnswer":2,"explanation":"ومفرد المطارف: مُطْرَف، وعظام: عظم.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 7 · اللغة والنحو","sourceType":"lecture"},{"id":"L07-Q015","subject":"اللغة العربية المتخصصة","axis":3,"topic":"اللغة والنحو","question":"في «أبنت الدهر» الهمزة:","options":["أداة نداء","استفهام","نفي","تمني"],"correctAnswer":0,"explanation":"بنت: منادى مضاف منصوب، والدهر مضاف إليه.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 7 · اللغة والنحو","sourceType":"lecture"},{"id":"L08-Q001","subject":"اللغة العربية المتخصصة","axis":1,"topic":"الموضوع والوزن","question":"موضوع قصيدة «الكوليرا»:","options":["الحب","حب الوطن والحنين إلى العراق في سنوات الغربة","وباء الكوليرا الذي اجتاح مصر عام 1947م","المدح"],"correctAnswer":2,"explanation":"تعد من بواكير الشعر الحر (شعر التفعيلة).","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 8 · الموضوع والوزن","sourceType":"lecture"},{"id":"L08-Q002","subject":"اللغة العربية المتخصصة","axis":1,"topic":"الموضوع والوزن","question":"نازك الملائكة شاعرة:","options":["مصرية","لبنانية","سورية","عراقية"],"correctAnswer":3,"explanation":"من رائدات الشعر الحر.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 8 · الموضوع والوزن","sourceType":"lecture"},{"id":"L08-Q003","subject":"اللغة العربية المتخصصة","axis":1,"topic":"الموضوع والوزن","question":"نظمت القصيدة على تفعيلة:","options":["البحر الطويل","الكامل","البحر المتدارك","الوافر"],"correctAnswer":2,"explanation":"مع تنويع القوافي وطول الأسطر لمحاكاة الاضطراب.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 8 · الموضوع والوزن","sourceType":"lecture"},{"id":"L08-Q004","subject":"اللغة العربية المتخصصة","axis":2,"topic":"التحليل الفني","question":"تكرار كلمة «الموت» ثلاثاً في ختام المقاطع يفيد:","options":["ضعف الأسلوب وعجز الشاعرة عن التنويع","الحشو","الإيقاع الجنائزي وتأكيد الفاجعة","السجع"],"correctAnswer":2,"explanation":"من التكرار الذي يعمق الأثر.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 8 · التحليل الفني","sourceType":"lecture"},{"id":"L08-Q005","subject":"اللغة العربية المتخصصة","axis":2,"topic":"التحليل الفني","question":"«شبح الهيضة» فيه:","options":["تشبيه بليغ","كناية","تشخيص للكوليرا","جناس"],"correctAnswer":2,"explanation":"وكذلك تشخيص الليل.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 8 · التحليل الفني","sourceType":"lecture"},{"id":"L08-Q006","subject":"اللغة العربية المتخصصة","axis":2,"topic":"التحليل الفني","question":"من الطباق في القصيدة:","options":["عشرة / عشرون","الليل / الفجر","شعوري / الموت","مات / ميت"],"correctAnswer":1,"explanation":"ومنه: داء / دواء. أما «عشرة/عشرونا» و«مات/ميت» فجناس ناقص.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 8 · التحليل الفني","sourceType":"lecture"},{"id":"L08-Q007","subject":"اللغة العربية المتخصصة","axis":2,"topic":"التحليل الفني","question":"رمز الفجر في القصيدة:","options":["الفرح بانتهاء الوباء وعودة الحياة","الأمل الذي تحول إلى مشهد جنائزي","العبادة","الحرب"],"correctAnswer":1,"explanation":"سوداوية الوباء.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 8 · التحليل الفني","sourceType":"lecture"},{"id":"L08-Q008","subject":"اللغة العربية المتخصصة","axis":2,"topic":"التحليل الفني","question":"«في كل فؤاد غليان» فيه تقديم وتأخير لإفادة:","options":["التشويق","الإيجاز","التعميم والشمول","التقرير"],"correctAnswer":2,"explanation":"وكذلك «شعوري مزقه ما فعل الموت» لإبراز هول الصدمة.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 8 · التحليل الفني","sourceType":"lecture"},{"id":"L08-Q009","subject":"اللغة العربية المتخصصة","axis":2,"topic":"التحليل الفني","question":"من المحاور الموضوعية في القصيدة:","options":["الحب والغزل","حتمية الموت وسوداوية الوباء وتعاطف الشاعرة","الفخر","الوصف الطبيعي لجمال الريف المصري وأنهاره ونخيله"],"correctAnswer":1,"explanation":"التفاعل الوجداني مع مأساة مصر.","sourceFile":"مقرر اللغة العربية المتخصصة","pageOrSlide":"الوحدة 8 · التحليل الفني","sourceType":"lecture"}]</script>
+<script id="extra" type="application/json">{"TF":[[1,"«لا تبتئس» معناه: لا يشتد حزنك",true,"عبارة صحيحة كما في المقرر."],[1,"«يخزيه» معناه: في مكان منعزل عن أبيه",false,"الصحيح: يفضحه ويذله"],[1,"«عذاب مقيم» معناه: عذاب دائم في الآخرة",true,"عبارة صحيحة كما في المقرر."],[1,"«فار التنور» معناه: عذاب دائم في الآخرة",false,"الصحيح: تفجر الماء من سطح الأرض"],[1,"«في معزل» معناه: في مكان منعزل عن أبيه",true,"عبارة صحيحة كما في المقرر."],[1,"«لا عاصم اليوم» معناه: يفضحه ويذله",false,"الصحيح: لا منقذ من الغرق"],[1,"«غيض الماء» معناه: غار في جوف الأرض",true,"عبارة صحيحة كما في المقرر."],[2,"«قوام» معناه: من يعدل وينصف",false,"الصحيح: من يقوّم ويعدل"],[2,"«جائر» معناه: ظالم",true,"عبارة صحيحة كما في المقرر."],[2,"«نصفة» معناه: مواطن الخطر والهلاك",false,"الصحيح: من يعدل وينصف"],[2,"«يذودها» معناه: يبعدها",true,"عبارة صحيحة كما في المقرر."],[2,"«مراتع الهلكة» معناه: البرد",false,"الصحيح: مواطن الخطر والهلاك"],[2,"«القر» معناه: البرد",true,"عبارة صحيحة كما في المقرر."],[5,"«السدانة» معناه: الأسيرات، كناية عن الضعف والحاجة للرعاية",false,"الصحيح: خدمة الكعبة"],[5,"«السقاية» معناه: سقي الحجاج",true,"عبارة صحيحة كما في المقرر."],[5,"«القود» معناه: كل ما هو قديم متوارث",false,"الصحيح: القصاص (قتل القاتل)"],[5,"«النسيء» معناه: تأخير حرمة الشهر الحرام إلى شهر آخر",true,"عبارة صحيحة كما في المقرر."],[5,"«موضوع» معناه: الأسيرات، كناية عن الضعف والحاجة للرعاية",false,"الصحيح: ساقط وباطل"],[5,"«العواني» معناه: الأسيرات، كناية عن الضعف والحاجة للرعاية",true,"عبارة صحيحة كما في المقرر."],[5,"«تعضلوهن» معناه: غير شديد ولا شاق",false,"الصحيح: تضيقوا عليهن"],[5,"«غير مبرح» معناه: غير شديد ولا شاق",true,"عبارة صحيحة كما في المقرر."],[5,"«ليواطئوا» معناه: يوم النحر",false,"الصحيح: ليوافقوا"],[5,"«المآثر» معناه: كل ما هو قديم متوارث",true,"عبارة صحيحة كما في المقرر."],[5,"«يومكم هذا» معناه: خدمة الكعبة",false,"الصحيح: يوم النحر"],[5,"«موقفي هذا» معناه: يوم عرفة",true,"عبارة صحيحة كما في المقرر."],[7,"«الفلاة» معناه: الثياب الفاخرة",false,"الصحيح: الصحراء"],[7,"«الهجير» معناه: شدة الحر",true,"عبارة صحيحة كما في المقرر."],[7,"«المطارف» معناه: الصحراء",false,"الصحيح: الثياب الفاخرة"],[7,"«الحشايا» معناه: الفرش الوثيرة",true,"عبارة صحيحة كما في المقرر."],[7,"«بنت الدهر» معناه: الفرش الوثيرة",false,"الصحيح: مصيبة الزمان"]],"FILL":[[1,"رَجَعتُ لِنَفسي فَاتَّهَمتُ حَصاتي\n____",["وَنادَيتُ قَومي فَاحتَسَبتُ حَياتي","فَهَل سَأَلوا الغَوّاصَ عَن صَدَفاتي","مَكانٌ لِلسُيوفِ وَلا السِهامِ","فَتوسِعُهُ بِأَنواعِ السَقامِ"],"","البيت كاملاً: رَجَعتُ لِنَفسي فَاتَّهَمتُ حَصاتي ••• وَنادَيتُ قَومي فَاحتَسَبتُ حَياتي"],[1,"رَمَوني بِعُقمٍ في الشَبابِ وَلَيتَني\n____",["عَقِمتُ فَلَم أَجزَع لِقَولِ عُداتي","فَيا لَيتَكُم تَأتونَ بِالكَلِماتِ","فَهَل سَأَلوا الغَوّاصَ عَن صَدَفاتي","وَكَم عَزَّ أَقوامٌ بِعِزِّ لُغاتِ"],"","البيت كاملاً: رَمَوني بِعُقمٍ في الشَبابِ وَلَيتَني ••• عَقِمتُ فَلَم أَجزَع لِقَولِ عُداتي"],[1,"وَسِعتُ كِتابَ اللَهِ لَفظًا وَغايَةً\n____",["وَما ضِقتُ عَن آيٍ بِهِ وَعِظاتِ","فَعافَتها وَباتَت في عِظامي","فَتوسِعُهُ بِأَنواعِ السَقامِ","فَلَيسَ تَزورُ إِلّا في الظَلامِ"],"","البيت كاملاً: وَسِعتُ كِتابَ اللَهِ لَفظًا وَغايَةً ••• وَما ضِقتُ عَن آيٍ بِهِ وَعِظاتِ"],[1,"أَنا البَحرُ في أَحشائِهِ الدُرُّ كامِنٌ\n____",["فَهَل سَأَلوا الغَوّاصَ عَن صَدَفاتي","فَلَيسَ تَزورُ إِلّا في الظَلامِ","وَنادَيتُ قَومي فَاحتَسَبتُ حَياتي","عَقِمتُ فَلَم أَجزَع لِقَولِ عُداتي"],"","البيت كاملاً: أَنا البَحرُ في أَحشائِهِ الدُرُّ كامِنٌ ••• فَهَل سَأَلوا الغَوّاصَ عَن صَدَفاتي"],[1,"فَلا تَكِلوني لِلزَّمانِ فَإِنَّني\n____",["أَخافُ عَلَيكُم أَن تَحينَ وَفاتي","فَكَيفَ وَصَلتِ أَنتِ مِنَ الزِحامِ","فَلَيسَ تَزورُ إِلّا في الظَلامِ","وَنادَيتُ قَومي فَاحتَسَبتُ حَياتي"],"","البيت كاملاً: فَلا تَكِلوني لِلزَّمانِ فَإِنَّني ••• أَخافُ عَلَيكُم أَن تَحينَ وَفاتي"],[1,"أَرى لِرِجالِ الغَربِ عِزًّا وَمَنعَةً\n____",["وَكَم عَزَّ أَقوامٌ بِعِزِّ لُغاتِ","مُشَكَّلَةَ الأَلوانِ مُختَلِفاتِ","أَخافُ عَلَيكُم أَن تَحينَ وَفاتي","فَتوسِعُهُ بِأَنواعِ السَقامِ"],"","البيت كاملاً: أَرى لِرِجالِ الغَربِ عِزًّا وَمَنعَةً ••• وَكَم عَزَّ أَقوامٌ بِعِزِّ لُغاتِ"],[1,"أَتَوا أَهلَهُم بِالمُعجِزاتِ تَفَنُّنًا\n____",["فَيا لَيتَكُم تَأتونَ بِالكَلِماتِ","فَهَل سَأَلوا الغَوّاصَ عَن صَدَفاتي","عَقِمتُ فَلَم أَجزَع لِقَولِ عُداتي","فَتوسِعُهُ بِأَنواعِ السَقامِ"],"","البيت كاملاً: أَتَوا أَهلَهُم بِالمُعجِزاتِ تَفَنُّنًا ••• فَيا لَيتَكُم تَأتونَ بِالكَلِماتِ"],[1,"فَجاءَت كَثَوبٍ ضَمَّ سَبعينَ رُقعَةً\n____",["مُشَكَّلَةَ الأَلوانِ مُختَلِفاتِ","وَكَم عَزَّ أَقوامٌ بِعِزِّ لُغاتِ","فَتوسِعُهُ بِأَنواعِ السَقامِ","وَوَقعُ فَعالِهِ فَوقَ الكَلامِ"],"","البيت كاملاً: فَجاءَت كَثَوبٍ ضَمَّ سَبعينَ رُقعَةً ••• مُشَكَّلَةَ الأَلوانِ مُختَلِفاتِ"],[1,"مَلومُكُما يَجِلُّ عَنِ المَلامِ\n____",["وَوَقعُ فَعالِهِ فَوقَ الكَلامِ","وَما ضِقتُ عَن آيٍ بِهِ وَعِظاتِ","وَوَجهي وَالهَجيرَ بِلا لِثامِ","فَعافَتها وَباتَت في عِظامي"],"","البيت كاملاً: مَلومُكُما يَجِلُّ عَنِ المَلامِ ••• وَوَقعُ فَعالِهِ فَوقَ الكَلامِ"],[1,"ذَراني وَالفَلاةَ بِلا دَليلٍ\n____",["وَوَجهي وَالهَجيرَ بِلا لِثامِ","وَنادَيتُ قَومي فَاحتَسَبتُ حَياتي","عَقِمتُ فَلَم أَجزَع لِقَولِ عُداتي","فَكَيفَ وَصَلتِ أَنتِ مِنَ الزِحامِ"],"","البيت كاملاً: ذَراني وَالفَلاةَ بِلا دَليلٍ ••• وَوَجهي وَالهَجيرَ بِلا لِثامِ"],[1,"وَزائِرَتي كَأَنَّ بِها حَياءً\n____",["فَلَيسَ تَزورُ إِلّا في الظَلامِ","وَما ضِقتُ عَن آيٍ بِهِ وَعِظاتِ","فَتوسِعُهُ بِأَنواعِ السَقامِ","مَكانٌ لِلسُيوفِ وَلا السِهامِ"],"","البيت كاملاً: وَزائِرَتي كَأَنَّ بِها حَياءً ••• فَلَيسَ تَزورُ إِلّا في الظَلامِ"],[1,"بَذَلتُ لَها المَطارِفَ وَالحَشايا\n____",["فَعافَتها وَباتَت في عِظامي","وَنادَيتُ قَومي فَاحتَسَبتُ حَياتي","أَخافُ عَلَيكُم أَن تَحينَ وَفاتي","وَكَم عَزَّ أَقوامٌ بِعِزِّ لُغاتِ"],"","البيت كاملاً: بَذَلتُ لَها المَطارِفَ وَالحَشايا ••• فَعافَتها وَباتَت في عِظامي"],[1,"يَضيقُ الجِلدُ عَن نَفسي وَعَنها\n____",["فَتوسِعُهُ بِأَنواعِ السَقامِ","فَهَل سَأَلوا الغَوّاصَ عَن صَدَفاتي","وَوَجهي وَالهَجيرَ بِلا لِثامِ","وَنادَيتُ قَومي فَاحتَسَبتُ حَياتي"],"","البيت كاملاً: يَضيقُ الجِلدُ عَن نَفسي وَعَنها ••• فَتوسِعُهُ بِأَنواعِ السَقامِ"],[1,"أَبِنتَ الدَهرِ عِندي كُلُّ بِنتٍ\n____",["فَكَيفَ وَصَلتِ أَنتِ مِنَ الزِحامِ","وَوَجهي وَالهَجيرَ بِلا لِثامِ","مَكانٌ لِلسُيوفِ وَلا السِهامِ","وَما ضِقتُ عَن آيٍ بِهِ وَعِظاتِ"],"","البيت كاملاً: أَبِنتَ الدَهرِ عِندي كُلُّ بِنتٍ ••• فَكَيفَ وَصَلتِ أَنتِ مِنَ الزِحامِ"],[1,"جَرَحتِ مُجَرَّحًا لَم يَبقَ فيهِ\n____",["مَكانٌ لِلسُيوفِ وَلا السِهامِ","فَيا لَيتَكُم تَأتونَ بِالكَلِماتِ","فَتوسِعُهُ بِأَنواعِ السَقامِ","وَنادَيتُ قَومي فَاحتَسَبتُ حَياتي"],"","البيت كاملاً: جَرَحتِ مُجَرَّحًا لَم يَبقَ فيهِ ••• مَكانٌ لِلسُيوفِ وَلا السِهامِ"]],"CMP":[["من صاحب النص؟",["الحسن البصري","حافظ إبراهيم","الزيات","المتنبي","نازك"],[["صفة الإمام العادل",0],["اللغة العربية تتحدث عن نفسها",1],["الإسلام دين القوة",2],["وصف الحمى",3],["الكوليرا",4],["شاعر النيل",1],["مجلة الرسالة",2],["الشعر الحر",4]],2],["راعٍ أم أب أم أم؟ (الحسن)",["الراعي","الأب","الأم"],[["يرتاد لها أطيب المراعي",0],["يسعى لهم صغاراً ويعلمهم كباراً",1],["حملته كرهاً ووضعته كرهاً",2],["يذودها عن مراتع الهلكة",0],["يكتسب لهم في حياته ويدخر بعد مماته",1],["تسهر بسهره وتسكن بسكونه",2]],2],["استعارة مكنية أم تصريحية؟",["مكنية","تصريحية"],[["رموني بعقم",0],["لعرائسي",1],["وأدت بناتي",1],["أبلى وتبلى محاسني",0]],3],["أنواع القوة عند الزيات",["الرأس","اللسان","اليد","الروح"],[["توحيد الله بالحجة",0],["البلاغة",1],["إعداد العدة والخيل",2],["الصيام والقيام والاعتكاف",3],["تعميق الإيمان بالتفكر",0],["قوة العضل ذائداً عن كلمته",2]],4],["حقوق الزوجين في الخطبة",["للزوج","للزوجة"],[["ألا يوطئن فرشكم غيركم",0],["رزقهن وكسوتهن بالمعروف",1],["لا يدخلن أحداً تكرهونه",0],["استوصوا بهن خيراً",1],["ألا يأتين بفاحشة مبينة",0],["اتقوا الله فيهن",1]],5],["طباق أم جناس؟",["طباق","جناس ناقص"],[["الليل / الفجر",0],["داء / دواء",0],["عشرة / عشرونا",1],["مات / ميت",1],["ولدت / وأدت",0]],3]],"ORD":[["أحداث قصة نوح",["الوحي بأنه لن يؤمن إلا من آمن","صنع الفلك وسخرية القوم","فوران التنور وحمل من كل زوجين","نداء الابن وحيلولة الموج","ابتلاع الأرض الماء واستواء السفينة على الجودي"],1],["صور الإمام العادل",["الراعي الشفيق","الأب الحاني","الأم الشفيقة","وصي اليتامى وخازن المساكين","القلب بين الجوارح","الواسطة بين الله وعباده"],2],["أفكار قصيدة حافظ",["الدهشة من تهمة العقم","بيان إمكاناتها التعبيرية","إهمالها وأخطاؤها وتغريبها","الرجاء والتحذير من التفريط"],3],["أبيات وصف الحمى",["تزور في الظلام حياءً","تبيت في عظامه وتوسعه سقاماً","تفارقه بالصبح بدموع غزيرة","يراقب موعدها وصدقها شر","يتعجب كيف وصلت وسط الزحام"],7]],"CARDS":[["لا تبتئس","لا يشتد حزنك",1],["يخزيه","يفضحه ويذله",1],["عذاب مقيم","عذاب دائم في الآخرة",1],["فار التنور","تفجر الماء من سطح الأرض",1],["في معزل","في مكان منعزل عن أبيه",1],["لا عاصم اليوم","لا منقذ من الغرق",1],["غيض الماء","غار في جوف الأرض",1],["قوام","من يقوّم ويعدل",2],["جائر","ظالم",2],["نصفة","من يعدل وينصف",2],["يذودها","يبعدها",2],["مراتع الهلكة","مواطن الخطر والهلاك",2],["القر","البرد",2],["السدانة","خدمة الكعبة",5],["السقاية","سقي الحجاج",5],["القود","القصاص (قتل القاتل)",5],["النسيء","تأخير حرمة الشهر الحرام إلى شهر آخر",5],["موضوع","ساقط وباطل",5],["العواني","الأسيرات، كناية عن الضعف والحاجة للرعاية",5],["تعضلوهن","تضيقوا عليهن",5],["غير مبرح","غير شديد ولا شاق",5],["ليواطئوا","ليوافقوا",5],["المآثر","كل ما هو قديم متوارث",5],["يومكم هذا","يوم النحر",5],["موقفي هذا","يوم عرفة",5],["الفلاة","الصحراء",7],["الهجير","شدة الحر",7],["المطارف","الثياب الفاخرة",7],["الحشايا","الفرش الوثيرة",7],["بنت الدهر","مصيبة الزمان",7],["ما الدليل الذي ذكره النبي ﷺ على حرمة الدماء والأموال؟","شبهها بحرمة يومهم (يوم النحر) وشهرهم (ذي الحجة) وبلدهم (مكة)، وهي حرام إلى أن يلقوا ربهم.",5],["ما الأمور التي وضعها النبي ﷺ من الجاهلية؟","ربا الجاهلية (أولها ربا العباس)، ودماء الجاهلية (أولها دم عامر بن ربيعة)، ومآثرها إلا السدانة والسقاية.",5],["لماذا النسيء زيادة في الكفر؟","لأنهم يحلون الشهر الحرام عاماً ويحرمونه عاماً ليوافقوا عدة ما حرم الله فيحلوا ما حرم الله.",5],["ما الحقوق المتبادلة بين الزوجين؟","للزوج: ألا يوطئن فراشه أحداً ولا يدخلن من يكره ولا يأتين بفاحشة. وللزوجة: الرزق والكسوة بالمعروف والاستيصاء بها خيراً.",5],["ما معيار التفاضل في الخطبة؟","التقوى وحدها: ربكم واحد وأبوكم واحد، ولا فضل لعربي على عجمي إلا بالتقوى.",5],["كيف عالجت الخطبة قضايا المجتمع الكبرى؟","العدل بإبطال الربا والثارات، والحقوق بين الزوجين والوارثين، ووحدة الأمة بالنهي عن الاقتتال والتمسك بكتاب الله والمساواة بين الناس.",5],["ما الذي أوحى الله به إلى نوح في بداية الآيات؟","أنه لن يؤمن من قومه إلا من قد آمن فلا يحزن، وأمره بصنع الفلك بوحيه، ونهاه عن مخاطبته في الظالمين لأنهم مغرقون.",1],["لماذا سخر قوم نوح منه؟","لأنه يصنع سفينة في أرض لا بحر فيها، فلم يصدقوا وعيده، فرد عليهم بأن العاقبة ستكون عليهم.",1],["ما سبب رفض ابن نوح الركوب؟","إصراره على الكفر واعتماده على جبل يظنه يعصمه من الماء، فأخبره نوح أنه لا عاصم اليوم من أمر الله إلا من رحم.",1],["كيف انتهى الطوفان؟","أمر الله الأرض فابتلعت ماءها والسماء فأقلعت، وغاض الماء وقضي الأمر واستوت السفينة على الجودي.",1],["ما الهدف من رسالة الحسن البصري؟","تلبية طلب عمر بن عبد العزيز ببيان صفة الإمام العادل ونصحه بالعدل وتذكيره بالموت والآخرة.",2],["قارن بين تشبيه الإمام بالراعي والأم الشفيقة.","الراعي رعاية حماية وتدبير للمرعى وهو أقل درجات الشفقة، والأم رعاية بالحمل والإرضاع والسهر والفرح بعافيته فهي أشد عطفاً.",2],["ما أثر تذكير الحسن عمر بالموت؟","يردعه عن الظلم ويحثه على العدل وتقوى الله والاستعداد للآخرة، ويحذره من الاغترار بالمصفقين.",2],["كيف قدمت العربية نفسها في قصيدة حافظ؟","أماً تشكو عقوق أبنائها الذين رموها بالعقم، وهي بحر يكمن الدر في أحشائه ووسعت كتاب الله لفظاً وغاية.",3],["ما مظاهر شكوى اللغة العربية؟","اتهامها بالعقم والقصور، وإهمال أبنائها، وأخطاء الصحف، وضجة الداعين للعامية، ولوثة الإفرنج حتى صارت كثوب بسبعين رقعة.",3],["ما رسالة العربية للكتاب في الختام؟","إما حياة تبعث الميت وإما موت لا قيامة بعده، وموتها موت للأمة كلها.",3],["كيف وصف الزيات القوة في الإسلام؟","أربع قوى: الرأس (الحجة والتفكر) واللسان (البلاغة) واليد (حماية الحق) والروح (الصيام والقيام والاعتكاف).",4],["كيف يجمع الإسلام بين القوة والرحمة؟","القوة التي يأمر بها قوة الحكمة والرحمة والعدل لا السفه والقسوة، تهاجم البغي وتدافع الطغيان في النفس.",4],["ما وجه الإعجاز في آية «وإنا لموسعون»؟","أثبت العلم الحديث اتساع الكون المستمر وتباعد المجرات.",6],["كيف صور المتنبي الحمى؟","فتاة حيية تزور في الظلام، تبيت في عظامه وتفارقه عند الصبح بدموع غزيرة هي عرقه، ويتعجب كيف وصلت إليه وسط زحام المصائب.",7],["قارن بين صورة المتنبي في الفلاة وفي الحمى.","في الفلاة قوي مغامر يعتاد السفر وحده، وفي الحمى ضعيف مثقل بالجراح يتألم، فيجمع بين الحس الواقعي والخيال الفني.",7],["ما المحاور الموضوعية في «الكوليرا»؟","حتمية الموت، وسوداوية الوباء (الفجر الجنائزي)، وتعاطف الشاعرة مع مأساة مصر.",8],["ما أبرز الخصائص الفنية في «الكوليرا»؟","الشعر الحر على المتدارك، والتكرار (الموت)، والتقديم والتأخير، والتشخيص والاستعارة والجناس والطباق.",8]],"SUM":[["قصة نوح (هود 36-44)",["الوحي، الفلك، السخرية، فوران التنور، رفض الابن، الموج، الجودي.","البلاغة: المضارع لاستحضار الموقف، الإيجاز عند نفاذ الأمر، التشبيه «موج كالجبال»."]],["صفة الإمام العادل",["الحسن البصري (21-110هـ) إلى عمر بن عبد العزيز.","ست صور، ازدواج وطباق وإطناب، ختمها بتشبيه نفسه بالطبيب."]],["حافظ إبراهيم",["الدفاع عن العربية.","تشخيص، استعارة مكنية وتصريحية، تشبيه بليغ وتمثيلي، طباق.","خياران: البعث أو الموت."]],["الزيات",["القوة في الرأس واللسان واليد والروح.","كناية وسجع ومقابلة وتكرار."]],["خطبة الوداع",["عرفة، السنة العاشرة، تماسك الأسرة، المساواة بالتقوى، كتاب الله، ثمانية أسس."]],["إعجاز القرآن",["19 حقيقة علمية، منها: الدخان، الرتق والفتق، الماء، التوسع، الجبال أوتاد، البرزخ، الظلمات الثلاث."]],["المتنبي والحمى",["فتاة حيية، المبيت في العظام، الدموع، المفارقة، الاستفهام التعجبي، مع إعراب ومفردات وجموع."]],["نازك والكوليرا",["شعر حر على المتدارك، تكرار «الموت»، تشخيص، جناس ناقص وطباق، حتمية الموت وسوداوية الوباء."]]],"TIPS":["حافظ إبراهيم: شاعر النيل (1872 - 1932م) من مدرسة الإحياء والبعث، والزيات: مؤسس مجلة «الرسالة» (1885 - 1968م).","للحسن البصري ست صور للإمام العادل: الراعي، الأب، الأم، وصي اليتامى وخازن المساكين، القلب، الواسطة بين الله وعباده.","التدرج في تشبيهات الحسن: من الراعي (أقل شفقة) إلى الواسطة بين الله وعباده (أعلاها).","الاستعارة التصريحية يُصرَّح فيها بالمشبه به (لعرائسي، وأدت بناتي)، والمكنية يُحذف فيها المشبه به ويُترك لازمه (رموني بعقم).","أنواع القوة عند الزيات أربعة: الرأس، اللسان، اليد، الروح، وضابطها الحكمة والرحمة والعدل.","في خطبة الوداع: أول ربا ربا العباس، وأول دم دم عامر بن ربيعة، والمآثر الباقية السدانة والسقاية.","الشهور الحرم أربعة: ذو القعدة وذو الحجة والمحرم (متوالية)، ورجب (فرد).","الجناس الناقص (عشرة / عشرونا، مات / ميت) غير الطباق (الليل / الفجر، داء / دواء).","المتنبي نظم «وصف الحمى» في مصر، ونازك الملائكة نظمت «الكوليرا» عن وباء 1947م وهي من بواكير الشعر الحر.","في أسئلة المقارنة والمناقشة: اذكر وجه الشبه ثم وجه الاختلاف، ثم استشهد بعبارة من النص."],"NOTES":[]}</script>
+<script>
+"use strict";
+const BANK = JSON.parse(document.getElementById("bank").textContent);
+const BY_ID = new Map(BANK.map(q => [q.id, q]));
+const KEY = "batch33-arabic-trainer-v2";
+const LECTURES = ["من قصص القرآن: قصة نوح", "صفة الإمام العادل", "اللغة العربية تتحدث عن نفسها", "الإسلام دين القوة", "خطبة حجة الوداع", "إعجاز القرآن الكريم", "وصف الحمى (المتنبي)", "الكوليرا (نازك الملائكة)"];
+const app = document.getElementById("app");
+const lectureOf = id => Number(id.slice(1, 3));
+const axisKey = q => lectureOf(q.id) + "-" + q.axis;
+const AXES = LECTURES.map((_, i) => {
+  const m = new Map();
+  BANK.filter(q => lectureOf(q.id) === i + 1).forEach(q => m.set(q.axis, q.topic));
+  return [...m].sort((a, b) => a[0] - b[0]).map(([axis, name]) => ({key: (i + 1) + "-" + axis, lecture: i + 1, axis, name}));
+});
+const ALL_KEYS = AXES.flat().map(a => a.key);
+const AXIS_NAME = new Map(AXES.flat().map(a => [a.key, a]));
+let attempt = null;               // {items:[{id,order}], answers:[], index, flags:[], deadline}
+let timerTick = 0;
+let setup = {axes: new Set(ALL_KEYS), count: 10, timed: 0};
+let storageOk = true;
+
+/* ---------- local storage (current attempt only) ---------- */
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(attempt)); storageOk = true; }
+  catch (e) { storageOk = false; }
+}
+function clearSaved() { try { localStorage.removeItem(KEY); } catch (e) {} }
+function loadSaved() {
+  try {
+    const a = JSON.parse(localStorage.getItem(KEY));
+    const valid = a && Array.isArray(a.items) && a.items.length > 0 && Array.isArray(a.answers) &&
+      a.answers.length === a.items.length &&
+      Number.isInteger(a.index) && a.index >= 0 && a.index < a.items.length &&
+      a.items.every(it => it && BY_ID.has(it.id) && Array.isArray(it.order) && [...it.order].sort().join() === "0,1,2,3") &&
+      a.answers.every(v => v === null || [0,1,2,3].includes(v)) &&
+      (a.deadline == null || typeof a.deadline === "number");
+    if (valid && !(Array.isArray(a.flags) && a.flags.length === a.items.length)) a.flags = a.items.map(() => false);
+    return valid ? a : null;
+  } catch (e) { return null; }
+}
+
+/* ---------- logic ---------- */
+function shuffle(list) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function pick(keys, count) {
+  // distribute questions evenly across the chosen axes (round-robin)
+  const groups = shuffle([...keys]).map(k => shuffle(BANK.filter(q => axisKey(q) === k)));
+  const total = groups.reduce((s, g) => s + g.length, 0);
+  const wanted = count === "all" ? total : Math.min(count, total);
+  const out = [];
+  for (let i = 0; out.length < wanted; i++)
+    for (const g of groups) if (g[i] && out.length < wanted) out.push(g[i].id);
+  return shuffle(out);
+}
+const MIN_PER_Q = 2.4; // ساعتان لكل 50 سؤالاً
+function start(ids, timed) {
+  attempt = {items: shuffle(ids).map(id => ({id, order: shuffle([0,1,2,3])})), answers: ids.map(() => null), index: 0,
+             flags: ids.map(() => false), deadline: timed ? Date.now() + Math.round(minutesFor(timed, ids.length) * 60000) : null};
+  save();
+  showQuiz();
+}
+function grade(a) {
+  const rows = a.items.map((it, i) => {
+    const q = BY_ID.get(it.id), chosen = a.answers[i];
+    return {q, order: it.order, chosen, ok: chosen === q.correctAnswer, number: i + 1, flagged: !!(a.flags && a.flags[i])};
+  });
+  return {rows, score: rows.filter(r => r.ok).length, total: rows.length,
+          missed: rows.filter(r => !r.ok).map(r => r.q.id), flagged: rows.filter(r => r.flagged).length, skipped: rows.filter(r => r.chosen === null).length};
+}
+
+/* ---------- DOM helpers ---------- */
+const PY_KW = new Set("False None True and as break case class continue def del elif else except finally for from global if import in is lambda match not or pass raise return try while with yield".split(" "));
+const PY_BI = new Set("print input len range int float str list tuple set dict type sum max min abs pow round sorted open super isinstance issubclass enumerate zip repr".split(" "));
+function codeBlock(src) {
+  const pre = el("pre", {class: "code", dir: "ltr", lang: "en", tabindex: "0", "aria-label": "الشفرة"});
+  const re = /(#[^\n]*)|([rbfRBF]?(?:"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)/g;
+  let last = 0, m;
+  while ((m = re.exec(src))) {
+    if (m.index > last) pre.append(src.slice(last, m.index));
+    let cls = m[1] ? "cm" : m[2] ? "st" : m[3] ? "nu" : PY_KW.has(m[4]) ? "kw" : PY_BI.has(m[4]) ? "bi" : /^\s*\(/.test(src.slice(re.lastIndex)) ? "fn" : null;
+    pre.append(cls ? el("span", {class: cls}, m[0]) : m[0]);
+    last = re.lastIndex;
+  }
+  pre.append(src.slice(last));
+  return pre;
+}
+const isCode = (q, o) => q.mono && !/[\u0600-\u06FF]/.test(q.options[o]);
+const optText = (q, o) => isCode(q, o) ? q.options[o] : rich(q.options[o]);
+const optProps = (q, o) => isCode(q, o) ? {class: "opt mono", dir: "ltr"} : {class: "opt"};
+const optSpan = (q, o) => isCode(q, o) ? el("span", {class: "mono", dir: "ltr"}, q.options[o]) : el("span", null, rich(q.options[o]));
+const TIMERS = [[0, "بدون"], [10, "10 د"], [15, "15 د"], [30, "30 د"], [60, "ساعة"], ["exam", "زمن الامتحان"]];
+const minutesFor = (t, n) => t === "exam" ? n * MIN_PER_Q : Number(t) || 0;
+function timerChips(get, set) {
+  const bs = TIMERS.map(([v, label]) => btn(label, () => { set(v); bs.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.timer === String(v)))); }, {"data-timer": v, "aria-pressed": String(String(get()) === String(v))}));
+  return el("div", {class: "chips wrap timers", id: "timers"}, bs);
+}
+function ask(msg, yes, onYes) {
+  const ov = el("div", {class: "ov", role: "dialog", "aria-modal": "true"});
+  ov.append(el("div", {class: "ovbox"}, el("p", null, msg), el("div", {class: "row"},
+    btn("إلغاء", () => ov.remove(), {id: "ask-no"}), btn(yes, () => { ov.remove(); onYes(); }, {class: "primary", id: "ask-yes"}))));
+  document.body.append(ov); ov.querySelector("#ask-yes").focus();
+}
+function explain(text) {
+  const i = text.indexOf("تنبيه:");
+  if (i < 0) return [el("p", null, el("strong", null, "التفسير: "), rich(text))];
+  return [i > 0 && el("p", null, el("strong", null, "التفسير: "), rich(text.slice(0, i).trim())),
+          el("p", {class: "note"}, el("strong", null, "تنبيه: "), rich(text.slice(i + 6).trim()))];
+}
+
+// Latin terms are isolated so that "C++" and similar render correctly inside Arabic text
+function rich(text) {
+  return String(text).split("$").map((part, i) => i % 2 === 0 ? richBase(part) : mathNode(part)).flat();
+}
+// tiny math markup inside $...$ : @f{a}{b} fraction, @s{a} sqrt, @r{n}{a} nth root, @b{a} overline, _x / _{..} sub, ^x / ^{..} sup
+function mathNode(src) {
+  let p = 0;
+  function arg() { p++; const n = seq(true); p++; return n; }
+  function seq(stop) {
+    const out = []; let buf = "";
+    const flush = () => { if (buf) { out.push(document.createTextNode(buf)); buf = ""; } };
+    while (p < src.length) {
+      const c = src[p];
+      if (stop && c === "}") break;
+      if (c === "@") {
+        flush();
+        const cmd = src[p + 1]; p += 2;
+        if (cmd === "f") { const a = arg(), b = arg(); out.push(el("span", {class: "fr"}, el("span", null, a), el("span", null, b))); }
+        else if (cmd === "s") { const a = arg(); out.push(el("span", {class: "rad"}, "\u221a", el("span", {class: "rv"}, a))); }
+        else if (cmd === "r") { const n = arg(), a = arg(); out.push(el("span", {class: "rad"}, el("sup", null, n), "\u221a", el("span", {class: "rv"}, a))); }
+        else if (cmd === "b") { out.push(el("span", {class: "mov"}, arg())); }
+        else if (cmd === "v") { out.push(el("span", {class: "vec"}, arg())); }
+        else if (cmd === "h") { out.push(el("span", {class: "hat"}, arg())); }
+        else if (cmd === "i") { const lo = arg(), up = arg(); out.push(el("span", {class: "int"}, "\u222b", el("span", {class: "lim"}, el("span", null, up), el("span", null, lo)))); }
+        else buf += cmd;
+      } else if (c === "_" || c === "^") {
+        flush(); p++;
+        const a = src[p] === "{" ? arg() : [document.createTextNode(src[p++] || "")];
+        out.push(el(c === "_" ? "sub" : "sup", null, a));
+      } else { buf += c; p++; }
+    }
+    flush(); return out;
+  }
+  return el("span", {class: "m"}, seq(false));
+}
+function richBase(text) {
+  return String(text).split(/([A-Za-z_#\[{('"<>*.0-9][\x20-\x7E]*[A-Za-z0-9_)\]}'">+*%]|[A-Za-z_])/).map((part, i) => {
+    if (i % 2 === 0) return part;
+    const b = document.createElement("bdi"); b.dir = "ltr"; b.textContent = part; return b;
+  });
+}
+function el(tag, props, ...kids) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) node.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat(2)) if (kid != null && kid !== false) node.append(kid);
+  return node;
+}
+const btn = (label, onclick, props) => el("button", {type: "button", onclick, ...props}, label);
+let onLeave = null;
+function render(name, ...nodes) {
+  if (onLeave) { onLeave(); onLeave = null; }
+  document.body.classList.toggle("dark", name === "welcome");
+  const tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.content = name === "welcome" ? "#070d14" : "#0f191e";
+  app.dataset.screen = name;
+  app.replaceChildren(...nodes.flat(2).filter(Boolean));
+  window.scrollTo(0, 0);
+  const h = app.querySelector("h1,h2");
+  if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); }
+}
+const storageWarning = () => !storageOk && el("p", {class: "warn"}, "تعذر الحفظ في هذا المتصفح: لا تحدّث الصفحة ولا تغلقها قبل إنهاء الاختبار.");
+
+/* ==================== مدرب الامتحان ==================== */
+const X = JSON.parse(document.getElementById("extra").textContent); // {TF, FILL, CMP, ORD, CARDS, SUM, TIPS, NOTES}
+const BANK_URL = "arabic-bank.html";
+const pct = a => a == null ? "—" : Math.round(a * 100) + "%";
+
+/* ---------- storage ---------- */
+let ST = {q: {}, cards: {}, examDate: null, sessions: 0};
+try {
+  const s = JSON.parse(localStorage.getItem(KEY) || "null");
+  if (s && typeof s === "object") {
+    if (s.q && typeof s.q === "object") for (const [id, v] of Object.entries(s.q))
+      if (BY_ID.has(id) && Array.isArray(v) && v.length === 2 && v.every(Number.isInteger)) ST.q[id] = v;
+    if (s.cards && typeof s.cards === "object") for (const [k, v] of Object.entries(s.cards)) if ([1, 2, 3].includes(v)) ST.cards[k] = v;
+    if (typeof s.examDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.examDate)) ST.examDate = s.examDate;
+    if (Number.isInteger(s.sessions)) ST.sessions = s.sessions;
+  }
+} catch (e) {}
+function persist() { try { localStorage.setItem(KEY, JSON.stringify(ST)); storageOk = true; } catch (e) { storageOk = false; } }
+function rec(id, ok) { const s = ST.q[id] || (ST.q[id] = [0, 0]); s[0]++; if (ok) s[1]++; persist(); }
+const EXAM_KEY = KEY + "-exam";
+function saveExam(z) { try { localStorage.setItem(EXAM_KEY, JSON.stringify(z)); } catch (e) {} }
+function clearExam() { try { localStorage.removeItem(EXAM_KEY); } catch (e) {} }
+function loadExam() {
+  try {
+    const z = JSON.parse(localStorage.getItem(EXAM_KEY));
+    const ok = z && Array.isArray(z.items) && z.items.length > 0 && z.items.every(it => it && BY_ID.has(it.id) && Array.isArray(it.order) && [...it.order].sort().join() === "0,1,2,3") &&
+      Array.isArray(z.answers) && z.answers.length === z.items.length && z.answers.every(v => v === null || [0, 1, 2, 3].includes(v)) &&
+      Number.isInteger(z.index) && z.index >= 0 && z.index < z.items.length && (z.deadline == null || typeof z.deadline === "number");
+    return ok ? z : null;
+  } catch (e) { return null; }
+}
+
+/* ---------- stats ---------- */
+function statOf(filter) {
+  let n = 0, c = 0, k = 0, seen = 0;
+  for (const q of BANK) if (filter(q)) { k++; const s = ST.q[q.id]; if (s) { n += s[0]; c += s[1]; seen++; } }
+  return {n, c, k, seen, acc: n ? c / n : null};
+}
+function level(s) {
+  if (s.n < 3) return ["جديد", "lv-new"];
+  return s.acc >= .8 ? ["قوي", "lv-good"] : s.acc >= .5 ? ["متوسط", "lv-mid"] : ["ضعيف", "lv-bad"];
+}
+const weight = q => { const s = ST.q[q.id]; return s ? 1 + 3 * (1 - s[1] / s[0]) + (s[0] < 2 ? .4 : 0) : 1.6; };
+function sample(pool, k, focus) {
+  return pool.map(q => ({q, key: Math.pow(Math.random(), 1 / (focus ? weight(q) : 1))}))
+    .sort((a, b) => b.key - a.key).slice(0, k).map(x => x.q);
+}
+function axisRank() {
+  return AXES.flat().map(a => {
+    const s = statOf(q => axisKey(q) === a.key);
+    return {...a, s, score: s.n < 3 ? .45 - s.seen / 100 : s.acc};
+  }).sort((x, y) => x.score - y.score);
+}
+
+/* ---------- small UI helpers ---------- */
+const back = () => btn("الرئيسية", showHome, {class: "", id: "home-btn"});
+const bar = (i, n) => el("progress", {max: n, value: i, "aria-label": "التقدم"});
+function feedback(ok, ...body) {
+  return el("div", {class: "fb " + (ok ? "good" : "bad"), role: "status"}, el("strong", null, ok ? "✔ إجابة صحيحة" : "✘ إجابة خاطئة"), ...body);
+}
+let SEL = {ch: new Set(LECTURES.map((_, i) => i + 1)), n: 10, focus: true, examN: 25, timed: "exam"};
+function chapterChips(onchange) {
+  return el("div", {class: "chips wrap", id: "ch-chips"}, LECTURES.map((name, i) =>
+    btn(`و${i + 1}`, () => { const c = i + 1; if (SEL.ch.has(c)) { if (SEL.ch.size > 1) SEL.ch.delete(c); } else SEL.ch.add(c); onchange(); },
+      {"aria-pressed": String(SEL.ch.has(i + 1)), title: name, "aria-label": `الوحدة ${i + 1}: ${name}`})));
+}
+const chapterLegend = () => el("p", {class: "mute small"}, LECTURES.map((n, i) => `و${i + 1} ${n}`).join(" · "));
+
+/* ---------- home ---------- */
+function daysLeft() {
+  if (!ST.examDate) return null;
+  const d = new Date(ST.examDate + "T00:00:00"), t = new Date(); t.setHours(0, 0, 0, 0);
+  return Math.round((d - t) / 86400000);
+}
+function showHome() {
+  const all = statOf(() => true), dl = daysLeft(), saved = loadExam();
+  const tiles = [
+    ["📝", "تدريب مخصص", () => showSetup("practice")],
+    ["⏱", "محاكي الامتحان", () => showSetup("exam")],
+    ["🎯", "تحدي 10 أسئلة", () => startPractice(sample(BANK, 10, true), "تحدي 10 أسئلة", BANK)],
+    ["🧩", "أكمل البيت", startFill],
+    ["✅", "صح أم خطأ", startTF],
+    ["🔀", "ميّز المتشابهات", showCmpList],
+    ["🔢", "رتّب الخطوات", showOrdList],
+    ["🃏", "بطاقات المفاهيم", () => startCards(0)],
+    ["📊", "قوتي وضعفي", showStats],
+    ["📅", "خطة حتى الامتحان", showPlan],
+    ["📚", "ملخص ونصائح", showSummary],
+    ["⚠️", "تنبيهات المقرر", showNotes],
+  ].filter(([, t]) => !((t === "أكمل البيت" && !X.FILL.length) || (t === "صح أم خطأ" && !X.TF.length) || (t === "تنبيهات المقرر" && !X.NOTES.length) || (t === "ميّز المتشابهات" && !X.CMP.length) || (t === "رتّب الخطوات" && !X.ORD.length)));
+  render("home",
+    el("h1", null, "مدرب امتحان اللغة العربية المتخصصة"),
+    el("div", {class: "card hero-card"},
+      el("p", null, `${BANK.length} سؤالاً من ${LECTURES.length} وحدات، مع ${X.TF.length} عبارة صح وخطأ${X.FILL.length ? ` و${X.FILL.length} بيتاً لإكماله` : ""} و${X.CARDS.length} بطاقة.`),
+      el("p", {class: "mute", id: "progress-line"}, all.n ? `أجبت ${all.n} مرة، ودقتك ${pct(all.acc)}، وغطيت ${all.seen} من ${BANK.length} سؤالاً.` : "لم تبدأ بعد. ابدأ بتدريب سريع."),
+      dl != null && el("p", {class: "mute"}, dl > 0 ? `باقي على امتحانك ${dl} يوماً.` : dl === 0 ? "امتحانك اليوم. بالتوفيق!" : "مرّ موعد الامتحان المحفوظ، حدّثه من الخطة."),
+      btn("⚡ تدريب سريع: 10 أسئلة تركز على ضعفك", () => startPractice(sample(BANK, 10, true), "تدريب سريع", BANK), {class: "primary", id: "quick"})),
+    saved && btn(`متابعة الامتحان المحفوظ (${saved.answers.filter(v => v !== null).length} من ${saved.items.length})`, () => { Z = saved; showExamQ(); }, {class: "primary", id: "resume"}),
+    el("div", {class: "tiles"}, tiles.map(([ic, t, f]) => btn([el("span", {class: "ic", "aria-hidden": "true"}, ic), t], f, {class: "tile"}))),
+    el("div", {class: "card tip"}, el("strong", null, "💡 نصيحة: "), rich(X.TIPS[Math.floor(Math.random() * X.TIPS.length)])),
+    el("a", {class: "link", href: BANK_URL, id: "bank-link"}, "بنك الأسئلة الكامل بنظام MCQ ←"),
+    el("p", {class: "mute small"}, "للتدريب فقط. تُحفظ نتائجك على هذا الجهاز فقط ولا تُرسل إلى أي مكان."),
+    !storageOk && el("p", {class: "warn"}, "تعذر الحفظ في هذا المتصفح، فلن تُحفظ نتائجك."));
+}
+
+/* ---------- setup ---------- */
+function showSetup(mode) {
+  const ex = mode === "exam";
+  const pool = () => BANK.filter(q => SEL.ch.has(lectureOf(q.id)));
+  const counts = ex ? [25, 40, 50] : [10, 20, 40, "all"];
+  const key = ex ? "examN" : "n";
+  const info = el("p", {class: "mute", id: "info", "aria-live": "polite"});
+  const chips = counts.map(c => btn(c === "all" ? "الكل" : String(c), () => { SEL[key] = c; upd(); }, {"data-count": c}));
+  const focus = el("input", {type: "checkbox", id: "focus", checked: SEL.focus, onchange: e => { SEL.focus = e.target.checked; }});
+  let chWrap = el("div");
+  function upd() {
+    const n = pool().length, want = SEL[key] === "all" ? n : Math.min(SEL[key], n);
+    chips.forEach(c => c.setAttribute("aria-pressed", String(String(SEL[key]) === c.dataset.count)));
+    chWrap.replaceChildren(chapterChips(upd));
+    info.textContent = `المتاح ${n} سؤالاً، وسيحتوي ${ex ? "الامتحان" : "التدريب"} على ${want}` + (ex ? (SEL.timed ? `، والزمن ${Math.round(minutesFor(SEL.timed, want))} دقيقة.` : "، بلا مؤقت.") : ".");
+  }
+  render("setup",
+    el("h2", null, ex ? "محاكي الامتحان" : "تدريب مخصص"),
+    el("p", {class: "mute"}, ex ? "مثل الامتحان الحقيقي: بلا تصحيح أثناء الحل، والنتيجة والمراجعة في النهاية." : "تصحيح فوري مع التفسير بعد كل إجابة."),
+    el("div", {class: "card"}, el("strong", null, "الوحدات"), chWrap, chapterLegend()),
+    el("div", {class: "card"}, el("strong", null, "عدد الأسئلة"), el("div", {class: "chips"}, chips), info,
+      ex ? el("div", null, el("strong", null, "المؤقت"), timerChips(() => SEL.timed, v => { SEL.timed = v; upd(); }), el("p", {class: "mute small"}, "زمن الامتحان: ساعتان لكل 50 سؤالاً."))
+         : el("label", {class: "check"}, focus, el("span", null, "ركّز على الأسئلة التي أخطأت فيها أو لم تحلها"))),
+    el("div", {class: "stack"}, btn("ابدأ", () => {
+      const p = pool(), n = SEL[key] === "all" ? p.length : Math.min(SEL[key], p.length);
+      if (ex) startExam(shuffle(p).slice(0, n), SEL.timed); else startPractice(sample(p, n, SEL.focus), "تدريب مخصص", p);
+    }, {class: "primary", id: "start"}), back()));
+  upd();
+}
+
+/* ---------- practice (instant feedback) ---------- */
+let P = null;
+function startPractice(qs, title, pool) {
+  if (!qs.length) return;
+  P = {title, pool: pool || qs, list: shuffle(qs).map(q => ({q, order: shuffle([0, 1, 2, 3]), a: null})), i: 0};
+  ST.sessions++; persist();
+  showPracticeQ();
+}
+function questionCard(q, extra) {
+  return el("div", {class: "card", "data-id": q.id},
+    el("p", {class: "mute"}, `الوحدة ${lectureOf(q.id)} · `, rich(q.topic)),
+    el("h2", null, rich(q.question)), q.code && codeBlock(q.code), extra);
+}
+function showPracticeQ() {
+  const it = P.list[P.i], q = it.q, n = P.list.length, last = P.i === n - 1;
+  const fbBox = el("div", {id: "fb"});
+  const nextBtn = btn(last ? "النتيجة" : "التالي", () => { if (last) showPracticeResult(); else { P.i++; showPracticeQ(); } }, {class: "primary", id: "next", disabled: it.a === null});
+  const opts = it.order.map(o => btn(optText(q, o), () => {
+    if (it.a !== null) return;
+    it.a = o; rec(q.id, o === q.correctAnswer); paint();
+  }, {...optProps(q, o), "data-original": o}));
+  function paint() {
+    if (it.a === null) return;
+    opts.forEach(b => { const o = Number(b.dataset.original); b.disabled = true;
+      if (o === q.correctAnswer) b.classList.add("right"); else if (o === it.a) b.classList.add("wrongc"); });
+    fbBox.replaceChildren(feedback(it.a === q.correctAnswer, ...explain(q.explanation), el("p", {class: "mute small"}, `المرجع: ${q.pageOrSlide} · `, rich(q.id))));
+    nextBtn.disabled = false;
+  }
+  render("practice",
+    el("p", {class: "mute"}, `${P.title} · السؤال ${P.i + 1} من ${n}`), bar(P.i + 1, n),
+    questionCard(q, el("div", {role: "group", "aria-label": "الخيارات"}, opts)), fbBox,
+    el("div", {class: "row"}, btn("إنهاء", showPracticeResult, {id: "end"}), nextBtn));
+  paint();
+}
+function showPracticeResult() {
+  const done = P.list.filter(it => it.a !== null), ok = done.filter(it => it.a === it.q.correctAnswer).length;
+  const wrong = done.filter(it => it.a !== it.q.correctAnswer).map(it => it.q);
+  render("presult",
+    el("h2", null, "نتيجة التدريب"),
+    el("div", {class: "card"}, el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${ok} / ${done.length}`)),
+      el("p", {style: "text-align:center"}, done.length ? `${Math.round(100 * ok / done.length)}%` : "لم تُجب عن أي سؤال.")),
+    el("div", {class: "stack"},
+      wrong.length > 0 && btn(`أعد الأسئلة الخاطئة (${wrong.length})`, () => startPractice(wrong, "إعادة الخاطئة"), {class: "primary", id: "retry"}),
+      btn("جولة جديدة بنفس الإعداد", () => startPractice(sample(P.pool, P.list.length, true), P.title, P.pool), {id: "again"}),
+      back()));
+}
+
+/* ---------- exam simulator ---------- */
+let Z = null, examTick = 0;
+function startExam(qs, timed) {
+  Z = {items: qs.map(q => ({id: q.id, order: shuffle([0, 1, 2, 3])})), answers: qs.map(() => null), index: 0,
+       deadline: timed ? Date.now() + Math.round(minutesFor(timed, qs.length) * 60000) : null};
+  saveExam(Z); showExamQ();
+}
+function showExamQ() {
+  const i = Z.index, it = Z.items[i], q = BY_ID.get(it.id), n = Z.items.length;
+  const go = k => { Z.index = k; saveExam(Z); showExamQ(); };
+  const cells = Z.items.map((_, k) => btn(String(k + 1), () => go(k), {class: Z.answers[k] !== null ? "done" : "", "aria-current": String(k === i), "aria-label": `السؤال ${k + 1}`}));
+  const counter = el("span", {id: "answered"}, `أجبت عن ${Z.answers.filter(v => v !== null).length} من ${n}`);
+  const opts = it.order.map(o => btn(optText(q, o), e => {
+    Z.answers[i] = o; saveExam(Z);
+    opts.forEach(b => b.setAttribute("aria-pressed", String(b === e.currentTarget)));
+    cells[i].classList.add("done"); counter.textContent = `أجبت عن ${Z.answers.filter(v => v !== null).length} من ${n}`;
+  }, {...optProps(q, o), "data-original": o, "aria-pressed": String(Z.answers[i] === o)}));
+  const clock = Z.deadline ? el("span", {class: "timer", id: "timer"}) : null;
+  render("exam",
+    el("p", {class: "mute"}, `السؤال ${i + 1} من ${n} · `, counter, clock && " · ", clock), bar(i + 1, n),
+    questionCard(q, el("div", {role: "group", "aria-label": "الخيارات"}, opts)),
+    el("div", {class: "row"}, btn("السابق", () => go(i - 1), {id: "prev", disabled: i === 0}), btn("التالي", () => go(i + 1), {id: "next", class: "primary", disabled: i === n - 1})),
+    el("details", null, el("summary", null, "الانتقال إلى سؤال"), el("div", {class: "grid"}, cells)),
+    el("div", {class: "stack"}, btn("إنهاء الامتحان وتصحيحه", () => {
+      const left = Z.answers.filter(v => v === null).length;
+      if (!left) finishExam(false); else ask(`لم تُجب عن ${left} سؤالاً وستُحسب خاطئة. هل تنهي الامتحان؟`, "نعم، أنهِ", () => finishExam(false));
+    }, {id: "finish", class: i === n - 1 ? "primary" : ""}), btn("الرئيسية (يبقى الامتحان محفوظاً)", showHome, {id: "home-btn"})));
+  if (Z.deadline) {
+    const tick = () => {
+      const left = Z.deadline - Date.now();
+      if (left <= 0) { finishExam(true); return; }
+      const s = Math.ceil(left / 1000);
+      clock.textContent = `⏱ ${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+      clock.classList.toggle("low", left < 5 * 60000);
+    };
+    tick(); examTick = setInterval(tick, 1000);
+    onLeave = () => { clearInterval(examTick); examTick = 0; };
+  }
+}
+function finishExam(timeUp) {
+  const rows = Z.items.map((it, k) => { const q = BY_ID.get(it.id); return {q, order: it.order, chosen: Z.answers[k], ok: Z.answers[k] === q.correctAnswer, number: k + 1}; });
+  rows.forEach(r => rec(r.q.id, r.ok));
+  clearExam(); Z = null;
+  showExamResult(rows, timeUp);
+}
+function showExamResult(rows, timeUp) {
+  const ok = rows.filter(r => r.ok).length, n = rows.length, skipped = rows.filter(r => r.chosen === null).length;
+  const per = new Map(), perAx = new Map();
+  for (const r of rows) {
+    const c = lectureOf(r.q.id), a = axisKey(r.q);
+    const s = per.get(c) || [0, 0]; s[0] += r.ok; s[1]++; per.set(c, s);
+    const t = perAx.get(a) || [0, 0]; t[0] += r.ok; t[1]++; perAx.set(a, t);
+  }
+  const weak = [...perAx].filter(([, v]) => v[0] < v[1]).sort((x, y) => x[1][0] / x[1][1] - y[1][0] / y[1][1]).slice(0, 5);
+  const p = Math.round(100 * ok / n);
+  const wrongQ = rows.filter(r => !r.ok).map(r => r.q);
+  render("eresult",
+    el("h2", null, "نتيجة المحاكي"),
+    timeUp && el("p", {class: "warn", id: "timeup"}, "انتهى الوقت، فصُحِّح الامتحان تلقائياً."),
+    el("div", {class: "card"}, el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${ok} / ${n}`)),
+      el("p", {style: "text-align:center"}, `${p}% · ${p >= 85 ? "ممتاز، أنت جاهز!" : p >= 70 ? "جيد جداً، راجع أخطاءك." : p >= 50 ? "جيد، ركّز على المواضع أدناه." : "تحتاج مراجعة، ابدأ بالمواضع الضعيفة."}`),
+      el("p", {class: "mute", style: "text-align:center"}, `صحيحة ${ok} · خاطئة ${n - ok - skipped} · غير مجابة ${skipped}`)),
+    el("div", {class: "card"}, el("strong", null, "حسب الوحدة"), el("table", null, el("tbody", null,
+      [...per].sort((a, b) => a[0] - b[0]).map(([c, [o, t]]) => el("tr", null, el("td", null, `${c}. `, rich(LECTURES[c - 1])), el("td", null, el("bdi", {dir: "ltr"}, `${o} / ${t}`))))))),
+    weak.length > 0 && el("div", {class: "card"}, el("strong", null, "مواضع تحتاج مراجعة"),
+      weak.map(([k, [o, t]]) => el("div", {class: "trow"}, el("span", null, rich(AXIS_NAME.get(k).name), el("span", {class: "mute small"}, ` · و${k.split("-")[0]} · ${o} من ${t}`)),
+        btn("تدرّب", () => startPractice(BANK.filter(q => axisKey(q) === k), AXIS_NAME.get(k).name), {class: "mini"})))),
+    el("div", {class: "stack"},
+      btn("مراجعة الإجابات", () => showExamReview(rows, true), {class: "primary", id: "review"}),
+      wrongQ.length > 0 && btn(`تدرّب على أخطائي (${wrongQ.length})`, () => startPractice(wrongQ, "أخطاء المحاكي"), {id: "retry"}),
+      btn("امتحان جديد", () => showSetup("exam")), back()));
+}
+function showExamReview(rows, onlyWrong) {
+  const list = rows.filter(r => !onlyWrong || !r.ok);
+  render("ereview",
+    el("h2", null, "مراجعة الإجابات"),
+    el("div", {class: "chips"}, btn("الأخطاء", () => showExamReview(rows, true), {"aria-pressed": String(onlyWrong)}), btn("الكل", () => showExamReview(rows, false), {"aria-pressed": String(!onlyWrong)})),
+    ...(list.length ? list.map(r => el("article", {class: "card"},
+      el("p", {class: "mute"}, `السؤال ${r.number} · ${r.ok ? "✅ صحيحة" : r.chosen === null ? "⚪ غير مجابة" : "❌ خاطئة"}`),
+      el("h2", null, rich(r.q.question)), r.q.code && codeBlock(r.q.code),
+      r.order.map(o => { const right = o === r.q.correctAnswer, mine = o === r.chosen;
+        return el("div", {class: "ans" + (right ? " good" : mine ? " wrong" : "")}, (right || mine) && el("strong", {class: "tag"}, right && mine ? "إجابتك، وهي صحيحة ✓" : right ? "الإجابة الصحيحة ✓" : "إجابتك ✗"), optSpan(r.q, o)); }),
+      explain(r.q.explanation), el("p", {class: "mute small"}, `المرجع: ${r.q.pageOrSlide} · `, rich(r.q.id)))) : [el("p", {class: "card"}, "لا توجد أخطاء. أحسنت!")]),
+    el("div", {class: "stack"}, back()));
+}
+
+/* ---------- true / false ---------- */
+function startTF() {
+  const list = shuffle(X.TF).slice(0, 15);
+  let i = 0, score = 0;
+  const step = () => {
+    if (i >= list.length) return render("tfres", el("h2", null, "صح أم خطأ"),
+      el("div", {class: "card"}, el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${score} / ${list.length}`))),
+      el("div", {class: "stack"}, btn("جولة جديدة", startTF, {class: "primary"}), back()));
+    const [ch, s, truth, fix] = list[i];
+    const fb = el("div", {id: "fb"});
+    const answer = v => {
+      if (fb.childNodes.length) return;
+      const ok = v === truth; if (ok) score++;
+      btns.forEach(b => b.disabled = true);
+      fb.append(feedback(ok, el("p", null, truth ? "العبارة صحيحة. " : "العبارة خاطئة. ", rich(fix))),
+        el("div", {class: "stack"}, btn(i === list.length - 1 ? "النتيجة" : "التالي", () => { i++; step(); }, {class: "primary", id: "next"})));
+    };
+    const btns = [btn("✔ صح", () => answer(true), {class: "tf-yes", id: "tf-yes"}), btn("✘ خطأ", () => answer(false), {class: "tf-no", id: "tf-no"})];
+    render("tf", el("p", {class: "mute"}, `صح أم خطأ · ${i + 1} من ${list.length} · الوحدة ${ch}`), bar(i + 1, list.length),
+      el("div", {class: "card"}, el("h2", {class: "stmt"}, rich(s)), el("div", {class: "row"}, btns)), fb, el("div", {class: "stack"}, back()));
+  };
+  step();
+}
+
+/* ---------- fill the code ---------- */
+function startFill() {
+  const list = shuffle(X.FILL).slice(0, 8);
+  let i = 0, score = 0;
+  const step = () => {
+    if (i >= list.length) return render("fillres", el("h2", null, "أكمل البيت"),
+      el("div", {class: "card"}, el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${score} / ${list.length}`))),
+      el("div", {class: "stack"}, btn("جولة جديدة", startFill, {class: "primary"}), back()));
+    const [ch, code, opts, out, exp] = list[i];
+    const order = shuffle([0, 1, 2, 3]);
+    const fb = el("div", {id: "fb"});
+    const pre = el("div", {class: "card fillq"}, rich(code));
+    const bs = order.map(o => btn(rich(opts[o]), e => {
+      if (fb.childNodes.length) return;
+      const ok = o === 0; if (ok) score++;
+      bs.forEach(b => { b.disabled = true; if (Number(b.dataset.o) === 0) b.classList.add("right"); else if (b === e.currentTarget) b.classList.add("wrongc"); });
+      pre.replaceWith(el("div", {class: "card fillq"}, rich(code.replace("____", opts[0]))));
+      fb.append(feedback(ok, el("p", null, rich(exp))),
+        el("div", {class: "stack"}, btn(i === list.length - 1 ? "النتيجة" : "التالي", () => { i++; step(); }, {class: "primary", id: "next"})));
+    }, {class: "opt", "data-o": o}));
+    render("fill", el("p", {class: "mute"}, `أكمل البيت · ${i + 1} من ${list.length} · الوحدة ${ch}`), bar(i + 1, list.length),
+      el("div", {class: "card"}, el("h2", null, "اختر الشطر الذي يكمل البيت"), pre, bs), fb, el("div", {class: "stack"}, back()));
+  };
+  step();
+}
+
+/* ---------- compare (similar concepts) ---------- */
+function showCmpList() {
+  render("cmplist", el("h2", null, "ميّز المتشابهات"), el("p", {class: "mute"}, "يظهر لك وصف، واختر إلى أي مفهوم ينتمي. هذه أكثر النقاط التي تختلط في الامتحان."),
+    X.CMP.map((s, k) => btn([rich(s[0]), el("span", {class: "mute small"}, ` · و${s[3]}`)], () => playCmp(k), {class: "opt"})), el("div", {class: "stack"}, back()));
+}
+function playCmp(k) {
+  const [title, cats, items0] = X.CMP[k];
+  const items = shuffle(items0);
+  let i = 0, score = 0;
+  const step = () => {
+    if (i >= items.length) return render("cmpres", el("h2", null, rich(title)),
+      el("div", {class: "card"}, el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${score} / ${items.length}`))),
+      el("div", {class: "stack"}, btn("إعادة", () => playCmp(k), {class: "primary"}), btn("مجموعة أخرى", showCmpList), back()));
+    const [text, ans] = items[i];
+    let busy = false;
+    const bs = cats.map((c, ci) => btn(rich(c), e => {
+      if (busy) return; busy = true;
+      if (ci === ans) score++;
+      bs.forEach((b, bi) => { b.disabled = true; if (bi === ans) b.classList.add("right"); else if (bi === ci) b.classList.add("wrongc"); });
+      setTimeout(() => { i++; step(); }, ci === ans ? 700 : 1500);
+    }, {class: "opt cat"}));
+    render("cmp", el("p", {class: "mute"}, `${title} · ${i + 1} من ${items.length}`), bar(i + 1, items.length),
+      el("div", {class: "card"}, el("h2", {class: "stmt"}, rich(text)), el("div", {class: "cats"}, bs)), el("div", {class: "stack"}, back()));
+  };
+  step();
+}
+
+/* ---------- order steps ---------- */
+function showOrdList() {
+  render("ordlist", el("h2", null, "رتّب الخطوات"), el("p", {class: "mute"}, "اضغط الخطوات بالترتيب الصحيح."),
+    X.ORD.map((s, k) => btn([rich(s[0]), el("span", {class: "mute small"}, ` · و${s[2]}`)], () => playOrd(k), {class: "opt"})), el("div", {class: "stack"}, back()));
+}
+function playOrd(k) {
+  const [title, steps] = X.ORD[k];
+  let mix; do { mix = shuffle(steps.map((_, j) => j)); } while (mix.every((x, j) => x === j));
+  const picked = [];
+  const draw = () => {
+    const done = picked.length === steps.length, ok = done && picked.every((x, j) => x === j);
+    render("ord", el("h2", null, rich(title)),
+      el("div", {class: "card"}, el("p", {class: "mute small"}, "ترتيبك:"),
+        el("ol", {class: "picked", id: "picked"}, picked.length ? picked.map(j => el("li", null, rich(steps[j]))) : el("li", {class: "mute"}, "—"))),
+      !done ? el("div", {class: "card"}, mix.filter(j => !picked.includes(j)).map(j => btn(rich(steps[j]), () => { picked.push(j); draw(); }, {class: "opt step", "data-j": j})),
+          el("div", {class: "row"}, btn("↩ تراجع", () => { picked.pop(); draw(); }, {disabled: !picked.length, id: "undo"})))
+        : el("div", {class: "fb " + (ok ? "good" : "bad"), id: "ordres"}, el("strong", null, ok ? "✔ ترتيب صحيح!" : "✘ الترتيب غير صحيح. الترتيب الصحيح:"),
+          !ok && el("ol", null, steps.map(s => el("li", null, rich(s))))),
+      el("div", {class: "stack"}, done && btn("مرة أخرى", () => playOrd(k), {class: "primary"}), btn("تمرين آخر", showOrdList), back()));
+  };
+  draw();
+}
+
+/* ---------- flash cards (Leitner boxes 1..3) ---------- */
+function startCards(ch) {
+  const pool = X.CARDS.filter(c => !ch || c[2] === ch);
+  const w = c => ({1: 3, 2: 1.5, 3: .5})[ST.cards[c[0]] || 1];
+  const list = pool.map(c => ({c, key: Math.pow(Math.random(), 1 / w(c))})).sort((a, b) => b.key - a.key).slice(0, 12).map(x => x.c);
+  let i = 0, known = 0, shown = false;
+  const draw = () => {
+    if (i >= list.length) return render("cardres", el("h2", null, "بطاقات المفاهيم"),
+      el("div", {class: "card"}, el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${known} / ${list.length}`)),
+        el("p", {style: "text-align:center"}, "البطاقات التي لم تعرفها ستظهر أكثر في الجولات القادمة.")),
+      el("div", {class: "stack"}, btn("جولة جديدة", () => startCards(ch), {class: "primary"}), back()));
+    const [front, backTxt, c] = list[i];
+    render("cards",
+      el("div", {class: "chips wrap"}, btn("الكل", () => startCards(0), {"aria-pressed": String(!ch)}), LECTURES.map((_, k) => btn(`و${k + 1}`, () => startCards(k + 1), {"aria-pressed": String(ch === k + 1)}))),
+      el("p", {class: "mute"}, `بطاقة ${i + 1} من ${list.length} · الوحدة ${c}`), bar(i + 1, list.length),
+      el("div", {class: "card flash"}, el("div", {class: "front"}, rich(front)), shown && el("div", {class: "backside"}, rich(backTxt))),
+      shown ? el("div", {class: "row"}, btn("لم أعرفها ✘", () => mark(false), {id: "no"}), btn("عرفتها ✔", () => mark(true), {class: "primary", id: "yes"}))
+            : el("div", {class: "stack"}, btn("اكشف المعنى", () => { shown = true; draw(); }, {class: "primary", id: "reveal"})),
+      el("div", {class: "stack"}, back()));
+  };
+  const mark = ok => { const k = list[i][0]; ST.cards[k] = ok ? Math.min(3, (ST.cards[k] || 1) + 1) : 1; persist(); if (ok) known++; i++; shown = false; draw(); };
+  draw();
+}
+
+/* ---------- strengths & weaknesses ---------- */
+function showStats() {
+  const all = statOf(() => true);
+  render("stats", el("h2", null, "قوتي وضعفي"),
+    el("div", {class: "card"}, el("p", null, all.n ? `إجمالي الإجابات ${all.n}، والدقة العامة ${pct(all.acc)}، وغطيت ${all.seen} من ${BANK.length} سؤالاً.` : "لا توجد بيانات بعد. تدرّب أولاً وستظهر هنا نقاط قوتك وضعفك.")),
+    LECTURES.map((name, li) => {
+      const s = statOf(q => lectureOf(q.id) === li + 1), lv = level(s);
+      return el("div", {class: "card"},
+        el("div", {class: "trow"}, el("strong", null, `و${li + 1}. `, rich(name)), el("span", {class: "lv " + lv[1]}, lv[0])),
+        el("p", {class: "mute small"}, `${s.k} سؤالاً · دقة ${pct(s.acc)}`),
+        AXES[li].map(a => { const t = statOf(q => axisKey(q) === a.key), l2 = level(t);
+          return el("div", {class: "trow sub"}, el("span", null, rich(a.name), el("span", {class: "mute small"}, ` · ${pct(t.acc)}`)), el("span", {class: "lv " + l2[1]}, l2[0]),
+            btn("تدرّب", () => startPractice(BANK.filter(q => axisKey(q) === a.key), a.name), {class: "mini"})); }));
+    }),
+    el("div", {class: "stack"}, btn("مسح نتائجي من هذا الجهاز", () => ask("سيتم مسح كل نتائجك وبطاقاتك من هذا الجهاز. هل أنت متأكد؟", "نعم، امسح", () => { ST = {q: {}, cards: {}, examDate: ST.examDate, sessions: 0}; persist(); showStats(); }), {id: "reset"}), back()));
+}
+
+/* ---------- study plan ---------- */
+function showPlan() {
+  const input = el("input", {type: "date", id: "exam-date", value: ST.examDate || "", class: "date"});
+  const dl = daysLeft();
+  const rank = axisRank();
+  let plan = null;
+  if (dl != null && dl >= 0) {
+    const days = Math.max(1, Math.min(dl, 14));
+    const study = Math.max(1, days - (days >= 3 ? 1 : 0));
+    const perDay = Math.ceil(rank.length / study);
+    plan = [];
+    for (let d = 0; d < study; d++) plan.push({axes: rank.slice(d * perDay, (d + 1) * perDay)});
+    if (days >= 3) plan.push({exam: true});
+  }
+  render("plan", el("h2", null, "خطة حتى الامتحان"),
+    el("div", {class: "card"}, el("label", {for: "exam-date"}, el("strong", null, "تاريخ الامتحان")), input,
+      el("div", {class: "row"}, btn("احفظ التاريخ", () => { ST.examDate = input.value || null; persist(); showPlan(); }, {class: "primary", id: "save-date"})),
+      el("p", {class: "mute small"}, "تُرتَّب المحاور من الأضعف إلى الأقوى حسب نتائجك، والمحاور التي لم تتدرب عليها تُعد ضعيفة.")),
+    dl == null ? el("p", {class: "card"}, "أدخل تاريخ امتحانك لتظهر لك خطة يومية.")
+      : dl < 0 ? el("p", {class: "card"}, "التاريخ المحفوظ مضى. أدخل تاريخاً جديداً.")
+      : el("div", {id: "plan"},
+          el("p", {class: "mute"}, dl === 0 ? "امتحانك اليوم: راجع الملخص وتنبيهات المقرر ثم حل تدريباً سريعاً." : `باقي ${dl} يوماً. ${dl > 14 ? "هذه خطة أول 14 يوماً، وكررها بعد ذلك." : ""}`),
+          plan.map((d, k) => el("div", {class: "card day"},
+            el("div", {class: "trow"}, el("strong", null, k === 0 ? "اليوم" : `اليوم ${k + 1}`),
+              d.exam ? btn("ابدأ المحاكي", () => { SEL.ch = new Set(LECTURES.map((_, i) => i + 1)); SEL.examN = 50; showSetup("exam"); }, {class: "mini"})
+                     : btn("ابدأ", () => startPractice(BANK.filter(q => d.axes.some(a => a.key === axisKey(q))).sort(() => Math.random() - .5).slice(0, 15), `خطة اليوم ${k + 1}`), {class: "mini", "data-day": k})),
+            d.exam ? el("p", null, "محاكي امتحان كامل: 50 سؤالاً في ساعتين، ثم راجع أخطاءك.")
+                   : el("ul", null, d.axes.map(a => el("li", null, `و${a.lecture} · `, rich(a.name), el("span", {class: "mute small"}, ` · ${a.s.n < 3 ? "جديد" : pct(a.s.acc)}`))))))),
+    el("div", {class: "stack"}, back()));
+}
+
+/* ---------- summary & book notes ---------- */
+function showSummary() {
+  render("summary", el("h2", null, "ملخص ونصائح"),
+    X.SUM.map(([t, pts], k) => el("div", {class: "card"}, el("strong", null, rich(t)), el("ul", null, pts.map(p => el("li", null, rich(p)))))),
+    el("div", {class: "card tip"}, el("strong", null, "💡 نصائح للامتحان"), el("ul", null, X.TIPS.map(t => el("li", null, rich(t))))),
+    el("div", {class: "stack"}, (X.NOTES.length ? btn("تنبيهات المقرر", showNotes) : null), back()));
+}
+function showNotes() {
+  render("notes", el("h2", null, "تنبيهات المقرر"),
+    el("p", {class: "mute"}, "مواضع في المقرر تحتاج انتباهاً. اعرف ما في المقرر، واعرف الصحيح، تحسباً لأي صيغة في الامتحان."),
+    X.NOTES.map(([t, book, real]) => el("div", {class: "card"}, el("strong", null, rich(t)),
+      el("p", {class: "book"}, el("span", {class: "lbl"}, "في المقرر: "), rich(book)),
+      el("p", {class: "real"}, el("span", {class: "lbl"}, "الصحيح: "), rich(real)))),
+    el("div", {class: "stack"}, back()));
+}
+
+/* ---------- welcome ---------- */
+let rainRaf = 0;
+const reducedMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function startRain() {
+  const c = document.getElementById("fx");
+  if (!c || reducedMotion()) return () => {};
+  const ctx = c.getContext("2d");
+  const size = 18, glyphs = "ابتثجحخدذرزسشصضطظعغفقكلمنهوي";
+  let drops = [], last = 0;
+  function resize() {
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    drops = Array.from({length: Math.ceil(c.width / size)}, () => Math.random() * -40);
+    ctx.font = size - 2 + "px " + getComputedStyle(document.documentElement).getPropertyValue("--mono");
+  }
+  function frame(t) {
+    rainRaf = requestAnimationFrame(frame);
+    if (t - last < 60) return;
+    last = t;
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = "rgba(0,0,0,.14)";
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "#37f2a0";
+    drops.forEach((y, i) => {
+      ctx.fillText(glyphs[Math.floor(Math.random() * glyphs.length)], i * size, y * size);
+      drops[i] = y * size > c.height && Math.random() > .96 ? 0 : y + 1;
+    });
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  rainRaf = requestAnimationFrame(frame);
+  return () => { cancelAnimationFrame(rainRaf); rainRaf = 0; window.removeEventListener("resize", resize); ctx.clearRect(0, 0, c.width, c.height); };
+}
+
+function showWelcome() {
+  const reduced = reducedMotion();
+  const lines = [
+    {c: "cmd", t: "$ batch33 --init"},
+    {c: "ok", t: `✓ units      : ${LECTURES.length}`},
+    {c: "ok", t: `✓ axes       : ${ALL_KEYS.length}`},
+    {c: "ok", t: `✓ questions  : ${BANK.length}`},
+    {c: "ok", t: `✓ reviewed   : ${BANK.length}`},
+    {c: "ok", t: `✓ modes      : 12`},
+    {c: "ok", t: "✓ accounts   : none"},
+    {c: "ok", t: "✓ tracking   : none"},
+    {c: "go-line", t: "> ready"}
+  ];
+  const caret = el("span", {class: "caret"});
+  const pre = el("pre", {"aria-hidden": "true"}, el("span", {class: "cmd"}, "$ ", caret));
+  const slot = pre.firstChild;
+  const timers = [], frames = [];
+  if (reduced) {
+    lines.forEach(L => pre.insertBefore(el("span", {class: L.c}, L.t), slot));
+  } else {
+    let li = 0, ci = 0, cur = null;
+    const tick = () => {
+      if (li >= lines.length) return;
+      const L = lines[li];
+      if (ci === 0) { cur = el("span", {class: L.c}); pre.insertBefore(cur, slot); }
+      cur.textContent = L.t.slice(0, ++ci);
+      if (ci >= L.t.length) { li++; ci = 0; timers.push(setTimeout(tick, 260)); }
+      else timers.push(setTimeout(tick, 24));
+    };
+    timers.push(setTimeout(tick, 500));
+  }
+  const stat = (n, label) => el("div", {class: "stat"}, el("div", {class: "stat-n", "data-n": n}, String(reduced ? n : 0)), el("div", {class: "stat-l"}, label));
+  const stats = el("div", {class: "stats"}, stat(BANK.length, "سؤال"), stat(LECTURES.length, "وحدات"), stat(ALL_KEYS.length, "محوراً"));
+  if (!reduced) {
+    let t0 = 0;
+    const count = t => {
+      t0 = t0 || t;
+      const p = Math.min(1, (t - t0) / 1100);
+      stats.querySelectorAll(".stat-n").forEach(n => { n.textContent = String(Math.round(Number(n.dataset.n) * (1 - Math.pow(1 - p, 3)))); });
+      if (p < 1) frames.push(requestAnimationFrame(count));
+    };
+    frames.push(requestAnimationFrame(count));
+  }
+  const tags = ["Variables", "Loops", "list", "tuple", "set", "dict", "Functions", "OOP", "Files", "try/except", "SQLite3"];
+  render("welcome",
+    el("div", {class: "hero"},
+      el("span", {class: "chip"}, el("i", {class: "dot"}), "اللجنة الأكاديمية"),
+      el("h1", null,
+        el("span", {class: "batch", "data-text": "Batch 33"}, "Batch 33"),
+        el("span", {class: "subtitle"}, "ARABIC TRAINER")),
+      el("p", {class: "tagline"}, "مدرب امتحان اللغة العربية المتخصصة التفاعلي"),
+      el("div", {class: "term"},
+        el("div", {class: "term-bar"}, el("i"), el("i"), el("i"), el("span", null, "batch33.sh")), pre),
+      stats,
+      el("section", {class: "panel"},
+        el("span", {class: "k"}, "// SUBJECT"),
+        el("h2", null, "اللغة العربية المتخصصة", el("br"), el("bdi", {dir: "ltr"}, "Specialized Arabic")),
+        el("p", null, `يغطي المقرر نصوصاً مختارة: قصة نوح عليه السلام، وصفة الإمام العادل للحسن البصري، وقصيدة اللغة العربية لحافظ إبراهيم، والإسلام دين القوة للزيات، وخطبة حجة الوداع، وإعجاز القرآن الكريم، ووصف الحمى للمتنبي والكوليرا لنازك الملائكة، موزعة على ${LECTURES.length} دروس و${ALL_KEYS.length} محوراً.`),
+        el("div", {class: "tags"}, tags.map(t => el("span", null, t)))),
+      el("section", {class: "panel"},
+        el("span", {class: "k"}, "// ABOUT"),
+        el("h2", null, "عن المشروع"),
+        el("p", null, "تدريب ذكي يركز على أخطائك، ومحاكي امتحان بزمن حقيقي، وأقسام: تحدي 10 أسئلة، صح أم خطأ، ميّز المتشابهات، رتّب الخطوات، بطاقات المفاهيم، ملخص ونصائح، قوتي وضعفي، وخطة يومية حتى الامتحان."),
+        el("p", null, "إعداد اللجنة الأكاديمية، دفعة ", el("bdi", {dir: "ltr"}, "Batch 33"), ".")),
+      el("div", {class: "stack"},
+        btn(["ابدأ التدريب ", el("bdi", {dir: "ltr"}, "ض")], showHome, {class: "go", id: "enter"})),
+      el("p", {class: "foot"}, "للتدريب فقط وليس امتحاناً رسمياً. تعمل على جهازك دون إرسال بيانات.")));
+  const stopRain = startRain();
+  onLeave = () => { timers.forEach(clearTimeout); frames.forEach(cancelAnimationFrame); stopRain(); };
+}
+
+showWelcome();
+</script>
+</body>
+</html>

@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#070d14">
+<link rel="icon" href="data:,">
+<title>Batch 33 · بنك أسئلة مبادئ نظم المعلومات</title>
+<style>
+:root{color-scheme:dark;--bg:#0f191e;--card:#16242b;--ink:#dce7eb;--mute:#93a8b0;--line:#2a3e47;--main:#4fc1cb;--on-main:#062528;--soft:#1c3a42;--ok:#63d394;--okbg:#14301f;--bad:#ff8f85;--badbg:#3b1d1a;--warnbg:#33290f;--warnline:#8a6d1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.7}
+main{max-width:640px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+h1{font-size:1.45rem;margin:0 0 8px;line-height:1.5}h2{font-size:1.15rem;margin:0 0 12px;line-height:1.7}
+h1:focus,h2:focus{outline:none}
+p{margin:8px 0}.mute{color:var(--mute);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;overflow-wrap:anywhere}
+button{font:inherit;min-height:48px;min-width:48px;border-radius:12px;border:1px solid var(--main);background:var(--card);color:var(--main);padding:8px 16px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span,summary:focus-visible{outline:3px solid #e09b16;outline-offset:2px}
+button.primary{background:var(--main);color:var(--on-main);font-weight:700}
+button:disabled{opacity:.4;cursor:default}
+.stack{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.row{display:flex;gap:10px;margin-top:12px}.row>button{flex:1}
+label.check{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--line);padding:6px 0;cursor:pointer}
+label.check:last-child{border-bottom:0}
+label.check input{width:22px;height:22px;accent-color:var(--main);flex:none}
+.chips{display:flex;gap:8px}.chips button{flex:1}
+[aria-pressed="true"]{background:var(--main);color:var(--on-main)}
+.opt{display:block;width:100%;text-align:right;margin-top:10px;color:var(--ink);border-color:var(--line)}
+.opt[aria-pressed="true"]{background:var(--soft);color:var(--ink);border:2px solid var(--main);font-weight:700}
+.opt[aria-pressed="true"]::before{content:"● ";color:var(--main)}
+progress{width:100%;height:10px;accent-color:var(--main)}
+details{margin-top:16px}summary{min-height:48px;display:flex;align-items:center;cursor:pointer;color:var(--main)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px}
+.grid button{padding:0}.grid .done{background:var(--soft)}.grid [aria-current="true"]{border-width:3px;font-weight:700}
+.score{font-size:2.4rem;font-weight:700;color:var(--main);text-align:center;line-height:1.4}
+table{width:100%;border-collapse:collapse}td+td{white-space:nowrap;width:1%}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right}
+.ans{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:8px}
+.ans.good{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.ans.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+label.check.sub{padding-inline-start:34px;min-height:44px}label.check.lec span{font-weight:700}.lecbox{padding:8px 16px}.lecbox .n{color:var(--mute);font-size:.85rem;font-weight:400}
+.en{direction:ltr;text-align:left;unicode-bidi:isolate}.opt.en{text-align:left}.ans .tag{display:block;text-align:right}.ans .en{display:block}
+
+.code{direction:ltr;text-align:left;unicode-bidi:isolate;background:#0a1216;border:1px solid #22343c;color:#e6edf3;border-radius:12px;padding:12px 14px;margin:10px 0;font:14.5px/1.65 var(--mono);white-space:pre;overflow-x:auto;tab-size:4;-webkit-overflow-scrolling:touch}
+.code .kw{color:#ff7b72}.code .st{color:#a5d6ff}.code .nu{color:#79c0ff}.code .cm{color:#8b949e;font-style:italic}.code .bi{color:#d2a8ff}.code .fn{color:#ffa657}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;white-space:nowrap;line-height:1.5}
+.m .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.3;font-size:.95em}
+.m .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em}
+.m .fr>span:last-child{padding:0 .25em}
+.m .mov{display:inline-block;border-top:1.5px solid currentColor;line-height:1.15}
+.m .vec{display:inline-block;position:relative;font-weight:700}
+.m .rad{display:inline-flex;align-items:stretch}
+.m .rv{border-top:1.5px solid currentColor;padding:0 .15em;margin-top:.12em}
+.m sub,.m sup{line-height:0;font-size:.72em}
+.mono{direction:ltr;text-align:left!important;unicode-bidi:isolate;font-family:var(--mono);white-space:pre-wrap;font-size:15px}
+.opt.mono[aria-pressed="true"]::before{content:"● "}
+.ans .mono{display:block}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.flag{min-height:40px;padding:4px 12px;font-size:.9rem;border-color:var(--line);color:var(--mute)}
+.flag[aria-pressed="true"]{background:var(--warnbg);border-color:#d4a21b;color:#ffd37a}
+.grid .flagged{box-shadow:inset 0 -4px 0 #d4a21b}
+.timer{font-family:var(--mono);font-weight:700;color:var(--main)}.timer.low{color:var(--bad)}
+.link{display:block;text-align:center;text-decoration:none;border:1px dashed var(--main);border-radius:12px;padding:12px;color:var(--main);font-weight:700}
+.ref h3{margin:18px 0 4px;color:var(--main)}.ref .card{break-inside:avoid}
+#ref-tabs{gap:6px;flex-wrap:wrap}#ref-tabs button{min-width:36px;padding:4px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}.ovbox{background:var(--card);border-radius:14px;padding:16px;max-width:420px;width:100%}
+.small{font-size:.85rem}.chips.wrap{flex-wrap:wrap}.chips.wrap button{flex:1 0 auto;min-width:48px;padding:4px 10px}.chips button{white-space:nowrap}.dl{display:block;text-align:center;text-decoration:none;padding:12px;border-radius:12px;border:1px solid var(--main);color:var(--main);font-weight:700}
+.note{background:var(--warnbg);border-inline-start:4px solid #d4a21b;border-radius:8px;padding:6px 10px}
+@media print{html,body,body.dark{background:#fff!important;background-image:none!important;color-scheme:light!important}article.card{break-inside:avoid}:root{--bg:#fff;--card:#fff;--ink:#000;--mute:#444;--line:#bbb;--main:#0f5c66;--ok:#176b37;--okbg:#e5f4ea;--warnbg:#fff6df}body{background:#fff;color:#000}.stack,.row,.chips,button,details,progress,.noprint{display:none!important}.card{border-color:#bbb}.code{background:#f4f4f4;color:#000;white-space:pre-wrap}.code span{color:#000!important}}
+.warn{background:var(--warnbg);border:1px solid var(--warnline);border-radius:12px;padding:10px 14px}
+
+/* ---------- welcome screen ---------- */
+body.dark{background:#070d14;color:#d7e6ee;background-image:linear-gradient(rgba(56,209,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(56,209,255,.06) 1px,transparent 1px);background-size:32px 32px}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.3;pointer-events:none;display:none}
+body.dark #fx{display:block}
+body.dark main{position:relative;z-index:1}
+:root{--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.hero{display:flex;flex-direction:column;gap:14px;padding-top:8px}
+.hero>*{animation:up .6s both}
+.hero>:nth-child(2){animation-delay:.08s}.hero>:nth-child(3){animation-delay:.16s}.hero>:nth-child(4){animation-delay:.24s}
+.hero>:nth-child(5){animation-delay:.32s}.hero>:nth-child(6){animation-delay:.4s}.hero>:nth-child(7){animation-delay:.48s}.hero>:nth-child(8){animation-delay:.56s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.chip{align-self:center;display:inline-flex;align-items:center;gap:10px;border:1px solid #1f7f8c;color:#8ff3ff;background:rgba(15,92,102,.3);border-radius:999px;padding:4px 16px;font-size:.95rem}
+.dot{width:9px;height:9px;border-radius:50%;background:#37f2a0;box-shadow:0 0 10px #37f2a0;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+.hero h1{margin:0;text-align:center;line-height:1.15}
+.batch{display:block;direction:ltr;font-family:var(--mono);font-weight:800;font-size:clamp(2.8rem,17vw,5rem);background:linear-gradient(90deg,#37f2a0,#38d1ff 55%,#9a8bff);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative;letter-spacing:-1px}
+.batch::before,.batch::after{content:attr(data-text);position:absolute;inset:0;-webkit-text-fill-color:currentColor;background:none;opacity:0;pointer-events:none}
+.batch::before{color:#38d1ff;animation:glitchA 6s infinite}
+.batch::after{color:#ff5fa2;animation:glitchB 6s infinite}
+@keyframes glitchA{0%,92%,100%{opacity:0;transform:none}93%{opacity:.8;transform:translate(-3px,1px);clip-path:inset(10% 0 55% 0)}96%{opacity:.8;transform:translate(2px,-1px);clip-path:inset(60% 0 8% 0)}}
+@keyframes glitchB{0%,92%,100%{opacity:0;transform:none}94%{opacity:.7;transform:translate(3px,0);clip-path:inset(50% 0 20% 0)}97%{opacity:.7;transform:translate(-2px,1px);clip-path:inset(5% 0 70% 0)}}
+.subtitle{display:block;direction:ltr;font-family:var(--mono);font-size:1.15rem;color:#8fb3c2;margin-top:4px;letter-spacing:.3em}
+.tagline{text-align:center;color:#a9c3cf;margin:0}
+.term{direction:ltr;text-align:left;background:rgba(5,12,19,.88);border:1px solid #1d3d4b;border-radius:14px;overflow:hidden;box-shadow:0 0 28px rgba(56,209,255,.1)}
+.term-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid #1d3d4b;font-family:var(--mono);font-size:.78rem;color:#6f8f9d}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:#2a4452}.term-bar i:first-child{background:#ff5f6d}.term-bar i:nth-child(2){background:#ffbd4a}.term-bar i:nth-child(3){background:#37f2a0}
+.term-bar span{margin-left:auto}
+.term pre{margin:0;padding:14px;font-family:var(--mono);font-size:.84rem;line-height:1.75;min-height:10.6em;color:#bfe9d5;white-space:pre-wrap}
+.term pre span{display:block}.term .cmd{color:#38d1ff}.term .ok{color:#37f2a0}.term .go-line{color:#ffd166}
+.term pre .caret,.caret{display:inline-block;width:.6em;height:1.05em;background:#37f2a0;vertical-align:-3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:rgba(9,22,33,.82);border:1px solid #1d3d4b;border-radius:12px;padding:12px 6px;text-align:center}
+.stat-n{font-family:var(--mono);font-size:1.9rem;font-weight:700;color:#38d1ff;line-height:1.3}
+.stat-l{font-size:.82rem;color:#9bb5c1;line-height:1.5}
+.panel{background:rgba(9,22,33,.84);border:1px solid #1d3d4b;border-radius:14px;padding:16px}
+.panel h2{margin:0 0 6px;font-size:1.05rem;color:#e8f6fb}
+.panel p{color:#b3cbd6;margin:6px 0}
+.panel .k{font-family:var(--mono);color:#37f2a0;font-size:.8rem;letter-spacing:.08em;direction:ltr;text-align:right;display:block;margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tags span{font-size:.85rem;border:1px solid #24596a;color:#9fe6f3;background:rgba(56,209,255,.08);border-radius:8px;padding:2px 10px}
+.tags span::before{content:"#";color:#37f2a0;margin-inline-end:2px}
+button.go{background:#37f2a0;border-color:#37f2a0;color:#04210f;font-weight:800;font-size:1.05rem;box-shadow:0 0 22px rgba(55,242,160,.35);animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 34px rgba(55,242,160,.6)}}
+.foot{font-size:.85rem;color:#8aa5b2;text-align:center;margin:0}
+body.dark :focus-visible{outline-color:#ffd166}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main id="app"><noscript>هذا التطبيق يحتاج إلى تفعيل JavaScript.</noscript></main>
+<script id="bank" type="application/json">[{"id":"L01-Q001","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"البيانات والمعلومات والمعرفة","question":"Which statement best defines data?","options":["Data organized and processed so that it has additional value beyond the individual facts","Understanding and awareness gained through experience, education, or learning","A set of logically related tasks performed to achieve a defined outcome","Raw facts that represent real-world things, such as an employee number"],"correctAnswer":3,"explanation":"البيانات (Data) هي حقائق خام تمثل أشياء من العالم الحقيقي، مثل رقم الموظف أو عدد ساعات العمل. أما بقية الخيارات فتصف المعلومات والمعرفة والعملية.","sourceFile":"Fundemental  of  IS Lecture1.pdf","pageOrSlide":"Slide 3","sourceType":"lecture"},{"id":"L01-Q002","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"البيانات والمعلومات والمعرفة","question":"According to the lecture, what is information?","options":["Raw facts such as an inventory part number or total hours worked","The understanding, awareness, or familiarity gained through experience and learning, rather than through organized facts","A set of interrelated components that collect, process, store, and disseminate data","A collection of data organized and processed so that it has additional value beyond the individual facts"],"correctAnswer":3,"explanation":"المعلومات (Information) هي بيانات جرى تنظيمها ومعالجتها فأصبحت لها قيمة إضافية تتجاوز قيمة الحقائق المفردة. الخيارات الأخرى تصف البيانات والمعرفة ونظام المعلومات.","sourceFile":"Fundemental  of  IS Lecture1.pdf","pageOrSlide":"Slide 4","sourceType":"lecture"},{"id":"L01-Q003","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"البيانات والمعلومات والمعرفة","question":"In the lecture, what is a process?","options":["A collection of raw facts that represent real-world things","A set of logically related tasks performed to achieve a defined outcome","A strategy for gathering, storing, and sharing an organization's collective knowledge","A program that controls the operation of computer hardware"],"correctAnswer":1,"explanation":"العملية (Process) مجموعة مهام مترابطة منطقياً تُنفَّذ لتحقيق نتيجة محددة، ومثّلت لها المحاضرة بسكة القطار. الخيارات الأخرى تصف مفاهيم مختلفة كالبيانات وإدارة المعرفة وبرمجيات النظم.","sourceFile":"Fundemental  of  IS Lecture1.pdf","pageOrSlide":"Slide 4","sourceType":"lecture"},{"id":"L01-Q004","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"البيانات والمعلومات والمعرفة","question":"Which formula does the lecture give for knowledge?","options":["Knowledge = Data + Hardware + Software","Knowledge = Information + Understanding + Experience","Knowledge = Data + Process + Feedback","Knowledge = Information + Procedures + People"],"correctAnswer":1,"explanation":"تلخص المحاضرة المعرفة (Knowledge) بأنها المعلومات مضافاً إليها الفهم والخبرة. مثالها: معرفة أن الماء يغلي عند 100 درجة (معلومة) وفهم سبب ذلك (فهم).","sourceFile":"Fundemental  of  IS Lecture1.pdf","pageOrSlide":"Slide 7","sourceType":"lecture"},{"id":"L01-Q005","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"البيانات والمعلومات والمعرفة","question":"In what order does the lecture say data is transformed into information?","options":["Organize the data, manipulate it, then select it","Store the data, delete duplicates, then print it","Collect the data, encrypt it, then archive it","Select the data, organize it, then manipulate it"],"correctAnswer":3,"explanation":"يبدأ تحويل البيانات إلى معلومات باختيار البيانات (select) ثم تنظيمها (organize) ثم معالجتها (manipulate)، وهذا هو الترتيب المذكور في المحاضرة.","sourceFile":"Fundemental  of  IS Lecture1.pdf","pageOrSlide":"Slide 9","sourceType":"lecture"},{"id":"L01-Q006","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"البيانات والمعلومات والمعرفة","question":"Which statement best describes knowledge management?","options":["A strategy by which an organization gathers, organizes, stores, analyzes, and shares its collective knowledge and experience","A strategy by which an organization recruits, hires, trains, and retains professionals in science, engineering, and business","A program that converts raw data into standard reports for middle managers","A procedure for testing a new system before it is installed in production"],"correctAnswer":0,"explanation":"إدارة المعرفة (Knowledge management) استراتيجية تجمع بها المنظمة معارفها وخبراتها الجماعية وتنظمها وتخزنها وتحللها وتشاركها. أما توظيف المهنيين فيتعلق بعمال المعرفة (knowledge workers) لا بإدارة المعرفة.","sourceFile":"Fundemental  of  IS Lecture1.pdf","pageOrSlide":"Slide 8","sourceType":"lecture"},{"id":"L01-Q007","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"خصائص المعلومات ونظام المعلومات","question":"Which characteristic of valuable information means that it contains all the important facts?","options":["Accurate","Reliable","Complete","Verifiable"],"correctAnswer":2,"explanation":"المعلومات الكاملة (Complete) تحتوي على جميع الحقائق المهمة. أما Accurate فتعني الخلو من الأخطاء، وReliable أن المستخدمين يثقون بها، وVerifiable إمكانية التحقق من صحتها.","sourceFile":"Fundemental  of  IS Lecture1.pdf","pageOrSlide":"Slide 12","sourceType":"lecture"},{"id":"L01-Q008","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"خصائص المعلومات ونظام المعلومات","question":"Information that can be used for a variety of purposes is described as:","options":["Simple","Flexible","Timely","Accessible"],"correctAnswer":1,"explanation":"المعلومات المرنة (Flexible) يمكن استخدامها لأغراض متعددة. وتعني Simple أنها غير معقدة، وTimely أنها تصل عند الحاجة، وAccessible أن المستخدمين المصرّح لهم يصلون إليها بسهولة.","sourceFile":"Fundemental  of  IS Lecture1.pdf","pageOrSlide":"Slide 12","sourceType":"lecture"},{"id":"L01-Q009","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"خصائص المعلومات ونظام المعلومات","question":"How does the lecture relate information technology (IT) to information systems (IS)?","options":["IT components such as hardware, software, databases, and networks are used to build information systems such as payroll or inventory systems","Information systems such as payroll or inventory systems are used to build IT components such as hardware, software, databases, and networks","IT is the collection of people and procedures that use information systems built from software","Information systems are built from hardware alone, while IT consists of software and data"],"correctAnswer":0,"explanation":"يوضح الشكل في المحاضرة أن تقنية المعلومات (IT) من عتاد وبرمجيات وقواعد بيانات وشبكات تُستخدم لبناء نظم المعلومات (IS) مثل نظام الرواتب والمخزون والتسويق وخدمة العملاء.","sourceFile":"Fundemental  of  IS Lecture1.pdf","pageOrSlide":"Slide 18","sourceType":"lecture"},{"id":"L01-Q010","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"خصائص المعلومات ونظام المعلومات","question":"According to the lecture, the value of information is directly linked to:","options":["The amount of storage space it occupies","The number of users who are allowed to access it","How it helps decision makers achieve their organization's goals","The cost of the hardware that produces it"],"correctAnswer":2,"explanation":"قيمة المعلومات (Value of information) ترتبط مباشرة بمدى مساعدتها صانعي القرار على تحقيق أهداف المنظمة، وليس بحجمها أو بتكلفة العتاد.","sourceFile":"Fundemental  of  IS Lecture1.pdf","pageOrSlide":"Slide 11","sourceType":"lecture"},{"id":"L01-Q011","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"خصائص المعلومات ونظام المعلومات","question":"In an information system, what is feedback?","options":["The activity of gathering and capturing raw data from inside or outside the system","The conversion or transformation of raw data into useful outputs","Information from the system that is used to make changes to input or processing activities","The production of useful information, usually as documents and reports for users"],"correctAnswer":2,"explanation":"التغذية الراجعة (Feedback) معلومات من النظام تُستخدم لتعديل أنشطة المدخلات أو المعالجة. أما جمع البيانات الخام فهو input، والتحويل هو processing، وإنتاج التقارير هو output.","sourceFile":"Fundemental  of  IS Lecture1.pdf","pageOrSlide":"Slide 15","sourceType":"lecture"},{"id":"L01-Q012","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"خصائص المعلومات ونظام المعلومات","question":"Which list shows the elements of an information system given in Lecture 1?","options":["Hardware, software, data, people, and procedures","Hardware, software, data, networks, and cloud","Hardware, software, people, procedures, and feedback","Data, information, knowledge, people, and process"],"correctAnswer":0,"explanation":"عناصر نظام المعلومات في المحاضرة الأولى هي: العتاد (Hardware) والبرمجيات (Software) والبيانات (Data) والأفراد (People) والإجراءات (Procedures).","sourceFile":"Fundemental  of  IS Lecture1.pdf","pageOrSlide":"Slide 16","sourceType":"lecture"},{"id":"L02-Q001","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"مكونات CBIS","question":"What is a computer-based information system (CBIS)?","options":["A single set of hardware, software, databases, telecommunications, people, and procedures configured to collect, manipulate, store, and process data into information","A set of computer programs that govern the operation of the computer","An internal network based on Web technologies, hardware, and software that lets people within an organization communicate, exchange information, and work together on projects","A network of links on the Internet to documents containing text, graphics, video, and sound"],"correctAnswer":0,"explanation":"نظام المعلومات المعتمد على الحاسوب (CBIS) مجموعة واحدة من العتاد والبرمجيات وقواعد البيانات والاتصالات والأفراد والإجراءات، مهيأة لجمع البيانات ومعالجتها وتخزينها وتحويلها إلى معلومات. وتسميه المحاضرة أيضاً technology infrastructure.","sourceFile":"Introduction to IS Lecture2.pdf","pageOrSlide":"Slide 3","sourceType":"lecture"},{"id":"L02-Q002","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"مكونات CBIS","question":"Which components does the lecture say information technology (IT) refers to?","options":["Hardware, software, people, and procedures","Hardware, software, databases, and telecommunications","People, procedures, databases, and telecommunications","Hardware and software only, without databases or telecommunications"],"correctAnswer":1,"explanation":"تقنية المعلومات (IT) تشير في المحاضرة إلى العتاد والبرمجيات وقواعد البيانات والاتصالات، بينما يضيف CBIS إليها الأفراد والإجراءات.","sourceFile":"Introduction to IS Lecture2.pdf","pageOrSlide":"Slide 3","sourceType":"lecture"},{"id":"L02-Q003","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"مكونات CBIS","question":"Which pair correctly gives the two primary types of software with an example of each?","options":["System software such as Microsoft Windows, and application software such as Microsoft Excel","System software such as Microsoft Excel, and application software such as Microsoft Windows","Utility software such as Microsoft Windows, and middleware such as Microsoft Excel","Proprietary software such as Microsoft Windows, and open-source software such as Microsoft Excel"],"correctAnswer":0,"explanation":"النوعان الأساسيان للبرمجيات: برمجيات النظم (System software) مثل Windows، وبرمجيات التطبيقات (Application software) مثل Excel التي تنجز مهام محددة.","sourceFile":"Introduction to IS Lecture2.pdf","pageOrSlide":"Slide 6","sourceType":"lecture"},{"id":"L02-Q004","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"مكونات CBIS","question":"Which statement describes cloud computing in the lecture?","options":["Software and data storage run only on computers owned and housed by the user's organization, never on outside hardware","Software and data storage are provided over the Internet and run on another organization's computer hardware","An internal network that lets people within an organization exchange information","A network of links to documents controlled by thousands of Web servers"],"correctAnswer":1,"explanation":"في الحوسبة السحابية (Cloud computing) تُقدَّم البرمجيات وتخزين البيانات عبر الإنترنت وتعمل على عتاد تملكه جهة أخرى، مع سهولة الوصول إليها.","sourceFile":"Introduction to IS Lecture2.pdf","pageOrSlide":"Slide 11","sourceType":"lecture"},{"id":"L02-Q005","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"مكونات CBIS","question":"Which statement about telecommunications matches the lecture?","options":["It is limited to wired transmissions of signals between computers inside a single building and cannot use wireless or satellite transmissions","It is the electronic transmission of signals for communications and can take place through wired, wireless, and satellite transmissions","It is the collection of programs that govern the operation of the computer","It refers only to the public Internet and excludes private organizational networks"],"correctAnswer":1,"explanation":"الاتصالات (Telecommunications) هي النقل الإلكتروني للإشارات لأغراض الاتصال، وتتم عبر الوسائط السلكية واللاسلكية والأقمار الصناعية.","sourceFile":"Introduction to IS Lecture2.pdf","pageOrSlide":"Slide 9","sourceType":"lecture"},{"id":"L02-Q006","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"مكونات CBIS","question":"What distinguishes an extranet from an intranet?","options":["An extranet is open to anyone on the Internet without authorization, while an intranet is restricted to a company's own employees","An extranet lets selected outsiders such as business partners and customers access authorized resources of a company's intranet","An extranet connects only the computers inside one building","An intranet is based on Web technologies, while an extranet is not"],"correctAnswer":1,"explanation":"الإنترانت (Intranet) شبكة داخلية مبنية على تقنيات الويب لأفراد المنظمة، أما الإكسترانت (Extranet) فتسمح لأطراف خارجية مختارة كالشركاء والعملاء بالوصول إلى موارد مصرح بها من الإنترانت.","sourceFile":"Introduction to IS Lecture2.pdf","pageOrSlide":"Slide 13","sourceType":"lecture"},{"id":"L02-Q007","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"مكونات CBIS","question":"Which element does the lecture call the most important in computer-based information systems?","options":["Hardware","Software","People","Databases"],"correctAnswer":2,"explanation":"تصف المحاضرة الأفراد (People) بأنهم العنصر الأهم في CBIS، فالنظم الجيدة تمكّن الأشخاص العاديين من تحقيق نتائج غير عادية، ويدير قسم نظم المعلومات رئيس يسمى CIO.","sourceFile":"Introduction to IS Lecture2.pdf","pageOrSlide":"Slide 14","sourceType":"lecture"},{"id":"L02-Q008","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"أنواع CBIS ودورها","question":"Which type of CBIS handles daily routine transactions such as payroll and billing?","options":["Transaction Processing Systems (TPS)","Management Information Systems (MIS)","Executive Information Systems (EIS)","Knowledge Management Systems (KMS)"],"correctAnswer":0,"explanation":"نظم معالجة المعاملات (TPS) تتولى المعاملات الروتينية اليومية مثل الرواتب والفواتير.","sourceFile":"Introduction to IS Lecture2.pdf","pageOrSlide":"Slide 16","sourceType":"lecture"},{"id":"L02-Q009","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"أنواع CBIS ودورها","question":"Which type of CBIS supports complex decision-making with analytical models and data?","options":["Management Information Systems (MIS)","Transaction Processing Systems (TPS)","Decision Support Systems (DSS)","Office Automation Systems (OAS)"],"correctAnswer":2,"explanation":"نظم دعم القرار (DSS) تدعم القرارات المعقدة باستخدام نماذج تحليلية وبيانات، بينما تقدم MIS تقارير ملخصة للإدارة الوسطى.","sourceFile":"Introduction to IS Lecture2.pdf","pageOrSlide":"Slide 16","sourceType":"lecture"},{"id":"L02-Q010","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"أنواع CBIS ودورها","question":"Email and word processing are given as examples of which type of CBIS?","options":["Knowledge Management Systems (KMS)","Transaction Processing Systems (TPS)","Office Automation Systems (OAS)","Executive Information Systems (EIS)"],"correctAnswer":2,"explanation":"نظم أتمتة المكاتب (OAS) تسهّل الاتصال وإدارة البيانات، ومن أمثلتها البريد الإلكتروني ومعالجة النصوص.","sourceFile":"Introduction to IS Lecture2.pdf","pageOrSlide":"Slide 17","sourceType":"lecture"},{"id":"L02-Q011","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"أنواع CBIS ودورها","question":"Which of the following is listed as a role of a CBIS in organizations?","options":["It replaces most of the staff in the IS department","It replaces the decisions of middle management with automatic reports","It enables automation of repetitive tasks","It guarantees a competitive advantage even when information is late or inaccurate"],"correctAnswer":2,"explanation":"من أدوار CBIS في المنظمات: تمكين أتمتة المهام المتكررة، وتحسين الكفاءة، ودعم اتخاذ القرار على كل المستويات (لا استبداله)، وتحقيق ميزة تنافسية عبر معلومات دقيقة وفي وقتها.","sourceFile":"Introduction to IS Lecture2.pdf","pageOrSlide":"Slide 18","sourceType":"lecture"},{"id":"L02-Q012","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"أنواع CBIS ودورها","question":"Which pairing of a sector and a CBIS example matches the lecture?","options":["Education: Learning Management Systems (LMS)","Healthcare: Learning Management Systems (LMS)","Banking: Electronic Medical Records (EMR)","Retail: e-Government portals"],"correctAnswer":0,"explanation":"أمثلة المحاضرة: التعليم مع نظم إدارة التعلم (LMS)، والرعاية الصحية مع السجلات الطبية الإلكترونية (EMR)، والبنوك مع الصرافات والخدمات المصرفية عبر الإنترنت، وبيع التجزئة مع إدارة المخزون ونقاط البيع، والحكومة مع بوابات الحكومة الإلكترونية.","sourceFile":"Introduction to IS Lecture2.pdf","pageOrSlide":"Slide 19","sourceType":"lecture"},{"id":"L03-Q001","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"نظم الأعمال","question":"A business transaction executed electronically between a company and an individual consumer is classified as:","options":["Business-to-business (B2B)","Consumer-to-consumer (C2C)","Business-to-consumer (B2C)","Consumer-to-public sector"],"correctAnswer":2,"explanation":"التجارة الإلكترونية (e-commerce) تشمل B2B بين الشركات، وB2C بين الشركة والمستهلك، وC2C بين المستهلكين، إضافة إلى المعاملات مع القطاع العام.","sourceFile":"Introduction to IS Lecture3.pdf","pageOrSlide":"Slide 5","sourceType":"lecture"},{"id":"L03-Q002","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"نظم الأعمال","question":"What is mobile commerce (m-commerce)?","options":["Any business transaction executed between two companies over the Internet","The process of getting supplies electronically","The use of mobile, wireless devices to place orders and conduct business","Using information systems to perform accounting, finance, and human resource tasks"],"correctAnswer":2,"explanation":"التجارة عبر الهاتف (m-commerce) هي استخدام الأجهزة المحمولة اللاسلكية لتقديم الطلبات وإجراء الأعمال. وتصف الخيارات الأخرى B2B وe-procurement وe-business.","sourceFile":"Introduction to IS Lecture3.pdf","pageOrSlide":"Slide 6","sourceType":"lecture"},{"id":"L03-Q003","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"نظم الأعمال","question":"How does electronic business (e-business) go beyond e-commerce?","options":["It uses information systems and the Internet to perform all business tasks, such as accounting, finance, marketing, and human resources","It restricts online business activity to the process of getting supplies and raw materials from vendors and paying them over the Internet","It excludes the use of mobile and wireless devices and the Internet","It covers only online purchases made by individual consumers from companies"],"correctAnswer":0,"explanation":"الأعمال الإلكترونية (e-business) أوسع من e-commerce وe-procurement، إذ تستخدم نظم المعلومات والإنترنت لأداء جميع المهام التجارية كالمحاسبة والمالية والتسويق والموارد البشرية.","sourceFile":"Introduction to IS Lecture3.pdf","pageOrSlide":"Slide 7","sourceType":"lecture"},{"id":"L03-Q004","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"نظم الأعمال","question":"What is an enterprise resource planning (ERP) system?","options":["A system that provides standard reports to managers using data from transaction processing","A set of integrated programs that manages the vital business operations of an entire multisite, global organization","A collection of models used to support one specific problem-related decision","A system that stores and retrieves organizational knowledge to improve collaboration"],"correctAnswer":1,"explanation":"نظام تخطيط موارد المؤسسة (ERP) مجموعة برامج متكاملة تدير العمليات الحيوية لمنظمة عالمية متعددة المواقع، ومن فوائده تسهيل تبني عمليات عمل محسّنة وزيادة الوصول إلى بيانات في وقتها لاتخاذ القرار.","sourceFile":"Introduction to IS Lecture3.pdf","pageOrSlide":"Slide 8","sourceType":"lecture"},{"id":"L03-Q005","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"نظم الأعمال","question":"What does a typical management information system (MIS) provide, and from what data?","options":["Problem-specific analytical models built only from external data","Strategic dashboards created directly by top management","Standard reports generated with data from the TPS or ERP","Raw transactions entered by customers on a website"],"correctAnswer":2,"explanation":"نظام المعلومات الإدارية (MIS) يقدم عادة تقارير قياسية للمديرين معتمداً على بيانات من TPS أو ERP.","sourceFile":"Introduction to IS Lecture3.pdf","pageOrSlide":"Slide 11","sourceType":"lecture"},{"id":"L03-Q006","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"نظم الأعمال","question":"Which contrast between an MIS and a DSS does the lecture make?","options":["An MIS helps a manager \"do the right thing,\" while a DSS helps an organization \"do things right\"","An MIS supports one-time problems, while a DSS processes daily transactions","An MIS is used by customers, while a DSS is used by suppliers","An MIS helps an organization \"do things right,\" while a DSS helps a manager \"do the right thing\""],"correctAnswer":3,"explanation":"تركز DSS على اتخاذ قرارات فعالة: فبينما تساعد MIS المنظمة على \"فعل الأشياء بشكل صحيح\"، تساعد DSS المدير على \"فعل الشيء الصحيح\".","sourceFile":"Introduction to IS Lecture3.pdf","pageOrSlide":"Slide 13","sourceType":"lecture"},{"id":"L03-Q007","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"نظم الأعمال","question":"Which three elements can a decision support system (DSS) include?","options":["A transaction file, a report generator, and a payroll module","A model base, a server farm, and a help desk","A database, a knowledge base, and an ERP module","A model base, a database, and a user interface"],"correctAnswer":3,"explanation":"قد يتضمن DSS قاعدة نماذج (model base) وقاعدة بيانات (database) وواجهة مستخدم (user interface)، ويُدار الأول ببرنامج MMS والثاني بنظام DBMS.","sourceFile":"Introduction to IS Lecture3.pdf","pageOrSlide":"Slide 14","sourceType":"lecture"},{"id":"L03-Q008","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"دورة حياة تطوير النظم (SDLC)","question":"Which step of the systems development life cycle studies the existing system to uncover its strengths and weaknesses and defines the system requirements?","options":["Systems design","Construction","Systems analysis","Implementation"],"correctAnswer":2,"explanation":"في تحليل النظم (Systems analysis) تُدرس المنظومة الحالية وتُجرى مقابلات مع المستخدمين لتحديد ما يجب أن يفعله النظام، وهو ما يُسمى تحديد متطلبات النظام (system requirements).","sourceFile":"Introduction to IS Lecture3.pdf","pageOrSlide":"Slide 24","sourceType":"lecture"},{"id":"L03-Q009","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"دورة حياة تطوير النظم (SDLC)","question":"Which tasks belong to the construction step?","options":["Interviewing users to define the system requirements","Linking all components together to show that the whole system meets user and business requirements before installation","Retiring the system at the end of its useful life","Acquiring and installing hardware and software, coding and testing programs, and loading data into databases"],"correctAnswer":3,"explanation":"في مرحلة البناء (Construction) يُحوَّل التصميم إلى نظام يعمل: شراء العتاد والبرمجيات وتثبيتها، وبرمجة البرامج واختبارها، وتحميل البيانات في قواعد البيانات.","sourceFile":"Introduction to IS Lecture3.pdf","pageOrSlide":"Slide 26","sourceType":"lecture"},{"id":"L03-Q010","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"دورة حياة تطوير النظم (SDLC)","question":"What is the purpose of the integration and testing step?","options":["To install the new system into the actual production computer environment where it will run and be used every day by the business users","To convert the system design into an operational information system","To identify and make the changes needed because of errors or new user requirements","To link all components of the system and demonstrate that the system as a whole meets user and business requirements"],"correctAnswer":3,"explanation":"التكامل والاختبار (Integration and testing) يربط مكونات النظام معاً ليثبت أن النظام ككل يلبي متطلبات المستخدمين والأعمال. أما التثبيت في بيئة الإنتاج فهو implementation.","sourceFile":"Introduction to IS Lecture3.pdf","pageOrSlide":"Slide 27","sourceType":"lecture"},{"id":"L03-Q011","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"دورة حياة تطوير النظم (SDLC)","question":"Installing the new system into the actual production environment and resolving the problems found during integration and testing is called:","options":["Construction","Operation and maintenance","Disposition","Implementation"],"correctAnswer":3,"explanation":"التنفيذ (Implementation) يعني تثبيت النظام الجديد في بيئة الإنتاج الفعلية وحل المشكلات التي ظهرت في مرحلة التكامل والاختبار.","sourceFile":"Introduction to IS Lecture3.pdf","pageOrSlide":"Slide 28","sourceType":"lecture"},{"id":"L03-Q012","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"دورة حياة تطوير النظم (SDLC)","question":"Which step of the systems development life cycle aims to gain a clear understanding of the specifics of the problem to be solved or the opportunity to be addressed?","options":["Systems design","Systems investigation","Integration and testing","Disposition"],"correctAnswer":1,"explanation":"هدف مرحلة الاستقصاء (Systems investigation) فهم واضح لتفاصيل المشكلة المطلوب حلها أو الفرصة المراد استغلالها، وتليها مرحلة التحليل (analysis) التي تحدد متطلبات النظام.","sourceFile":"Introduction to IS Lecture3.pdf","pageOrSlide":"Slide 24","sourceType":"lecture"},{"id":"L04-Q001","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"أنواع النظم والمنظمة","question":"Which type of information system improves the productivity of individual users in performing stand-alone tasks?","options":["Group IS","Personal IS","Enterprise IS","Customer-facing IS"],"correctAnswer":1,"explanation":"النظم الشخصية (Personal IS) تحسّن إنتاجية الأفراد في مهام مستقلة، ومن أمثلتها برامج معالجة النصوص والعروض والجداول.","sourceFile":"Introduction to IS Lecture4.pdf","pageOrSlide":"Slide 4","sourceType":"lecture"},{"id":"L04-Q002","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"أنواع النظم والمنظمة","question":"Web conferencing software, wikis, and electronic corporate directories are examples of:","options":["Personal IS","Group IS","Enterprise IS","Decision support systems"],"correctAnswer":1,"explanation":"نظم المجموعات (Group IS) تحسّن الاتصال وتدعم التعاون بين أعضاء فريق العمل، ومن أمثلتها برامج المؤتمرات عبر الويب والويكي والأدلة المؤسسية الإلكترونية.","sourceFile":"Introduction to IS Lecture4.pdf","pageOrSlide":"Slide 5","sourceType":"lecture"},{"id":"L04-Q003","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"أنواع النظم والمنظمة","question":"Which of the following is listed as an organizational complement for the successful use of an information system?","options":["Redesigned processes for the new system","A faster Internet connection","A larger number of servers","An open-source license"],"correctAnswer":0,"explanation":"المكملات التنظيمية (Organizational complements) هي: عاملون مدرَّبون، ودعم للنظام، وعمل جماعي أفضل، وعمليات معاد تصميمها للنظام الجديد، وصلاحيات قرار جديدة.","sourceFile":"Introduction to IS Lecture4.pdf","pageOrSlide":"Slide 7","sourceType":"lecture"},{"id":"L04-Q004","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"أنواع النظم والمنظمة","question":"What does \"structured\" mean in the lecture's definition of an organization?","options":["There are defined relationships between members and activities, and procedures assign roles, responsibilities, and authority","All members of the organization must work together in the same physical building","Every member has exactly the same roles, responsibilities, and level of authority, so no procedures are needed to assign them","The organization must have a formal information systems department that reports to the CIO"],"correctAnswer":0,"explanation":"المنظمة (Organization) مجموعة أفراد مُهيكلة ومُدارة لتحقيق رسالتها، والهيكلة تعني وجود علاقات محددة بين الأعضاء وأنشطتهم وإجراءات تحدد الأدوار والمسؤوليات والسلطة.","sourceFile":"Introduction to IS Lecture4.pdf","pageOrSlide":"Slide 8","sourceType":"lecture"},{"id":"L04-Q005","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"سلسلة القيمة والتوريد","question":"What is the value chain?","options":["The flow of money from customers to suppliers through the organization's accounting systems, recorded at each step of a sale","A list of an organization's suppliers ranked by the cost of their raw materials","The set of IS roles and job titles from the CIO down to the help desk personnel","A series of activities an organization performs to transform inputs into outputs so that the value of the input is increased"],"correctAnswer":3,"explanation":"سلسلة القيمة (Value chain) سلسلة أنشطة تؤديها المنظمة لتحويل المدخلات إلى مخرجات بحيث تزداد قيمة المدخل.","sourceFile":"Introduction to IS Lecture4.pdf","pageOrSlide":"Slide 10","sourceType":"lecture"},{"id":"L04-Q006","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"سلسلة القيمة والتوريد","question":"Which list gives the primary activities of the supply chain?","options":["Technology infrastructure, human resource management, accounting and finance, and procurement","Inbound logistics, operations, outbound logistics, marketing and sales, and service","Investigation, analysis, design, construction, and testing","Inbound logistics, operations, procurement, accounting, and service"],"correctAnswer":1,"explanation":"الأنشطة الأساسية في سلسلة التوريد (Supply chain) هي: inbound logistics وoperations وoutbound logistics وmarketing and sales وservice، وهي مرتبطة مباشرة بإنشاء المنتج أو الخدمة وتسليمها.","sourceFile":"Introduction to IS Lecture4.pdf","pageOrSlide":"Slide 11","sourceType":"lecture"},{"id":"L04-Q007","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"سلسلة القيمة والتوريد","question":"Which of the following is one of the four support activities of the supply chain?","options":["Outbound logistics","Marketing and sales","Procurement","Operations"],"correctAnswer":2,"explanation":"الأنشطة الداعمة الأربعة: البنية التقنية (technology infrastructure) وإدارة الموارد البشرية والمحاسبة والمالية والمشتريات (procurement).","sourceFile":"Introduction to IS Lecture4.pdf","pageOrSlide":"Slide 13","sourceType":"lecture"},{"id":"L04-Q008","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"سلسلة القيمة والتوريد","question":"In supply chain management (SCM), what do information flows allow participants to do?","options":["Transform, move, and store supplies and raw materials along the supply chain","Physically move finished products between warehouses and retail stores","Communicate their plans, coordinate their work, and manage the efficient flow of goods and material","Replace suppliers automatically with competing suppliers whenever raw material prices or delivery times change"],"correctAnswer":2,"explanation":"التدفقات المعلوماتية (Information flows) تتيح للمشاركين إبلاغ خططهم وتنسيق عملهم وإدارة تدفق البضائع بكفاءة، أما التدفقات المادية (Physical flows) فتشمل التحويل والنقل والتخزين.","sourceFile":"Introduction to IS Lecture4.pdf","pageOrSlide":"Slide 15","sourceType":"lecture"},{"id":"L04-Q009","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":3,"topic":"التغيير والابتكار","question":"Which definition matches innovation?","options":["The radical redesign of business processes and organizational structures to achieve a breakthrough in business results","Constantly seeking ways to improve business processes","The application of new ideas to the products, processes, and activities of a firm, leading to increased value","Work designed to help employees embrace a new information system"],"correctAnswer":2,"explanation":"الابتكار (Innovation) هو تطبيق أفكار جديدة على منتجات المنظمة وعملياتها وأنشطتها بما يزيد القيمة. والخيارات الأخرى تصف إعادة الهندسة والتحسين المستمر والجانب الناعم للتغيير.","sourceFile":"Introduction to IS Lecture4.pdf","pageOrSlide":"Slide 18","sourceType":"lecture"},{"id":"L04-Q010","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":3,"topic":"التغيير والابتكار","question":"Business process reengineering (BPR) is best described as:","options":["Small ongoing adjustments that constantly improve the existing business processes over time without ever changing the organization's structure or values","Training employees and managers to accept and use a new software package successfully","The application of new ideas to the products, processes, and activities of the firm to increase value","The radical redesign of business processes, organizational structures, information systems, and values to achieve a breakthrough in business results"],"correctAnswer":3,"explanation":"إعادة هندسة العمليات (BPR أو process redesign) تعني إعادة تصميم جذرية للعمليات والهياكل ونظم المعلومات والقيم لتحقيق قفزة في النتائج.","sourceFile":"Introduction to IS Lecture4.pdf","pageOrSlide":"Slide 19","sourceType":"lecture"},{"id":"L04-Q011","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":3,"topic":"التغيير والابتكار","question":"What characterizes continuous improvement?","options":["One radical redesign of the whole organization's processes, structures, and values","Replacing all of the organization's information systems at once with a new enterprise system","Changing only the firm's products and services and never its internal processes","Constantly seeking ways to improve business processes and add value to products and services"],"correctAnswer":3,"explanation":"التحسين المستمر (Continuous improvement) يعني البحث الدائم عن طرق لتحسين العمليات وإضافة قيمة للمنتجات والخدمات، بخلاف إعادة الهندسة الجذرية.","sourceFile":"Introduction to IS Lecture4.pdf","pageOrSlide":"Slide 22","sourceType":"lecture"},{"id":"L04-Q012","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":3,"topic":"التغيير والابتكار","question":"According to the \"soft side\" of implementing change, when does change succeed?","options":["When people accept the need for change and believe it will improve their productivity and help them meet customers' needs","When the new system passes all of its technical tests and is installed on schedule, regardless of how users feel about it","When the old system is removed immediately so that nobody can keep using it","When senior management announces the change and approves the budget for it"],"correctAnswer":0,"explanation":"الجانب الناعم (Soft side) للتغيير: لا ينجح التغيير إلا حين يقتنع الناس بالحاجة إليه ويؤمنون بأنه سيحسّن إنتاجيتهم ويخدم عملاءهم.","sourceFile":"Introduction to IS Lecture4.pdf","pageOrSlide":"Slide 24","sourceType":"lecture"},{"id":"L05-Q001","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"تحليلات الأعمال وذكاء الأعمال (BI)","question":"What is business analytics?","options":["A collection of programs that record and process daily business transactions such as customer orders and payroll","The extensive use of data and quantitative analysis to support fact-based decision making within organizations","A method for storing backups of critical data","The physical movement of goods through the supply chain"],"correctAnswer":1,"explanation":"تحليلات الأعمال (Business analytics) هي الاستخدام المكثف للبيانات والتحليل الكمي لدعم القرارات المبنية على الحقائق.","sourceFile":"Introduction to IS Lecture5.pdf","pageOrSlide":"Slide 3","sourceType":"lecture"},{"id":"L05-Q002","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"تحليلات الأعمال وذكاء الأعمال (BI)","question":"Which of the following is listed as a use of business analytics?","options":["Explaining why certain results occurred","Removing the need for data governance","Replacing managers' decision-making","Guaranteeing that forecasts contain no errors"],"correctAnswer":0,"explanation":"تُستخدم التحليلات لفهم الأداء الحالي، وتفسير سبب حدوث نتائج معينة، وتحسين العمليات، والتنبؤ بالنتائج المستقبلية.","sourceFile":"Introduction to IS Lecture5.pdf","pageOrSlide":"Slide 3","sourceType":"lecture"},{"id":"L05-Q003","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"تحليلات الأعمال وذكاء الأعمال (BI)","question":"Which description matches business intelligence (BI)?","options":["A single integrated program that records, stores, and processes the daily business transactions of a whole multisite company, from order entry and billing to payroll and inventory control","A quantitative model used only to forecast future sales from historical sales data","A network of linked organizations that connects suppliers, manufacturers, and customers","A wide range of applications, practices, and technologies for extracting, transforming, integrating, visualizing, analyzing, and presenting data to support improved decision making"],"correctAnswer":3,"explanation":"ذكاء الأعمال (BI) مجموعة واسعة من التطبيقات والممارسات والتقنيات لاستخراج البيانات وتحويلها ودمجها وعرضها وتحليلها لدعم قرارات أفضل، وغالباً من مصادر داخلية وخارجية.","sourceFile":"Introduction to IS Lecture5.pdf","pageOrSlide":"Slide 4","sourceType":"lecture"},{"id":"L05-Q004","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"تحليلات الأعمال وذكاء الأعمال (BI)","question":"Which collections of data do organizations build for use in BI applications?","options":["Server farms, data centers, and grids","Data files, data sheets, and data tapes","Data warehouses, data marts, and data lakes","Registers, buses, and caches"],"correctAnswer":2,"explanation":"تبني المنظمات مستودعات بيانات (data warehouses) وأسواق بيانات (data marts) وبحيرات بيانات (data lakes) لاستخدامها في تطبيقات BI.","sourceFile":"Introduction to IS Lecture5.pdf","pageOrSlide":"Slide 5","sourceType":"lecture"},{"id":"L05-Q005","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"تحليلات الأعمال وذكاء الأعمال (BI)","question":"What is the goal of business intelligence?","options":["To store the largest possible volume of raw data in data warehouses for later use","To get the most value out of information and present the results of analysis in an easy-to-understand manner","To replace the judgment of decision makers with fully automatic decisions","To present results of the analysis only in technical form for data scientists"],"correctAnswer":1,"explanation":"هدف BI استخلاص أكبر قيمة من المعلومات وعرض نتائج التحليل بطريقة يفهمها غير المتخصص.","sourceFile":"Introduction to IS Lecture5.pdf","pageOrSlide":"Slide 5","sourceType":"lecture"},{"id":"L05-Q006","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"الفوائد وعالم البيانات والأدوات","question":"Which of the following is listed as a benefit achieved from BI and analytics?","options":["Removing the need for data governance","Removing all uncertainty from the business environment","Detecting fraud","Replacing every spreadsheet with an ERP system"],"correctAnswer":2,"explanation":"من فوائد BI والتحليلات في المحاضرة: كشف الاحتيال (detect fraud)، وتحسين التنبؤ (forecasting)، وزيادة المبيعات، وخفض التكاليف، مع أمثلة من شركات مثل Kroger وDaimlerChrysler وCoca-Cola.","sourceFile":"Introduction to IS Lecture5.pdf","pageOrSlide":"Slide 6","sourceType":"lecture"},{"id":"L05-Q007","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"الفوائد وعالم البيانات والأدوات","question":"Which company-and-benefit pairing matches the lecture?","options":["Coca-Cola Enterprises: a vehicle-routing optimization system saving about 45 million dollars a year","Kroger: a price-elasticity model adding about 500 million dollars in sales","DaimlerChrysler: a vehicle-routing optimization system saving about 45 million dollars a year","Coca-Cola Enterprises: a price-elasticity model adding about 500 million dollars in sales"],"correctAnswer":0,"explanation":"وفّرت Coca-Cola Enterprises نحو 45 مليون دولار سنوياً بنظام تحسين مسارات المركبات. أما نموذج مرونة الأسعار (price-elasticity) فكان لـ DaimlerChrysler.","sourceFile":"Introduction to IS Lecture5.pdf","pageOrSlide":"Slide 8","sourceType":"lecture"},{"id":"L05-Q008","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"الفوائد وعالم البيانات والأدوات","question":"Which description fits a data scientist?","options":["Someone who combines strong business acumen, a deep understanding of analytics, and an appreciation of the limits of data, tools, and techniques","Someone whose work is limited to writing application software for the organization's users","Someone who manages the entire IS department as a senior executive and aligns its personnel and equipment with the organization's goals and plans","Someone who operates the data center hardware day to day and plans capacity for upgrades"],"correctAnswer":0,"explanation":"عالم البيانات (Data scientist) يجمع بين فهم الأعمال وإتقان التحليلات وإدراك حدود البيانات والأدوات، ويسأل باستمرار ويجري تحليلات \"ماذا لو\" ويتحدى الافتراضات.","sourceFile":"Introduction to IS Lecture5.pdf","pageOrSlide":"Slide 9","sourceType":"lecture"},{"id":"L05-Q009","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"الفوائد وعالم البيانات والأدوات","question":"Which component is described as the first and foremost requirement for effective BI and analytics?","options":["A large hardware budget","A solid data management program, including data governance","A large team of programmers focused on building new applications","Buying a ready-made, off-the-shelf BI package from a leading vendor"],"correctAnswer":1,"explanation":"أول مكون مطلوب هو برنامج متين لإدارة البيانات يشمل حوكمة البيانات (data governance)، ثم علماء بيانات مبدعون، ثم التزام قوي من الإدارة باتخاذ القرار المبني على البيانات.","sourceFile":"Introduction to IS Lecture5.pdf","pageOrSlide":"Slide 12","sourceType":"lecture"},{"id":"L05-Q010","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"الفوائد وعالم البيانات والأدوات","question":"Which set contains only tools named in the lecture for BI and analytics?","options":["Spreadsheets, OLAP, data mining, and dashboards","Spreadsheets, ERP, data mining, and dashboards","OLAP, SaaS, data mining, and dashboards","Spreadsheets, OLAP, data mining, and thin clients"],"correctAnswer":0,"explanation":"أدوات BI المذكورة: spreadsheets وreporting and querying tools وdata visualization tools وOLAP وdata mining وdashboards. أما RAID وgrid computing وmiddleware فمن موضوعات أخرى في المقرر.","sourceFile":"Introduction to IS Lecture5.pdf","pageOrSlide":"Slide 14","sourceType":"lecture"},{"id":"L06-Q001","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"المهارات في نظم المعلومات","question":"Where does the information system worker function, according to the lecture?","options":["Entirely inside the data center","At the intersection of business and technology","Only within the finance department","Between the organization and its competitors"],"correctAnswer":1,"explanation":"يعمل المتخصص في نظم المعلومات عند نقطة التقاء الأعمال والتقنية، فيصمم ويبني الحلول التي تمكّن المنظمة من الاستفادة من تقنية المعلومات.","sourceFile":"Introduction to IS Lecture6.pdf","pageOrSlide":"Slide 3","sourceType":"lecture"},{"id":"L06-Q002","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"المهارات في نظم المعلومات","question":"Why do IS workers often serve as \"translators\"?","options":["They convert source code from one programming language to another","They translate between business needs and technology-based solutions","They translate user manuals into other languages","They convert data between different file formats"],"correctAnswer":1,"explanation":"يحتاج العاملون في نظم المعلومات إلى مهارات تواصل جيدة، وغالباً يكونون مترجمين بين احتياجات الأعمال والحلول التقنية.","sourceFile":"Introduction to IS Lecture6.pdf","pageOrSlide":"Slide 4","sourceType":"lecture"},{"id":"L06-Q003","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"المهارات في نظم المعلومات","question":"Which of the following is listed among specific technical skills for IS workers?","options":["Help desk and technical support","Graphic design and animation","Financial auditing","Human resource recruitment"],"correctAnswer":0,"explanation":"من المهارات التقنية المذكورة: التطبيقات المحمولة وتطوير البرامج والدعم الفني (help desk) وإدارة المشاريع والشبكات وذكاء الأعمال والأمن وWeb 2.0 ومراكز البيانات والاتصالات.","sourceFile":"Introduction to IS Lecture6.pdf","pageOrSlide":"Slide 5","sourceType":"lecture"},{"id":"L06-Q004","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"المهارات في نظم المعلومات","question":"In addition to technical skills, which skills do IS professionals need?","options":["Professional accounting certification, sales experience, and detailed knowledge of marketing and advertising campaigns in several industries","Advanced programming skills in several languages, and nothing beyond the technical side","Written and verbal communication, an understanding of how organizations operate, and the ability to work with people and in groups","Hardware repair skills, electrical engineering knowledge, and manual assembly experience"],"correctAnswer":2,"explanation":"يحتاج المتخصص مع المهارات التقنية إلى التواصل الكتابي والشفهي وفهم عمل المنظمات والقدرة على العمل مع الآخرين ومع المجموعات.","sourceFile":"Introduction to IS Lecture6.pdf","pageOrSlide":"Slide 6","sourceType":"lecture"},{"id":"L06-Q005","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"الأدوار والمسميات والشهادات","question":"Into which three main functions is the typical IS organization divided?","options":["Operations, development, and support","Analysis, design, and construction","Input, processing, and output","Hardware, software, and networking"],"correctAnswer":0,"explanation":"تنقسم منظمة نظم المعلومات النموذجية إلى ثلاث وظائف رئيسية: التشغيل (operations) والتطوير (development) والدعم (support).","sourceFile":"Introduction to IS Lecture6.pdf","pageOrSlide":"Slide 7","sourceType":"lecture"},{"id":"L06-Q006","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"الأدوار والمسميات والشهادات","question":"What is the role of the chief information officer (CIO)?","options":["To run the day-to-day operation of the IS hardware and plan its capacity","To answer user questions about hardware and software problems at the help desk and train new users","To employ an IS department's equipment and personnel to help the organization attain its goals","To implement new information systems only and never modify existing ones"],"correctAnswer":2,"explanation":"دور CIO توظيف معدات قسم نظم المعلومات وكوادره لمساعدة المنظمة على بلوغ أهدافها، وعليه فهم المال والمحاسبة والعائد على الاستثمار، ويحتاج مهارات تقنية وتجارية وشخصية.","sourceFile":"Introduction to IS Lecture6.pdf","pageOrSlide":"Slide 8","sourceType":"lecture"},{"id":"L06-Q007","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"الأدوار والمسميات والشهادات","question":"Which group is responsible for the day-to-day running of IS hardware and for capacity planning?","options":["Operations","Development","Support","Senior IS managers"],"correctAnswer":0,"explanation":"مجموعة التشغيل (Operations) مسؤولة عن تشغيل عتاد نظم المعلومات يومياً وعن تخطيط السعة (capacity planning) لتوسيع المعدات وتحديثها.","sourceFile":"Introduction to IS Lecture6.pdf","pageOrSlide":"Slide 10","sourceType":"lecture"},{"id":"L06-Q008","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"الأدوار والمسميات والشهادات","question":"What does certification confirm?","options":["That a person has completed a university degree in an information systems field and has the required years of related work experience","That a software program has been tested by its vendor and is free of known bugs","That a company legally owns the license of a software product and may resell it","A certifying authority states that an individual is capable of performing particular tasks, after testing skills and knowledge"],"correctAnswer":3,"explanation":"الشهادة المهنية (Certification) عملية اختبار للمهارات والمعارف تنتهي ببيان من جهة مانحة يؤكد قدرة الفرد على أداء مهام معينة، ومن أمثلتها CISSP.","sourceFile":"Introduction to IS Lecture6.pdf","pageOrSlide":"Slide 13","sourceType":"lecture"},{"id":"L07-Q001","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"مكونات العتاد (Hardware)","question":"What does hardware refer to?","options":["The computer programs that govern the operation of the computer","Data organized so that it has additional value","The physical components of a computer that perform the input, processing, storage, and output activities","The strategies, policies, and rules for using a CBIS"],"correctAnswer":2,"explanation":"العتاد (Hardware) هو المكونات المادية للحاسوب التي تنفذ أنشطة الإدخال والمعالجة والتخزين والإخراج، أما البرمجيات (Software) فهي البرامج التي تحكم تشغيله.","sourceFile":"Introduction to IS Lecture7.pdf","pageOrSlide":"Slide 4","sourceType":"lecture"},{"id":"L07-Q002","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"مكونات العتاد (Hardware)","question":"Which are the three primary elements of the central processing unit (CPU)?","options":["The arithmetic/logic unit, RAM, and ROM","The control unit, the bus, and primary storage","Storage registers, the cache, and the motherboard","The arithmetic/logic unit, the control unit, and storage registers"],"correctAnswer":3,"explanation":"وحدة المعالجة المركزية (CPU) تتكون من وحدة الحساب والمنطق (ALU) ووحدة التحكم (control unit) والسجلات (registers).","sourceFile":"Introduction to IS Lecture7.pdf","pageOrSlide":"Slide 6","sourceType":"lecture"},{"id":"L07-Q003","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"مكونات العتاد (Hardware)","question":"What does the control unit do?","options":["It performs mathematical calculations and makes logical comparisons on the data it receives from primary storage, then sends the results back to memory","It temporarily holds small units of instructions and data immediately before and after execution","It stores programs and data permanently so that they are not lost when power is removed","It sequentially accesses program instructions, decodes them, and coordinates the flow of data in and out of the ALU, primary storage, and other devices"],"correctAnswer":3,"explanation":"وحدة التحكم تصل إلى تعليمات البرنامج بالتسلسل وتفك شفرتها وتنسق تدفق البيانات من وإلى ALU والتخزين الأولي. أما العمليات الحسابية والمقارنات المنطقية فتقوم بها ALU.","sourceFile":"Introduction to IS Lecture7.pdf","pageOrSlide":"Slide 6","sourceType":"lecture"},{"id":"L07-Q004","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"مكونات العتاد (Hardware)","question":"What are registers?","options":["A set of physical connections such as cables and printed circuits shared by multiple hardware components","Permanent storage for program instructions and data that do not change and are kept when power is lost","Units that sequentially access program instructions, decode them, and coordinate the flow of data in and out of the ALU, primary storage, and other devices","High-speed storage areas that temporarily hold small units of program instructions and data immediately before, during, and after execution by the CPU"],"correctAnswer":3,"explanation":"السجلات (Registers) مناطق تخزين فائقة السرعة تحتفظ مؤقتاً بوحدات صغيرة من التعليمات والبيانات قبل التنفيذ وأثناءه وبعده. أما الناقل (bus) فهو مجموعة وصلات مادية مشتركة.","sourceFile":"Introduction to IS Lecture7.pdf","pageOrSlide":"Slide 7","sourceType":"lecture"},{"id":"L07-Q005","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"مكونات العتاد (Hardware)","question":"What is primary storage?","options":["A permanent medium used mainly for backups of critical data","A network that integrates different storage devices","Storage space rented from a provider and accessed over the Internet, used mainly for sharing files between users","Also called main memory or memory, it holds program instructions and data and is closely associated with the CPU"],"correctAnswer":3,"explanation":"التخزين الأولي (Primary storage) ويسمى الذاكرة الرئيسية (main memory) يحتفظ بالتعليمات والبيانات وهو وثيق الارتباط بالمعالج.","sourceFile":"Introduction to IS Lecture7.pdf","pageOrSlide":"Slide 8","sourceType":"lecture"},{"id":"L07-Q006","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"السرعة والذاكرة والمعالجة المتوازية","question":"What is clock speed?","options":["A series of electronic pulses produced at a predetermined rate that affects machine cycle time, measured in gigahertz (GHz)","The amount of data that a main memory chip can hold at one time, measured in bytes, megabytes, and gigabytes of storage capacity","The number of independent processors that share the workload in a computer system","The length of time a computer needs to start up and load its operating system"],"correctAnswer":0,"explanation":"سرعة الساعة (Clock speed) سلسلة نبضات إلكترونية بمعدل محدد تؤثر في زمن دورة الآلة، وتُقاس بالجيجاهرتز (GHz) أي مليارات الدورات في الثانية.","sourceFile":"Introduction to IS Lecture7.pdf","pageOrSlide":"Slide 9","sourceType":"lecture"},{"id":"L07-Q007","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"السرعة والذاكرة والمعالجة المتوازية","question":"In most cases, how is storage capacity measured, and what does one byte equal?","options":["In hertz, where one hertz is equivalent to one character of data","In bits, where one bit is equivalent to one character of data","In bytes, where one byte is equivalent to one word of text","In bytes, where one byte is equivalent to one character of data"],"correctAnswer":3,"explanation":"تُقاس سعة التخزين غالباً بالبايت (byte)، والبايت الواحد يعادل حرفاً واحداً من البيانات.","sourceFile":"Introduction to IS Lecture7.pdf","pageOrSlide":"Slide 10","sourceType":"lecture"},{"id":"L07-Q008","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"السرعة والذاكرة والمعالجة المتوازية","question":"Which statement about read-only memory (ROM) is correct?","options":["It is volatile and stores instructions only temporarily","Its contents change constantly during processing","It is nonvolatile, so its contents are not lost when power is removed","It is used mainly as a backup medium for disasters"],"correctAnswer":2,"explanation":"ذاكرة القراءة فقط (ROM) غير متطايرة (nonvolatile) فلا يضيع محتواها عند انقطاع الطاقة، وتخزن بشكل دائم تعليمات وبيانات لا تتغير. أما RAM فتخزن مؤقتاً.","sourceFile":"Introduction to IS Lecture7.pdf","pageOrSlide":"Slide 11","sourceType":"lecture"},{"id":"L07-Q009","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"السرعة والذاكرة والمعالجة المتوازية","question":"What is a multicore microprocessor?","options":["A microprocessor that executes only one instruction at a time","A system linking hundreds or thousands of processors in separate computers to operate on the same problem at the same time","A microprocessor that combines two or more independent processors in a single computer so they share the workload","A group of computers owned by multiple organizations working on a common problem"],"correctAnswer":2,"explanation":"المعالج متعدد النوى (Multicore) يجمع معالجين مستقلين أو أكثر ليتقاسموا العبء ويرفعوا قدرة المعالجة. أما ربط مئات أو آلاف المعالجات فهو massively parallel processing، وتعاون حواسيب لجهات متعددة هو grid computing.","sourceFile":"Introduction to IS Lecture7.pdf","pageOrSlide":"Slide 12","sourceType":"lecture"},{"id":"L07-Q010","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"السرعة والذاكرة والمعالجة المتوازية","question":"Which description matches grid computing?","options":["Linking hundreds or thousands of processors inside one computer system, all owned by a single organization, to operate at the same time on one problem","Combining two or more independent processors on a single chip","Rapidly providing data and instructions from memory to the CPU","Using a collection of computers, often owned by multiple individuals or organizations, working in a coordinated manner to solve a common problem"],"correctAnswer":3,"explanation":"الحوسبة الشبكية (Grid computing) تستخدم مجموعة حواسيب، غالباً مملوكة لأفراد أو منظمات متعددة، تعمل بتنسيق لحل مشكلة مشتركة، وهي أسلوب منخفض التكلفة للمعالجة المتوازية.","sourceFile":"Introduction to IS Lecture7.pdf","pageOrSlide":"Slide 14","sourceType":"lecture"},{"id":"L08-Q001","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"التخزين (Storage)","question":"What does direct access mean for secondary storage?","options":["Data must be accessed in the order in which it is stored","Data is copied to every user before it is read","Data can be retrieved directly without having to pass by other data in sequence","Data can be read only after it has been compressed"],"correctAnswer":2,"explanation":"الوصول المباشر (Direct access) يعني استرجاع البيانات دون المرور بغيرها بالتسلسل، بخلاف الوصول التسلسلي (Sequential access) الذي يتطلب القراءة بترتيب التخزين.","sourceFile":"Introduction to IS Lecture8.pdf","pageOrSlide":"Slide 4","sourceType":"lecture"},{"id":"L08-Q002","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"التخزين (Storage)","question":"For what are magnetic tapes now used primarily?","options":["Running programs as primary storage","Direct access to frequently changed files in transaction processing systems","Providing fast access in smartphones","Storing backups of critical organizational data in case of a disaster"],"correctAnswer":3,"explanation":"الأشرطة المغناطيسية (Magnetic tapes) وسيط تخزين تسلسلي يُستخدم اليوم غالباً لحفظ نسخ احتياطية للبيانات الحرجة تحسباً للكوارث.","sourceFile":"Introduction to IS Lecture8.pdf","pageOrSlide":"Slide 5","sourceType":"lecture"},{"id":"L08-Q003","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"التخزين (Storage)","question":"What is the purpose of RAID?","options":["It generates extra bits of data from existing data so the system can rebuild lost data if a hard drive fails","It increases the clock speed of the CPU by combining several processors","It stores data in memory chips instead of on rotating disks to give faster access","It rents storage space to organizations and individuals who access it over the Internet and pay only for the space they use"],"correctAnswer":0,"explanation":"RAID طريقة لتخزين البيانات تولّد بتات إضافية من البيانات الموجودة لتكوين \"خريطة إعادة بناء\" تسمح باسترجاع البيانات المفقودة إذا تعطل قرص صلب.","sourceFile":"Introduction to IS Lecture8.pdf","pageOrSlide":"Slide 6","sourceType":"lecture"},{"id":"L08-Q004","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"التخزين (Storage)","question":"Compared with magnetic storage, which statement about solid state storage devices (SSD) is correct?","options":["They store data on rapidly rotating disks coated with magnetic material and use more power","They use lasers to read and write data","They store data in memory chips, require less power, and provide much faster data access","They access data sequentially, as tapes do"],"correctAnswer":2,"explanation":"أقراص الحالة الصلبة (SSD) تخزن البيانات في شرائح ذاكرة بدل الأقراص، وتستهلك طاقة أقل وتوفر وصولاً أسرع من التخزين المغناطيسي.","sourceFile":"Introduction to IS Lecture8.pdf","pageOrSlide":"Slide 7","sourceType":"lecture"},{"id":"L08-Q005","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"التخزين (Storage)","question":"What is a storage area network (SAN)?","options":["A service in which a provider rents storage space that users access over the Internet","A high-speed, special-purpose network that integrates different types of storage devices into a single storage system connected to computing resources","A climate-controlled facility that houses a large number of servers and storage devices in one room where physical access is strictly controlled by security staff","A method of storing data that can rebuild lost data if a drive fails"],"correctAnswer":1,"explanation":"شبكة منطقة التخزين (SAN) شبكة خاصة عالية السرعة تدمج أنواعاً مختلفة من أجهزة التخزين (قرص صلب وشريط وSSD) في نظام تخزين واحد. أما التخزين كخدمة (Storage as a Service) فيؤجَّر عبر الإنترنت.","sourceFile":"Introduction to IS Lecture8.pdf","pageOrSlide":"Slide 8","sourceType":"lecture"},{"id":"L08-Q006","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"أنواع الحواسيب","question":"Which component do smartphones use that combines processor cores, RAM and ROM memory, interface controllers, and voltage regulators?","options":["A storage area network","A system on a chip","A multicore microprocessor with several independent processors","A central processing unit with only an ALU and a control unit"],"correctAnswer":1,"explanation":"تستخدم الهواتف الذكية رقاقة النظام (System on a chip) التي تجمع أنوية المعالج وذاكرتي RAM وROM ومتحكمات الواجهات ومنظمات الجهد.","sourceFile":"Introduction to IS Lecture8.pdf","pageOrSlide":"Slide 11","sourceType":"lecture"},{"id":"L08-Q007","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"أنواع الحواسيب","question":"Which statement describes a thin client?","options":["A low-cost, centrally managed computer with no internal or external drives for data storage","A more powerful personal computer used for engineering, computer-assisted design, and video editing","A large computer shared by hundreds of concurrent users","A small laptop with its own local storage drives"],"correctAnswer":0,"explanation":"العميل النحيف (Thin client) حاسوب منخفض التكلفة تُدار موارده مركزياً ولا يملك وحدات تخزين، ويعمل جيداً في بيئة الحوسبة السحابية.","sourceFile":"Introduction to IS Lecture8.pdf","pageOrSlide":"Slide 12","sourceType":"lecture"},{"id":"L08-Q008","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"أنواع الحواسيب","question":"Which computer is a more powerful personal computer used for mathematical computing and computer-assisted design, yet still small enough to fit on a desktop?","options":["Workstation","Server","Mainframe","Thin client"],"correctAnswer":0,"explanation":"محطة العمل (Workstation) حاسوب شخصي أقوى يُستخدم للحوسبة الرياضية والتصميم بمساعدة الحاسوب وغيرها من المعالجات المتقدمة، لكنه صغير بما يكفي ليوضع على المكتب.","sourceFile":"Introduction to IS Lecture8.pdf","pageOrSlide":"Slide 13","sourceType":"lecture"},{"id":"L08-Q009","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"أنواع الحواسيب","question":"Which statement about mainframes and supercomputers matches the lecture?","options":["Supercomputers are shared by dozens or hundreds of concurrent users over a network, while mainframes are the most powerful computers with the fastest processing speed","Both mainframes and supercomputers are small enough to fit on a desktop","A mainframe is shared by dozens or hundreds of concurrent users over a network, while supercomputers are the most powerful computers with the fastest processing speed","A mainframe has no processor of its own and relies on a thin client"],"correctAnswer":2,"explanation":"الحاسوب المركزي (Mainframe) ضخم وقوي يتشاركه عشرات أو مئات المستخدمين عبر شبكة، أما الحواسيب الفائقة (Supercomputers) فهي الأقوى والأسرع أداءً.","sourceFile":"Introduction to IS Lecture8.pdf","pageOrSlide":"Slide 14","sourceType":"lecture"},{"id":"L08-Q010","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"أنواع الحواسيب","question":"What is a virtual server?","options":["A facility that houses a large number of servers in the same room","A climate-and-access-controlled building that houses an organization's computer hardware, including many physical servers, storage devices, and network equipment","A program for environmentally responsible design and disposal of IS products","A method of logically dividing the resources of one physical server to create multiple logical servers, each acting as its own dedicated machine"],"correctAnswer":3,"explanation":"الخادم الافتراضي (Virtual server) يقسّم موارد خادم مادي واحد منطقياً إلى عدة خوادم منطقية يعمل كل منها كآلة مستقلة. والخيارات الأخرى تصف server farm وdata center وgreen computing.","sourceFile":"Introduction to IS Lecture8.pdf","pageOrSlide":"Slide 17","sourceType":"lecture"},{"id":"L09-Q001","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"برمجيات النظم (System Software)","question":"Which statement describes system software?","options":["It consists of programs that help users solve particular computing problems and perform specific tasks such as word processing and spreadsheets","It includes operating systems, utilities, and middleware that coordinate the activities and functions of the hardware and other programs","It consists only of programming languages used to write instructions for computers","It is delivered over the Web to businesses through a monthly subscription"],"correctAnswer":1,"explanation":"برمجيات النظم (System software) تشمل أنظمة التشغيل والأدوات المساعدة والبرمجيات الوسيطة (middleware) التي تنسق أنشطة العتاد والبرامج الأخرى. أما البرامج التي تحل مشكلات المستخدمين فهي برمجيات التطبيقات.","sourceFile":"Introduction to IS Lecture9.pdf","pageOrSlide":"Slide 4","sourceType":"lecture"},{"id":"L09-Q002","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"برمجيات النظم (System Software)","question":"What is an operating system (OS)?","options":["A set of computer programs that controls the computer hardware and acts as an interface to application software","A program that helps to perform maintenance or correct problems with a computer system, such as virus scanning and disk cleanup","Software that provides messaging services between different applications","A set of keywords and rules for giving instructions to a computer"],"correctAnswer":0,"explanation":"نظام التشغيل (Operating system) مجموعة برامج تتحكم في عتاد الحاسوب وتعمل كواجهة بينه وبين برمجيات التطبيقات.","sourceFile":"Introduction to IS Lecture9.pdf","pageOrSlide":"Slide 6","sourceType":"lecture"},{"id":"L09-Q003","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"برمجيات النظم (System Software)","question":"What is the kernel?","options":["A utility program that corrects problems with a computer system","Software that lets different applications exchange data","The heart of the operating system, which controls its most critical processes","A type of off-the-shelf application software"],"correctAnswer":2,"explanation":"النواة (Kernel) قلب نظام التشغيل، وهي تتحكم في أهم عملياته.","sourceFile":"Introduction to IS Lecture9.pdf","pageOrSlide":"Slide 8","sourceType":"lecture"},{"id":"L09-Q004","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"برمجيات النظم (System Software)","question":"What does middleware provide, and what approach evolved from using it to connect disparate systems?","options":["Maintenance and repair tools, which evolved into software as a service (SaaS)","Messaging services that let different applications communicate and exchange data, which evolved into service-oriented architecture (SOA)","Control of the most critical processes of the operating system, which evolved into the kernel","Web-delivered application software for subscribers, which evolved into open-source software"],"correctAnswer":1,"explanation":"البرمجيات الوسيطة (Middleware) توفر خدمات مراسلة تتيح لتطبيقات مختلفة أن تتواصل وتتبادل البيانات، وقد تطور استخدامها لربط نظم متباينة إلى نهج تطوير يسمى SOA.","sourceFile":"Introduction to IS Lecture9.pdf","pageOrSlide":"Slide 10","sourceType":"lecture"},{"id":"L09-Q005","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"برمجيات التطبيقات (Application Software)","question":"Which statement correctly contrasts proprietary software with off-the-shelf software?","options":["Off-the-shelf software is one-of-a-kind and owned by the organization that uses it, while proprietary software is produced by vendors for needs common across organizations","Proprietary software is delivered by subscription, while off-the-shelf software runs only on mainframes","Both are distributed for free with their source code","Proprietary software is one-of-a-kind and owned by the organization that uses it, while off-the-shelf software is produced by vendors for needs common across organizations"],"correctAnswer":3,"explanation":"البرمجيات المملوكة (Proprietary) فريدة مصممة لتطبيق محدد وتملكها الجهة المستخدمة، أما الجاهزة (Off-the-shelf) فتنتجها شركات لتلبية احتياجات مشتركة.","sourceFile":"Introduction to IS Lecture9.pdf","pageOrSlide":"Slide 12","sourceType":"lecture"},{"id":"L09-Q006","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"برمجيات التطبيقات (Application Software)","question":"Which type of application software benefits an entire organization and can be developed specifically for the business or purchased off the shelf?","options":["Personal application software","Workgroup application software","Utility programs","Enterprise application software"],"correctAnswer":3,"explanation":"برمجيات المؤسسة (Enterprise application software) تفيد المنظمة بأكملها ويمكن تطويرها خصيصاً للأعمال أو شراؤها جاهزة، بينما تدعم البرمجيات الشخصية الأفراد وتدعم برمجيات مجموعات العمل الفرق.","sourceFile":"Introduction to IS Lecture9.pdf","pageOrSlide":"Slide 15","sourceType":"lecture"},{"id":"L09-Q007","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"برمجيات التطبيقات (Application Software)","question":"What is software as a service (SaaS)?","options":["A service that allows businesses to subscribe to Web-delivered application software","Software owned by the company that uses it and designed for one application","A service in which a provider rents data storage space to users","A set of keywords and rules for writing instructions to a computer"],"correctAnswer":0,"explanation":"البرمجيات كخدمة (SaaS) خدمة تتيح للأعمال الاشتراك في برمجيات تطبيقية تُقدَّم عبر الويب. أما تأجير مساحة التخزين فيسمى Storage as a Service.","sourceFile":"Introduction to IS Lecture9.pdf","pageOrSlide":"Slide 14","sourceType":"lecture"},{"id":"L09-Q008","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"برمجيات التطبيقات (Application Software)","question":"Which statement about application software types is correct?","options":["Enterprise application software benefits only a single individual worker","Personal application software is designed to benefit an entire organization","Programming languages are programs that control the operations of computer hardware and act as an interface to all applications","Workgroup application software supports teamwork whether team members are in the same location or dispersed around the world"],"correctAnswer":3,"explanation":"برمجيات مجموعات العمل (Workgroup) تدعم العمل الجماعي سواء كان الأعضاء في مكان واحد أو متفرقين. والبرمجيات المؤسسية تفيد المنظمة كلها، والشخصية تدعم احتياجات الأفراد.","sourceFile":"Introduction to IS Lecture9.pdf","pageOrSlide":"Slide 15","sourceType":"lecture"},{"id":"L10-Q001","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"الأخطاء والتراخيص","question":"What is a software bug?","options":["A hardware failure that stops the computer from starting","A defect in a computer program that keeps it from performing as its users expect","A restriction in a software license that limits its use","A program intentionally written to damage data"],"correctAnswer":1,"explanation":"عيب البرمجيات (Software bug) خلل في البرنامج يمنعه من العمل كما يتوقع المستخدمون، ويرى معظم المصنعين أنه حتمي طالما صمم البشر العتاد والبرمجيات.","sourceFile":"Introduction to IS Lecture10.pdf","pageOrSlide":"Slide 3","sourceType":"lecture"},{"id":"L10-Q002","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"الأخطاء والتراخيص","question":"Which of the following is a tip for reducing the impact of software bugs?","options":["Buy the latest release as soon as it appears so that old bugs are avoided","Install updates only after the software has stopped working correctly","Call the manufacturer's tech support line before trying to recreate the circumstances of the bug","Register all software so you receive bug alerts, fixes, and patches"],"correctAnswer":3,"explanation":"من النصائح: تسجيل البرمجيات لتصلك تنبيهات الأخطاء والإصلاحات، وتثبيت آخر التحديثات، وقراءة ملفات المساعدة، والتأكد من إمكانية إعادة إنتاج الخطأ قبل الإبلاغ عنه، وانتظار بعض الوقت قبل شراء الإصدار الأحدث.","sourceFile":"Introduction to IS Lecture10.pdf","pageOrSlide":"Slide 4","sourceType":"lecture"},{"id":"L10-Q003","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":1,"topic":"الأخطاء والتراخيص","question":"When people purchase software, what do they actually get?","options":["Joint ownership of the software together with the vendor, including its source code","A license to use the software on a computer, not ownership of the software","A license that lets every colleague install and use it on their own computer","The right to modify the software and sell the changes"],"correctAnswer":1,"explanation":"عند شراء البرمجيات لا يملك المشتري البرنامج بل يُرخَّص له باستخدامه على حاسوب، وهذا ما يسمى ترخيص المستخدم الواحد (single-user license).","sourceFile":"Introduction to IS Lecture10.pdf","pageOrSlide":"Slide 7","sourceType":"lecture"},{"id":"L10-Q004","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"المصدر المفتوح والترقيات","question":"What is open-source software?","options":["Software distributed, typically for free, with its source code available so users can study, change, and improve it","Software owned by one company that protects and keeps its source code secret from users, who cannot study or change it","One-of-a-kind software designed for and owned by a single organization","Software delivered only by subscription over the Web and never installed locally"],"correctAnswer":0,"explanation":"البرمجيات مفتوحة المصدر (Open-source software) تُوزَّع غالباً مجاناً مع الشيفرة المصدرية ليدرسها المستخدمون ويعدلوها ويحسنوها.","sourceFile":"Introduction to IS Lecture10.pdf","pageOrSlide":"Slide 8","sourceType":"lecture"},{"id":"L10-Q005","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"المصدر المفتوح والترقيات","question":"What is described as the biggest stumbling block to the acceptance of open-source software at the corporate level?","options":["The fact that its source code cannot be inspected","Software support, since licensed software comes with guarantees and support services","Higher license fees than commercial software, paid each year for every installed copy","Bugs that take months to be fixed"],"correctAnswer":1,"explanation":"أكبر عقبة أمام اعتماد المصدر المفتوح في الشركات هي الدعم، فالبرمجيات المرخصة تأتي بضمانات وخدمات دعم بينما المصدر المفتوح لا يوفرها.","sourceFile":"Introduction to IS Lecture10.pdf","pageOrSlide":"Slide 11","sourceType":"lecture"},{"id":"L10-Q006","subject":"مبادئ نظام المعلومات (Introduction to IS)","axis":2,"topic":"المصدر المفتوح والترقيات","question":"Software upgrades are described as an important source of what for software manufacturers?","options":["Free source code","Increased revenue","Reduced licensing fees","Contributions from open-source communities"],"correctAnswer":1,"explanation":"ترقيات البرمجيات (Software upgrades) مصدر مهم لزيادة إيرادات الشركات المصنعة، ولذلك يصبح قرار الترقية تحدياً للمؤسسات، وتبرز أهمية وضع استراتيجية للترقية.","sourceFile":"Introduction to IS Lecture10.pdf","pageOrSlide":"Slide 12","sourceType":"lecture"}]</script>
+<script>
+"use strict";
+const BANK = JSON.parse(document.getElementById("bank").textContent);
+const BY_ID = new Map(BANK.map(q => [q.id, q]));
+const KEY = "batch33-information-systems-bank-v2";
+const LECTURES = ["أساسيات نظم المعلومات (Fundamentals of IS)","النظم المعتمدة على الحاسوب (CBIS)","نظم الأعمال وتطوير النظم","المنظمات ونظم المعلومات","تحليلات الأعمال وذكاء الأعمال (BI)","الوظائف في نظم المعلومات","العتاد: المعالج والذاكرة","العتاد: التخزين وأنواع الحواسيب","البرمجيات (Software)","قضايا البرمجيات"];
+const TRAINER_URL = "information-systems-trainer.html";
+const app = document.getElementById("app");
+const lectureOf = id => Number(id.slice(1, 3));
+const axisKey = q => lectureOf(q.id) + "-" + q.axis;
+const AXES = LECTURES.map((_, i) => {
+  const m = new Map();
+  BANK.filter(q => lectureOf(q.id) === i + 1).forEach(q => m.set(q.axis, q.topic));
+  return [...m].sort((a, b) => a[0] - b[0]).map(([axis, name]) => ({key: (i + 1) + "-" + axis, lecture: i + 1, axis, name}));
+});
+const ALL_KEYS = AXES.flat().map(a => a.key);
+const AXIS_NAME = new Map(AXES.flat().map(a => [a.key, a]));
+let attempt = null;               // {items:[{id,order}], answers:[], index, flags:[], deadline}
+let timerTick = 0;
+let setup = {axes: new Set(ALL_KEYS), count: 10, timed: 0};
+let storageOk = true;
+
+/* ---------- local storage (current attempt only) ---------- */
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(attempt)); storageOk = true; }
+  catch (e) { storageOk = false; }
+}
+function clearSaved() { try { localStorage.removeItem(KEY); } catch (e) {} }
+function loadSaved() {
+  try {
+    const a = JSON.parse(localStorage.getItem(KEY));
+    const valid = a && Array.isArray(a.items) && a.items.length > 0 && Array.isArray(a.answers) &&
+      a.answers.length === a.items.length &&
+      Number.isInteger(a.index) && a.index >= 0 && a.index < a.items.length &&
+      a.items.every(it => it && BY_ID.has(it.id) && Array.isArray(it.order) && [...it.order].sort().join() === "0,1,2,3") &&
+      a.answers.every(v => v === null || [0,1,2,3].includes(v)) &&
+      (a.deadline == null || typeof a.deadline === "number");
+    if (valid && !(Array.isArray(a.flags) && a.flags.length === a.items.length)) a.flags = a.items.map(() => false);
+    return valid ? a : null;
+  } catch (e) { return null; }
+}
+
+/* ---------- logic ---------- */
+function shuffle(list) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function pick(keys, count) {
+  // distribute questions evenly across the chosen axes (round-robin)
+  const groups = shuffle([...keys]).map(k => shuffle(BANK.filter(q => axisKey(q) === k)));
+  const total = groups.reduce((s, g) => s + g.length, 0);
+  const wanted = count === "all" ? total : Math.min(count, total);
+  const out = [];
+  for (let i = 0; out.length < wanted; i++)
+    for (const g of groups) if (g[i] && out.length < wanted) out.push(g[i].id);
+  return shuffle(out);
+}
+const MIN_PER_Q = 2.4; // ساعتان لكل 50 سؤالاً
+function start(ids, timed) {
+  attempt = {items: shuffle(ids).map(id => ({id, order: shuffle([0,1,2,3])})), answers: ids.map(() => null), index: 0,
+             flags: ids.map(() => false), deadline: timed ? Date.now() + Math.round(minutesFor(timed, ids.length) * 60000) : null};
+  save();
+  showQuiz();
+}
+function grade(a) {
+  const rows = a.items.map((it, i) => {
+    const q = BY_ID.get(it.id), chosen = a.answers[i];
+    return {q, order: it.order, chosen, ok: chosen === q.correctAnswer, number: i + 1, flagged: !!(a.flags && a.flags[i])};
+  });
+  return {rows, score: rows.filter(r => r.ok).length, total: rows.length,
+          missed: rows.filter(r => !r.ok).map(r => r.q.id), flagged: rows.filter(r => r.flagged).length, skipped: rows.filter(r => r.chosen === null).length};
+}
+
+/* ---------- DOM helpers ---------- */
+const PY_KW = new Set("False None True and as break case class continue def del elif else except finally for from global if import in is lambda match not or pass raise return try while with yield".split(" "));
+const PY_BI = new Set("print input len range int float str list tuple set dict type sum max min abs pow round sorted open super isinstance issubclass enumerate zip repr".split(" "));
+function codeBlock(src) {
+  const pre = el("pre", {class: "code", dir: "ltr", lang: "en", tabindex: "0", "aria-label": "الشفرة"});
+  const re = /(#[^\n]*)|([rbfRBF]?(?:"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)/g;
+  let last = 0, m;
+  while ((m = re.exec(src))) {
+    if (m.index > last) pre.append(src.slice(last, m.index));
+    let cls = m[1] ? "cm" : m[2] ? "st" : m[3] ? "nu" : PY_KW.has(m[4]) ? "kw" : PY_BI.has(m[4]) ? "bi" : /^\s*\(/.test(src.slice(re.lastIndex)) ? "fn" : null;
+    pre.append(cls ? el("span", {class: cls}, m[0]) : m[0]);
+    last = re.lastIndex;
+  }
+  pre.append(src.slice(last));
+  return pre;
+}
+const isCode = (q, o) => q.mono && !/[\u0600-\u06FF]/.test(q.options[o]);
+const optText = (q, o) => isCode(q, o) ? q.options[o] : rich(q.options[o]);
+const optProps = (q, o) => isCode(q, o) ? {class: "opt mono", dir: "ltr"} : {class: "opt"};
+const optSpan = (q, o) => isCode(q, o) ? el("span", {class: "mono", dir: "ltr"}, q.options[o]) : el("span", null, rich(q.options[o]));
+const TIMERS = [[0, "بدون"], [10, "10 د"], [15, "15 د"], [30, "30 د"], [60, "ساعة"], ["exam", "زمن الامتحان"]];
+const minutesFor = (t, n) => t === "exam" ? n * MIN_PER_Q : Number(t) || 0;
+function timerChips(get, set) {
+  const bs = TIMERS.map(([v, label]) => btn(label, () => { set(v); bs.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.timer === String(v)))); }, {"data-timer": v, "aria-pressed": String(String(get()) === String(v))}));
+  return el("div", {class: "chips wrap timers", id: "timers"}, bs);
+}
+function ask(msg, yes, onYes) {
+  const ov = el("div", {class: "ov", role: "dialog", "aria-modal": "true"});
+  ov.append(el("div", {class: "ovbox"}, el("p", null, msg), el("div", {class: "row"},
+    btn("إلغاء", () => ov.remove(), {id: "ask-no"}), btn(yes, () => { ov.remove(); onYes(); }, {class: "primary", id: "ask-yes"}))));
+  document.body.append(ov); ov.querySelector("#ask-yes").focus();
+}
+function explain(text) {
+  const i = text.indexOf("تنبيه:");
+  if (i < 0) return [el("p", null, el("strong", null, "التفسير: "), rich(text))];
+  return [i > 0 && el("p", null, el("strong", null, "التفسير: "), rich(text.slice(0, i).trim())),
+          el("p", {class: "note"}, el("strong", null, "تنبيه: "), rich(text.slice(i + 6).trim()))];
+}
+
+// Latin terms are isolated so that "C++" and similar render correctly inside Arabic text
+function rich(text) {
+  return String(text).split("$").map((part, i) => i % 2 === 0 ? richBase(part) : mathNode(part)).flat();
+}
+// tiny math markup inside $...$ : @f{a}{b} fraction, @s{a} sqrt, @r{n}{a} nth root, @b{a} overline, _x / _{..} sub, ^x / ^{..} sup
+function mathNode(src) {
+  let p = 0;
+  function arg() { p++; const n = seq(true); p++; return n; }
+  function seq(stop) {
+    const out = []; let buf = "";
+    const flush = () => { if (buf) { out.push(document.createTextNode(buf)); buf = ""; } };
+    while (p < src.length) {
+      const c = src[p];
+      if (stop && c === "}") break;
+      if (c === "@") {
+        flush();
+        const cmd = src[p + 1]; p += 2;
+        if (cmd === "f") { const a = arg(), b = arg(); out.push(el("span", {class: "fr"}, el("span", null, a), el("span", null, b))); }
+        else if (cmd === "s") { const a = arg(); out.push(el("span", {class: "rad"}, "√", el("span", {class: "rv"}, a))); }
+        else if (cmd === "r") { const n = arg(), a = arg(); out.push(el("span", {class: "rad"}, el("sup", null, n), "√", el("span", {class: "rv"}, a))); }
+        else if (cmd === "b") { out.push(el("span", {class: "mov"}, arg())); }
+        else if (cmd === "v") { out.push(el("span", {class: "vec"}, arg())); }
+        else if (cmd === "i") { out.push(el("i", null, arg())); }
+        else buf += cmd;
+      } else if (c === "_" || c === "^") {
+        flush(); p++;
+        const a = src[p] === "{" ? arg() : [document.createTextNode(src[p++] || "")];
+        out.push(el(c === "_" ? "sub" : "sup", null, a));
+      } else { buf += c; p++; }
+    }
+    flush(); return out;
+  }
+  return el("bdi", {class: "m", dir: "ltr"}, seq(false));
+}
+function richBase(text) {
+  return String(text).split(/([A-Za-z_#\[{('"<>*.0-9][\x20-\x7E]*[A-Za-z0-9_)\]}'">+*%]|[A-Za-z_])/).map((part, i) => {
+    if (i % 2 === 0) return part;
+    const b = document.createElement("bdi"); b.dir = "ltr"; b.textContent = part; return b;
+  });
+}
+function el(tag, props, ...kids) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) node.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat(2)) if (kid != null && kid !== false) node.append(kid);
+  return node;
+}
+const btn = (label, onclick, props) => el("button", {type: "button", onclick, ...props}, label);
+let onLeave = null;
+function render(name, ...nodes) {
+  if (onLeave) { onLeave(); onLeave = null; }
+  document.body.classList.toggle("dark", name === "welcome");
+  const tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.content = name === "welcome" ? "#070d14" : "#0f191e";
+  app.dataset.screen = name;
+  app.replaceChildren(...nodes.filter(Boolean));
+  window.scrollTo(0, 0);
+  const h = app.querySelector("h1,h2");
+  if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); }
+}
+const storageWarning = () => !storageOk && el("p", {class: "warn"}, "تعذر الحفظ في هذا المتصفح: لا تحدّث الصفحة ولا تغلقها قبل إنهاء الاختبار.");
+
+/* ---------- screens ---------- */
+function showHome() {
+  const saved = loadSaved() || (storageOk ? null : attempt);
+  render("home",
+    el("h1", null, rich("Batch 33 Exam Trainer")),
+    el("p", null, "بنك أسئلة مقرر مبادئ نظام المعلومات (Introduction to IS)."),
+    el("div", {class: "card"},
+      el("p", null, `${BANK.length} سؤالاً من ${LECTURES.length} محاضرات و${ALL_KEYS.length} محوراً. الأسئلة بالإنجليزية، والتفسير بالعربية مع المصطلحات المهمة بالإنجليزية، ولكل سؤال مرجع شريحة.`),
+      el("p", {class: "mute"}, "للتدريب فقط وليس امتحاناً رسمياً. صيغت الأسئلة من المحاضرات، فراجع محاضرتك عند أي اختلاف."),
+      el("p", {class: "mute"}, "لا حسابات ولا إرسال بيانات. تُحفظ المحاولة الجارية على هذا الجهاز والمتصفح فقط، وقد تُحذف بمسح بيانات المتصفح.")),
+    el("div", {class: "stack"},
+      saved && btn(`متابعة المحاولة المحفوظة (${saved.answers.filter(v => v !== null).length} من ${saved.items.length})`,
+        () => { attempt = saved; showQuiz(); }, {class: "primary", id: "resume"}),
+      btn(saved ? "اختبار جديد" : "ابدأ اختباراً", showSetup, {class: saved ? "" : "primary", id: "new"}),
+      btn("المرجع الكامل: كل الأسئلة مع الإجابات (للمراجعة والطباعة)", showRef, {id: "ref"}),
+      el("a", {class: "link", href: TRAINER_URL, id: "trainer"}, "مدرب الامتحان التفاعلي للمادة ←")));
+}
+
+function showSetup() {
+  const available = () => BANK.filter(q => setup.axes.has(axisKey(q))).length;
+  const info = el("p", {class: "mute", id: "info", "aria-live": "polite"});
+  const startBtn = btn("بدء الاختبار", () => {
+    if (!setup.axes.size) return;
+    const go = () => start(pick(setup.axes, setup.count), setup.timed);
+    if (loadSaved()) ask("توجد محاولة محفوظة وستُحذف. هل تبدأ اختباراً جديداً؟", "نعم، ابدأ", go); else go();
+  }, {class: "primary", id: "start"});
+  const COUNTS = [10, 25, 40, 50, "all"];
+  const chips = COUNTS.map(c => btn(c === "all" ? "الكل" : String(c), () => { setup.count = c; update(); }, {"data-count": c}));
+  const lecBoxes = [], axBoxes = [], lecNotes = [];
+  const blocks = LECTURES.map((name, li) => {
+    const lecIn = el("input", {type: "checkbox", class: "lec-box", value: li + 1, onchange: e => {
+      AXES[li].forEach(a => e.target.checked ? setup.axes.add(a.key) : setup.axes.delete(a.key)); update(); }});
+    const note = el("span", {class: "n"});
+    lecBoxes.push(lecIn); lecNotes.push(note);
+    const rows = AXES[li].map(a => {
+      const input = el("input", {type: "checkbox", class: "ax-box", "data-key": a.key, onchange: e => {
+        e.target.checked ? setup.axes.add(a.key) : setup.axes.delete(a.key); update(); }});
+      axBoxes.push(input);
+      return el("label", {class: "check sub"}, input, el("span", null, `${a.axis}. `, rich(a.name)));
+    });
+    return el("div", {class: "card lecbox", "data-lecture": li + 1},
+      el("label", {class: "check lec"}, lecIn, el("span", null, `المحاضرة ${li + 1}: `, rich(name), " ", note)), rows);
+  });
+  const setAll = on => { setup.axes = new Set(on ? ALL_KEYS : []); update(); };
+  function update() {
+    const n = available();
+    if (setup.count !== "all" && n < setup.count) {
+      const fit = [50, 40, 25, 10].find(v => v <= n);
+      setup.count = fit || "all";
+    }
+    chips.forEach(c => {
+      const v = c.dataset.count;
+      c.setAttribute("aria-pressed", String(String(setup.count) === v));
+      c.disabled = v !== "all" && n < Number(v);
+    });
+    axBoxes.forEach(b => { b.checked = setup.axes.has(b.dataset.key); });
+    lecBoxes.forEach((b, li) => {
+      const on = AXES[li].filter(a => setup.axes.has(a.key)).length;
+      b.checked = on === AXES[li].length;
+      b.indeterminate = on > 0 && on < AXES[li].length;
+      const q = BANK.filter(x => lectureOf(x.id) === li + 1 && setup.axes.has(axisKey(x))).length;
+      lecNotes[li].textContent = `(${q} سؤالاً)`;
+    });
+    const used = setup.count === "all" ? n : Math.min(setup.count, n);
+    info.textContent = n ? `المتاح ${n} سؤالاً، وسيحتوي اختبارك على ${used}` + (setup.timed ? `، والزمن ${Math.round(minutesFor(setup.timed, used))} دقيقة.` : "، بلا مؤقت.") : "اختر محوراً واحداً على الأقل.";
+    startBtn.disabled = !n;
+  }
+  render("setup",
+    el("h2", null, "إعداد الاختبار"),
+    el("div", {class: "card"}, el("strong", null, "عدد الأسئلة"), el("div", {class: "chips wrap"}, chips), info,
+      el("strong", null, "المؤقت"), timerChips(() => setup.timed, v => { setup.timed = v; update(); }),
+      el("p", {class: "mute small"}, "زمن الامتحان: ساعتان لكل 50 سؤالاً، أي 2.4 دقيقة لكل سؤال.")),
+    el("div", {class: "card"}, el("strong", null, "المحاضرات والمحاور"),
+      el("p", {class: "mute"}, "تحديد المحاضرة يحدد كل محاوره، ويمكنك إلغاء محور بعينه."),
+      el("div", {class: "row"}, btn("تحديد الكل", () => setAll(true), {id: "all"}), btn("إلغاء الكل", () => setAll(false), {id: "none"}))),
+    ...blocks,
+    el("div", {class: "stack"}, startBtn, btn("رجوع", showHome)));
+  update();
+}
+
+function showQuiz() {
+  const i = attempt.index, item = attempt.items[i], q = BY_ID.get(item.id), total = attempt.items.length;
+  const answered = attempt.answers.filter(v => v !== null).length;
+  const go = n => { attempt.index = n; save(); showQuiz(); };
+  const options = item.order.map(original => btn(optText(q, original), e => {
+    attempt.answers[i] = original; save();
+    options.forEach(o => o.setAttribute("aria-pressed", String(o === e.currentTarget)));
+    counter.textContent = `أجبت عن ${attempt.answers.filter(v => v !== null).length} من ${total}`;
+    cells[i].classList.add("done");
+    if (!storageOk && !app.querySelector(".warn")) app.prepend(storageWarning());
+  }, {...optProps(q, original), "data-original": original, "aria-pressed": String(attempt.answers[i] === original)}));
+  const flagBtn = btn(attempt.flags[i] ? "★ معلَّم" : "☆ علّم للمراجعة", () => {
+    attempt.flags[i] = !attempt.flags[i]; save();
+    flagBtn.textContent = attempt.flags[i] ? "★ معلَّم" : "☆ علّم للمراجعة";
+    flagBtn.setAttribute("aria-pressed", String(attempt.flags[i]));
+    cells[i].classList.toggle("flagged", attempt.flags[i]);
+  }, {class: "flag", id: "flag", "aria-pressed": String(attempt.flags[i])});
+  const clock = attempt.deadline ? el("span", {class: "timer", id: "timer"}) : null;
+  const counter = el("span", {id: "answered"}, `أجبت عن ${answered} من ${total}`);
+  const cells = attempt.items.map((_, n) => btn(String(n + 1), () => go(n), {
+    class: (attempt.answers[n] !== null ? "done" : "") + (attempt.flags[n] ? " flagged" : ""), "aria-current": String(n === i),
+    "aria-label": `السؤال ${n + 1}`}));
+  render("quiz",
+    ...[storageWarning()].filter(Boolean),
+    el("p", {class: "mute"}, el("span", {id: "position"}, `السؤال ${i + 1} من ${total}`), " · ", counter, clock && " · ", clock),
+    el("progress", {max: total, value: i + 1, "aria-label": "موضع السؤال"}),
+    el("div", {class: "card", "data-id": q.id},
+      el("div", {class: "qhead"}, el("p", {class: "mute"}, `المحاضرة ${lectureOf(q.id)} · `, rich(q.topic)), flagBtn),
+      el("h2", null, rich(q.question)),
+      q.code && codeBlock(q.code),
+      el("div", {role: "group", "aria-label": "الخيارات"}, options)),
+    el("div", {class: "row"},
+      btn("السابق", () => go(i - 1), {id: "prev", disabled: i === 0}),
+      btn("التالي", () => go(i + 1), {id: "next", class: "primary", disabled: i === total - 1})),
+    el("details", null, el("summary", null, "الانتقال إلى سؤال"), el("div", {class: "grid"}, cells)),
+    el("div", {class: "stack"},
+      btn("إنهاء الاختبار", showConfirm, {id: "finish", class: i === total - 1 ? "primary" : ""}),
+      btn("الرئيسية (تبقى المحاولة محفوظة)", showHome, {id: "home"})));
+  if (attempt.deadline) {
+    const tick = () => {
+      const left = attempt.deadline - Date.now();
+      if (left <= 0) { finishNow(); return; }
+      const s = Math.ceil(left / 1000);
+      clock.textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+      clock.classList.toggle("low", left < 5 * 60000);
+    };
+    tick(); timerTick = setInterval(tick, 1000);
+    onLeave = () => { clearInterval(timerTick); timerTick = 0; };
+  }
+}
+function finishNow() { const result = grade(attempt); clearSaved(); attempt = null; showResult(result, true); }
+
+function showConfirm() {
+  const left = attempt.answers.filter(v => v === null).length;
+  render("confirm",
+    el("h2", null, "تأكيد الإنهاء"),
+    el("div", {class: "card"},
+      el("p", {id: "left"}, left ? `عدد الأسئلة غير المجابة: ${left}. ستُحسب خاطئة.` : "أجبت عن جميع الأسئلة."),
+      el("p", {class: "mute"}, "بعد التأكيد لا يمكن تعديل الإجابات.")),
+    el("div", {class: "stack"},
+      btn("تأكيد وعرض النتيجة", () => { const result = grade(attempt); clearSaved(); attempt = null; showResult(result); }, {class: "primary", id: "confirm"}),
+      attempt.flags.some(Boolean) && el("p", {class: "mute"}, `لديك ${attempt.flags.filter(Boolean).length} سؤالاً معلَّماً للمراجعة.`),
+      btn("رجوع إلى الاختبار", showQuiz, {id: "back"})));
+}
+
+function retryButtons(result) {
+  return el("div", {class: "stack"},
+    result.missed.length > 0 && btn(`إعادة الخاطئة وغير المجابة (${result.missed.length})`, () => start(result.missed), {class: "primary", id: "retry-missed"}),
+    btn("إعادة كل أسئلة هذا الاختبار", () => start(result.rows.map(r => r.q.id)), {id: "retry-all"}),
+    btn("اختبار جديد", showSetup, {id: "new"}));
+}
+
+function showResult(result, timeUp) {
+  const per = new Map(), perAxis = new Map();
+  for (const r of result.rows) {
+    const n = lectureOf(r.q.id), s = per.get(n) || [0, 0];
+    s[0] += r.ok ? 1 : 0; s[1]++; per.set(n, s);
+    const k = axisKey(r.q), t = perAxis.get(k) || [0, 0];
+    t[0] += r.ok ? 1 : 0; t[1]++; perAxis.set(k, t);
+  }
+  const axisOrder = k => { const [l, a] = k.split("-").map(Number); return l * 100 + a; };
+  render("result",
+    el("h2", null, "النتيجة"),
+    timeUp && el("p", {class: "warn", id: "timeup"}, "انتهى الوقت، فصُحِّح الاختبار تلقائياً."),
+    el("div", {class: "card"},
+      el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${result.score} / ${result.total}`)),
+      el("p", {id: "percent", style: "text-align:center"}, `${Math.round(100 * result.score / result.total)}%`),
+      el("p", {class: "mute", style: "text-align:center"}, `صحيحة: ${result.score} · خاطئة: ${result.total - result.score - result.skipped} · غير مجابة: ${result.skipped}`)),
+    el("div", {class: "card"}, el("strong", null, "الأداء حسب المحاضرة"),
+      el("table", null, el("tbody", null, [...per].sort((a, b) => a[0] - b[0]).map(([n, [ok, all]]) =>
+        el("tr", null, el("td", null, `${n}. `, rich(LECTURES[n - 1])), el("td", null, el("bdi", {dir: "ltr"}, `${ok} / ${all}`))))))),
+    el("div", {class: "card"}, el("strong", null, "الأداء حسب المحور"),
+      el("table", {id: "by-axis"}, el("tbody", null, [...perAxis].sort((a, b) => axisOrder(a[0]) - axisOrder(b[0])).map(([k, [ok, all]]) =>
+        el("tr", null, el("td", null, `م${k.split("-")[0]} · `, rich(AXIS_NAME.get(k).name)), el("td", null, el("bdi", {dir: "ltr"}, `${ok} / ${all}`))))))),
+    el("div", {class: "stack"}, btn("مراجعة الإجابات", () => showReview(result, false), {id: "review", class: "primary"})),
+    retryButtons(result),
+    el("p", {class: "mute"}, "لا تُحفظ النتيجة: ستفقدها عند تحديث الصفحة أو إغلاقها."));
+}
+
+function showReview(result, onlyMissed) {
+  const rows = result.rows.filter(r => onlyMissed === "flag" ? r.flagged : !onlyMissed || !r.ok);
+  const cards = rows.map(r => el("article", {class: "card", "data-id": r.q.id},
+    el("p", {class: "mute"}, `السؤال ${r.number} · ${r.ok ? "✅ صحيحة" : r.chosen === null ? "⚪ غير مجابة" : "❌ خاطئة"}${r.flagged ? " · ★ معلَّم" : ""}`),
+    el("h2", null, rich(r.q.question)),
+    r.q.code && codeBlock(r.q.code),
+    r.order.map(o => {
+      const right = o === r.q.correctAnswer, mine = o === r.chosen;
+      const tag = right && mine ? "إجابتك، وهي صحيحة ✓ " : right ? "الإجابة الصحيحة ✓ " : mine ? "إجابتك ✗ " : "";
+      return el("div", {class: "ans" + (right ? " good" : mine ? " wrong" : ""), "data-original": o},
+        tag && el("strong", {class: "tag"}, tag), optSpan(r.q, o));
+    }),
+    explain(r.q.explanation),
+    el("p", {class: "mute"}, `المرجع: ${r.q.sourceFile} · المحاضرة ${lectureOf(r.q.id)} · ${r.q.pageOrSlide} · `, rich(r.q.id))));
+  const filter = (label, value, id) => btn(label, () => showReview(result, value), {"aria-pressed": String(onlyMissed === value), id});
+  render("review",
+    el("h2", null, "مراجعة الإجابات"),
+    el("div", {class: "chips"}, filter("الكل", false, "f-all"), filter("الأخطاء", true, "f-missed"), result.flagged > 0 && filter(`المعلَّمة (${result.flagged})`, "flag", "f-flag")),
+    ...(cards.length ? cards : [el("p", {class: "card"}, onlyMissed === "flag" ? "لا توجد أسئلة معلَّمة." : "لا توجد أخطاء. أحسنت!")]),
+    el("div", {class: "stack"}, btn("العودة إلى النتيجة", () => showResult(result), {id: "to-result"})),
+    retryButtons(result));
+}
+
+/* ---------- welcome screen ---------- */
+
+function showRef(chapter) {
+  if (chapter === undefined) chapter = 1;
+  const qs = BANK.filter(q => !chapter || lectureOf(q.id) === chapter);
+  const blocks = [];
+  let ax = null, ch = 0;
+  for (const q of qs) {
+    if (!chapter && lectureOf(q.id) !== ch) { ch = lectureOf(q.id); blocks.push(el("h2", {class: "chap"}, `المحاضرة ${ch}: `, rich(LECTURES[ch - 1]))); }
+    if (q.axis !== ax) { ax = q.axis; blocks.push(el("h3", null, `${q.axis}. `, rich(q.topic))); }
+    blocks.push(el("article", {class: "card", "data-id": q.id},
+      el("p", {class: "mute"}, rich(q.id), ` · ${q.pageOrSlide}`),
+      el("h2", null, rich(q.question)),
+      q.code && codeBlock(q.code),
+      el("div", {class: "ans good"}, el("strong", {class: "tag"}, "الإجابة الصحيحة ✓ "),
+        optSpan(q, q.correctAnswer)),
+      explain(q.explanation)));
+  }
+  const tabs = LECTURES.map((name, i) => btn(String(i + 1), () => showRef(i + 1), {"aria-pressed": String(chapter === i + 1), "aria-label": `المحاضرة ${i + 1}: ${name}`}));
+  render("ref",
+    el("h2", null, "المرجع الكامل"),
+    el("p", {class: "mute noprint"}, "كل أسئلة المحاضرة مع الإجابة الصحيحة والتفسير. لتنزيل المرجع كاملاً في ملف واحد استخدم زر التنزيل بالأسفل."),
+    el("div", {class: "chips", id: "ref-tabs"}, tabs),
+    el("div", {class: "ref"}, chapter ? el("h2", null, `المحاضرة ${chapter}: `, rich(LECTURES[chapter - 1]), ` (${qs.length} سؤالاً)`) : el("h2", null, `بنك أسئلة مبادئ نظم المعلومات: المرجع الكامل (${qs.length} سؤالاً)`), blocks),
+    el("div", {class: "stack noprint"},
+      el("a", {class: "dl", id: "pdf", href: "information-systems-reference.pdf", download: "information-systems-reference.pdf"}, "تنزيل المرجع كاملاً PDF"),
+      btn("طباعة هذه المحاضرة", () => window.print(), {id: "print"}), btn("الرئيسية", showHome)));
+}
+
+let rainRaf = 0;
+const reducedMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function startRain() {
+  const c = document.getElementById("fx");
+  if (!c || reducedMotion()) return () => {};
+  const ctx = c.getContext("2d");
+  const size = 18, glyphs = "01{}<>/;=()[]ISDBCPU";
+  let drops = [], last = 0;
+  function resize() {
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    drops = Array.from({length: Math.ceil(c.width / size)}, () => Math.random() * -40);
+    ctx.font = size - 2 + "px " + getComputedStyle(document.documentElement).getPropertyValue("--mono");
+  }
+  function frame(t) {
+    rainRaf = requestAnimationFrame(frame);
+    if (t - last < 60) return;
+    last = t;
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = "rgba(0,0,0,.14)";
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "#37f2a0";
+    drops.forEach((y, i) => {
+      ctx.fillText(glyphs[Math.floor(Math.random() * glyphs.length)], i * size, y * size);
+      drops[i] = y * size > c.height && Math.random() > .96 ? 0 : y + 1;
+    });
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  rainRaf = requestAnimationFrame(frame);
+  return () => { cancelAnimationFrame(rainRaf); rainRaf = 0; window.removeEventListener("resize", resize); ctx.clearRect(0, 0, c.width, c.height); };
+}
+
+function showWelcome() {
+  const reduced = reducedMotion();
+  const lines = [
+    {c: "cmd", t: "$ batch33 --init"},
+    {c: "ok", t: `✓ units      : ${LECTURES.length}`},
+    {c: "ok", t: `✓ axes       : ${ALL_KEYS.length}`},
+    {c: "ok", t: `✓ questions  : ${BANK.length}`},
+    {c: "ok", t: "✓ accounts   : none"},
+    {c: "ok", t: "✓ tracking   : none"},
+    {c: "go-line", t: "> ready"}
+  ];
+  const caret = el("span", {class: "caret"});
+  const pre = el("pre", {"aria-hidden": "true"}, el("span", {class: "cmd"}, "$ ", caret));
+  const slot = pre.firstChild;
+  const timers = [], frames = [];
+  if (reduced) {
+    lines.forEach(L => pre.insertBefore(el("span", {class: L.c}, L.t), slot));
+  } else {
+    let li = 0, ci = 0, cur = null;
+    const tick = () => {
+      if (li >= lines.length) return;
+      const L = lines[li];
+      if (ci === 0) { cur = el("span", {class: L.c}); pre.insertBefore(cur, slot); }
+      cur.textContent = L.t.slice(0, ++ci);
+      if (ci >= L.t.length) { li++; ci = 0; timers.push(setTimeout(tick, 260)); }
+      else timers.push(setTimeout(tick, 24));
+    };
+    timers.push(setTimeout(tick, 500));
+  }
+  const stat = (n, label) => el("div", {class: "stat"}, el("div", {class: "stat-n", "data-n": n}, String(reduced ? n : 0)), el("div", {class: "stat-l"}, label));
+  const stats = el("div", {class: "stats"}, stat(BANK.length, "سؤال"), stat(LECTURES.length, "محاضرات"), stat(ALL_KEYS.length, "محوراً"));
+  if (!reduced) {
+    let t0 = 0;
+    const count = t => {
+      t0 = t0 || t;
+      const p = Math.min(1, (t - t0) / 1100);
+      stats.querySelectorAll(".stat-n").forEach(n => { n.textContent = String(Math.round(Number(n.dataset.n) * (1 - Math.pow(1 - p, 3)))); });
+      if (p < 1) frames.push(requestAnimationFrame(count));
+    };
+    frames.push(requestAnimationFrame(count));
+  }
+  const tags = ["Data", "CBIS", "ERP", "DSS", "SDLC", "Supply Chain", "BI", "Hardware", "Storage", "Software"];
+  render("welcome",
+    el("div", {class: "hero"},
+      el("span", {class: "chip"}, el("i", {class: "dot"}), "اللجنة الأكاديمية"),
+      el("h1", null,
+        el("span", {class: "batch", "data-text": "Batch 33"}, "Batch 33"),
+        el("span", {class: "subtitle"}, "EXAM TRAINER")),
+      el("p", {class: "tagline"}, "بنك أسئلة مبادئ نظم المعلومات بنظام الامتحان MCQ"),
+      el("div", {class: "term"},
+        el("div", {class: "term-bar"}, el("i"), el("i"), el("i"), el("span", null, "batch33.sh")), pre),
+      stats,
+      el("section", {class: "panel"},
+        el("span", {class: "k"}, "// SUBJECT"),
+        el("h2", null, "مبادئ نظم المعلومات", el("br"), el("bdi", {dir: "ltr"}, "Introduction to IS")),
+        el("p", null, `يغطي المقرر البيانات والمعلومات والمعرفة، والنظم المعتمدة على الحاسوب ونظم الأعمال ودورة تطوير النظم، ثم المنظمات وسلاسل القيمة والتوريد وتحليلات الأعمال، والوظائف في نظم المعلومات، وأخيراً العتاد والتخزين والبرمجيات وقضاياها، موزعة على ${LECTURES.length} محاضرات و${ALL_KEYS.length} محوراً.`),
+        el("div", {class: "tags"}, tags.map(t => el("span", null, t)))),
+      el("section", {class: "panel"},
+        el("span", {class: "k"}, "// ABOUT"),
+        el("h2", null, "عن المشروع"),
+        el("p", null, "اختر عدد الأسئلة ثم المحاضرات والمحاور، وأجب عن أسئلة اختيار من متعدد بالإنجليزية، ثم راجع إجاباتك مع التفسير ومرجع كل سؤال، وأعد الأسئلة التي أخطأت فيها."),
+        el("p", null, "إعداد اللجنة الأكاديمية، دفعة ", el("bdi", {dir: "ltr"}, "Batch 33"), ".")),
+      el("div", {class: "stack"},
+        btn(["ابدأ التدريب ", el("bdi", {dir: "ltr"}, "</>")], showHome, {class: "go", id: "enter"})),
+      el("p", {class: "foot"}, "للتدريب فقط وليس امتحاناً رسمياً. تعمل على جهازك دون إرسال بيانات.")));
+  const stopRain = startRain();
+  onLeave = () => { timers.forEach(clearTimeout); frames.forEach(cancelAnimationFrame); stopRain(); };
+}
+
+showWelcome();
+</script>
+</body>
+</html>

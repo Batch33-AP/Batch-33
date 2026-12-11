@@ -120,7 +120,7 @@ const BANK = JSON.parse(document.getElementById("bank").textContent);
 const BY_ID = new Map(BANK.map(q => [q.id, q]));
 const KEY = "batch33-arabic-bank-v1";
 const LECTURES = ["من قصص الأنبياء: قصة نوح عليه السلام", "صفة الإمام العادل (الحسن البصري)", "اللغة العربية تتحدث عن نفسها (حافظ إبراهيم)", "الإسلام دين القوة (أحمد حسن الزيات)", "خطبة النبي صلى الله عليه وسلم في حجة الوداع", "إعجاز القرآن الكريم", "وصف الحمى (المتنبي) والكوليرا (نازك الملائكة)"];
-
+const TRAINER_URL = "arabic-trainer.html";
 const app = document.getElementById("app");
 const lectureOf = id => Number(id.slice(1, 3));
 const axisKey = q => lectureOf(q.id) + "-" + q.axis;
@@ -254,7 +254,7 @@ function render(name, ...nodes) {
   const tc = document.querySelector('meta[name="theme-color"]');
   if (tc) tc.content = name === "welcome" ? "#070d14" : "#0f191e";
   app.dataset.screen = name;
-  app.replaceChildren(...nodes.flat(2).filter(Boolean));
+  app.replaceChildren(...nodes.filter(Boolean));
   window.scrollTo(0, 0);
   const h = app.querySelector("h1,h2");
   if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); }
@@ -275,7 +275,8 @@ function showHome() {
       saved && btn(`متابعة المحاولة المحفوظة (${saved.answers.filter(v => v !== null).length} من ${saved.items.length})`,
         () => { attempt = saved; showQuiz(); }, {class: "primary", id: "resume"}),
       btn(saved ? "اختبار جديد" : "ابدأ اختباراً", showSetup, {class: saved ? "" : "primary", id: "new"}),
-      btn("المرجع الكامل: كل الأسئلة مع الإجابات (للمراجعة والطباعة)", showRef, {id: "ref"})));
+      btn("المرجع الكامل: كل الأسئلة مع الإجابات (للمراجعة والطباعة)", showRef, {id: "ref"}),
+      el("a", {class: "link", href: TRAINER_URL, id: "trainer"}, "مدرب الامتحان التفاعلي للمادة ←")));
 }
 
 function showSetup() {

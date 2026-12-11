@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#070d14">
+<link rel="icon" href="data:,">
+<title>Batch 33 · بنك أسئلة الفيزياء</title>
+<style>
+:root{color-scheme:dark;--bg:#0f191e;--card:#16242b;--ink:#dce7eb;--mute:#93a8b0;--line:#2a3e47;--main:#4fc1cb;--on-main:#062528;--soft:#1c3a42;--ok:#63d394;--okbg:#14301f;--bad:#ff8f85;--badbg:#3b1d1a;--warnbg:#33290f;--warnline:#8a6d1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.7}
+main{max-width:640px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+h1{font-size:1.45rem;margin:0 0 8px;line-height:1.5}h2{font-size:1.15rem;margin:0 0 12px;line-height:1.7}
+h1:focus,h2:focus{outline:none}
+p{margin:8px 0}.mute{color:var(--mute);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;overflow-wrap:anywhere}
+button{font:inherit;min-height:48px;min-width:48px;border-radius:12px;border:1px solid var(--main);background:var(--card);color:var(--main);padding:8px 16px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span,summary:focus-visible{outline:3px solid #e09b16;outline-offset:2px}
+button.primary{background:var(--main);color:var(--on-main);font-weight:700}
+button:disabled{opacity:.4;cursor:default}
+.stack{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.row{display:flex;gap:10px;margin-top:12px}.row>button{flex:1}
+label.check{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--line);padding:6px 0;cursor:pointer}
+label.check:last-child{border-bottom:0}
+label.check input{width:22px;height:22px;accent-color:var(--main);flex:none}
+.chips{display:flex;gap:8px}.chips button{flex:1}
+[aria-pressed="true"]{background:var(--main);color:var(--on-main)}
+.opt{display:block;width:100%;text-align:right;margin-top:10px;color:var(--ink);border-color:var(--line)}
+.opt[aria-pressed="true"]{background:var(--soft);color:var(--ink);border:2px solid var(--main);font-weight:700}
+.opt[aria-pressed="true"]::before{content:"● ";color:var(--main)}
+progress{width:100%;height:10px;accent-color:var(--main)}
+details{margin-top:16px}summary{min-height:48px;display:flex;align-items:center;cursor:pointer;color:var(--main)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px}
+.grid button{padding:0}.grid .done{background:var(--soft)}.grid [aria-current="true"]{border-width:3px;font-weight:700}
+.score{font-size:2.4rem;font-weight:700;color:var(--main);text-align:center;line-height:1.4}
+table{width:100%;border-collapse:collapse}td+td{white-space:nowrap;width:1%}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right}
+.ans{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:8px}
+.ans.good{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.ans.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+label.check.sub{padding-inline-start:34px;min-height:44px}label.check.lec span{font-weight:700}.lecbox{padding:8px 16px}.lecbox .n{color:var(--mute);font-size:.85rem;font-weight:400}
+.en{direction:ltr;text-align:left;unicode-bidi:isolate}.opt.en{text-align:left}.ans .tag{display:block;text-align:right}.ans .en{display:block}
+
+.code{direction:ltr;text-align:left;unicode-bidi:isolate;background:#0a1216;border:1px solid #22343c;color:#e6edf3;border-radius:12px;padding:12px 14px;margin:10px 0;font:14.5px/1.65 var(--mono);white-space:pre;overflow-x:auto;tab-size:4;-webkit-overflow-scrolling:touch}
+.code .kw{color:#ff7b72}.code .st{color:#a5d6ff}.code .nu{color:#79c0ff}.code .cm{color:#8b949e;font-style:italic}.code .bi{color:#d2a8ff}.code .fn{color:#ffa657}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%;vertical-align:middle;white-space:nowrap;line-height:1.5}
+.m .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.3;font-size:.95em}
+.m .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em}.m .fr>span:last-child{padding:0 .25em}
+.m .mov{display:inline-block;border-top:1.5px solid currentColor;line-height:1.15}
+.m .rad{display:inline-flex;align-items:stretch}.m .rv{border-top:1.5px solid currentColor;padding:0 .15em;margin-top:.12em}
+.m sub,.m sup{line-height:0;font-size:.72em}
+.m .vec,.m .hat{position:relative;display:inline-block}
+.m .vec::before{content:"\2192";position:absolute;top:-.7em;left:50%;transform:translateX(-50%);font-size:.65em;line-height:1}
+.m .hat::before{content:"^";position:absolute;top:-.45em;left:50%;transform:translateX(-50%);font-size:.8em;line-height:1}
+.m .int{display:inline-flex;align-items:center}.m .lim{display:inline-flex;flex-direction:column;justify-content:space-between;font-size:.6em;line-height:1.1;margin:0 .15em 0 .05em;min-height:2.4em}
+.m{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.mono{direction:ltr;text-align:left!important;unicode-bidi:isolate;font-family:var(--mono);white-space:pre-wrap;font-size:15px}
+.opt.mono[aria-pressed="true"]::before{content:"● "}
+.ans .mono{display:block}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.flag{min-height:40px;padding:4px 12px;font-size:.9rem;border-color:var(--line);color:var(--mute)}
+.flag[aria-pressed="true"]{background:var(--warnbg);border-color:#d4a21b;color:#ffd37a}
+.grid .flagged{box-shadow:inset 0 -4px 0 #d4a21b}
+.timer{font-family:var(--mono);font-weight:700;color:var(--main)}.timer.low{color:var(--bad)}
+.link{display:block;text-align:center;text-decoration:none;border:1px dashed var(--main);border-radius:12px;padding:12px;color:var(--main);font-weight:700}
+.ref h3{margin:18px 0 4px;color:var(--main)}.ref .card{break-inside:avoid}
+#ref-tabs{gap:6px;flex-wrap:wrap}#ref-tabs button{min-width:36px;padding:4px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}.ovbox{background:var(--card);border-radius:14px;padding:16px;max-width:420px;width:100%}
+.small{font-size:.85rem}.chips.wrap{flex-wrap:wrap}.chips.wrap button{flex:1 0 auto;min-width:48px;padding:4px 10px}.chips button{white-space:nowrap}.dl{display:block;text-align:center;text-decoration:none;padding:12px;border-radius:12px;border:1px solid var(--main);color:var(--main);font-weight:700}
+.note{background:var(--warnbg);border-inline-start:4px solid #d4a21b;border-radius:8px;padding:6px 10px}
+@media print{html,body,body.dark{background:#fff!important;background-image:none!important;color-scheme:light!important}article.card{break-inside:avoid}:root{--bg:#fff;--card:#fff;--ink:#000;--mute:#444;--line:#bbb;--main:#0f5c66;--ok:#176b37;--okbg:#e5f4ea;--warnbg:#fff6df}body{background:#fff;color:#000}.stack,.row,.chips,button,details,progress,.noprint{display:none!important}.card{border-color:#bbb}.code{background:#f4f4f4;color:#000;white-space:pre-wrap}.code span{color:#000!important}}
+.warn{background:var(--warnbg);border:1px solid var(--warnline);border-radius:12px;padding:10px 14px}
+
+/* ---------- welcome screen ---------- */
+body.dark{background:#070d14;color:#d7e6ee;background-image:linear-gradient(rgba(56,209,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(56,209,255,.06) 1px,transparent 1px);background-size:32px 32px}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.3;pointer-events:none;display:none}
+body.dark #fx{display:block}
+body.dark main{position:relative;z-index:1}
+:root{--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.hero{display:flex;flex-direction:column;gap:14px;padding-top:8px}
+.hero>*{animation:up .6s both}
+.hero>:nth-child(2){animation-delay:.08s}.hero>:nth-child(3){animation-delay:.16s}.hero>:nth-child(4){animation-delay:.24s}
+.hero>:nth-child(5){animation-delay:.32s}.hero>:nth-child(6){animation-delay:.4s}.hero>:nth-child(7){animation-delay:.48s}.hero>:nth-child(8){animation-delay:.56s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.chip{align-self:center;display:inline-flex;align-items:center;gap:10px;border:1px solid #1f7f8c;color:#8ff3ff;background:rgba(15,92,102,.3);border-radius:999px;padding:4px 16px;font-size:.95rem}
+.dot{width:9px;height:9px;border-radius:50%;background:#37f2a0;box-shadow:0 0 10px #37f2a0;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+.hero h1{margin:0;text-align:center;line-height:1.15}
+.batch{display:block;direction:ltr;font-family:var(--mono);font-weight:800;font-size:clamp(2.8rem,17vw,5rem);background:linear-gradient(90deg,#37f2a0,#38d1ff 55%,#9a8bff);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative;letter-spacing:-1px}
+.batch::before,.batch::after{content:attr(data-text);position:absolute;inset:0;-webkit-text-fill-color:currentColor;background:none;opacity:0;pointer-events:none}
+.batch::before{color:#38d1ff;animation:glitchA 6s infinite}
+.batch::after{color:#ff5fa2;animation:glitchB 6s infinite}
+@keyframes glitchA{0%,92%,100%{opacity:0;transform:none}93%{opacity:.8;transform:translate(-3px,1px);clip-path:inset(10% 0 55% 0)}96%{opacity:.8;transform:translate(2px,-1px);clip-path:inset(60% 0 8% 0)}}
+@keyframes glitchB{0%,92%,100%{opacity:0;transform:none}94%{opacity:.7;transform:translate(3px,0);clip-path:inset(50% 0 20% 0)}97%{opacity:.7;transform:translate(-2px,1px);clip-path:inset(5% 0 70% 0)}}
+.subtitle{display:block;direction:ltr;font-family:var(--mono);font-size:1.15rem;color:#8fb3c2;margin-top:4px;letter-spacing:.3em}
+.tagline{text-align:center;color:#a9c3cf;margin:0}
+.term{direction:ltr;text-align:left;background:rgba(5,12,19,.88);border:1px solid #1d3d4b;border-radius:14px;overflow:hidden;box-shadow:0 0 28px rgba(56,209,255,.1)}
+.term-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid #1d3d4b;font-family:var(--mono);font-size:.78rem;color:#6f8f9d}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:#2a4452}.term-bar i:first-child{background:#ff5f6d}.term-bar i:nth-child(2){background:#ffbd4a}.term-bar i:nth-child(3){background:#37f2a0}
+.term-bar span{margin-left:auto}
+.term pre{margin:0;padding:14px;font-family:var(--mono);font-size:.84rem;line-height:1.75;min-height:10.6em;color:#bfe9d5;white-space:pre-wrap}
+.term pre span{display:block}.term .cmd{color:#38d1ff}.term .ok{color:#37f2a0}.term .go-line{color:#ffd166}
+.term pre .caret,.caret{display:inline-block;width:.6em;height:1.05em;background:#37f2a0;vertical-align:-3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:rgba(9,22,33,.82);border:1px solid #1d3d4b;border-radius:12px;padding:12px 6px;text-align:center}
+.stat-n{font-family:var(--mono);font-size:1.9rem;font-weight:700;color:#38d1ff;line-height:1.3}
+.stat-l{font-size:.82rem;color:#9bb5c1;line-height:1.5}
+.panel{background:rgba(9,22,33,.84);border:1px solid #1d3d4b;border-radius:14px;padding:16px}
+.panel h2{margin:0 0 6px;font-size:1.05rem;color:#e8f6fb}
+.panel p{color:#b3cbd6;margin:6px 0}
+.panel .k{font-family:var(--mono);color:#37f2a0;font-size:.8rem;letter-spacing:.08em;direction:ltr;text-align:right;display:block;margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tags span{font-size:.85rem;border:1px solid #24596a;color:#9fe6f3;background:rgba(56,209,255,.08);border-radius:8px;padding:2px 10px}
+.tags span::before{content:"#";color:#37f2a0;margin-inline-end:2px}
+button.go{background:#37f2a0;border-color:#37f2a0;color:#04210f;font-weight:800;font-size:1.05rem;box-shadow:0 0 22px rgba(55,242,160,.35);animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 34px rgba(55,242,160,.6)}}
+.foot{font-size:.85rem;color:#8aa5b2;text-align:center;margin:0}
+body.dark :focus-visible{outline-color:#ffd166}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main id="app"><noscript>هذا التطبيق يحتاج إلى تفعيل JavaScript.</noscript></main>
+<script id="bank" type="application/json">[{"id":"L01-Q001","subject":"الفيزياء","axis":1,"topic":"تعريف المجال والشحنة النقطية","question":"ما الصيغة الرياضية لتعريف المجال الكهربائي $@v{E}$ عند نقطة P بدلالة القوة $@v{F}$ على شحنة الاختبار $q_0$؟","options":["$@v{E}=@v{F}·q_0$","$@v{E}=@f{q_0}{@v{F}}$","$@v{E}=@f{@v{F}}{q_0^2}$","$@v{E}=@f{@v{F}}{q_0}$"],"correctAnswer":3,"explanation":"المجال الكهربائي هو القوة المؤثرة على وحدة الشحنة الموجبة: $@v{E}=@f{@v{F}}{q_0}$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"تعريف المجال الكهربائي","sourceType":"lecture"},{"id":"L01-Q002","subject":"الفيزياء","axis":1,"topic":"تعريف المجال والشحنة النقطية","question":"ما وحدة قياس المجال الكهربائي؟","options":["نيوتن·كولوم","كولوم/نيوتن","جول/كولوم (J/C)","نيوتن/كولوم (N/C)"],"correctAnswer":3,"explanation":"لأن $E=@f{F}{q_0}$ فوحدته نيوتن/كولوم. أما جول/كولوم فهي وحدة الجهد (فولت).","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"تعريف المجال الكهربائي","sourceType":"lecture"},{"id":"L01-Q003","subject":"الفيزياء","axis":1,"topic":"تعريف المجال والشحنة النقطية","question":"وفق تعريف الدرس، أي شحنة تُوضع عند النقطة لتعريف المجال؟","options":["شحنة اختبار سالبة وكبيرة","شحنة اختبار موجبة وصغيرة","شحنة موجبة كبيرة جداً","جسم متعادل"],"correctAnswer":1,"explanation":"يعرّف الدرس المجال بوضع شحنة اختبار موجبة صغيرة ($q_0>0$) عند النقطة P وقياس القوة المؤثرة عليها.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"تعريف المجال الكهربائي","sourceType":"lecture"},{"id":"L01-Q004","subject":"الفيزياء","axis":1,"topic":"تعريف المجال والشحنة النقطية","question":"يشبه المجال الكهربائي مجال الجاذبية ($@v{F}=m@v{g}$). ما الكمية التي تناظر الشحنة q؟","options":["التسارع g","الكتلة m","القوة F","المسافة r"],"correctAnswer":1,"explanation":"في التشبيه المذكور في الدرس تناظر الشحنة الكهربائية q الكتلة m.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"تعريف المجال الكهربائي","sourceType":"lecture"},{"id":"L01-Q005","subject":"الفيزياء","axis":1,"topic":"تعريف المجال والشحنة النقطية","question":"ما اتجاه المجال الكهربائي لشحنة نقطية سالبة ($q\u003c0$)؟","options":["خارجاً من الشحنة","مماساً لدائرة حول الشحنة","عمودياً على الخط الواصل إلى النقطة","داخلاً نحو الشحنة"],"correctAnswer":3,"explanation":"اتجاه المجال خارجاً من الشحنة الموجبة وداخلاً نحو الشحنة السالبة.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"المجال الكهربائي لشحنة نقطية","sourceType":"lecture"},{"id":"L01-Q006","subject":"الفيزياء","axis":1,"topic":"تعريف المجال والشحنة النقطية","question":"شدة المجال لشحنة نقطية $q=2 μC$ عند نقطة تبعد $0.3 m$ تساوي تقريباً ($k_e=9×10^9$):","options":["$2×10^5 N/C$","$6×10^4 N/C$","$1.8×10^4 N/C$","$6×10^5 N/C$"],"correctAnswer":0,"explanation":"بالتعويض في القانون: $E=@f{k_e q}{r^2}=@f{9×10^9×2×10^{−6}}{(0.3)^2}=2×10^5 N/C$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"المجال الكهربائي لشحنة نقطية","sourceType":"lecture"},{"id":"L01-Q007","subject":"الفيزياء","axis":1,"topic":"تعريف المجال والشحنة النقطية","question":"إذا تضاعفت المسافة عن شحنة نقطية إلى مثليها فإن شدة مجالها:","options":["تقل إلى النصف","تتضاعف","تقل إلى الربع","تتضاعف أربع مرات"],"correctAnswer":2,"explanation":"لأن $E∝@f{1}{r^2}$ فتصبح $@f{1}{4}$ من قيمتها.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"المجال الكهربائي لشحنة نقطية","sourceType":"lecture"},{"id":"L01-Q008","subject":"الفيزياء","axis":2,"topic":"التراكب وخطوط المجال والمثال","question":"كيف يُحسب المجال الكهربائي المحصل لعدة شحنات نقطية؟","options":["بجمع مقاديرها جمعاً عددياً فقط","بجمع مجالاتها جمعاً اتجاهياً بتحليل المركبات","بضرب مقاديرها","بأخذ أكبر مجال منها فقط"],"correctAnswer":1,"explanation":"مبدأ التراكب: $@v{E}=Σ@v{E}_i$ ويتم الجمع اتجاهياً بتحليل المركبات $E_x$ و $E_y$ ثم حساب المحصلة.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"التراكب وخطوط المجال","sourceType":"lecture"},{"id":"L01-Q009","subject":"الفيزياء","axis":2,"topic":"التراكب وخطوط المجال والمثال","question":"إذا عُلمت المركبتان $E_x$ و $E_y$ للمجال، فإن مقدار المحصلة يساوي:","options":["$E=@s{E_x^2+E_y^2}$","$E=E_x+E_y$","$E=E_x·E_y$","$E=@s{E_x^2−E_y^2}$"],"correctAnswer":0,"explanation":"المحصلة $E=@s{E_x^2+E_y^2}$ والزاوية من $tanθ=@f{E_y}{E_x}$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"التراكب وخطوط المجال","sourceType":"lecture"},{"id":"L01-Q010","subject":"الفيزياء","axis":2,"topic":"التراكب وخطوط المجال والمثال","question":"من أين تبدأ خطوط المجال الكهربائي وأين تنتهي؟","options":["تبدأ من الشحنة السالبة وتنتهي عند الموجبة","تكون حلقات مغلقة دائماً","تبدأ من الشحنة الموجبة وتنتهي عند الشحنة السالبة أو في اللانهاية","تبدأ وتنتهي عند الشحنة نفسها"],"correctAnswer":2,"explanation":"خطوط المجال خطوط وهمية تبدأ من الشحنة الموجبة وتنتهي عند السالبة (أو في اللانهاية).","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"التراكب وخطوط المجال","sourceType":"lecture"},{"id":"L01-Q011","subject":"الفيزياء","axis":2,"topic":"التراكب وخطوط المجال والمثال","question":"لماذا لا يمكن أن تتقاطع خطوط المجال الكهربائي؟","options":["لأن الخطوط تتنافر دائماً","لأن شدة المجال تنعدم عند التقاطع","لأن التقاطع يعني وجود اتجاهين للمجال عند نقطة واحدة","لأن الشحنات متساوية دائماً"],"correctAnswer":2,"explanation":"مماس خط المجال يحدد اتجاه المجال عند النقطة، والتقاطع يعني اتجاهين عند نقطة واحدة وهذا مستحيل.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"التراكب وخطوط المجال","sourceType":"lecture"},{"id":"L01-Q012","subject":"الفيزياء","axis":2,"topic":"التراكب وخطوط المجال والمثال","question":"تتناسب شدة المجال الكهربائي طردياً مع:","options":["كثافة الخطوط (عدد الخطوط لوحدة المساحة العمودية)","طول خطوط المجال","عدد الشحنات الخارجية فقط","انحناء الخطوط فقط"],"correctAnswer":0,"explanation":"من خصائص خطوط المجال أن شدة المجال تتناسب طردياً مع كثافتها.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"التراكب وخطوط المجال","sourceType":"lecture"},{"id":"L01-Q013","subject":"الفيزياء","axis":2,"topic":"التراكب وخطوط المجال والمثال","question":"في المثال المحلول، الشحنة $q_1=+2 μC$ على يسار النقطة P. ما اتجاه $@v{E}_1$ عند P؟","options":["نحو اليمين ($+x$)","نحو اليسار ($−x$)","نحو الأعلى ($+y$)","نحو الأسفل ($−y$)"],"correctAnswer":0,"explanation":"المجال لشحنة موجبة يتجه بعيداً عنها، وهي على اليسار فيتجه المجال نحو اليمين ($+x$).","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"مثال محلول: ثلاث شحنات","sourceType":"lecture"},{"id":"L01-Q014","subject":"الفيزياء","axis":2,"topic":"التراكب وخطوط المجال والمثال","question":"إذا كان $E_x=−3.6×10^5$ و $E_y=+2.88×10^5 N/C$ فإن مقدار المجال المحصل تقريباً:","options":["$6.48×10^5 N/C$","$4.61×10^5 N/C$","$7.2×10^4 N/C$","$3.6×10^5 N/C$"],"correctAnswer":1,"explanation":"$E=@s{(3.6×10^5)^2+(2.88×10^5)^2}≈4.61×10^5 N/C$، وهي نتيجة المثال المحلول.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"مثال محلول: ثلاث شحنات","sourceType":"lecture"},{"id":"L02-Q001","subject":"الفيزياء","axis":1,"topic":"ثنائي القطب والحلقة المشحونة","question":"ما مقدار عزم ثنائي القطب $p$ لشحنتين $+q$ و $−q$ تفصلهما مسافة $2a$؟","options":["$p=2qa$","$p=qa$","$p=@f{2q}{a}$","$p=@f{q}{2a}$"],"correctAnswer":0,"explanation":"عزم ثنائي القطب كمية متجهة مقدارها $p=2qa$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"ثنائي القطب الكهربائي","sourceType":"lecture"},{"id":"L02-Q002","subject":"الفيزياء","axis":1,"topic":"ثنائي القطب والحلقة المشحونة","question":"ما اتجاه متجه عزم ثنائي القطب $@v{p}$؟","options":["من الشحنة الموجبة إلى الشحنة السالبة","من الشحنة السالبة إلى الشحنة الموجبة","عمودي على الخط الواصل بين الشحنتين","لا اتجاه له لأنه كمية قياسية"],"correctAnswer":1,"explanation":"اتجاه العزم من $−q$ إلى $+q$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"ثنائي القطب الكهربائي","sourceType":"lecture"},{"id":"L02-Q003","subject":"الفيزياء","axis":1,"topic":"ثنائي القطب والحلقة المشحونة","question":"عند نقطة على العمود المنصف لمحور ثنائي القطب، ماذا يحدث لمركبات المجال الناتج عن الشحنتين وفق الدرس؟","options":["تلغي المركبتان الموازيتان للمحور بعضهما","تلغي المركبتان العموديتان بعضهما وتُجمع المركبتان الموازيتان للمحور","تُجمع جميع المركبات","تنعدم جميع المركبات"],"correctAnswer":1,"explanation":"كما في الدرس: $E=2E_1cosθ=@f{1}{4πε_0}@f{2qa}{(r^2+a^2)^{3/2}}$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"ثنائي القطب الكهربائي","sourceType":"lecture"},{"id":"L02-Q004","subject":"الفيزياء","axis":1,"topic":"ثنائي القطب والحلقة المشحونة","question":"لنقطة على العمود المنصف على بعد كبير ($r≫a$) يصبح المجال $E=@f{1}{4πε_0}×(?)$ حيث (?) تساوي:","options":["$@f{2p}{r^3}$","$@f{p}{r^3}$","$@f{p}{r^2}$","$@f{2p}{r^2}$"],"correctAnswer":1,"explanation":"نهمل $a^2$ أمام $r^2$ فيصبح $E=@f{1}{4πε_0}@f{2qa}{r^3}=@f{1}{4πε_0}@f{p}{r^3}$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"ثنائي القطب الكهربائي","sourceType":"lecture"},{"id":"L02-Q005","subject":"الفيزياء","axis":1,"topic":"ثنائي القطب والحلقة المشحونة","question":"لنقطة على امتداد محور ثنائي القطب على بعد كبير ($r≫a$) يصبح المجال $E=@f{1}{4πε_0}×(?)$ حيث (?) تساوي:","options":["$@f{p}{r^3}$","$@f{2p}{r^2}$","$@f{2p}{r^3}$","$@f{p}{r^2}$"],"correctAnswer":2,"explanation":"على امتداد المحور $E=@f{1}{4πε_0}@f{4aq}{r^3}=@f{1}{4πε_0}@f{2p}{r^3}$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"ثنائي القطب الكهربائي","sourceType":"lecture"},{"id":"L02-Q006","subject":"الفيزياء","axis":1,"topic":"ثنائي القطب والحلقة المشحونة","question":"عند البعد الكبير نفسه r، ما نسبة المجال على امتداد المحور إلى المجال على العمود المنصف؟","options":["2","1","$@f{1}{2}$","4"],"correctAnswer":0,"explanation":"المجال المحوري $@f{2p}{r^3}$ والمجال على العمود المنصف $@f{p}{r^3}$ (كلاهما مضروب في $@f{1}{4πε_0}$)، فالنسبة 2.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"ثنائي القطب الكهربائي","sourceType":"lecture"},{"id":"L02-Q007","subject":"الفيزياء","axis":1,"topic":"ثنائي القطب والحلقة المشحونة","question":"ما قيمة المجال الكهربائي في مركز حلقة مشحونة بانتظام ($y=0$)؟","options":["$@f{1}{4πε_0}@f{q}{a^2}$","$@f{1}{4πε_0}@f{q}{a}$","صفر","أكبر قيمة للمجال على المحور"],"correctAnswer":2,"explanation":"ينعدم المجال في المركز ($E=0$)، وهو حالة خاصة من $E=@f{1}{4πε_0}@f{qy}{(a^2+y^2)^{3/2}}$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"المجال الكهربائي لحلقة مشحونة","sourceType":"lecture"},{"id":"L02-Q008","subject":"الفيزياء","axis":1,"topic":"ثنائي القطب والحلقة المشحونة","question":"عند نقطة على محور الحلقة تبعد مسافة كبيرة جداً ($y≫a$) يؤول المجال إلى:","options":["صفر","$@f{1}{4πε_0}@f{q}{y^3}$","مجال شحنة نقطية $@f{1}{4πε_0}@f{q}{y^2}$","مجال ثنائي قطب"],"correctAnswer":2,"explanation":"عن بعد كبير يصبح $(a^2+y^2)^{3/2}≈y^3$ فيؤول المجال إلى $@f{1}{4πε_0}@f{q}{y^2}$ أي مجال شحنة نقطية.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"المجال الكهربائي لحلقة مشحونة","sourceType":"lecture"},{"id":"L02-Q009","subject":"الفيزياء","axis":2,"topic":"فيض المجال الكهربائي","question":"ما المقصود بفيض (تدفق) المجال الكهربائي عبر سطح؟","options":["شدة المجال عند مركز السطح فقط","مساحة السطح مضروبة في الشحنة","العدد الكلي لخطوط المجال التي تخترق السطح باتجاه عمودي عليه","الشغل المبذول لتحريك شحنة عبر السطح"],"correctAnswer":2,"explanation":"هذا هو تعريف الفيض $Φ_E$ في الدرس.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"فيض المجال الكهربائي","sourceType":"lecture"},{"id":"L02-Q010","subject":"الفيزياء","axis":2,"topic":"فيض المجال الكهربائي","question":"في العلاقة $Φ_E=EScosθ$ ما معنى θ؟","options":["الزاوية بين متجه المجال $@v{E}$ ومتجه العمودي على السطح $@v{S}$","الزاوية بين المجال والسطح نفسه","الزاوية بين الشحنة والسطح","زاوية ميل خطوط المجال عن الأفق"],"correctAnswer":0,"explanation":"θ هي الزاوية بين متجه المجال ومتجه العمودي على السطح.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"فيض المجال الكهربائي","sourceType":"lecture"},{"id":"L02-Q011","subject":"الفيزياء","axis":2,"topic":"فيض المجال الكهربائي","question":"إذا كان المجال عمودياً على السطح ($θ=0°$) فإن الفيض:","options":["$Φ_E=0$","$Φ_E=@f{1}{2}ES$","$Φ_E=ES$ وهو أكبر ما يمكن","$Φ_E=−ES$"],"correctAnswer":2,"explanation":"عند $θ=0°$ يكون $cosθ=1$ فيكون الفيض أكبر ما يمكن.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"فيض المجال الكهربائي","sourceType":"lecture"},{"id":"L02-Q012","subject":"الفيزياء","axis":2,"topic":"فيض المجال الكهربائي","question":"إذا كان المجال موازياً للسطح ($θ=90°$) فإن الفيض:","options":["$Φ_E=ES$","$Φ_E=@f{1}{2}ES$","$Φ_E=0$","$Φ_E=−ES$"],"correctAnswer":2,"explanation":"عند $θ=90°$ يكون $cosθ=0$ فينعدم الفيض.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"فيض المجال الكهربائي","sourceType":"lecture"},{"id":"L02-Q013","subject":"الفيزياء","axis":2,"topic":"فيض المجال الكهربائي","question":"عندما يصنع المجال زاوية $θ=60°$ مع العمودي على السطح يكون الفيض:","options":["$@f{1}{2}ES$","$ES$","$@f{@s{3}}{2}ES$","صفراً"],"correctAnswer":0,"explanation":"بالتعويض في القانون: $Φ_E=EScos60°=@f{1}{2}ES$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"فيض المجال الكهربائي","sourceType":"lecture"},{"id":"L02-Q014","subject":"الفيزياء","axis":2,"topic":"فيض المجال الكهربائي","question":"عند مجال غير منتظم أو سطح غير مستوٍ يُحسب الفيض من العلاقة:","options":["$Φ_E=E·S$ فقط","$Φ_E=∫@v{E}·d@v{S}$","$Φ_E=@f{E}{S}$","$Φ_E=∫E dS sinθ$"],"correctAnswer":1,"explanation":"في الحالة العامة $Φ_E=∫@v{E}·d@v{S}=∫E dScosθ$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"فيض المجال الكهربائي","sourceType":"lecture"},{"id":"L02-Q015","subject":"الفيزياء","axis":2,"topic":"فيض المجال الكهربائي","question":"الفيض عبر سطح كروي يحيط بشحنة نقطية q في مركزه يساوي:","options":["$@f{q}{4πε_0 r^2}$","$q·ε_0$","$@f{q}{ε_0}$","صفراً"],"correctAnswer":2,"explanation":"بالتعويض في القانون: $Φ_E=@f{1}{4πε_0}@f{q}{r^2}×4πr^2=@f{q}{ε_0}$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"فيض المجال الكهربائي","sourceType":"lecture"},{"id":"L02-Q016","subject":"الفيزياء","axis":2,"topic":"فيض المجال الكهربائي","question":"إذا تضاعف نصف قطر السطح الكروي المحيط بالشحنة فإن الفيض:","options":["يتضاعف","ينقص إلى النصف","يزداد أربع مرات","لا يتغير"],"correctAnswer":3,"explanation":"الفيض $@f{q}{ε_0}$ لا يعتمد على نصف قطر الكرة.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"فيض المجال الكهربائي","sourceType":"lecture"},{"id":"L03-Q001","subject":"الفيزياء","axis":1,"topic":"قانون غاوس وتطبيقاته","question":"ما نص قانون غاوس بالرموز؟","options":["$∮@v{E}·d@v{A}=q_{in}·ε_0$","$∮@v{E}·d@v{A}=@f{ε_0}{q_{in}}$","$∮@v{E}·d@v{A}=@f{q_{in}}{ε_0^2}$","$∮@v{E}·d@v{A}=@f{q_{in}}{ε_0}$"],"correctAnswer":3,"explanation":"صافي الفيض عبر سطح مغلق يساوي الشحنة المحتواة داخله مقسومة على سماحية الفراغ.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"قانون غاوس","sourceType":"lecture"},{"id":"L03-Q002","subject":"الفيزياء","axis":1,"topic":"قانون غاوس وتطبيقاته","question":"ما اتجاه العمودي $d@v{A}$ على السطح المغلق؟","options":["دائماً نحو الداخل","مماس للسطح","دائماً نحو الخارج","يتغير بحسب إشارة الشحنة"],"correctAnswer":2,"explanation":"اتجاه العمودي على السطح المغلق يكون دائماً نحو الخارج.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"قانون غاوس","sourceType":"lecture"},{"id":"L03-Q003","subject":"الفيزياء","axis":1,"topic":"قانون غاوس وتطبيقاته","question":"إذا كانت الزاوية $θ\u003c90°$ بين المجال والعمودي على السطح فإن الفيض:","options":["سالب","صفر","لا يمكن تحديده","موجب"],"correctAnswer":3,"explanation":"إذا كانت $θ\u003c90°$ فالفيض موجب، وإذا كانت $θ>90°$ فالفيض سالب.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"قانون غاوس","sourceType":"lecture"},{"id":"L03-Q004","subject":"الفيزياء","axis":1,"topic":"قانون غاوس وتطبيقاته","question":"إذا كانت الشحنة خارج السطح المغلق فإن صافي الفيض عبره:","options":["يساوي $@f{q}{ε_0}$","سالب دائماً","موجب دائماً","يساوي صفراً"],"correctAnswer":3,"explanation":"الشحنة خارج السطح تعني $q_{in}=0$ فيكون صافي الفيض $Φ_c=0$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"قانون غاوس","sourceType":"lecture"},{"id":"L03-Q005","subject":"الفيزياء","axis":1,"topic":"قانون غاوس وتطبيقاته","question":"ما الذي يعتمد عليه الفيض الكلي عبر سطح مغلق؟","options":["شكل السطح","مساحة السطح","موقع الشحنات الخارجية","الشحنة المحتواة داخل السطح فقط"],"correctAnswer":3,"explanation":"الفيض لا يتأثر بشكل السطح أو مساحته، وإنما بالشحنة المحتواة داخله.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"قانون غاوس","sourceType":"lecture"},{"id":"L03-Q006","subject":"الفيزياء","axis":1,"topic":"قانون غاوس وتطبيقاته","question":"المجال داخل كرة عازلة مشحونة بانتظام (نصف قطرها a وشحنتها Q) عند $r\u003ca$ هو:","options":["$E=k_e@f{Q}{r^2}$","$E=k_e@f{Q}{a^3}r$","$E=0$","$E=k_e@f{Q}{a^2}$"],"correctAnswer":1,"explanation":"داخل الكرة العازلة يزداد المجال خطياً مع r ($E=k_e@f{Q}{a^3}r=@f{ρ}{3ε_0}r$) وينعدم عند المركز.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"تطبيقات قانون غاوس","sourceType":"lecture"},{"id":"L03-Q007","subject":"الفيزياء","axis":1,"topic":"قانون غاوس وتطبيقاته","question":"ما المجال داخل قشرة كروية رقيقة مشحونة ($r\u003cR$)؟","options":["$k_e@f{Q}{R^2}$","صفر لأن الشحنة المحتواة داخل سطح غاوس تساوي صفراً","$k_e@f{Q}{r^2}$","يتزايد خطياً مع r"],"correctAnswer":1,"explanation":"الشحنة موزعة على السطح فقط، فداخل القشرة $q_{in}=0$ و $E=0$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"تطبيقات قانون غاوس","sourceType":"lecture"},{"id":"L03-Q008","subject":"الفيزياء","axis":1,"topic":"قانون غاوس وتطبيقاته","question":"المجال خارج سلك لا نهائي الطول كثافته الخطية λ على مسافة r منه:","options":["$@f{λ}{4πε_0 r^2}$","$@f{λ}{2πε_0 r}$","$@f{λ}{2πε_0 r^2}$","$@f{σ}{2ε_0}$"],"correctAnswer":1,"explanation":"للسلك اللانهائي (سطح غاوس أسطواني) $E=@f{λ}{2πε_0 r}=2k_e@f{λ}{r}$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"تطبيقات قانون غاوس","sourceType":"lecture"},{"id":"L03-Q009","subject":"الفيزياء","axis":2,"topic":"الموصلات والأمثلة المحلولة","question":"ما المجال الكهربائي داخل موصل في حالة الاتزان الكهروستاتيكي؟","options":["صفر","$@f{σ}{ε_0}$","$@f{σ}{2ε_0}$","يساوي المجال الخارجي"],"correctAnswer":0,"explanation":"تتولد شحنات مستحثة على السطح تعاكس المجال الخارجي وتلغيه بالداخل فيكون $E=0$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"خصائص الموصلات","sourceType":"lecture"},{"id":"L03-Q010","subject":"الفيزياء","axis":2,"topic":"الموصلات والأمثلة المحلولة","question":"أين تستقر الشحنات الزائدة على موصل معزول؟","options":["على السطح الخارجي فقط","داخل الموصل بانتظام","عند المركز","على السطحين الداخلي والخارجي بالتساوي"],"correctAnswer":0,"explanation":"تستقر الشحنات الزائدة على السطح الخارجي للموصل المعزول فقط.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"خصائص الموصلات","sourceType":"lecture"},{"id":"L03-Q011","subject":"الفيزياء","axis":2,"topic":"الموصلات والأمثلة المحلولة","question":"عند الأجزاء المدببة من سطح موصل غير منتظم:","options":["تنعدم الكثافة السطحية","تقل شدة المجال","تتساوى الكثافة السطحية مع باقي السطح","تزداد الكثافة السطحية σ وتزداد شدة المجال بالقرب منها"],"correctAnswer":3,"explanation":"تتراكم الشحنات عند الرؤوس المدببة فتزداد σ وشدة المجال قربها.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"خصائص الموصلات","sourceType":"lecture"},{"id":"L03-Q012","subject":"الفيزياء","axis":2,"topic":"الموصلات والأمثلة المحلولة","question":"المجال خارج سطح موصل مباشرةً يكون:","options":["مماساً للسطح ومقداره $@f{σ}{ε_0}$","عمودياً على السطح ومقداره $@f{σ}{ε_0}$","عمودياً ومقداره $@f{σ}{2ε_0}$","صفراً"],"correctAnswer":1,"explanation":"المجال خارج سطح الموصل مباشرة عمودي على السطح ومقداره $E=@f{σ}{ε_0}$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"خصائص الموصلات","sourceType":"lecture"},{"id":"L03-Q013","subject":"الفيزياء","axis":2,"topic":"الموصلات والأمثلة المحلولة","question":"المجال بين صفيحتين موصلتين متوازيتين مشحونتين بـ $+σ$ و $−σ$:","options":["$@f{σ}{2ε_0}$ بين الصفيحتين","صفر بين الصفيحتين و $@f{σ}{ε_0}$ خارجهما","$@f{σ}{ε_0}$ بين الصفيحتين وصفر خارجهما","$@f{2σ}{ε_0}$ بين الصفيحتين"],"correctAnswer":2,"explanation":"بين الصفيحتين $E=E_1+E_2=@f{σ}{2ε_0}+@f{σ}{2ε_0}=@f{σ}{ε_0}$، وخارجهما $E=0$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"خصائص الموصلات","sourceType":"lecture"},{"id":"L03-Q014","subject":"الفيزياء","axis":2,"topic":"الموصلات والأمثلة المحلولة","question":"كرة عازلة نصف قطرها $40 cm$ وشحنتها $26 μC$. المجال عند $r=10 cm$ يساوي تقريباً:","options":["$1.46 MN/C$","$649 kN/C$","$365 kN/C$","صفر"],"correctAnswer":2,"explanation":"$E=@f{k_e Q r}{a^3}=@f{(8.99×10^9)(26×10^{−6})(0.100)}{(0.400)^3}=365 kN/C$. والقيمة $1.46 MN/C$ هي المجال على السطح.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"أمثلة محلولة","sourceType":"lecture"},{"id":"L03-Q015","subject":"الفيزياء","axis":2,"topic":"الموصلات والأمثلة المحلولة","question":"داخل سطح مغلق شحنات $+5$ و $−9$ و $−27$ و $−84 μC$. الفيض الكلي تقريباً:","options":["$+1.3×10^7 N·m²/C$","$−1.15×10^{−4} N·m²/C$","$−1.3×10^7 N·m²/C$","صفر"],"correctAnswer":2,"explanation":"$Φ_c=@f{q_{in}}{ε_0}=@f{(5−9−27−84)×10^{−6}}{8.85×10^{−12}}≈−1.3×10^7$. الإشارة السالبة تعني أن خطوط المجال الداخلة أكبر من الخارجة.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"أمثلة محلولة","sourceType":"lecture"},{"id":"L03-Q016","subject":"الفيزياء","axis":2,"topic":"الموصلات والأمثلة المحلولة","question":"صفيحة مسطحة غير موصلة كثافتها السطحية $σ=9 μC/m²$. المجال خارجها يساوي تقريباً:","options":["$1.02 MN/C$","$254 kN/C$","صفر","$508 kN/C$"],"correctAnswer":3,"explanation":"بالتعويض في القانون: $E=@f{σ}{2ε_0}=@f{9×10^{−6}}{2×8.85×10^{−12}}≈508 kN/C$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"أمثلة محلولة","sourceType":"lecture"},{"id":"L04-Q001","subject":"الفيزياء","axis":1,"topic":"الجهد وفرق الجهد","question":"ما تعريف الجهد الكهربائي V عند نقطة؟","options":["القوة المؤثرة على وحدة الشحنة عند النقطة","الشغل الكلي لنقل أي شحنة بين نقطتين","الطاقة المخزنة بين لوحين","الشغل لوحدة الشحنة اللازم لنقل شحنة اختبار موجبة من اللانهاية إلى النقطة دون تسارع"],"correctAnswer":3,"explanation":"$V=@f{W}{q_0}$ حيث W الشغل اللازم لنقل شحنة الاختبار من اللانهاية إلى النقطة دون تسارع.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"تعريف الجهد وفرق الجهد","sourceType":"lecture"},{"id":"L04-Q002","subject":"الفيزياء","axis":1,"topic":"الجهد وفرق الجهد","question":"وحدة الجهد الكهربائي (Volt) تكافئ:","options":["جول/كولوم","نيوتن/كولوم","كولوم/جول","جول·كولوم"],"correctAnswer":0,"explanation":"بالتعويض في القانون: $Volt=@f{Joule}{Coulomb}$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"تعريف الجهد وفرق الجهد","sourceType":"lecture"},{"id":"L04-Q003","subject":"الفيزياء","axis":1,"topic":"الجهد وفرق الجهد","question":"فرق الجهد $V_B−V_A$ بين النقطتين A و B يساوي:","options":["$+@i{A}{B}@v{E}·d@v{L}$","$−@i{A}{B}@v{E}·d@v{L}$","$@i{A}{B}E^2 dL$","$@f{W_{AB}}{q_0^2}$"],"correctAnswer":1,"explanation":"بالتعويض في القانون: $V_{BA}=V_B−V_A=@f{W_{AB}}{q_0}=−@i{A}{B}@v{E}·d@v{L}$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"تعريف الجهد وفرق الجهد","sourceType":"lecture"},{"id":"L04-Q004","subject":"الفيزياء","axis":1,"topic":"الجهد وفرق الجهد","question":"الجهد لشحنة نقطية q على مسافة r (باعتبار $V_∞=0$) يساوي:","options":["$k_e@f{q}{r}$","$k_e@f{q}{r^2}$","$k_e q r$","$k_e@f{q^2}{r}$"],"correctAnswer":0,"explanation":"بالتعويض في القانون: $V=@f{1}{4πε_0}@f{q}{r}=k_e@f{q}{r}$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"تعريف الجهد وفرق الجهد","sourceType":"lecture"},{"id":"L04-Q005","subject":"الفيزياء","axis":1,"topic":"الجهد وفرق الجهد","question":"كيف يُحسب الجهد الناتج عن عدة شحنات نقطية عند نقطة؟","options":["جمعاً اتجاهياً بتحليل المركبات","بضرب الجهود","بجمع مربعات الجهود","جمعاً جبرياً مع الإشارات لأنه كمية قياسية"],"correctAnswer":3,"explanation":"الجهد كمية قياسية فيُجمع جمعاً جبرياً بالإشارات: $V_P=Σ@f{k_e q_i}{r_i}$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"تعريف الجهد وفرق الجهد","sourceType":"lecture"},{"id":"L04-Q006","subject":"الفيزياء","axis":1,"topic":"الجهد وفرق الجهد","question":"الجهد عند نقطة تبعد $3 m$ عن شحنة نقطية $4 nC$ يساوي ($k_e=9×10^9$):","options":["$36 V$","$4 V$","$12 V$","$108 V$"],"correctAnswer":2,"explanation":"بالتعويض في القانون: $V=@f{9×10^9×4×10^{−9}}{3}=12 V$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"تعريف الجهد وفرق الجهد","sourceType":"lecture"},{"id":"L04-Q007","subject":"الفيزياء","axis":1,"topic":"الجهد وفرق الجهد","question":"الجهد داخل كرة موصلة مشحونة ($r≤R$):","options":["صفر","ثابت ويساوي جهد السطح $k_e@f{q}{R}$","يزداد مع r","يساوي $k_e@f{q}{r}$"],"correctAnswer":1,"explanation":"المجال داخل الموصل $E=0$ فلا فرق جهد بين نقاطه، فالجهد ثابت ومساوٍ لجهد السطح $@f{1}{4πε_0}@f{q}{R}$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"جهد الكرة الموصلة","sourceType":"lecture"},{"id":"L04-Q008","subject":"الفيزياء","axis":1,"topic":"الجهد وفرق الجهد","question":"الجهد عند نقطة خارج كرة موصلة مشحونة ($r>R$):","options":["$k_e@f{q}{R}$","صفر","$k_e@f{q}{r}$ كشحنة نقطية في المركز","$k_e@f{q}{r^2}$"],"correctAnswer":2,"explanation":"خارج الكرة $V=@f{1}{4πε_0}@f{q}{r}$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"جهد الكرة الموصلة","sourceType":"lecture"},{"id":"L04-Q009","subject":"الفيزياء","axis":2,"topic":"سطوح تساوي الجهد والطاقة الكامنة","question":"سطوح تساوي الجهد تكون دائماً:","options":["عمودية على خطوط المجال الكهربائي","موازية لخطوط المجال","مماسة لخطوط المجال","متقاطعة"],"correctAnswer":0,"explanation":"سطوح تساوي الجهد عمودية دائماً على خطوط المجال الكهربائي.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"سطوح تساوي الجهد","sourceType":"lecture"},{"id":"L04-Q010","subject":"الفيزياء","axis":2,"topic":"سطوح تساوي الجهد والطاقة الكامنة","question":"الشغل المبذول لتحريك شحنة على سطح تساوي الجهد يساوي:","options":["صفراً","$q_0 E d$","$q_0 V$","$@f{V}{q_0}$"],"correctAnswer":0,"explanation":"$W=q_0ΔV=0$ لأن الجهد ثابت على السطح.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"سطوح تساوي الجهد","sourceType":"lecture"},{"id":"L04-Q011","subject":"الفيزياء","axis":2,"topic":"سطوح تساوي الجهد والطاقة الكامنة","question":"في مجال منتظم، فرق الجهد بين نقطتين تبعدان $0.04 m$ على خط موازٍ للمجال يساوي $120 V$. شدة المجال:","options":["$4.8 V/m$","$3000 V/m$","$30 V/m$","$0.0003 V/m$"],"correctAnswer":1,"explanation":"بالتعويض في القانون: $E=@f{V}{d}=@f{120}{0.04}=3000 V/m$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"العلاقة بين الجهد والمجال","sourceType":"lecture"},{"id":"L04-Q012","subject":"الفيزياء","axis":2,"topic":"سطوح تساوي الجهد والطاقة الكامنة","question":"العلاقة العامة بين المجال والجهد في الاتجاه x:","options":["$E_x=−@f{∂V}{∂x}$","$E_x=+@f{∂V}{∂x}$","$E_x=−V·x$","$E_x=−@f{∂x}{∂V}$"],"correctAnswer":0,"explanation":"$E_x=−@f{∂V}{∂x}$ وكذلك $E_y$ و $E_z$ و $E_r=−@f{dV}{dr}$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"العلاقة بين الجهد والمجال","sourceType":"lecture"},{"id":"L04-Q013","subject":"الفيزياء","axis":2,"topic":"سطوح تساوي الجهد والطاقة الكامنة","question":"الطاقة الكامنة لشحنتين $q_1$ و $q_2$ تفصلهما مسافة r:","options":["$U=@f{1}{4πε_0}@f{q_1 q_2}{r^2}$","$U=@f{1}{4πε_0}@f{q_1 q_2}{r}$","$U=@f{1}{4πε_0}@f{q_1+q_2}{r}$","$U=@f{q_1 q_2}{r}$"],"correctAnswer":1,"explanation":"هي الشغل اللازم لتجميع الشحنتين من اللانهاية: $U=@f{1}{4πε_0}@f{q_1 q_2}{r}$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"الطاقة الكامنة","sourceType":"lecture"},{"id":"L04-Q014","subject":"الفيزياء","axis":2,"topic":"سطوح تساوي الجهد والطاقة الكامنة","question":"شحنتان $+2 μC$ و $+3 μC$ تفصلهما مسافة $0.3 m$. الطاقة الكامنة تساوي ($k_e=9×10^9$):","options":["$0.054 J$","$0.18 J$","$0.6 J$","$1.8 J$"],"correctAnswer":1,"explanation":"بالتعويض في القانون: $U=@f{9×10^9×2×10^{−6}×3×10^{−6}}{0.3}=0.18 J$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"الطاقة الكامنة","sourceType":"lecture"},{"id":"L04-Q015","subject":"الفيزياء","axis":2,"topic":"سطوح تساوي الجهد والطاقة الكامنة","question":"عند ربط موصلين مشحونين بسلك رفيع تنتقل الشحنة بينهما حتى:","options":["يتساوى جهداهما ($V_a=V_b$)","تتساوى شحنتاهما","تتساوى كثافتاهما السطحيتان","تنعدم شحنة أحدهما"],"correctAnswer":0,"explanation":"تنتقل الشحنة حتى يتساوى جهد الموصلين.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"اقتسام الشحنة","sourceType":"lecture"},{"id":"L04-Q016","subject":"الفيزياء","axis":2,"topic":"سطوح تساوي الجهد والطاقة الكامنة","question":"بعد ربط كرتين موصلتين بسلك رفيع، على أي كرة تكون الكثافة السطحية σ أكبر؟","options":["على الكرة الأكبر نصف قطر","تتساوى على الكرتين","على الكرة الأصغر نصف قطر","لا يمكن تحديدها"],"correctAnswer":2,"explanation":"تكون σ أكبر على الكرة الأصغر نصف قطر، وهذا يفسر ظاهرة الأسنة وهروب الشحنة من الرؤوس المدببة.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"اقتسام الشحنة","sourceType":"lecture"},{"id":"L05-Q001","subject":"الفيزياء","axis":1,"topic":"السعة وتوصيل المكثفات","question":"ما قانون سعة المكثف C؟","options":["$C=@f{Q}{V}$","$C=QV$","$C=@f{V}{Q}$","$C=@f{Q}{V^2}$"],"correctAnswer":0,"explanation":"سعة المكثف هي النسبة بين شحنة أحد اللوحين وفرق الجهد بينهما، ووحدتها فاراد = كولوم/فولت.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"تعريف المكثف وسعته","sourceType":"lecture"},{"id":"L05-Q002","subject":"الفيزياء","axis":1,"topic":"السعة وتوصيل المكثفات","question":"سعة المكثف متوازي اللوحين (مساحة اللوح A والمسافة بينهما d) في الفراغ:","options":["$C=@f{ε_0 d}{A}$","$C=@f{A}{ε_0 d}$","$C=@f{ε_0 A}{d}$","$C=ε_0 A d$"],"correctAnswer":2,"explanation":"بالتعويض في القانون: $C=@f{ε_0 A}{d}$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"السعة حسب الشكل الهندسي","sourceType":"lecture"},{"id":"L05-Q003","subject":"الفيزياء","axis":1,"topic":"السعة وتوصيل المكثفات","question":"سعة المكثف الكروي (نصف القطر الداخلي a والخارجي b):","options":["$C=4πε_0@f{ab}{b−a}$","$C=4πε_0@f{ab}{b+a}$","$C=4πε_0@f{b−a}{ab}$","$C=4πε_0 ab$"],"correctAnswer":0,"explanation":"بالتعويض في القانون: $C=4πε_0@f{ab}{b−a}$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"السعة حسب الشكل الهندسي","sourceType":"lecture"},{"id":"L05-Q004","subject":"الفيزياء","axis":1,"topic":"السعة وتوصيل المكثفات","question":"سعة المكثف الأسطواني (الطول L ونصفا القطر الداخلي a والخارجي b):","options":["$C=@f{2πε_0 L}{b−a}$","$C=2πε_0 L ln(b/a)$","$C=@f{4πε_0 L}{ln(b/a)}$","$C=@f{2πε_0 L}{ln(b/a)}$"],"correctAnswer":3,"explanation":"بالتعويض في القانون: $C=@f{2πε_0 L}{ln(b/a)}$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"السعة حسب الشكل الهندسي","sourceType":"lecture"},{"id":"L05-Q005","subject":"الفيزياء","axis":1,"topic":"السعة وتوصيل المكثفات","question":"عند توصيل المكثفات على التوالي، ما الكمية المتساوية على جميعها؟","options":["فرق الجهد","السعة","الشحنة","الطاقة المخزنة"],"correctAnswer":2,"explanation":"في التوالي $Q=Q_1=Q_2=Q_3$ وفرق الجهد الكلي يتجزأ: $ΔV=ΔV_1+ΔV_2+ΔV_3$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"توصيل المكثفات","sourceType":"lecture"},{"id":"L05-Q006","subject":"الفيزياء","axis":1,"topic":"السعة وتوصيل المكثفات","question":"مكثفان $6 μF$ و3 μF موصولان على التوالي. السعة المكافئة:","options":["$9 μF$","$4.5 μF$","$18 μF$","$2 μF$"],"correctAnswer":3,"explanation":"$@f{1}{C_{eq}}=@f{1}{6}+@f{1}{3}=@f{1}{2}$ فـ $C_{eq}=2 μF$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"توصيل المكثفات","sourceType":"lecture"},{"id":"L05-Q007","subject":"الفيزياء","axis":1,"topic":"السعة وتوصيل المكثفات","question":"مكثفان $6 μF$ و3 μF موصولان على التوازي. السعة المكافئة:","options":["$2 μF$","$4.5 μF$","$18 μF$","$9 μF$"],"correctAnswer":3,"explanation":"على التوازي $C_{eq}=C_1+C_2=6+3=9 μF$، وفرق الجهد متساوٍ على المكثفين.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"توصيل المكثفات","sourceType":"lecture"},{"id":"L05-Q008","subject":"الفيزياء","axis":2,"topic":"الطاقة المخزنة والمادة العازلة","question":"الطاقة المخزنة في مكثف سعته C وفرق جهده V:","options":["$U=CV^2$","$U=@f{1}{2}C^2V$","$U=@f{1}{2}@f{V^2}{C}$","$U=@f{1}{2}CV^2$"],"correctAnswer":3,"explanation":"بالتعويض في القانون: $U=@f{1}{2}@f{Q^2}{C}=@f{1}{2}QV=@f{1}{2}CV^2$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"الطاقة المخزنة والقوة","sourceType":"lecture"},{"id":"L05-Q009","subject":"الفيزياء","axis":2,"topic":"الطاقة المخزنة والمادة العازلة","question":"كثافة الطاقة (الطاقة لكل وحدة حجم) في المكثف:","options":["$u=ε_0E^2$","$u=@f{1}{2}ε_0E$","$u=@f{1}{2}@f{E^2}{ε_0}$","$u=@f{1}{2}ε_0E^2$"],"correctAnswer":3,"explanation":"بالتعويض في القانون: $u=@f{U}{Ad}=@f{1}{2}ε_0E^2$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"الطاقة المخزنة والقوة","sourceType":"lecture"},{"id":"L05-Q010","subject":"الفيزياء","axis":2,"topic":"الطاقة المخزنة والمادة العازلة","question":"قوة التجاذب بين لوحي المكثف:","options":["$F=@f{Q^2}{2ε_0A}$","$F=@f{Q^2}{ε_0A}$","$F=@f{Q}{2ε_0A}$","$F=@f{2Q^2}{ε_0A}$"],"correctAnswer":0,"explanation":"بالتعويض في القانون: $F=@f{Q^2}{2ε_0A}=@f{σ^2A}{2ε_0}$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"الطاقة المخزنة والقوة","sourceType":"lecture"},{"id":"L05-Q011","subject":"الفيزياء","axis":2,"topic":"الطاقة المخزنة والمادة العازلة","question":"مكثف $20 μF$ مشحون إلى $1000 V$ وُصل بمكثف $10 μF$ مشحون إلى $100 V$ (موجب بموجب). الجهد المشترك:","options":["$550 V$","$1100 V$","$367 V$","$700 V$"],"correctAnswer":3,"explanation":"بالتعويض في القانون: $V=@f{C_1V_1+C_2V_2}{C_1+C_2}=@f{20×1000+10×100}{30}=700 V$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"الطاقة المخزنة والقوة","sourceType":"lecture"},{"id":"L05-Q012","subject":"الفيزياء","axis":2,"topic":"الطاقة المخزنة والمادة العازلة","question":"في المسألة السابقة يحوَّل جزء من الطاقة إلى حرارة أو شرارة: $ΔU=@f{C_1C_2(V_1−V_2)^2}{2(C_1+C_2)}$ يساوي:","options":["$10.05 J$","$7.35 J$","$2.7 J$","$0.9 J$"],"correctAnswer":2,"explanation":"$ΔU=@f{(20×10^{−6})(10×10^{−6})(900)^2}{2(30×10^{−6})}=2.7 J$. (الطاقة قبل التوصيل $10.05 J$ وبعده $7.35 J$.)","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"الطاقة المخزنة والقوة","sourceType":"lecture"},{"id":"L05-Q013","subject":"الفيزياء","axis":2,"topic":"الطاقة المخزنة والمادة العازلة","question":"عند إدخال مادة عازلة ثابت عزلها $k>1$ بين لوحي مكثف تصبح سعته:","options":["$C=@f{C_0}{k}$","$C=C_0+k$","$C=kC_0$","$C=C_0 k^2$"],"correctAnswer":2,"explanation":"$k=@f{C}{C_0}=@f{V_0}{V}=@f{E_0}{E}=@f{ε}{ε_0}$ ومنه $C=kC_0$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"تأثير المادة العازلة","sourceType":"lecture"},{"id":"L05-Q014","subject":"الفيزياء","axis":2,"topic":"الطاقة المخزنة والمادة العازلة","question":"مادة عازلة شدة عزلها $E_{max}=3×10^6 V/m$ وسماكتها $2 mm$ بين لوحي مكثف. أقصى جهد يتحمله المكثف:","options":["$1.5×10^9 V$","$6 V$","$600 V$","$6000 V$"],"correctAnswer":3,"explanation":"بالتعويض في القانون: $V_{max}=E_{max}·d=3×10^6×2×10^{−3}=6000 V$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"تأثير المادة العازلة","sourceType":"lecture"},{"id":"L06-Q001","subject":"الفيزياء","axis":1,"topic":"بيوت-سافار وأمبير والقوة بين السلكين","question":"المقدار الصحيح للمجال $dB$ الناتج عن عنصر تيار $I ds$ عند نقطة تبعد r:","options":["$dB=@f{μ_0}{4π}@f{I ds sinθ}{r}$","$dB=@f{μ_0}{4π}@f{I ds cosθ}{r^2}$","$dB=@f{μ_0}{4π}@f{I ds sinθ}{r^2}$","$dB=@f{μ_0}{2π}@f{I ds sinθ}{r^3}$"],"correctAnswer":2,"explanation":"قانون بيوت-سافار: $dB=@f{μ_0}{4π}@f{I ds sinθ}{r^2}$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"قانون بيوت-سافار","sourceType":"lecture"},{"id":"L06-Q002","subject":"الفيزياء","axis":1,"topic":"بيوت-سافار وأمبير والقوة بين السلكين","question":"ما قيمة نفاذية الفراغ المغناطيسية $μ_0$؟","options":["$4π×10^{−12} Wb/(A·m)$","$8.85×10^{−12} Wb/(A·m)$","$9×10^9 Wb/(A·m)$","$4π×10^{−7} Wb/(A·m)$"],"correctAnswer":3,"explanation":"$μ_0=4π×10^{−7} Wb/(A·m)$ وثابت المغناطيسية $k_m=@f{μ_0}{4π}=10^{−7}$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"قانون بيوت-سافار","sourceType":"lecture"},{"id":"L06-Q003","subject":"الفيزياء","axis":1,"topic":"بيوت-سافار وأمبير والقوة بين السلكين","question":"ينص قانون أمبير على أن:","options":["$∮@v{B}·d@v{l}=μ_0 I_{enclosed}$","$∮@v{B}·d@v{l}=@f{I_{enclosed}}{μ_0}$","$∮@v{B}·d@v{l}=0$ دائماً","$∮@v{B}·d@v{A}=μ_0 I$"],"correctAnswer":0,"explanation":"يُستخدم قانون أمبير في المسائل عالية التماثل عبر مسار مغلق يحيط بالتيار.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"قانون أمبير","sourceType":"lecture"},{"id":"L06-Q004","subject":"الفيزياء","axis":1,"topic":"بيوت-سافار وأمبير والقوة بين السلكين","question":"القوة لكل وحدة طول بين سلكين متوازيين يمر فيهما $I_1$ و $I_2$ ويبعدان مسافة a:","options":["$@f{F}{l}=@f{μ_0I_1I_2}{2πa^2}$","$@f{F}{l}=@f{μ_0I_1I_2}{4πa}$","$@f{F}{l}=@f{μ_0I_1I_2}{2πa}$","$@f{F}{l}=@f{2πa}{μ_0I_1I_2}$"],"correctAnswer":2,"explanation":"المجال الناتج عن السلك الثاني $B_2=@f{μ_0I_2}{2πa}$ والقوة على السلك الأول $F_1=I_1lB_2$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"القوة بين موصلين متوازيين","sourceType":"lecture"},{"id":"L06-Q005","subject":"الفيزياء","axis":1,"topic":"بيوت-سافار وأمبير والقوة بين السلكين","question":"ما نوع القوة بين سلكين متوازيين يمر فيهما تياران في الاتجاه نفسه؟","options":["تنافر","تجاذب","صفر","تجاذب إذا كان البعد كبيراً فقط"],"correctAnswer":1,"explanation":"تياران في نفس الاتجاه تجاذب، وفي اتجاهين متعاكسين تنافر.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"القوة بين موصلين متوازيين","sourceType":"lecture"},{"id":"L06-Q006","subject":"الفيزياء","axis":1,"topic":"بيوت-سافار وأمبير والقوة بين السلكين","question":"يُعرَّف الأمبير بأنه التيار الذي يولّد بين سلكين طويلين متوازيين في الفراغ يبعد أحدهما عن الآخر $1 m$ قوة لكل متر مقدارها:","options":["$4π×10^{−7} N/m$","$2×10^{−7} N/m$","$10^{−7} N/m$","$2π×10^{−7} N/m$"],"correctAnswer":1,"explanation":"هذا هو تعريف الأمبير في الدرس: $2×10^{−7} N/m$ عند بعد $1 m$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"القوة بين موصلين متوازيين","sourceType":"lecture"},{"id":"L06-Q007","subject":"الفيزياء","axis":2,"topic":"قوة لورنتز ومرشح السرعة والمطياف","question":"قوة لورنتز على شحنة q تتحرك بسرعة $@v{v}$ في مجالين كهربائي $@v{E}$ ومغناطيسي $@v{B}$:","options":["$@v{F}=q@v{E}+q(@v{v}×@v{B})$","$@v{F}=q@v{E}−q(@v{v}×@v{B})$","$@v{F}=q(@v{v}·@v{B})$","$@v{F}=q@v{E}·q@v{B}$"],"correctAnswer":0,"explanation":"قوة لورنتز هي محصلة القوتين الكهربائية والمغناطيسية: $@v{F}=@v{F}_E+@v{F}_B$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"قوة لورنتز","sourceType":"lecture"},{"id":"L06-Q008","subject":"الفيزياء","axis":2,"topic":"قوة لورنتز ومرشح السرعة والمطياف","question":"في مرشح السرعة تمر الجسيمات دون انحراف عندما:","options":["تتساوى القوتان الكهربائية والمغناطيسية في المقدار وتتعاكسان في الاتجاه","تكون القوة المغناطيسية صفراً فقط","تكون القوة الكهربائية صفراً فقط","تتساوى القوتان وتتفقان في الاتجاه"],"correctAnswer":0,"explanation":"يتعامد المجالان، وتمر الجسيمات مستقيمة عندما $qE=qvB$ أي $v=@f{E}{B}$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"مرشح السرعة","sourceType":"lecture"},{"id":"L06-Q009","subject":"الفيزياء","axis":2,"topic":"قوة لورنتز ومرشح السرعة والمطياف","question":"في مرشح سرعة شدة المجال الكهربائي $E=3×10^5 V/m$ والمغناطيسي $B=0.5 T$. سرعة الجسيمات التي تعبره:","options":["$1.5×10^5 m/s$","$1.5×10^6 m/s$","$6×10^5 m/s$","$6×10^{−6} m/s$"],"correctAnswer":2,"explanation":"بالتعويض في القانون: $v=@f{E}{B}=@f{3×10^5}{0.5}=6×10^5 m/s$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"مرشح السرعة","sourceType":"lecture"},{"id":"L06-Q010","subject":"الفيزياء","axis":2,"topic":"قوة لورنتز ومرشح السرعة والمطياف","question":"نصف قطر المسار الدائري لأيون سرعته v في مجال مغناطيسي منتظم $B_0$ داخل المطياف:","options":["$r=@f{qB_0}{mv}$","$r=@f{m}{vqB_0}$","$r=@f{mv^2}{qB_0}$","$r=@f{mv}{qB_0}$"],"correctAnswer":3,"explanation":"بالتعويض في القانون: $r=@f{mv}{qB_0}$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"مطياف الكتلة","sourceType":"lecture"},{"id":"L06-Q011","subject":"الفيزياء","axis":2,"topic":"قوة لورنتز ومرشح السرعة والمطياف","question":"نسبة الكتلة إلى الشحنة $@f{m}{q}$ في المطياف (مع $v=@f{E}{B}$):","options":["$@f{rB_0E}{B}$","$@f{rB_0B}{E}$","$@f{E}{rB_0B}$","$rB_0BE$"],"correctAnswer":1,"explanation":"بالتعويض في القانون: $@f{m}{q}=@f{rB_0}{v}=@f{rB_0B}{E}$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"مطياف الكتلة","sourceType":"lecture"},{"id":"L06-Q012","subject":"الفيزياء","axis":2,"topic":"قوة لورنتز ومرشح السرعة والمطياف","question":"إذا تضاعفت كتلة الأيون مع ثبات q و v و $B_0$ فإن نصف قطر المسار:","options":["يتضاعف","ينقص إلى النصف","لا يتغير","يتضاعف أربع مرات"],"correctAnswer":0,"explanation":"لأن $r=@f{mv}{qB_0}$ يتناسب طردياً مع الكتلة m.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"مطياف الكتلة","sourceType":"lecture"},{"id":"L07-Q001","subject":"الفيزياء","axis":1,"topic":"أساسيات التيار المتردد وسلوك العناصر","question":"ما العلاقة بين التردد الزاوي ω والتردد f والزمن الدوري T؟","options":["$ω=@f{f}{2π}$","$ω=πf$","$ω=2πf=@f{2π}{T}$","$ω=@f{2π}{f^2}$"],"correctAnswer":2,"explanation":"التردد الزاوي $ω=2πf=@f{2π}{T}$ في $v=V_m sin(ωt)$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"أساسيات التيار المتردد","sourceType":"lecture"},{"id":"L07-Q002","subject":"الفيزياء","axis":1,"topic":"أساسيات التيار المتردد وسلوك العناصر","question":"مصدر متردد قيمته العظمى $V_m=100 V$. القيمة الفعالة $V_{rms}$ تساوي تقريباً:","options":["$141 V$","$70.7 V$","$50 V$","$100 V$"],"correctAnswer":1,"explanation":"بالتعويض في القانون: $V_{rms}=@f{V_m}{@s{2}}=0.707V_m≈70.7 V$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"أساسيات التيار المتردد","sourceType":"lecture"},{"id":"L07-Q003","subject":"الفيزياء","axis":1,"topic":"أساسيات التيار المتردد وسلوك العناصر","question":"في دائرة تحتوي مقاومة فقط، العلاقة بين الجهد والتيار:","options":["التيار يتأخر عن الجهد بزاوية 90°","التيار يتقدم على الجهد بزاوية 90°","الجهد صفر دائماً","متفقان في الطور"],"correctAnswer":3,"explanation":"في المقاومة الجهد والتيار متفقان في الطور ($φ=0$) و $I_m=@f{V_m}{R}$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"سلوك العناصر","sourceType":"lecture"},{"id":"L07-Q004","subject":"الفيزياء","axis":1,"topic":"أساسيات التيار المتردد وسلوك العناصر","question":"ما خصائص الملف الحثي في دائرة تيار متردد؟","options":["التيار يتقدم على الجهد بزاوية 90°","التيار والجهد متفقان في الطور","المفاعلة $X_L=@f{1}{ωL}$","التيار يتأخر عن الجهد بزاوية 90° والمفاعلة $X_L=ωL$"],"correctAnswer":3,"explanation":"في الملف $X_L=ωL=2πfL$ والتيار يتأخر عن الجهد بزاوية 90° ($@f{π}{2}$).","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"سلوك العناصر","sourceType":"lecture"},{"id":"L07-Q005","subject":"الفيزياء","axis":1,"topic":"أساسيات التيار المتردد وسلوك العناصر","question":"ما خصائص المكثف في دائرة تيار متردد؟","options":["التيار يتقدم على الجهد بزاوية 90° والمفاعلة $X_C=@f{1}{ωC}$","التيار يتأخر عن الجهد بزاوية 90°","التيار والجهد متفقان في الطور","المفاعلة $X_C=ωC$"],"correctAnswer":0,"explanation":"في المكثف $X_C=@f{1}{ωC}$ والتيار يتقدم على الجهد بزاوية 90°.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"سلوك العناصر","sourceType":"lecture"},{"id":"L07-Q006","subject":"الفيزياء","axis":1,"topic":"أساسيات التيار المتردد وسلوك العناصر","question":"المفاعلة الحثية لملف $L=0.1 H$ عند تردد $f=50 Hz$ تساوي تقريباً:","options":["$5 Ω$","$314 Ω$","$0.5 Ω$","$31.4 Ω$"],"correctAnswer":3,"explanation":"بالتعويض في القانون: $X_L=2πfL=2π×50×0.1≈31.4 Ω$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"سلوك العناصر","sourceType":"lecture"},{"id":"L07-Q007","subject":"الفيزياء","axis":2,"topic":"الرنين والمرشحات والمحول","question":"المعاوقة الكلية Z لدائرة RLC على التوالي:","options":["$Z=R+X_L+X_C$","$Z=@s{R^2+(X_L−X_C)^2}$","$Z=@s{R^2+X_L^2+X_C^2}$","$Z=R+X_L−X_C$"],"correctAnswer":1,"explanation":"$Z=@s{R^2+(X_L−X_C)^2}$ ويكون $V_m=I_mZ$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"دائرة RLC على التوالي","sourceType":"lecture"},{"id":"L07-Q008","subject":"الفيزياء","axis":2,"topic":"الرنين والمرشحات والمحول","question":"دائرة توالٍ فيها $R=3 Ω$ و $X_L=8 Ω$ و $X_C=4 Ω$. المعاوقة Z تساوي:","options":["$7 Ω$","$11 Ω$","$15 Ω$","$5 Ω$"],"correctAnswer":3,"explanation":"بالتعويض في القانون: $Z=@s{3^2+(8−4)^2}=@s{25}=5 Ω$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"دائرة RLC على التوالي","sourceType":"lecture"},{"id":"L07-Q009","subject":"الفيزياء","axis":2,"topic":"الرنين والمرشحات والمحول","question":"إذا كان $X_L>X_C$ في دائرة RLC على التوالي فإن:","options":["$φ\u003c0$ والتيار يتأخر عن الجهد","$φ>0$ والتيار يتأخر عن الجهد (خواص حثية)","$φ>0$ والتيار يتقدم على الجهد","$φ=0$ والدائرة في حالة رنين"],"correctAnswer":1,"explanation":"$tanφ=@f{X_L−X_C}{R}$ فإذا كان $X_L>X_C$ كانت $φ>0$ والتيار متأخراً عن الجهد.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"دائرة RLC على التوالي","sourceType":"lecture"},{"id":"L07-Q010","subject":"الفيزياء","axis":2,"topic":"الرنين والمرشحات والمحول","question":"ما تردد الرنين $f_0$ لدائرة RLC على التوالي؟","options":["$f_0=@f{1}{2π@s{LC}}$","$f_0=@f{1}{@s{LC}}$","$f_0=2π@s{LC}$","$f_0=@f{1}{2πLC}$"],"correctAnswer":0,"explanation":"عند الرنين $X_L=X_C$ فتكون المعاوقة $Z=R$ أقل ما يمكن ويمر أكبر تيار، و $ω_0=@f{1}{@s{LC}}$ ومنه $f_0=@f{1}{2π@s{LC}}$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"الرنين","sourceType":"lecture"},{"id":"L07-Q011","subject":"الفيزياء","axis":2,"topic":"الرنين والمرشحات والمحول","question":"من أين يؤخذ خرج مرشح الترددات المنخفضة (Low-Pass) في دائرة RC؟","options":["من طرفي المقاومة R","من طرفي المكثف C","من طرفي المصدر","من طرفي المقاومة والمكثف معاً"],"correctAnswer":1,"explanation":"مرشح الترددات المنخفضة خرجه من طرفي المكثف ويمرر الترددات المنخفضة. أما المرشح العالي (High-Pass) فخرجه من طرفي المقاومة.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"المرشحات","sourceType":"lecture"},{"id":"L07-Q012","subject":"الفيزياء","axis":2,"topic":"الرنين والمرشحات والمحول","question":"محول ملفه الابتدائي $N_1=100$ لفة وثانويه $N_2=500$ لفة والجهد الابتدائي $V_1=12 V$. الجهد الثانوي (محول مثالي):","options":["$2.4 V$","$60 V$","$12 V$","$600 V$"],"correctAnswer":1,"explanation":"$@f{V_2}{V_1}=@f{N_2}{N_1}$ فـ $V_2=12×@f{500}{100}=60 V$، وهو محول رافع (Step-up) لأن $N_2>N_1$.","sourceFile":"ملخصات محاضرات الفيزياء","pageOrSlide":"المحول","sourceType":"lecture"}]</script>
+<script>
+"use strict";
+const BANK = JSON.parse(document.getElementById("bank").textContent);
+const BY_ID = new Map(BANK.map(q => [q.id, q]));
+const KEY = "batch33-physics-bank-v2";
+const LECTURES = ["المجال الكهربائي", "تطبيقات المجال الكهربائي والتدفق", "قانون غاوس والموصلات", "الجهد الكهربائي والطاقة الكامنة", "المكثفات والعوازل", "المجال المغناطيسي", "دوائر التيار المتردد"];
+const TRAINER_URL = "physics-trainer.html";
+const app = document.getElementById("app");
+const lectureOf = id => Number(id.slice(1, 3));
+const axisKey = q => lectureOf(q.id) + "-" + q.axis;
+const AXES = LECTURES.map((_, i) => {
+  const m = new Map();
+  BANK.filter(q => lectureOf(q.id) === i + 1).forEach(q => m.set(q.axis, q.topic));
+  return [...m].sort((a, b) => a[0] - b[0]).map(([axis, name]) => ({key: (i + 1) + "-" + axis, lecture: i + 1, axis, name}));
+});
+const ALL_KEYS = AXES.flat().map(a => a.key);
+const AXIS_NAME = new Map(AXES.flat().map(a => [a.key, a]));
+let attempt = null;               // {items:[{id,order}], answers:[], index, flags:[], deadline}
+let timerTick = 0;
+let setup = {axes: new Set(ALL_KEYS), count: 10, timed: 0};
+let storageOk = true;
+
+/* ---------- local storage (current attempt only) ---------- */
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(attempt)); storageOk = true; }
+  catch (e) { storageOk = false; }
+}
+function clearSaved() { try { localStorage.removeItem(KEY); } catch (e) {} }
+function loadSaved() {
+  try {
+    const a = JSON.parse(localStorage.getItem(KEY));
+    const valid = a && Array.isArray(a.items) && a.items.length > 0 && Array.isArray(a.answers) &&
+      a.answers.length === a.items.length &&
+      Number.isInteger(a.index) && a.index >= 0 && a.index < a.items.length &&
+      a.items.every(it => it && BY_ID.has(it.id) && Array.isArray(it.order) && [...it.order].sort().join() === "0,1,2,3") &&
+      a.answers.every(v => v === null || [0,1,2,3].includes(v)) &&
+      (a.deadline == null || typeof a.deadline === "number");
+    if (valid && !(Array.isArray(a.flags) && a.flags.length === a.items.length)) a.flags = a.items.map(() => false);
+    return valid ? a : null;
+  } catch (e) { return null; }
+}
+
+/* ---------- logic ---------- */
+function shuffle(list) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function pick(keys, count) {
+  // distribute questions evenly across the chosen axes (round-robin)
+  const groups = shuffle([...keys]).map(k => shuffle(BANK.filter(q => axisKey(q) === k)));
+  const total = groups.reduce((s, g) => s + g.length, 0);
+  const wanted = count === "all" ? total : Math.min(count, total);
+  const out = [];
+  for (let i = 0; out.length < wanted; i++)
+    for (const g of groups) if (g[i] && out.length < wanted) out.push(g[i].id);
+  return shuffle(out);
+}
+const MIN_PER_Q = 2.4; // ساعتان لكل 50 سؤالاً
+function start(ids, timed) {
+  attempt = {items: shuffle(ids).map(id => ({id, order: shuffle([0,1,2,3])})), answers: ids.map(() => null), index: 0,
+             flags: ids.map(() => false), deadline: timed ? Date.now() + Math.round(minutesFor(timed, ids.length) * 60000) : null};
+  save();
+  showQuiz();
+}
+function grade(a) {
+  const rows = a.items.map((it, i) => {
+    const q = BY_ID.get(it.id), chosen = a.answers[i];
+    return {q, order: it.order, chosen, ok: chosen === q.correctAnswer, number: i + 1, flagged: !!(a.flags && a.flags[i])};
+  });
+  return {rows, score: rows.filter(r => r.ok).length, total: rows.length,
+          missed: rows.filter(r => !r.ok).map(r => r.q.id), flagged: rows.filter(r => r.flagged).length, skipped: rows.filter(r => r.chosen === null).length};
+}
+
+/* ---------- DOM helpers ---------- */
+const PY_KW = new Set("False None True and as break case class continue def del elif else except finally for from global if import in is lambda match not or pass raise return try while with yield".split(" "));
+const PY_BI = new Set("print input len range int float str list tuple set dict type sum max min abs pow round sorted open super isinstance issubclass enumerate zip repr".split(" "));
+function codeBlock(src) {
+  const pre = el("pre", {class: "code", dir: "ltr", lang: "en", tabindex: "0", "aria-label": "الشفرة"});
+  const re = /(#[^\n]*)|([rbfRBF]?(?:"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)/g;
+  let last = 0, m;
+  while ((m = re.exec(src))) {
+    if (m.index > last) pre.append(src.slice(last, m.index));
+    let cls = m[1] ? "cm" : m[2] ? "st" : m[3] ? "nu" : PY_KW.has(m[4]) ? "kw" : PY_BI.has(m[4]) ? "bi" : /^\s*\(/.test(src.slice(re.lastIndex)) ? "fn" : null;
+    pre.append(cls ? el("span", {class: cls}, m[0]) : m[0]);
+    last = re.lastIndex;
+  }
+  pre.append(src.slice(last));
+  return pre;
+}
+const isCode = (q, o) => q.mono && !/[\u0600-\u06FF]/.test(q.options[o]);
+const optText = (q, o) => isCode(q, o) ? q.options[o] : rich(q.options[o]);
+const optProps = (q, o) => isCode(q, o) ? {class: "opt mono", dir: "ltr"} : {class: "opt"};
+const optSpan = (q, o) => isCode(q, o) ? el("span", {class: "mono", dir: "ltr"}, q.options[o]) : el("span", null, rich(q.options[o]));
+const TIMERS = [[0, "بدون"], [10, "10 د"], [15, "15 د"], [30, "30 د"], [60, "ساعة"], ["exam", "زمن الامتحان"]];
+const minutesFor = (t, n) => t === "exam" ? n * MIN_PER_Q : Number(t) || 0;
+function timerChips(get, set) {
+  const bs = TIMERS.map(([v, label]) => btn(label, () => { set(v); bs.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.timer === String(v)))); }, {"data-timer": v, "aria-pressed": String(String(get()) === String(v))}));
+  return el("div", {class: "chips wrap timers", id: "timers"}, bs);
+}
+function ask(msg, yes, onYes) {
+  const ov = el("div", {class: "ov", role: "dialog", "aria-modal": "true"});
+  ov.append(el("div", {class: "ovbox"}, el("p", null, msg), el("div", {class: "row"},
+    btn("إلغاء", () => ov.remove(), {id: "ask-no"}), btn(yes, () => { ov.remove(); onYes(); }, {class: "primary", id: "ask-yes"}))));
+  document.body.append(ov); ov.querySelector("#ask-yes").focus();
+}
+function explain(text) {
+  const i = text.indexOf("تنبيه:");
+  if (i < 0) return [el("p", null, el("strong", null, "التفسير: "), rich(text))];
+  return [i > 0 && el("p", null, el("strong", null, "التفسير: "), rich(text.slice(0, i).trim())),
+          el("p", {class: "note"}, el("strong", null, "تنبيه: "), rich(text.slice(i + 6).trim()))];
+}
+
+// Latin terms are isolated so that "C++" and similar render correctly inside Arabic text
+function rich(text) {
+  return String(text).split("$").map((part, i) => i % 2 === 0 ? richBase(part) : mathNode(part)).flat();
+}
+// tiny math markup inside $...$ : @f{a}{b} fraction, @s{a} sqrt, @r{n}{a} nth root, @b{a} overline, _x / _{..} sub, ^x / ^{..} sup
+function mathNode(src) {
+  let p = 0;
+  function arg() { p++; const n = seq(true); p++; return n; }
+  function seq(stop) {
+    const out = []; let buf = "";
+    const flush = () => { if (buf) { out.push(document.createTextNode(buf)); buf = ""; } };
+    while (p < src.length) {
+      const c = src[p];
+      if (stop && c === "}") break;
+      if (c === "@") {
+        flush();
+        const cmd = src[p + 1]; p += 2;
+        if (cmd === "f") { const a = arg(), b = arg(); out.push(el("span", {class: "fr"}, el("span", null, a), el("span", null, b))); }
+        else if (cmd === "s") { const a = arg(); out.push(el("span", {class: "rad"}, "\u221a", el("span", {class: "rv"}, a))); }
+        else if (cmd === "r") { const n = arg(), a = arg(); out.push(el("span", {class: "rad"}, el("sup", null, n), "\u221a", el("span", {class: "rv"}, a))); }
+        else if (cmd === "b") { out.push(el("span", {class: "mov"}, arg())); }
+        else if (cmd === "v") { out.push(el("span", {class: "vec"}, arg())); }
+        else if (cmd === "h") { out.push(el("span", {class: "hat"}, arg())); }
+        else if (cmd === "i") { const lo = arg(), up = arg(); out.push(el("span", {class: "int"}, "\u222b", el("span", {class: "lim"}, el("span", null, up), el("span", null, lo)))); }
+        else buf += cmd;
+      } else if (c === "_" || c === "^") {
+        flush(); p++;
+        const a = src[p] === "{" ? arg() : [document.createTextNode(src[p++] || "")];
+        out.push(el(c === "_" ? "sub" : "sup", null, a));
+      } else { buf += c; p++; }
+    }
+    flush(); return out;
+  }
+  return el("span", {class: "m"}, seq(false));
+}
+function richBase(text) {
+  return String(text).split(/([A-Za-z_#\[{('"<>*.0-9][\x20-\x7E]*[A-Za-z0-9_)\]}'">+*%]|[A-Za-z_])/).map((part, i) => {
+    if (i % 2 === 0) return part;
+    const b = document.createElement("bdi"); b.dir = "ltr"; b.textContent = part; return b;
+  });
+}
+function el(tag, props, ...kids) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) node.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat(2)) if (kid != null && kid !== false) node.append(kid);
+  return node;
+}
+const btn = (label, onclick, props) => el("button", {type: "button", onclick, ...props}, label);
+let onLeave = null;
+function render(name, ...nodes) {
+  if (onLeave) { onLeave(); onLeave = null; }
+  document.body.classList.toggle("dark", name === "welcome");
+  const tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.content = name === "welcome" ? "#070d14" : "#0f191e";
+  app.dataset.screen = name;
+  app.replaceChildren(...nodes.filter(Boolean));
+  window.scrollTo(0, 0);
+  const h = app.querySelector("h1,h2");
+  if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); }
+}
+const storageWarning = () => !storageOk && el("p", {class: "warn"}, "تعذر الحفظ في هذا المتصفح: لا تحدّث الصفحة ولا تغلقها قبل إنهاء الاختبار.");
+
+/* ---------- screens ---------- */
+function showHome() {
+  const saved = loadSaved() || (storageOk ? null : attempt);
+  render("home",
+    el("h1", null, rich("Batch 33 Exam Trainer")),
+    el("p", null, "بنك أسئلة مقرر الفيزياء."),
+    el("div", {class: "card"},
+      el("p", null, `${BANK.length} سؤالاً من ${LECTURES.length} محاضرات و${ALL_KEYS.length} محوراً. الأسئلة والتفسير بالعربية، ولكل سؤال مرجع بعنوان الدرس.`),
+      el("p", {class: "mute"}, "للتدريب فقط وليس امتحاناً رسمياً. صيغت الأسئلة من ملخصات المحاضرات، فراجع محاضرتك عند أي اختلاف."),
+      el("p", {class: "mute"}, "لا حسابات ولا إرسال بيانات. تُحفظ المحاولة الجارية على هذا الجهاز والمتصفح فقط، وقد تُحذف بمسح بيانات المتصفح.")),
+    el("div", {class: "stack"},
+      saved && btn(`متابعة المحاولة المحفوظة (${saved.answers.filter(v => v !== null).length} من ${saved.items.length})`,
+        () => { attempt = saved; showQuiz(); }, {class: "primary", id: "resume"}),
+      btn(saved ? "اختبار جديد" : "ابدأ اختباراً", showSetup, {class: saved ? "" : "primary", id: "new"}),
+      btn("المرجع الكامل: كل الأسئلة مع الإجابات (للمراجعة والطباعة)", showRef, {id: "ref"}),
+      el("a", {class: "link", href: TRAINER_URL, id: "trainer"}, "مدرب الامتحان التفاعلي للمادة ←")));
+}
+
+function showSetup() {
+  const available = () => BANK.filter(q => setup.axes.has(axisKey(q))).length;
+  const info = el("p", {class: "mute", id: "info", "aria-live": "polite"});
+  const startBtn = btn("بدء الاختبار", () => {
+    if (!setup.axes.size) return;
+    const go = () => start(pick(setup.axes, setup.count), setup.timed);
+    if (loadSaved()) ask("توجد محاولة محفوظة وستُحذف. هل تبدأ اختباراً جديداً؟", "نعم، ابدأ", go); else go();
+  }, {class: "primary", id: "start"});
+  const COUNTS = [10, 25, 40, 50, "all"];
+  const chips = COUNTS.map(c => btn(c === "all" ? "الكل" : String(c), () => { setup.count = c; update(); }, {"data-count": c}));
+  const lecBoxes = [], axBoxes = [], lecNotes = [];
+  const blocks = LECTURES.map((name, li) => {
+    const lecIn = el("input", {type: "checkbox", class: "lec-box", value: li + 1, onchange: e => {
+      AXES[li].forEach(a => e.target.checked ? setup.axes.add(a.key) : setup.axes.delete(a.key)); update(); }});
+    const note = el("span", {class: "n"});
+    lecBoxes.push(lecIn); lecNotes.push(note);
+    const rows = AXES[li].map(a => {
+      const input = el("input", {type: "checkbox", class: "ax-box", "data-key": a.key, onchange: e => {
+        e.target.checked ? setup.axes.add(a.key) : setup.axes.delete(a.key); update(); }});
+      axBoxes.push(input);
+      return el("label", {class: "check sub"}, input, el("span", null, `${a.axis}. `, rich(a.name)));
+    });
+    return el("div", {class: "card lecbox", "data-lecture": li + 1},
+      el("label", {class: "check lec"}, lecIn, el("span", null, `المحاضرة ${li + 1}: `, rich(name), " ", note)), rows);
+  });
+  const setAll = on => { setup.axes = new Set(on ? ALL_KEYS : []); update(); };
+  function update() {
+    const n = available();
+    if (setup.count !== "all" && n < setup.count) {
+      const fit = [50, 40, 25, 10].find(v => v <= n);
+      setup.count = fit || "all";
+    }
+    chips.forEach(c => {
+      const v = c.dataset.count;
+      c.setAttribute("aria-pressed", String(String(setup.count) === v));
+      c.disabled = v !== "all" && n < Number(v);
+    });
+    axBoxes.forEach(b => { b.checked = setup.axes.has(b.dataset.key); });
+    lecBoxes.forEach((b, li) => {
+      const on = AXES[li].filter(a => setup.axes.has(a.key)).length;
+      b.checked = on === AXES[li].length;
+      b.indeterminate = on > 0 && on < AXES[li].length;
+      const q = BANK.filter(x => lectureOf(x.id) === li + 1 && setup.axes.has(axisKey(x))).length;
+      lecNotes[li].textContent = `(${q} سؤالاً)`;
+    });
+    const used = setup.count === "all" ? n : Math.min(setup.count, n);
+    info.textContent = n ? `المتاح ${n} سؤالاً، وسيحتوي اختبارك على ${used}` + (setup.timed ? `، والزمن ${Math.round(minutesFor(setup.timed, used))} دقيقة.` : "، بلا مؤقت.") : "اختر محوراً واحداً على الأقل.";
+    startBtn.disabled = !n;
+  }
+  render("setup",
+    el("h2", null, "إعداد الاختبار"),
+    el("div", {class: "card"}, el("strong", null, "عدد الأسئلة"), el("div", {class: "chips wrap"}, chips), info,
+      el("strong", null, "المؤقت"), timerChips(() => setup.timed, v => { setup.timed = v; update(); }),
+      el("p", {class: "mute small"}, "زمن الامتحان: ساعتان لكل 50 سؤالاً، أي 2.4 دقيقة لكل سؤال.")),
+    el("div", {class: "card"}, el("strong", null, "المحاضرات والمحاور"),
+      el("p", {class: "mute"}, "تحديد المحاضرة يحدد كل محاوره، ويمكنك إلغاء محور بعينه."),
+      el("div", {class: "row"}, btn("تحديد الكل", () => setAll(true), {id: "all"}), btn("إلغاء الكل", () => setAll(false), {id: "none"}))),
+    ...blocks,
+    el("div", {class: "stack"}, startBtn, btn("رجوع", showHome)));
+  update();
+}
+
+function showQuiz() {
+  const i = attempt.index, item = attempt.items[i], q = BY_ID.get(item.id), total = attempt.items.length;
+  const answered = attempt.answers.filter(v => v !== null).length;
+  const go = n => { attempt.index = n; save(); showQuiz(); };
+  const options = item.order.map(original => btn(optText(q, original), e => {
+    attempt.answers[i] = original; save();
+    options.forEach(o => o.setAttribute("aria-pressed", String(o === e.currentTarget)));
+    counter.textContent = `أجبت عن ${attempt.answers.filter(v => v !== null).length} من ${total}`;
+    cells[i].classList.add("done");
+    if (!storageOk && !app.querySelector(".warn")) app.prepend(storageWarning());
+  }, {...optProps(q, original), "data-original": original, "aria-pressed": String(attempt.answers[i] === original)}));
+  const flagBtn = btn(attempt.flags[i] ? "★ معلَّم" : "☆ علّم للمراجعة", () => {
+    attempt.flags[i] = !attempt.flags[i]; save();
+    flagBtn.textContent = attempt.flags[i] ? "★ معلَّم" : "☆ علّم للمراجعة";
+    flagBtn.setAttribute("aria-pressed", String(attempt.flags[i]));
+    cells[i].classList.toggle("flagged", attempt.flags[i]);
+  }, {class: "flag", id: "flag", "aria-pressed": String(attempt.flags[i])});
+  const clock = attempt.deadline ? el("span", {class: "timer", id: "timer"}) : null;
+  const counter = el("span", {id: "answered"}, `أجبت عن ${answered} من ${total}`);
+  const cells = attempt.items.map((_, n) => btn(String(n + 1), () => go(n), {
+    class: (attempt.answers[n] !== null ? "done" : "") + (attempt.flags[n] ? " flagged" : ""), "aria-current": String(n === i),
+    "aria-label": `السؤال ${n + 1}`}));
+  render("quiz",
+    ...[storageWarning()].filter(Boolean),
+    el("p", {class: "mute"}, el("span", {id: "position"}, `السؤال ${i + 1} من ${total}`), " · ", counter, clock && " · ", clock),
+    el("progress", {max: total, value: i + 1, "aria-label": "موضع السؤال"}),
+    el("div", {class: "card", "data-id": q.id},
+      el("div", {class: "qhead"}, el("p", {class: "mute"}, `المحاضرة ${lectureOf(q.id)} · `, rich(q.topic)), flagBtn),
+      el("h2", null, rich(q.question)),
+      q.code && codeBlock(q.code),
+      el("div", {role: "group", "aria-label": "الخيارات"}, options)),
+    el("div", {class: "row"},
+      btn("السابق", () => go(i - 1), {id: "prev", disabled: i === 0}),
+      btn("التالي", () => go(i + 1), {id: "next", class: "primary", disabled: i === total - 1})),
+    el("details", null, el("summary", null, "الانتقال إلى سؤال"), el("div", {class: "grid"}, cells)),
+    el("div", {class: "stack"},
+      btn("إنهاء الاختبار", showConfirm, {id: "finish", class: i === total - 1 ? "primary" : ""}),
+      btn("الرئيسية (تبقى المحاولة محفوظة)", showHome, {id: "home"})));
+  if (attempt.deadline) {
+    const tick = () => {
+      const left = attempt.deadline - Date.now();
+      if (left <= 0) { finishNow(); return; }
+      const s = Math.ceil(left / 1000);
+      clock.textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+      clock.classList.toggle("low", left < 5 * 60000);
+    };
+    tick(); timerTick = setInterval(tick, 1000);
+    onLeave = () => { clearInterval(timerTick); timerTick = 0; };
+  }
+}
+function finishNow() { const result = grade(attempt); clearSaved(); attempt = null; showResult(result, true); }
+
+function showConfirm() {
+  const left = attempt.answers.filter(v => v === null).length;
+  render("confirm",
+    el("h2", null, "تأكيد الإنهاء"),
+    el("div", {class: "card"},
+      el("p", {id: "left"}, left ? `عدد الأسئلة غير المجابة: ${left}. ستُحسب خاطئة.` : "أجبت عن جميع الأسئلة."),
+      el("p", {class: "mute"}, "بعد التأكيد لا يمكن تعديل الإجابات.")),
+    el("div", {class: "stack"},
+      btn("تأكيد وعرض النتيجة", () => { const result = grade(attempt); clearSaved(); attempt = null; showResult(result); }, {class: "primary", id: "confirm"}),
+      attempt.flags.some(Boolean) && el("p", {class: "mute"}, `لديك ${attempt.flags.filter(Boolean).length} سؤالاً معلَّماً للمراجعة.`),
+      btn("رجوع إلى الاختبار", showQuiz, {id: "back"})));
+}
+
+function retryButtons(result) {
+  return el("div", {class: "stack"},
+    result.missed.length > 0 && btn(`إعادة الخاطئة وغير المجابة (${result.missed.length})`, () => start(result.missed), {class: "primary", id: "retry-missed"}),
+    btn("إعادة كل أسئلة هذا الاختبار", () => start(result.rows.map(r => r.q.id)), {id: "retry-all"}),
+    btn("اختبار جديد", showSetup, {id: "new"}));
+}
+
+function showResult(result, timeUp) {
+  const per = new Map(), perAxis = new Map();
+  for (const r of result.rows) {
+    const n = lectureOf(r.q.id), s = per.get(n) || [0, 0];
+    s[0] += r.ok ? 1 : 0; s[1]++; per.set(n, s);
+    const k = axisKey(r.q), t = perAxis.get(k) || [0, 0];
+    t[0] += r.ok ? 1 : 0; t[1]++; perAxis.set(k, t);
+  }
+  const axisOrder = k => { const [l, a] = k.split("-").map(Number); return l * 100 + a; };
+  render("result",
+    el("h2", null, "النتيجة"),
+    timeUp && el("p", {class: "warn", id: "timeup"}, "انتهى الوقت، فصُحِّح الاختبار تلقائياً."),
+    el("div", {class: "card"},
+      el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${result.score} / ${result.total}`)),
+      el("p", {id: "percent", style: "text-align:center"}, `${Math.round(100 * result.score / result.total)}%`),
+      el("p", {class: "mute", style: "text-align:center"}, `صحيحة: ${result.score} · خاطئة: ${result.total - result.score - result.skipped} · غير مجابة: ${result.skipped}`)),
+    el("div", {class: "card"}, el("strong", null, "الأداء حسب المحاضرة"),
+      el("table", null, el("tbody", null, [...per].sort((a, b) => a[0] - b[0]).map(([n, [ok, all]]) =>
+        el("tr", null, el("td", null, `${n}. `, rich(LECTURES[n - 1])), el("td", null, el("bdi", {dir: "ltr"}, `${ok} / ${all}`))))))),
+    el("div", {class: "card"}, el("strong", null, "الأداء حسب المحور"),
+      el("table", {id: "by-axis"}, el("tbody", null, [...perAxis].sort((a, b) => axisOrder(a[0]) - axisOrder(b[0])).map(([k, [ok, all]]) =>
+        el("tr", null, el("td", null, `م${k.split("-")[0]} · `, rich(AXIS_NAME.get(k).name)), el("td", null, el("bdi", {dir: "ltr"}, `${ok} / ${all}`))))))),
+    el("div", {class: "stack"}, btn("مراجعة الإجابات", () => showReview(result, false), {id: "review", class: "primary"})),
+    retryButtons(result),
+    el("p", {class: "mute"}, "لا تُحفظ النتيجة: ستفقدها عند تحديث الصفحة أو إغلاقها."));
+}
+
+function showReview(result, onlyMissed) {
+  const rows = result.rows.filter(r => onlyMissed === "flag" ? r.flagged : !onlyMissed || !r.ok);
+  const cards = rows.map(r => el("article", {class: "card", "data-id": r.q.id},
+    el("p", {class: "mute"}, `السؤال ${r.number} · ${r.ok ? "✅ صحيحة" : r.chosen === null ? "⚪ غير مجابة" : "❌ خاطئة"}${r.flagged ? " · ★ معلَّم" : ""}`),
+    el("h2", null, rich(r.q.question)),
+    r.q.code && codeBlock(r.q.code),
+    r.order.map(o => {
+      const right = o === r.q.correctAnswer, mine = o === r.chosen;
+      const tag = right && mine ? "إجابتك، وهي صحيحة ✓ " : right ? "الإجابة الصحيحة ✓ " : mine ? "إجابتك ✗ " : "";
+      return el("div", {class: "ans" + (right ? " good" : mine ? " wrong" : ""), "data-original": o},
+        tag && el("strong", {class: "tag"}, tag), optSpan(r.q, o));
+    }),
+    explain(r.q.explanation),
+    el("p", {class: "mute"}, `المرجع: ${r.q.sourceFile} · المحاضرة ${lectureOf(r.q.id)} · ${r.q.pageOrSlide} · `, rich(r.q.id))));
+  const filter = (label, value, id) => btn(label, () => showReview(result, value), {"aria-pressed": String(onlyMissed === value), id});
+  render("review",
+    el("h2", null, "مراجعة الإجابات"),
+    el("div", {class: "chips"}, filter("الكل", false, "f-all"), filter("الأخطاء", true, "f-missed"), result.flagged > 0 && filter(`المعلَّمة (${result.flagged})`, "flag", "f-flag")),
+    ...(cards.length ? cards : [el("p", {class: "card"}, onlyMissed === "flag" ? "لا توجد أسئلة معلَّمة." : "لا توجد أخطاء. أحسنت!")]),
+    el("div", {class: "stack"}, btn("العودة إلى النتيجة", () => showResult(result), {id: "to-result"})),
+    retryButtons(result));
+}
+
+/* ---------- welcome screen ---------- */
+
+function showRef(chapter) {
+  if (chapter === undefined) chapter = 1;
+  const qs = BANK.filter(q => !chapter || lectureOf(q.id) === chapter);
+  const blocks = [];
+  let ax = null, ch = 0;
+  for (const q of qs) {
+    if (!chapter && lectureOf(q.id) !== ch) { ch = lectureOf(q.id); blocks.push(el("h2", {class: "chap"}, `المحاضرة ${ch}: `, rich(LECTURES[ch - 1]))); }
+    if (q.axis !== ax) { ax = q.axis; blocks.push(el("h3", null, `${q.axis}. `, rich(q.topic))); }
+    blocks.push(el("article", {class: "card", "data-id": q.id},
+      el("p", {class: "mute"}, rich(q.id), ` · ${q.pageOrSlide}`),
+      el("h2", null, rich(q.question)),
+      q.code && codeBlock(q.code),
+      el("div", {class: "ans good"}, el("strong", {class: "tag"}, "الإجابة الصحيحة ✓ "),
+        optSpan(q, q.correctAnswer)),
+      explain(q.explanation)));
+  }
+  const tabs = LECTURES.map((name, i) => btn(String(i + 1), () => showRef(i + 1), {"aria-pressed": String(chapter === i + 1), "aria-label": `المحاضرة ${i + 1}: ${name}`}));
+  render("ref",
+    el("h2", null, "المرجع الكامل"),
+    el("p", {class: "mute noprint"}, "كل أسئلة المحاضرة مع الإجابة الصحيحة والتفسير. لتنزيل المرجع كاملاً في ملف واحد استخدم زر التنزيل بالأسفل."),
+    el("div", {class: "chips", id: "ref-tabs"}, tabs),
+    el("div", {class: "ref"}, chapter ? el("h2", null, `المحاضرة ${chapter}: `, rich(LECTURES[chapter - 1]), ` (${qs.length} سؤالاً)`) : el("h2", null, `بنك أسئلة الفيزياء: المرجع الكامل (${qs.length} سؤالاً)`), blocks),
+    el("div", {class: "stack noprint"},
+      el("a", {class: "dl", id: "pdf", href: "physics-reference.pdf", download: "physics-reference.pdf"}, "تنزيل المرجع كاملاً PDF"),
+      btn("طباعة هذه المحاضرة", () => window.print(), {id: "print"}), btn("الرئيسية", showHome)));
+}
+
+let rainRaf = 0;
+const reducedMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function startRain() {
+  const c = document.getElementById("fx");
+  if (!c || reducedMotion()) return () => {};
+  const ctx = c.getContext("2d");
+  const size = 18, glyphs = "0123456789εΦ∮∫√μπλ±→⊥×";
+  let drops = [], last = 0;
+  function resize() {
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    drops = Array.from({length: Math.ceil(c.width / size)}, () => Math.random() * -40);
+    ctx.font = size - 2 + "px " + getComputedStyle(document.documentElement).getPropertyValue("--mono");
+  }
+  function frame(t) {
+    rainRaf = requestAnimationFrame(frame);
+    if (t - last < 60) return;
+    last = t;
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = "rgba(0,0,0,.14)";
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "#37f2a0";
+    drops.forEach((y, i) => {
+      ctx.fillText(glyphs[Math.floor(Math.random() * glyphs.length)], i * size, y * size);
+      drops[i] = y * size > c.height && Math.random() > .96 ? 0 : y + 1;
+    });
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  rainRaf = requestAnimationFrame(frame);
+  return () => { cancelAnimationFrame(rainRaf); rainRaf = 0; window.removeEventListener("resize", resize); ctx.clearRect(0, 0, c.width, c.height); };
+}
+
+function showWelcome() {
+  const reduced = reducedMotion();
+  const lines = [
+    {c: "cmd", t: "$ batch33 --init"},
+    {c: "ok", t: `✓ units      : ${LECTURES.length}`},
+    {c: "ok", t: `✓ axes       : ${ALL_KEYS.length}`},
+    {c: "ok", t: `✓ questions  : ${BANK.length}`},
+    {c: "ok", t: "✓ accounts   : none"},
+    {c: "ok", t: "✓ tracking   : none"},
+    {c: "go-line", t: "> ready"}
+  ];
+  const caret = el("span", {class: "caret"});
+  const pre = el("pre", {"aria-hidden": "true"}, el("span", {class: "cmd"}, "$ ", caret));
+  const slot = pre.firstChild;
+  const timers = [], frames = [];
+  if (reduced) {
+    lines.forEach(L => pre.insertBefore(el("span", {class: L.c}, L.t), slot));
+  } else {
+    let li = 0, ci = 0, cur = null;
+    const tick = () => {
+      if (li >= lines.length) return;
+      const L = lines[li];
+      if (ci === 0) { cur = el("span", {class: L.c}); pre.insertBefore(cur, slot); }
+      cur.textContent = L.t.slice(0, ++ci);
+      if (ci >= L.t.length) { li++; ci = 0; timers.push(setTimeout(tick, 260)); }
+      else timers.push(setTimeout(tick, 24));
+    };
+    timers.push(setTimeout(tick, 500));
+  }
+  const stat = (n, label) => el("div", {class: "stat"}, el("div", {class: "stat-n", "data-n": n}, String(reduced ? n : 0)), el("div", {class: "stat-l"}, label));
+  const stats = el("div", {class: "stats"}, stat(BANK.length, "سؤال"), stat(LECTURES.length, "محاضرات"), stat(ALL_KEYS.length, "محوراً"));
+  if (!reduced) {
+    let t0 = 0;
+    const count = t => {
+      t0 = t0 || t;
+      const p = Math.min(1, (t - t0) / 1100);
+      stats.querySelectorAll(".stat-n").forEach(n => { n.textContent = String(Math.round(Number(n.dataset.n) * (1 - Math.pow(1 - p, 3)))); });
+      if (p < 1) frames.push(requestAnimationFrame(count));
+    };
+    frames.push(requestAnimationFrame(count));
+  }
+  const tags = ["Electric Field", "Gauss", "Potential", "Capacitors", "Dielectric", "Biot-Savart", "Ampere", "Lorentz", "RLC", "Transformer"];
+  render("welcome",
+    el("div", {class: "hero"},
+      el("span", {class: "chip"}, el("i", {class: "dot"}), "اللجنة الأكاديمية"),
+      el("h1", null,
+        el("span", {class: "batch", "data-text": "Batch 33"}, "Batch 33"),
+        el("span", {class: "subtitle"}, "EXAM TRAINER")),
+      el("p", {class: "tagline"}, "بنك أسئلة الفيزياء بنظام الامتحان MCQ"),
+      el("div", {class: "term"},
+        el("div", {class: "term-bar"}, el("i"), el("i"), el("i"), el("span", null, "batch33.sh")), pre),
+      stats,
+      el("section", {class: "panel"},
+        el("span", {class: "k"}, "// SUBJECT"),
+        el("h2", null, "الفيزياء", el("br"), el("bdi", {dir: "ltr"}, "Physics")),
+        el("p", null, `يغطي المقرر المجال الكهربائي وتطبيقاته والتدفق، ثم قانون غاوس والموصلات، والجهد الكهربائي والطاقة الكامنة، والمكثفات والعوازل، وبعدها المجال المغناطيسي وقوة لورنتز، وأخيراً دوائر التيار المتردد، موزعة على ${LECTURES.length} محاضرات و${ALL_KEYS.length} محوراً.`),
+        el("div", {class: "tags"}, tags.map(t => el("span", null, t)))),
+      el("section", {class: "panel"},
+        el("span", {class: "k"}, "// ABOUT"),
+        el("h2", null, "عن المشروع"),
+        el("p", null, "اختر عدد الأسئلة ثم المحاضرات والمحاور، وأجب عن أسئلة اختيار من متعدد، ثم راجع إجاباتك مع التفسير ومرجع كل سؤال، وأعد الأسئلة التي أخطأت فيها."),
+        el("p", null, "إعداد اللجنة الأكاديمية، دفعة ", el("bdi", {dir: "ltr"}, "Batch 33"), ".")),
+      el("div", {class: "stack"},
+        btn(["ابدأ التدريب ", el("bdi", {dir: "ltr"}, "</>")], showHome, {class: "go", id: "enter"})),
+      el("p", {class: "foot"}, "للتدريب فقط وليس امتحاناً رسمياً. تعمل على جهازك دون إرسال بيانات.")));
+  const stopRain = startRain();
+  onLeave = () => { timers.forEach(clearTimeout); frames.forEach(cancelAnimationFrame); stopRain(); };
+}
+
+showWelcome();
+</script>
+</body>
+</html>

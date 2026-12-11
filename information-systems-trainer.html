@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#070d14">
+<link rel="icon" href="data:,">
+<title>Batch 33 · مدرب امتحان مبادئ نظم المعلومات</title>
+<style>
+:root{color-scheme:dark;--bg:#0f191e;--card:#16242b;--ink:#dce7eb;--mute:#93a8b0;--line:#2a3e47;--main:#4fc1cb;--on-main:#062528;--soft:#1c3a42;--ok:#63d394;--okbg:#14301f;--bad:#ff8f85;--badbg:#3b1d1a;--warnbg:#33290f;--warnline:#8a6d1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.7}
+main{max-width:640px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+h1{font-size:1.45rem;margin:0 0 8px;line-height:1.5}h2{font-size:1.15rem;margin:0 0 12px;line-height:1.7}
+h1:focus,h2:focus{outline:none}
+p{margin:8px 0}.mute{color:var(--mute);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;overflow-wrap:anywhere}
+button{font:inherit;min-height:48px;min-width:48px;border-radius:12px;border:1px solid var(--main);background:var(--card);color:var(--main);padding:8px 16px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span,summary:focus-visible{outline:3px solid #e09b16;outline-offset:2px}
+button.primary{background:var(--main);color:var(--on-main);font-weight:700}
+button:disabled{opacity:.4;cursor:default}
+.stack{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.row{display:flex;gap:10px;margin-top:12px}.row>button{flex:1}
+label.check{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--line);padding:6px 0;cursor:pointer}
+label.check:last-child{border-bottom:0}
+label.check input{width:22px;height:22px;accent-color:var(--main);flex:none}
+.chips{display:flex;gap:8px}.chips button{flex:1}
+[aria-pressed="true"]{background:var(--main);color:var(--on-main)}
+.opt{display:block;width:100%;text-align:right;margin-top:10px;color:var(--ink);border-color:var(--line)}
+.opt[aria-pressed="true"]{background:var(--soft);color:var(--ink);border:2px solid var(--main);font-weight:700}
+.opt[aria-pressed="true"]::before{content:"● ";color:var(--main)}
+progress{width:100%;height:10px;accent-color:var(--main)}
+details{margin-top:16px}summary{min-height:48px;display:flex;align-items:center;cursor:pointer;color:var(--main)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px}
+.grid button{padding:0}.grid .done{background:var(--soft)}.grid [aria-current="true"]{border-width:3px;font-weight:700}
+.score{font-size:2.4rem;font-weight:700;color:var(--main);text-align:center;line-height:1.4}
+table{width:100%;border-collapse:collapse}td+td{white-space:nowrap;width:1%}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right}
+.ans{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:8px}
+.ans.good{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.ans.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+label.check.sub{padding-inline-start:34px;min-height:44px}label.check.lec span{font-weight:700}.lecbox{padding:8px 16px}.lecbox .n{color:var(--mute);font-size:.85rem;font-weight:400}
+.en{direction:ltr;text-align:left;unicode-bidi:isolate}.opt.en{text-align:left}.ans .tag{display:block;text-align:right}.ans .en{display:block}
+
+.code{direction:ltr;text-align:left;unicode-bidi:isolate;background:#0a1216;border:1px solid #22343c;color:#e6edf3;border-radius:12px;padding:12px 14px;margin:10px 0;font:14.5px/1.65 var(--mono);white-space:pre;overflow-x:auto;tab-size:4;-webkit-overflow-scrolling:touch}
+.code .kw{color:#ff7b72}.code .st{color:#a5d6ff}.code .nu{color:#79c0ff}.code .cm{color:#8b949e;font-style:italic}.code .bi{color:#d2a8ff}.code .fn{color:#ffa657}
+.fillq{font-size:1.1em;line-height:2;white-space:pre-line;text-align:center}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%;vertical-align:middle;white-space:nowrap;line-height:1.5}
+.m .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.3;font-size:.95em}
+.m .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em}.m .fr>span:last-child{padding:0 .25em}
+.m .mov{display:inline-block;border-top:1.5px solid currentColor;line-height:1.15}
+.m .rad{display:inline-flex;align-items:stretch}.m .rv{border-top:1.5px solid currentColor;padding:0 .15em;margin-top:.12em}
+.m sub,.m sup{line-height:0;font-size:.72em}
+.m .vec,.m .hat{position:relative;display:inline-block}
+.m .vec::before{content:"\2192";position:absolute;top:-.7em;left:50%;transform:translateX(-50%);font-size:.65em;line-height:1}
+.m .hat::before{content:"^";position:absolute;top:-.45em;left:50%;transform:translateX(-50%);font-size:.8em;line-height:1}
+.m .int{display:inline-flex;align-items:center}.m .lim{display:inline-flex;flex-direction:column;justify-content:space-between;font-size:.6em;line-height:1.1;margin:0 .15em 0 .05em;min-height:2.4em}
+.m{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.mono{direction:ltr;text-align:left!important;unicode-bidi:isolate;font-family:var(--mono);white-space:pre-wrap;font-size:15px}
+.opt.mono[aria-pressed="true"]::before{content:"● "}
+.ans .mono{display:block}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.flag{min-height:40px;padding:4px 12px;font-size:.9rem;border-color:var(--line);color:var(--mute)}
+.flag[aria-pressed="true"]{background:var(--warnbg);border-color:#d4a21b;color:#ffd37a}
+.grid .flagged{box-shadow:inset 0 -4px 0 #d4a21b}
+.timer{font-family:var(--mono);font-weight:700;color:var(--main)}.timer.low{color:var(--bad)}
+.link{display:block;text-align:center;text-decoration:none;border:1px dashed var(--main);border-radius:12px;padding:12px;color:var(--main);font-weight:700}
+.ref h3{margin:18px 0 4px;color:var(--main)}.ref .card{break-inside:avoid}
+#ref-tabs{gap:6px}#ref-tabs button{min-width:36px;padding:4px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}.ovbox{background:var(--card);border-radius:14px;padding:16px;max-width:420px;width:100%}
+.small{font-size:.85rem}.chips.wrap{flex-wrap:wrap}.chips.wrap button{flex:1 0 auto;min-width:48px;padding:4px 10px}.chips button{white-space:nowrap}.dl{display:block;text-align:center;text-decoration:none;padding:12px;border-radius:12px;border:1px solid var(--main);color:var(--main);font-weight:700}
+.note{background:var(--warnbg);border-inline-start:4px solid #d4a21b;border-radius:8px;padding:6px 10px}
+@media print{html,body,body.dark{background:#fff!important;background-image:none!important;color-scheme:light!important}article.card{break-inside:avoid}:root{--bg:#fff;--card:#fff;--ink:#000;--mute:#444;--line:#bbb;--main:#0f5c66;--ok:#176b37;--okbg:#e5f4ea;--warnbg:#fff6df}body{background:#fff;color:#000}.stack,.row,.chips,button,details,progress,.noprint{display:none!important}.card{border-color:#bbb}.code{background:#f4f4f4;color:#000;white-space:pre-wrap}.code span{color:#000!important}}
+
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:86px;padding:10px 6px;border-color:var(--line);color:var(--ink);font-weight:700;font-size:.95rem;line-height:1.4}
+.tile .ic{font-size:1.6rem}
+.hero-card{background:linear-gradient(135deg,#1c3a42,#16242b)}
+.opt.right{background:var(--okbg);border:2px solid var(--ok);color:var(--ok);font-weight:700}
+.opt.wrongc{background:var(--badbg);border:2px solid var(--bad);color:var(--bad)}
+.opt:disabled{opacity:1}
+.fb{border-radius:12px;padding:12px 14px;margin:12px 0;border:1px solid}
+.fb.good{background:var(--okbg);border-color:var(--ok)}.fb.bad{background:var(--badbg);border-color:var(--bad)}
+.fb>strong{display:block;margin-bottom:4px}.fb.good>strong{color:var(--ok)}.fb.bad>strong{color:var(--bad)}
+.code.out{background:#0c2116;color:#b8f5c9;margin:6px 0}
+.stmt{font-size:1.1rem;line-height:1.9}
+.row .tf-yes{border-color:var(--ok);color:var(--ok);font-weight:700}.row .tf-no{border-color:var(--bad);color:var(--bad);font-weight:700}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cats .opt{margin-top:0;text-align:center}
+.picked{margin:4px 0;padding-inline-start:22px}.picked li{margin:4px 0}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.trow:last-child{border-bottom:0}.trow.sub>span:first-child{flex:1}
+button.mini{min-height:36px;padding:2px 12px;font-size:.88rem;flex:none}
+.lv{font-size:.78rem;border-radius:999px;padding:2px 10px;white-space:nowrap;flex:none}
+.lv-new{background:#22343c;color:var(--mute)}.lv-good{background:var(--okbg);color:var(--ok)}.lv-mid{background:var(--warnbg);color:#ffd37a}.lv-bad{background:var(--badbg);color:var(--bad)}
+.flash{text-align:center;min-height:170px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.flash .front{font-size:1.25rem;font-weight:700;text-align:center!important}
+.flash .backside{font-size:1.05rem;color:var(--main);font-weight:700}
+.date{font:inherit;min-height:48px;width:100%;margin:8px 0;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);color-scheme:dark}
+.book{color:var(--bad)}.real{color:var(--ok)}.lbl{font-weight:700}
+.tip{background:var(--warnbg);border-color:var(--warnline)}
+.warn{background:var(--warnbg);border:1px solid var(--warnline);border-radius:12px;padding:10px 14px}
+
+/* ---------- welcome screen ---------- */
+body.dark{background:#070d14;color:#d7e6ee;background-image:linear-gradient(rgba(56,209,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(56,209,255,.06) 1px,transparent 1px);background-size:32px 32px}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.3;pointer-events:none;display:none}
+body.dark #fx{display:block}
+body.dark main{position:relative;z-index:1}
+:root{--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.hero{display:flex;flex-direction:column;gap:14px;padding-top:8px}
+.hero>*{animation:up .6s both}
+.hero>:nth-child(2){animation-delay:.08s}.hero>:nth-child(3){animation-delay:.16s}.hero>:nth-child(4){animation-delay:.24s}
+.hero>:nth-child(5){animation-delay:.32s}.hero>:nth-child(6){animation-delay:.4s}.hero>:nth-child(7){animation-delay:.48s}.hero>:nth-child(8){animation-delay:.56s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.chip{align-self:center;display:inline-flex;align-items:center;gap:10px;border:1px solid #1f7f8c;color:#8ff3ff;background:rgba(15,92,102,.3);border-radius:999px;padding:4px 16px;font-size:.95rem}
+.dot{width:9px;height:9px;border-radius:50%;background:#37f2a0;box-shadow:0 0 10px #37f2a0;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+.hero h1{margin:0;text-align:center;line-height:1.15}
+.batch{display:block;direction:ltr;font-family:var(--mono);font-weight:800;font-size:clamp(2.8rem,17vw,5rem);background:linear-gradient(90deg,#37f2a0,#38d1ff 55%,#9a8bff);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative;letter-spacing:-1px}
+.batch::before,.batch::after{content:attr(data-text);position:absolute;inset:0;-webkit-text-fill-color:currentColor;background:none;opacity:0;pointer-events:none}
+.batch::before{color:#38d1ff;animation:glitchA 6s infinite}
+.batch::after{color:#ff5fa2;animation:glitchB 6s infinite}
+@keyframes glitchA{0%,92%,100%{opacity:0;transform:none}93%{opacity:.8;transform:translate(-3px,1px);clip-path:inset(10% 0 55% 0)}96%{opacity:.8;transform:translate(2px,-1px);clip-path:inset(60% 0 8% 0)}}
+@keyframes glitchB{0%,92%,100%{opacity:0;transform:none}94%{opacity:.7;transform:translate(3px,0);clip-path:inset(50% 0 20% 0)}97%{opacity:.7;transform:translate(-2px,1px);clip-path:inset(5% 0 70% 0)}}
+.subtitle{display:block;direction:ltr;font-family:var(--mono);font-size:1.15rem;color:#8fb3c2;margin-top:4px;letter-spacing:.3em}
+.tagline{text-align:center;color:#a9c3cf;margin:0}
+.term{direction:ltr;text-align:left;background:rgba(5,12,19,.88);border:1px solid #1d3d4b;border-radius:14px;overflow:hidden;box-shadow:0 0 28px rgba(56,209,255,.1)}
+.term-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid #1d3d4b;font-family:var(--mono);font-size:.78rem;color:#6f8f9d}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:#2a4452}.term-bar i:first-child{background:#ff5f6d}.term-bar i:nth-child(2){background:#ffbd4a}.term-bar i:nth-child(3){background:#37f2a0}
+.term-bar span{margin-left:auto}
+.term pre{margin:0;padding:14px;font-family:var(--mono);font-size:.84rem;line-height:1.75;min-height:10.6em;color:#bfe9d5;white-space:pre-wrap}
+.term pre span{display:block}.term .cmd{color:#38d1ff}.term .ok{color:#37f2a0}.term .go-line{color:#ffd166}
+.term pre .caret,.caret{display:inline-block;width:.6em;height:1.05em;background:#37f2a0;vertical-align:-3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:rgba(9,22,33,.82);border:1px solid #1d3d4b;border-radius:12px;padding:12px 6px;text-align:center}
+.stat-n{font-family:var(--mono);font-size:1.9rem;font-weight:700;color:#38d1ff;line-height:1.3}
+.stat-l{font-size:.82rem;color:#9bb5c1;line-height:1.5}
+.panel{background:rgba(9,22,33,.84);border:1px solid #1d3d4b;border-radius:14px;padding:16px}
+.panel h2{margin:0 0 6px;font-size:1.05rem;color:#e8f6fb}
+.panel p{color:#b3cbd6;margin:6px 0}
+.panel .k{font-family:var(--mono);color:#37f2a0;font-size:.8rem;letter-spacing:.08em;direction:ltr;text-align:right;display:block;margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tags span{font-size:.85rem;border:1px solid #24596a;color:#9fe6f3;background:rgba(56,209,255,.08);border-radius:8px;padding:2px 10px}
+.tags span::before{content:"#";color:#37f2a0;margin-inline-end:2px}
+button.go{background:#37f2a0;border-color:#37f2a0;color:#04210f;font-weight:800;font-size:1.05rem;box-shadow:0 0 22px rgba(55,242,160,.35);animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 34px rgba(55,242,160,.6)}}
+.foot{font-size:.85rem;color:#8aa5b2;text-align:center;margin:0}
+body.dark :focus-visible{outline-color:#ffd166}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main id="app"><noscript>هذا التطبيق يحتاج إلى تفعيل JavaScript.</noscript></main>
+<script id="bank" type="application/json">[{"id":"L01-Q001","subject":"مبادئ نظم المعلومات","axis":1,"topic":"Data & Information","question":"Raw facts such as an employee number or hours worked are called:","options":["Information","Knowledge","Data","Process"],"correctAnswer":2,"explanation":"Data = حقائق خام (Raw facts).","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 1 · Data & Information","sourceType":"lecture"},{"id":"L01-Q002","subject":"مبادئ نظم المعلومات","axis":1,"topic":"Data & Information","question":"Information is best defined as:","options":["Raw facts collected and stored without any processing at all","Data organized and processed so it has additional value","A set of hardware devices","Experience gained over time"],"correctAnswer":1,"explanation":"Information = بيانات معالَجة ومنظمة لها قيمة إضافية.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 1 · Data & Information","sourceType":"lecture"},{"id":"L01-Q003","subject":"مبادئ نظم المعلومات","axis":1,"topic":"Data & Information","question":"A set of logically related tasks performed to achieve a defined outcome is a:","options":["Process","Database","Network","Feedback"],"correctAnswer":0,"explanation":"Process = مجموعة مهام مترابطة منطقياً لتحقيق نتيجة محددة.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 1 · Data & Information","sourceType":"lecture"},{"id":"L01-Q004","subject":"مبادئ نظم المعلومات","axis":1,"topic":"Data & Information","question":"Transforming data into information starts by:","options":["Selecting data, then organizing, then manipulating it","Manipulating it first, then selecting, then organizing it","Storing it only","Printing it"],"correctAnswer":0,"explanation":"الترتيب: Select ثم Organize ثم Manipulate.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 1 · Data & Information","sourceType":"lecture"},{"id":"L01-Q005","subject":"مبادئ نظم المعلومات","axis":2,"topic":"Knowledge & KM","question":"Knowledge equals:","options":["Information + Understanding + Experience","Data + Hardware","Information + Network + Hardware + Storage","Data only"],"correctAnswer":0,"explanation":"المعرفة = معلومات + فهم + خبرة.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 1 · Knowledge & KM","sourceType":"lecture"},{"id":"L01-Q006","subject":"مبادئ نظم المعلومات","axis":2,"topic":"Knowledge & KM","question":"Knowledge workers (KWs) are people who:","options":["Only repair computers","Only enter data","Create, use, and disseminate knowledge","Only manage networks"],"correctAnswer":2,"explanation":"KWs مثل المهندسين والعلماء: ينشئون المعرفة ويستخدمونها وينشرونها.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 1 · Knowledge & KM","sourceType":"lecture"},{"id":"L01-Q007","subject":"مبادئ نظم المعلومات","axis":2,"topic":"Knowledge & KM","question":"Knowledge management is:","options":["A plan to replace all of an organization's old computers and printers with new hardware","Typing documents","A type of hardware","A strategy to gather, organize, store, analyze and share an organization's knowledge"],"correctAnswer":3,"explanation":"KM استراتيجية منظمة لجمع المعرفة وتخزينها ومشاركتها.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 1 · Knowledge & KM","sourceType":"lecture"},{"id":"L01-Q008","subject":"مبادئ نظم المعلومات","axis":3,"topic":"Valuable Information","question":"Information that is error free is:","options":["Flexible","Accurate","Timely","Simple"],"correctAnswer":1,"explanation":"Accurate = خالية من الأخطاء.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 1 · Valuable Information","sourceType":"lecture"},{"id":"L01-Q009","subject":"مبادئ نظم المعلومات","axis":3,"topic":"Valuable Information","question":"Information that can be used for a variety of purposes is:","options":["Verifiable","Flexible","Secure","Complete"],"correctAnswer":1,"explanation":"Flexible = مرنة وتُستخدم لأغراض متعددة.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 1 · Valuable Information","sourceType":"lecture"},{"id":"L01-Q010","subject":"مبادئ نظم المعلومات","axis":3,"topic":"Valuable Information","question":"Information that you can check to make sure it is correct is:","options":["Reliable","Accessible","Verifiable","Simple"],"correctAnswer":2,"explanation":"Verifiable = قابلة للتحقق. أما Reliable فمعناها يمكن الوثوق بها.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 1 · Valuable Information","sourceType":"lecture"},{"id":"L01-Q011","subject":"مبادئ نظم المعلومات","axis":3,"topic":"Valuable Information","question":"Which characteristic means information is delivered when it is needed?","options":["Timely","Complete","Accurate","Secure"],"correctAnswer":0,"explanation":"Timely = في الوقت المناسب.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 1 · Valuable Information","sourceType":"lecture"},{"id":"L01-Q012","subject":"مبادئ نظم المعلومات","axis":4,"topic":"IS & IS vs IT","question":"An information system provides:","options":["Only storage of data, with no processing","Input, processing, output and feedback","Only hardware","Only software"],"correctAnswer":1,"explanation":"IS = مدخلات + معالجة + مخرجات + تغذية راجعة (Feedback) لتحقيق هدف.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 1 · IS & IS vs IT","sourceType":"lecture"},{"id":"L01-Q013","subject":"مبادئ نظم المعلومات","axis":4,"topic":"IS & IS vs IT","question":"Feedback in an IS is used to:","options":["Store data permanently without changing anything","Buy hardware","Delete reports","Make changes to input or processing activities"],"correctAnswer":3,"explanation":"Feedback معلومات من النظام لتعديل المدخلات أو المعالجة.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 1 · IS & IS vs IT","sourceType":"lecture"},{"id":"L01-Q014","subject":"مبادئ نظم المعلومات","axis":4,"topic":"IS & IS vs IT","question":"The five elements of an IS are:","options":["Input, Process, Output, Storage, Feedback","CPU, RAM, ROM, Disk, Bus","Hardware, Software, Data, People, Procedures","LAN, WAN, Web, Intranet, Extranet"],"correctAnswer":2,"explanation":"احفظها: HW, SW, Data, People, Procedures.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 1 · IS & IS vs IT","sourceType":"lecture"},{"id":"L01-Q015","subject":"مبادئ نظم المعلومات","axis":4,"topic":"IS & IS vs IT","question":"Which statement about IT and IS is correct?","options":["IS (people and procedures) is used to build IT hardware and networks","They are identical","IT means people only","IT (hardware, software, databases, networks) is used to build ISs"],"correctAnswer":3,"explanation":"IT هي الأدوات، وIS هي الأنظمة المبنية بها مثل Payroll وInventory.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 1 · IS & IS vs IT","sourceType":"lecture"},{"id":"L02-Q001","subject":"مبادئ نظم المعلومات","axis":1,"topic":"Components of CBIS","question":"A CBIS is also called:","options":["Technology infrastructure","Value chain","Knowledge base","Data lake"],"correctAnswer":0,"explanation":"CBIS = hardware + software + databases + telecom + people + procedures.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 2 · Components of CBIS","sourceType":"lecture"},{"id":"L02-Q002","subject":"مبادئ نظم المعلومات","axis":1,"topic":"Components of CBIS","question":"Which is NOT part of Information Technology (IT) as defined in Lecture 2?","options":["Hardware","Software","People","Telecommunications"],"correctAnswer":2,"explanation":"IT = hardware, software, databases, telecommunications. أما People وProcedures فمن مكونات CBIS.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 2 · Components of CBIS","sourceType":"lecture"},{"id":"L02-Q003","subject":"مبادئ نظم المعلومات","axis":1,"topic":"Components of CBIS","question":"The most important element in a CBIS is:","options":["Hardware","Software","People","Databases"],"correctAnswer":2,"explanation":"People أهم عنصر. ويدير قسم IS شخص يسمى CIO.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 2 · Components of CBIS","sourceType":"lecture"},{"id":"L02-Q004","subject":"مبادئ نظم المعلومات","axis":1,"topic":"Components of CBIS","question":"A database is:","options":["One single file holding unrelated facts, with no links between any of its records","An organized collection of facts, typically two or more related data files","A type of network","A programming language"],"correctAnswer":1,"explanation":"Database = مجموعة منظمة من الحقائق، عادة ملفين مرتبطين أو أكثر.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 2 · Components of CBIS","sourceType":"lecture"},{"id":"L02-Q005","subject":"مبادئ نظم المعلومات","axis":1,"topic":"Components of CBIS","question":"Procedures in a CBIS are:","options":["Strategies, policies, methods and rules for using the CBIS","The physical devices such as keyboards, monitors and printers","Network cables","Types of data"],"correctAnswer":0,"explanation":"Procedures = الخطوات والسياسات والقواعد لاستخدام النظام.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 2 · Components of CBIS","sourceType":"lecture"},{"id":"L02-Q006","subject":"مبادئ نظم المعلومات","axis":2,"topic":"Network & Internet","question":"Which network allows selected outsiders such as partners and customers to access authorized resources?","options":["Intranet","LAN","Extranet","Bluetooth"],"correctAnswer":2,"explanation":"Intranet داخلية للمؤسسة، وExtranet لجهات خارجية مختارة.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 2 · Network & Internet","sourceType":"lecture"},{"id":"L02-Q007","subject":"مبادئ نظم المعلومات","axis":2,"topic":"Network & Internet","question":"The Internet is:","options":["The world's largest computer network of interconnected networks","A single private company network that only its own employees can access","A type of software","A database"],"correctAnswer":0,"explanation":"Internet شبكة الشبكات. والـ WWW شبكة روابط لمستندات عليها.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 2 · Network & Internet","sourceType":"lecture"},{"id":"L02-Q008","subject":"مبادئ نظم المعلومات","axis":2,"topic":"Network & Internet","question":"In cloud computing, software and data storage are:","options":["Stored only on your own PC's hard drive and never sent over a network","Printed","Never shared","Provided over the Internet on another organization's hardware"],"correctAnswer":3,"explanation":"Cloud = خدمات عبر الإنترنت تعمل على أجهزة جهة أخرى.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 2 · Network & Internet","sourceType":"lecture"},{"id":"L02-Q009","subject":"مبادئ نظم المعلومات","axis":3,"topic":"Types of CBIS","question":"Which system handles daily routine transactions such as payroll and billing?","options":["DSS","EIS","KMS","TPS"],"correctAnswer":3,"explanation":"TPS = Transaction Processing System.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 2 · Types of CBIS","sourceType":"lecture"},{"id":"L02-Q010","subject":"مبادئ نظم المعلومات","axis":3,"topic":"Types of CBIS","question":"Which system gives top management access to strategic information?","options":["MIS","OAS","TPS","EIS"],"correctAnswer":3,"explanation":"EIS للإدارة العليا. وMIS للإدارة الوسطى.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 2 · Types of CBIS","sourceType":"lecture"},{"id":"L02-Q011","subject":"مبادئ نظم المعلومات","axis":3,"topic":"Types of CBIS","question":"Email and word processing are examples of:","options":["Office Automation Systems (OAS)","TPS","DSS","EIS"],"correctAnswer":0,"explanation":"OAS تسهّل التواصل وإدارة البيانات.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 2 · Types of CBIS","sourceType":"lecture"},{"id":"L03-Q001","subject":"مبادئ نظم المعلومات","axis":1,"topic":"E-commerce & ERP","question":"Business-to-consumer e-commerce is abbreviated:","options":["B2B","B2C","C2C","G2G"],"correctAnswer":1,"explanation":"B2B شركة لشركة، B2C شركة لمستهلك، C2C مستهلك لمستهلك.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 3 · E-commerce & ERP","sourceType":"lecture"},{"id":"L03-Q002","subject":"مبادئ نظم المعلومات","axis":1,"topic":"E-commerce & ERP","question":"Mobile commerce (m-commerce) uses:","options":["Only desktop PCs connected by cables to place orders online","Mobile wireless devices to place orders and do business","Paper forms","Mainframes only"],"correctAnswer":1,"explanation":"m-commerce تجارة عبر الأجهزة المحمولة.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 3 · E-commerce & ERP","sourceType":"lecture"},{"id":"L03-Q003","subject":"مبادئ نظم المعلومات","axis":1,"topic":"E-commerce & ERP","question":"E-business goes beyond e-commerce by:","options":["Using IS and the Internet for all business tasks such as accounting and HR","Selling products only online, while all other business tasks stay fully manual","Only buying supplies","Only advertising"],"correctAnswer":0,"explanation":"E-business يشمل كل الوظائف: محاسبة، تمويل، تسويق، موارد بشرية.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 3 · E-commerce & ERP","sourceType":"lecture"},{"id":"L03-Q004","subject":"مبادئ نظم المعلومات","axis":1,"topic":"E-commerce & ERP","question":"An ERP system is:","options":["A single payroll program used only by one department at one site of the organization","A hardware device","Integrated programs managing vital operations of an entire multisite organization","A search engine"],"correctAnswer":2,"explanation":"ERP أنظمة متكاملة تدير عمليات المؤسسة كلها.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 3 · E-commerce & ERP","sourceType":"lecture"},{"id":"L03-Q005","subject":"مبادئ نظم المعلومات","axis":2,"topic":"TPS, MIS, DSS","question":"A transaction processing system was:","options":["The newest system, developed after all other business applications","Used only by executives","The first computer application developed for most organizations","A type of hardware"],"correctAnswer":2,"explanation":"معالجة المعاملات كانت أول تطبيق حاسوبي في أغلب المؤسسات.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 3 · TPS, MIS, DSS","sourceType":"lecture"},{"id":"L03-Q006","subject":"مبادئ نظم المعلومات","axis":2,"topic":"TPS, MIS, DSS","question":"An MIS helps an organization \"do things right\" while a DSS helps:","options":["Do the right thing","Store data","Print reports","Buy hardware"],"correctAnswer":0,"explanation":"MIS تقارير روتينية، وDSS لدعم قرار محدد.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 3 · TPS, MIS, DSS","sourceType":"lecture"},{"id":"L03-Q007","subject":"مبادئ نظم المعلومات","axis":2,"topic":"TPS, MIS, DSS","question":"A DSS typically includes:","options":["Only a printer and a keyboard for data entry","Model base, database, and user interface","Only a network","Only a keyboard"],"correctAnswer":1,"explanation":"مكونات DSS: Model base + Database + User interface. وMMS تدير الـ model base وDBMS تدير الـ database.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 3 · TPS, MIS, DSS","sourceType":"lecture"},{"id":"L03-Q008","subject":"مبادئ نظم المعلومات","axis":2,"topic":"TPS, MIS, DSS","question":"MIS standard reports draw data from:","options":["Social media","TPS or ERP","The user interface only","Hardware"],"correctAnswer":1,"explanation":"MIS تعتمد على بيانات TPS/ERP.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 3 · TPS, MIS, DSS","sourceType":"lecture"},{"id":"L03-Q009","subject":"مبادئ نظم المعلومات","axis":3,"topic":"KMS & AI","question":"A knowledge management system:","options":["Stores and retrieves knowledge and improves collaboration","Only handles payroll and billing transactions for the company","Only prints","Designs chips"],"correctAnswer":0,"explanation":"KMS تلتقط المعرفة وتحتفظ بها لاستخدامها لاحقاً.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 3 · KMS & AI","sourceType":"lecture"},{"id":"L03-Q010","subject":"مبادئ نظم المعلومات","axis":3,"topic":"KMS & AI","question":"Artificial Intelligence (AI) is a field where:","options":["A computer system takes on characteristics of human intelligence","A person learns to type faster by using computer keyboard software","Data is deleted","Networks are built"],"correctAnswer":0,"explanation":"AI تحاكي الذكاء البشري.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 3 · KMS & AI","sourceType":"lecture"},{"id":"L03-Q011","subject":"مبادئ نظم المعلومات","axis":4,"topic":"Systems Development (SDLC)","question":"The correct order of the systems development life cycle is:","options":["Design, Analysis, Investigation, Testing","Construction, Disposition, Design","Investigation, Analysis, Design, Construction, Integration & Testing, Implementation, Operation & Maintenance, Disposition","Testing, Investigation, Implementation"],"correctAnswer":2,"explanation":"ثمان مراحل. لاحظ أن Disposition هي الأخيرة.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 3 · Systems Development (SDLC)","sourceType":"lecture"},{"id":"L03-Q012","subject":"مبادئ نظم المعلومات","axis":4,"topic":"Systems Development (SDLC)","question":"Systems analysis involves:","options":["Installing the new hardware and software and putting them into operation","Retiring the system","Writing the user manual","Studying the existing system and defining system requirements"],"correctAnswer":3,"explanation":"Analysis = دراسة النظام الحالي ومقابلة المستخدمين لتحديد المتطلبات.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 3 · Systems Development (SDLC)","sourceType":"lecture"},{"id":"L03-Q013","subject":"مبادئ نظم المعلومات","axis":4,"topic":"Systems Development (SDLC)","question":"Which SDLC phase links all components to show the system meets requirements?","options":["Integration and testing","Design","Disposition","Investigation"],"correctAnswer":0,"explanation":"Integration & Testing = ربط كل المكونات والتحقق من تلبية المتطلبات.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 3 · Systems Development (SDLC)","sourceType":"lecture"},{"id":"L03-Q014","subject":"مبادئ نظم المعلومات","axis":4,"topic":"Systems Development (SDLC)","question":"Disposition refers to:","options":["Installing the system and starting its daily operation","Coding","Gathering requirements","Activities at the end of the system's useful life"],"correctAnswer":3,"explanation":"Disposition = نهاية عمر النظام.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 3 · Systems Development (SDLC)","sourceType":"lecture"},{"id":"L04-Q001","subject":"مبادئ نظم المعلومات","axis":1,"topic":"Types of IS & Complements","question":"Word processing and spreadsheet software are examples of:","options":["Personal IS","Group IS","Enterprise IS","Supply chain"],"correctAnswer":0,"explanation":"Personal IS ترفع إنتاجية الفرد.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 4 · Types of IS & Complements","sourceType":"lecture"},{"id":"L04-Q002","subject":"مبادئ نظم المعلومات","axis":1,"topic":"Types of IS & Complements","question":"Wikis and Web conferencing are examples of:","options":["Personal IS","Enterprise IS","Group IS","Reengineering"],"correctAnswer":2,"explanation":"Group IS تدعم التعاون داخل فريق العمل.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 4 · Types of IS & Complements","sourceType":"lecture"},{"id":"L04-Q003","subject":"مبادئ نظم المعلومات","axis":1,"topic":"Types of IS & Complements","question":"Which is an organizational complement for IS success?","options":["Well-trained workers","Faster printers","Cheaper cables","Larger screens"],"correctAnswer":0,"explanation":"المكملات: عاملون مدربون، دعم، عمل جماعي، عمليات معاد تصميمها، صلاحيات قرار جديدة.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 4 · Types of IS & Complements","sourceType":"lecture"},{"id":"L04-Q004","subject":"مبادئ نظم المعلومات","axis":2,"topic":"Value Chain & SCM","question":"Which is a PRIMARY activity in the value chain?","options":["Procurement","Human resource management","Accounting and finance","Inbound logistics"],"correctAnswer":3,"explanation":"الأنشطة الرئيسية: Inbound logistics, Operations, Outbound logistics, Marketing & sales, Service. أما الدعم: technology infrastructure, HR, accounting & finance, procurement.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 4 · Value Chain & SCM","sourceType":"lecture"},{"id":"L04-Q005","subject":"مبادئ نظم المعلومات","axis":2,"topic":"Value Chain & SCM","question":"A supply chain is linked together through:","options":["Physical flows and information flows","Only physical flows of goods and materials","Only money","Only people"],"correctAnswer":0,"explanation":"التدفق المادي والمعلوماتي.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 4 · Value Chain & SCM","sourceType":"lecture"},{"id":"L04-Q006","subject":"مبادئ نظم المعلومات","axis":2,"topic":"Value Chain & SCM","question":"The value chain:","options":["Only stores goods in warehouses without changing their value","Is a type of network","Reduces value","Transforms inputs into outputs while increasing value"],"correctAnswer":3,"explanation":"Value chain سلسلة أنشطة تزيد قيمة المدخلات.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 4 · Value Chain & SCM","sourceType":"lecture"},{"id":"L04-Q007","subject":"مبادئ نظم المعلومات","axis":3,"topic":"Change, BPR & Innovation","question":"Business Process Reengineering (BPR) is:","options":["Small, gradual and continuous improvements to existing business processes","Buying new hardware","Training only","Radical redesign of business processes to achieve breakthrough results"],"correctAnswer":3,"explanation":"BPR تغيير جذري. أما Continuous improvement فتحسين مستمر تدريجي.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 4 · Change, BPR & Innovation","sourceType":"lecture"},{"id":"L04-Q008","subject":"مبادئ نظم المعلومات","axis":3,"topic":"Change, BPR & Innovation","question":"Innovation is:","options":["Copying competitors' existing products and processes without adding any new ideas","Avoiding change","Reducing staff","Applying new ideas to products, processes and activities to increase value"],"correctAnswer":3,"explanation":"Innovation = تطبيق أفكار جديدة لزيادة القيمة.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 4 · Change, BPR & Innovation","sourceType":"lecture"},{"id":"L04-Q009","subject":"مبادئ نظم المعلومات","axis":3,"topic":"Change, BPR & Innovation","question":"The \"soft side\" of implementing change focuses on:","options":["Buying new software and installing it on all PCs","Network cabling","Database design","Helping employees embrace the new system"],"correctAnswer":3,"explanation":"الجانب الناعم يتعلق بتقبّل الناس للتغيير.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 4 · Change, BPR & Innovation","sourceType":"lecture"},{"id":"L05-Q001","subject":"مبادئ نظم المعلومات","axis":1,"topic":"Analytics vs BI","question":"Business analytics is:","options":["Extensive use of data and quantitative analysis for fact-based decisions","Typing reports by hand and filing them without any kind of quantitative analysis","Hardware repair","Network design"],"correctAnswer":0,"explanation":"Analytics = تحليل كمي لدعم قرارات مبنية على الحقائق.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 5 · Analytics vs BI","sourceType":"lecture"},{"id":"L05-Q002","subject":"مبادئ نظم المعلومات","axis":1,"topic":"Analytics vs BI","question":"Large collections of data used in BI include:","options":["Keyboards","Operating systems, compilers and device drivers","Compilers","Data warehouses, data marts and data lakes"],"correctAnswer":3,"explanation":"مصادر بيانات BI: Data warehouses, marts, lakes.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 5 · Analytics vs BI","sourceType":"lecture"},{"id":"L05-Q003","subject":"مبادئ نظم المعلومات","axis":2,"topic":"Benefits & Examples","question":"Kroger's inventory system, which reduced out-of-stock prescriptions, is an example of benefit:","options":["Detect fraud","Increase sales through pricing","Reduce routing costs","Improve forecasting"],"correctAnswer":3,"explanation":"Kroger = تحسين التنبؤ. DaimlerChrysler = زيادة المبيعات. Coca-Cola = خفض التكاليف.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 5 · Benefits & Examples","sourceType":"lecture"},{"id":"L05-Q004","subject":"مبادئ نظم المعلومات","axis":2,"topic":"Benefits & Examples","question":"Coca-Cola Enterprises saved $45 million a year using analytics for:","options":["Vehicle-routing optimization","Price-elasticity models","Fraud detection","Inventory visualization"],"correctAnswer":0,"explanation":"تحسين مسارات المركبات قلّل الوقود وعدد السائقين.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 5 · Benefits & Examples","sourceType":"lecture"},{"id":"L05-Q005","subject":"مبادئ نظم المعلومات","axis":3,"topic":"Data Scientist & Tools","question":"First and foremost, effective BI requires:","options":["More printers and faster typing for the staff who prepare reports","Faster typing","A solid data management program including data governance","Larger offices"],"correctAnswer":2,"explanation":"أول مكوّن: إدارة بيانات سليمة وحوكمة بيانات.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 5 · Data Scientist & Tools","sourceType":"lecture"},{"id":"L05-Q006","subject":"مبادئ نظم المعلومات","axis":3,"topic":"Data Scientist & Tools","question":"Which is a BI and analytics tool?","options":["BIOS","OLAP","Kernel","RAID"],"correctAnswer":1,"explanation":"الأدوات: Spreadsheets, Reporting & querying, Data visualization, OLAP, Data mining, Dashboards.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 5 · Data Scientist & Tools","sourceType":"lecture"},{"id":"L06-Q001","subject":"مبادئ نظم المعلومات","axis":1,"topic":"IS Functions & Roles","question":"The three main functions of a typical IS organization are:","options":["Input, process, output","Operations, development, support","Plan, build, test","Sales, HR, finance"],"correctAnswer":1,"explanation":"Operations وDevelopment وSupport.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 6 · IS Functions & Roles","sourceType":"lecture"},{"id":"L06-Q002","subject":"مبادئ نظم المعلومات","axis":1,"topic":"IS Functions & Roles","question":"Which group handles day-to-day running of IS hardware and capacity planning?","options":["Development","Support","Marketing","Operations"],"correctAnswer":3,"explanation":"Operations تشغّل الأجهزة يومياً وتخطط للسعة.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 6 · IS Functions & Roles","sourceType":"lecture"},{"id":"L06-Q003","subject":"مبادئ نظم المعلومات","axis":1,"topic":"IS Functions & Roles","question":"Help desk personnel belong to:","options":["Support","Development","Operations","Senior management"],"correctAnswer":0,"explanation":"Support تخدم المستخدمين وتحل مشاكلهم.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 6 · IS Functions & Roles","sourceType":"lecture"},{"id":"L06-Q004","subject":"مبادئ نظم المعلومات","axis":2,"topic":"Skills & Certification","question":"Certification such as CISSP is:","options":["A programming language used to write secure network applications","A process confirming an individual can perform particular tasks","A type of server","A database"],"correctAnswer":1,"explanation":"Certification شهادة تثبت مهارات معينة.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 6 · Skills & Certification","sourceType":"lecture"},{"id":"L07-Q001","subject":"مبادئ نظم المعلومات","axis":1,"topic":"CPU & Registers","question":"The three primary elements of the CPU are:","options":["RAM, ROM, disk","Bus, cache, monitor","Input, output, storage","ALU, control unit, registers"],"correctAnswer":3,"explanation":"CPU = ALU + Control Unit + Registers.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 7 · CPU & Registers","sourceType":"lecture"},{"id":"L07-Q002","subject":"مبادئ نظم المعلومات","axis":1,"topic":"CPU & Registers","question":"The ALU performs:","options":["Printing","Long-term storage of files and programs on the hard disk","Network routing","Mathematical calculations and logical comparisons"],"correctAnswer":3,"explanation":"ALU وحدة الحساب والمنطق. وControl Unit تفك التعليمات وتنسق تدفق البيانات.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 7 · CPU & Registers","sourceType":"lecture"},{"id":"L07-Q003","subject":"مبادئ نظم المعلومات","axis":1,"topic":"CPU & Registers","question":"Registers are:","options":["Network cables that connect the CPU to other computers","Optical disks","High-speed storage areas inside the CPU","Output devices"],"correctAnswer":2,"explanation":"Registers تخزين فائق السرعة داخل CPU.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 7 · CPU & Registers","sourceType":"lecture"},{"id":"L07-Q004","subject":"مبادئ نظم المعلومات","axis":1,"topic":"CPU & Registers","question":"A bus is:","options":["A memory chip that stores data permanently when the power is off","An operating system","A set of physical connections shared by hardware components","A program"],"correctAnswer":2,"explanation":"Bus = مسار اتصال مشترك بين المكونات.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 7 · CPU & Registers","sourceType":"lecture"},{"id":"L07-Q005","subject":"مبادئ نظم المعلومات","axis":2,"topic":"Memory & Speed","question":"Clock speed is measured in:","options":["Gigabytes","Gigahertz (GHz)","Megapixels","Watts"],"correctAnswer":1,"explanation":"GHz = مليارات الدورات في الثانية.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 7 · Memory & Speed","sourceType":"lecture"},{"id":"L07-Q006","subject":"مبادئ نظم المعلومات","axis":2,"topic":"Memory & Speed","question":"Which memory is nonvolatile and keeps contents when power is removed?","options":["ROM","RAM","Registers","Cache"],"correctAnswer":0,"explanation":"ROM دائمة، وRAM مؤقتة.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 7 · Memory & Speed","sourceType":"lecture"},{"id":"L07-Q007","subject":"مبادئ نظم المعلومات","axis":2,"topic":"Memory & Speed","question":"Primary storage is also called:","options":["Secondary storage","Main memory","Tape","Cloud"],"correctAnswer":1,"explanation":"Primary storage = main memory = memory.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 7 · Memory & Speed","sourceType":"lecture"},{"id":"L07-Q008","subject":"مبادئ نظم المعلومات","axis":3,"topic":"Multiprocessing","question":"A microprocessor that combines two or more independent processors is:","options":["Single-core","Register","Bus","Multicore"],"correctAnswer":3,"explanation":"Multicore يقسم العمل ويرفع الأداء.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 7 · Multiprocessing","sourceType":"lecture"},{"id":"L07-Q009","subject":"مبادئ نظم المعلومات","axis":3,"topic":"Multiprocessing","question":"Using many computers owned by different parties to solve one problem is:","options":["Parallel computing","Grid computing","Virtual server","Thin client"],"correctAnswer":1,"explanation":"Grid = حاسبات متعددة، وهو أرخص أسلوب للمعالجة المتوازية.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 7 · Multiprocessing","sourceType":"lecture"},{"id":"L08-Q001","subject":"مبادئ نظم المعلومات","axis":1,"topic":"Secondary Storage","question":"Which access method requires data to be read in the order it is stored?","options":["Direct access","Random access","Sequential access","Parallel access"],"correctAnswer":2,"explanation":"Sequential مثل الشريط المغناطيسي، وDirect مثل HDD.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 8 · Secondary Storage","sourceType":"lecture"},{"id":"L08-Q002","subject":"مبادئ نظم المعلومات","axis":1,"topic":"Secondary Storage","question":"Magnetic tape is now mainly used for:","options":["Fast random access to live data","Backups of critical data","Gaming","Printing"],"correctAnswer":1,"explanation":"الشريط للنسخ الاحتياطي وللتعافي من الكوارث.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 8 · Secondary Storage","sourceType":"lecture"},{"id":"L08-Q003","subject":"مبادئ نظم المعلومات","axis":1,"topic":"Secondary Storage","question":"RAID is used to:","options":["Print faster","Rebuild lost data if a hard drive fails","Connect computers to the Internet faster","Compile code"],"correctAnswer":1,"explanation":"RAID تنشئ خريطة إعادة بناء للبيانات.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 8 · Secondary Storage","sourceType":"lecture"},{"id":"L08-Q004","subject":"مبادئ نظم المعلومات","axis":1,"topic":"Secondary Storage","question":"SSDs compared with HDDs:","options":["Use memory chips, less power and faster access","Use spinning magnetic disks and consume more power","Are sequential","Are slower"],"correctAnswer":0,"explanation":"SSD أسرع وأقل استهلاكاً للطاقة.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 8 · Secondary Storage","sourceType":"lecture"},{"id":"L08-Q005","subject":"مبادئ نظم المعلومات","axis":2,"topic":"Enterprise Storage","question":"A Storage Area Network (SAN) is:","options":["A single external hard drive connected directly to one desktop personal computer","An operating system","A laptop","A high-speed network integrating different storage devices into one system"],"correctAnswer":3,"explanation":"SAN تدمج HDD وtape وSSD في نظام واحد.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 8 · Enterprise Storage","sourceType":"lecture"},{"id":"L08-Q006","subject":"مبادئ نظم المعلومات","axis":2,"topic":"Enterprise Storage","question":"Storage as a Service means:","options":["Buying your own tape drives and storing all backups on site","A provider rents storage space accessed via the Internet","Using only USB","Printing documents"],"correctAnswer":1,"explanation":"تأجير مساحة تخزين عبر الإنترنت.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 8 · Enterprise Storage","sourceType":"lecture"},{"id":"L08-Q007","subject":"مبادئ نظم المعلومات","axis":3,"topic":"Types of Computers","question":"A thin client is:","options":["A powerful workstation with large local hard drives and a fast processor","A supercomputer","A low-cost, centrally managed computer with no local storage drives","A server farm"],"correctAnswer":2,"explanation":"Thin client تناسب بيئة cloud.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 8 · Types of Computers","sourceType":"lecture"},{"id":"L08-Q008","subject":"مبادئ نظم المعلومات","axis":3,"topic":"Types of Computers","question":"Which computers have the fastest processing speed and highest performance?","options":["Mainframes","Laptops","Supercomputers","Servers"],"correctAnswer":2,"explanation":"Supercomputers الأقوى، وMainframe يخدم مئات المستخدمين.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 8 · Types of Computers","sourceType":"lecture"},{"id":"L08-Q009","subject":"مبادئ نظم المعلومات","axis":3,"topic":"Types of Computers","question":"A virtual server:","options":["Combines many physical servers together into one large physical server farm","Logically divides one physical server into multiple logical servers","Is a mobile phone","Is a data center"],"correctAnswer":1,"explanation":"Virtual server = تقسيم منطقي لخادم واحد.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 8 · Types of Computers","sourceType":"lecture"},{"id":"L08-Q010","subject":"مبادئ نظم المعلومات","axis":3,"topic":"Types of Computers","question":"Green computing is concerned with:","options":["Building faster CPUs and larger data centers regardless of their energy consumption","Efficient and environmentally responsible design, use and disposal of IS products","Faster CPUs","Free software"],"correctAnswer":1,"explanation":"Green computing = صديق للبيئة.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 8 · Types of Computers","sourceType":"lecture"},{"id":"L09-Q001","subject":"مبادئ نظم المعلومات","axis":1,"topic":"System Software","question":"The kernel is:","options":["The heart of the operating system controlling critical processes","A utility program that the user runs to scan and defragment disks","Middleware","An application"],"correctAnswer":0,"explanation":"Kernel قلب نظام التشغيل.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 9 · System Software","sourceType":"lecture"},{"id":"L09-Q002","subject":"مبادئ نظم المعلومات","axis":1,"topic":"System Software","question":"Which software provides messaging so different applications can exchange data?","options":["Utility","Compiler","Spreadsheet","Middleware"],"correctAnswer":3,"explanation":"Middleware أدّى لظهور SOA.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 9 · System Software","sourceType":"lecture"},{"id":"L09-Q003","subject":"مبادئ نظم المعلومات","axis":1,"topic":"System Software","question":"System software includes:","options":["Word processing, spreadsheets and presentation tools","Games only","Operating systems, utilities, middleware","Websites"],"correctAnswer":2,"explanation":"System software تنسق عمل الأجهزة والبرامج.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 9 · System Software","sourceType":"lecture"},{"id":"L09-Q004","subject":"مبادئ نظم المعلومات","axis":2,"topic":"Application Software","question":"One-of-a-kind software designed for a specific application and owned by its user is:","options":["Proprietary software","Off-the-shelf software","Open-source","SaaS"],"correctAnswer":0,"explanation":"Proprietary للاحتياجات الفريدة، وOff-the-shelf للاحتياجات المشتركة.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 9 · Application Software","sourceType":"lecture"},{"id":"L09-Q005","subject":"مبادئ نظم المعلومات","axis":2,"topic":"Application Software","question":"Software as a Service (SaaS) allows businesses to:","options":["Buy the source code and run it on their own servers","Build hardware","Subscribe to Web-delivered application software","Repair bugs"],"correctAnswer":2,"explanation":"SaaS = اشتراك في تطبيق عبر الويب.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 9 · Application Software","sourceType":"lecture"},{"id":"L09-Q006","subject":"مبادئ نظم المعلومات","axis":2,"topic":"Application Software","question":"Software supporting teamwork across locations is:","options":["Personal application software","Utility","Kernel","Workgroup application software"],"correctAnswer":3,"explanation":"Workgroup = لدعم الفريق.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 9 · Application Software","sourceType":"lecture"},{"id":"L10-Q001","subject":"مبادئ نظم المعلومات","axis":1,"topic":"Bugs","question":"A software bug is:","options":["A virus that is deliberately installed to damage the computer","A hardware part","A defect keeping a program from performing as users expect","A license"],"correctAnswer":2,"explanation":"Bug = عيب في البرنامج. وهي حتمية ما دام البشر يبرمجون.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 10 · Bugs","sourceType":"lecture"},{"id":"L10-Q002","subject":"مبادئ نظم المعلومات","axis":1,"topic":"Bugs","question":"To reduce the impact of bugs you should:","options":["Never update","Ignore errors","Register software and install the latest updates and patches","Buy the newest release immediately on the first day it comes out"],"correctAnswer":2,"explanation":"سجّل البرنامج وثبّت التحديثات. وقد يفيد الانتظار قبل شراء الإصدار الجديد.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 10 · Bugs","sourceType":"lecture"},{"id":"L10-Q003","subject":"مبادئ نظم المعلومات","axis":2,"topic":"Licenses & Open Source","question":"When you buy software you usually:","options":["Own the source code and all rights to the program","Can copy it freely","Receive a license to use it, not ownership","Can resell it"],"correctAnswer":2,"explanation":"الترخيص يمنح حق الاستخدام فقط.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 10 · Licenses & Open Source","sourceType":"lecture"},{"id":"L10-Q004","subject":"مبادئ نظم المعلومات","axis":2,"topic":"Licenses & Open Source","question":"Open-source software is:","options":["Always paid","Distributed with source code available to study and change","Closed source software whose code is kept secret by the vendor","Only for banks"],"correctAnswer":1,"explanation":"Open-source مفتوح المصدر، وعادة مجاني.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 10 · Licenses & Open Source","sourceType":"lecture"},{"id":"L10-Q005","subject":"مبادئ نظم المعلومات","axis":2,"topic":"Licenses & Open Source","question":"The biggest stumbling block for open-source in companies is:","options":["Cost","Software support","Speed","Source code"],"correctAnswer":1,"explanation":"الرخصة التجارية تأتي بضمان ودعم، والمفتوح لا.","sourceFile":"مقرر مبادئ نظم المعلومات","pageOrSlide":"المحاضرة 10 · Licenses & Open Source","sourceType":"lecture"}]</script>
+<script id="extra" type="application/json">{"TF":[[1,"«Data» معناه: Raw facts",true,"عبارة صحيحة كما في المقرر."],[1,"«Information» معناه: Information + Understanding + Experience",false,"الصحيح: Processed data with added value"],[1,"«Knowledge» معناه: Information + Understanding + Experience",true,"عبارة صحيحة كما في المقرر."],[2,"«CBIS» معناه: Intranet access for selected outsiders",false,"الصحيح: Hardware, software, databases, telecom, people, procedures"],[2,"«Intranet» معناه: Internal network using Web technologies",true,"عبارة صحيحة كما في المقرر."],[2,"«Extranet» معناه: Hardware, software, databases, telecom, people, procedures",false,"الصحيح: Intranet access for selected outsiders"],[2,"«TPS» معناه: Handles daily routine transactions",true,"عبارة صحيحة كما في المقرر."],[3,"«MIS» معناه: Supports problem-specific decisions (model base, database, UI)",false,"الصحيح: Routine reports for managers"],[3,"«DSS» معناه: Supports problem-specific decisions (model base, database, UI)",true,"عبارة صحيحة كما في المقرر."],[3,"«ERP» معناه: Supports problem-specific decisions (model base, database, UI)",false,"الصحيح: Integrated programs managing whole-organization operations"],[4,"«Value chain» معناه: Activities that increase the value of inputs",true,"عبارة صحيحة كما في المقرر."],[4,"«SCM» معناه: Radical redesign of business processes",false,"الصحيح: Managing all activities to deliver the right product at the right time"],[4,"«BPR» معناه: Radical redesign of business processes",true,"عبارة صحيحة كما في المقرر."],[5,"«Business analytics» معناه: Online analytical processing (BI tool)",false,"الصحيح: Quantitative analysis for fact-based decisions"],[5,"«OLAP» معناه: Online analytical processing (BI tool)",true,"عبارة صحيحة كما في المقرر."],[7,"«ALU» معناه: Nonvolatile memory with fixed contents",false,"الصحيح: Calculations and logical comparisons"],[7,"«Register» معناه: High-speed storage inside the CPU",true,"عبارة صحيحة كما في المقرر."],[7,"«ROM» معناه: Calculations and logical comparisons",false,"الصحيح: Nonvolatile memory with fixed contents"],[8,"«RAID» معناه: Rebuilds data if a disk fails",true,"عبارة صحيحة كما في المقرر."],[8,"«SAN» معناه: Rebuilds data if a disk fails",false,"الصحيح: High-speed network integrating storage devices"],[8,"«Thin client» معناه: Low-cost computer with no local storage",true,"عبارة صحيحة كما في المقرر."],[9,"«Kernel» معناه: Lets applications exchange data",false,"الصحيح: Heart of the operating system"],[9,"«Middleware» معناه: Lets applications exchange data",true,"عبارة صحيحة كما في المقرر."],[9,"«SaaS» معناه: Lets applications exchange data",false,"الصحيح: Subscription to Web-delivered software"],[10,"«Open-source» معناه: Free software with source code available",true,"عبارة صحيحة كما في المقرر."]],"FILL":[],"CMP":[["TPS vs MIS vs DSS",["TPS","MIS","DSS"],[["Records daily payroll and billing",0],["Standard reports for managers",1],["Supports problem-specific decisions",2],["Helps do the right thing",2],["Helps do things right",1],["First computer application in organizations",0]],2],["Primary vs Support activity",["Primary","Support"],[["Inbound logistics",0],["Procurement",1],["Operations",0],["Human resource management",1],["Marketing and sales",0],["Accounting and finance",1],["Service",0],["Technology infrastructure",1]],4],["RAM vs ROM",["RAM","ROM"],[["Temporary storage of instructions and data",0],["Nonvolatile, contents not lost without power",1],["Contents fixed",1],["Volatile",0]],7],["Sequential vs Direct access",["Sequential","Direct"],[["Magnetic tape",0],["Hard disk drive",1],["Data read in stored order",0],["Retrieve without passing other data",1]],8],["Proprietary vs Off-the-shelf",["Proprietary","Off-the-shelf"],[["Designed for one specific application",0],["Produced by vendors for common needs",1],["Gives competitive advantage",0],["Microsoft Office",1]],9],["BPR vs Continuous improvement",["BPR","Continuous improvement"],[["Radical redesign",0],["Constantly seeking small improvements",1],["Breakthrough results",0],["Ongoing step-by-step",1]],4],["System vs Application software",["System","Application"],[["Operating system",0],["Spreadsheet",1],["Utility programs",0],["Word processor",1],["Middleware",0],["Helps users solve particular problems",1]],9]],"ORD":[["SDLC phases",["Investigation","Analysis","Design","Construction","Integration and testing","Implementation","Operation and maintenance","Disposition"],3],["Data to information",["Select data","Organize data","Manipulate data"],1],["IS activities",["Input","Processing","Output","Feedback"],1],["Value chain primary activities",["Inbound logistics","Operations","Outbound logistics","Marketing and sales","Service"],4]],"CARDS":[["Data","Raw facts",1],["Information","Processed data with added value",1],["Knowledge","Information + Understanding + Experience",1],["CBIS","Hardware, software, databases, telecom, people, procedures",2],["Intranet","Internal network using Web technologies",2],["Extranet","Intranet access for selected outsiders",2],["TPS","Handles daily routine transactions",2],["MIS","Routine reports for managers",3],["DSS","Supports problem-specific decisions (model base, database, UI)",3],["ERP","Integrated programs managing whole-organization operations",3],["Value chain","Activities that increase the value of inputs",4],["SCM","Managing all activities to deliver the right product at the right time",4],["BPR","Radical redesign of business processes",4],["Business analytics","Quantitative analysis for fact-based decisions",5],["OLAP","Online analytical processing (BI tool)",5],["ALU","Calculations and logical comparisons",7],["Register","High-speed storage inside the CPU",7],["ROM","Nonvolatile memory with fixed contents",7],["RAID","Rebuilds data if a disk fails",8],["SAN","High-speed network integrating storage devices",8],["Thin client","Low-cost computer with no local storage",8],["Kernel","Heart of the operating system",9],["Middleware","Lets applications exchange data",9],["SaaS","Subscription to Web-delivered software",9],["Open-source","Free software with source code available",10]],"SUM":[],"TIPS":["الفرق بين Data وInformation: الرقم 85 بيانات، أما \"متوسط الطالب 85\" فمعلومة.","IT أدوات (hardware, software, databases, networks)، وCBIS تضيف People وProcedures.","MIS = do things right، وDSS = do the right thing. حفظ هذه الجملة يحل أسئلة كثيرة.","Intranet داخلي، وExtranet لشركاء مختارين، وInternet عام للجميع.","في Value chain: الأنشطة الرئيسية 5 والداعمة 4. أسئلة \"أيها ليس رئيسياً؟\" شائعة.","BPR جذري وسريع، وContinuous improvement تدريجي ومستمر.","RAM مؤقتة (volatile)، وROM دائمة (nonvolatile).","Sequential مثل الشريط، وDirect مثل القرص الصلب وSSD.","في الامتحان الإنجليزي ركّز على الكلمة المفتاحية في السؤال مثل raw, routine, radical, nonvolatile.","جرّب محاكي الامتحان قبل الامتحان بيومين، وراجع مواضعك الضعيفة بعده."],"NOTES":[]}</script>
+<script>
+"use strict";
+const BANK = JSON.parse(document.getElementById("bank").textContent);
+const BY_ID = new Map(BANK.map(q => [q.id, q]));
+const KEY = "batch33-information-systems-trainer-v2";
+const LECTURES = ["Data, Information & Knowledge", "CBIS", "Business Information Systems", "IS in Organizations", "BI & Analytics", "Careers in IS", "Hardware", "Storage & Computer Types", "Software", "Software Issues"];
+const app = document.getElementById("app");
+const lectureOf = id => Number(id.slice(1, 3));
+const axisKey = q => lectureOf(q.id) + "-" + q.axis;
+const AXES = LECTURES.map((_, i) => {
+  const m = new Map();
+  BANK.filter(q => lectureOf(q.id) === i + 1).forEach(q => m.set(q.axis, q.topic));
+  return [...m].sort((a, b) => a[0] - b[0]).map(([axis, name]) => ({key: (i + 1) + "-" + axis, lecture: i + 1, axis, name}));
+});
+const ALL_KEYS = AXES.flat().map(a => a.key);
+const AXIS_NAME = new Map(AXES.flat().map(a => [a.key, a]));
+let attempt = null;               // {items:[{id,order}], answers:[], index, flags:[], deadline}
+let timerTick = 0;
+let setup = {axes: new Set(ALL_KEYS), count: 10, timed: 0};
+let storageOk = true;
+
+/* ---------- local storage (current attempt only) ---------- */
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(attempt)); storageOk = true; }
+  catch (e) { storageOk = false; }
+}
+function clearSaved() { try { localStorage.removeItem(KEY); } catch (e) {} }
+function loadSaved() {
+  try {
+    const a = JSON.parse(localStorage.getItem(KEY));
+    const valid = a && Array.isArray(a.items) && a.items.length > 0 && Array.isArray(a.answers) &&
+      a.answers.length === a.items.length &&
+      Number.isInteger(a.index) && a.index >= 0 && a.index < a.items.length &&
+      a.items.every(it => it && BY_ID.has(it.id) && Array.isArray(it.order) && [...it.order].sort().join() === "0,1,2,3") &&
+      a.answers.every(v => v === null || [0,1,2,3].includes(v)) &&
+      (a.deadline == null || typeof a.deadline === "number");
+    if (valid && !(Array.isArray(a.flags) && a.flags.length === a.items.length)) a.flags = a.items.map(() => false);
+    return valid ? a : null;
+  } catch (e) { return null; }
+}
+
+/* ---------- logic ---------- */
+function shuffle(list) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function pick(keys, count) {
+  // distribute questions evenly across the chosen axes (round-robin)
+  const groups = shuffle([...keys]).map(k => shuffle(BANK.filter(q => axisKey(q) === k)));
+  const total = groups.reduce((s, g) => s + g.length, 0);
+  const wanted = count === "all" ? total : Math.min(count, total);
+  const out = [];
+  for (let i = 0; out.length < wanted; i++)
+    for (const g of groups) if (g[i] && out.length < wanted) out.push(g[i].id);
+  return shuffle(out);
+}
+const MIN_PER_Q = 2.4; // ساعتان لكل 50 سؤالاً
+function start(ids, timed) {
+  attempt = {items: shuffle(ids).map(id => ({id, order: shuffle([0,1,2,3])})), answers: ids.map(() => null), index: 0,
+             flags: ids.map(() => false), deadline: timed ? Date.now() + Math.round(minutesFor(timed, ids.length) * 60000) : null};
+  save();
+  showQuiz();
+}
+function grade(a) {
+  const rows = a.items.map((it, i) => {
+    const q = BY_ID.get(it.id), chosen = a.answers[i];
+    return {q, order: it.order, chosen, ok: chosen === q.correctAnswer, number: i + 1, flagged: !!(a.flags && a.flags[i])};
+  });
+  return {rows, score: rows.filter(r => r.ok).length, total: rows.length,
+          missed: rows.filter(r => !r.ok).map(r => r.q.id), flagged: rows.filter(r => r.flagged).length, skipped: rows.filter(r => r.chosen === null).length};
+}
+
+/* ---------- DOM helpers ---------- */
+const PY_KW = new Set("False None True and as break case class continue def del elif else except finally for from global if import in is lambda match not or pass raise return try while with yield".split(" "));
+const PY_BI = new Set("print input len range int float str list tuple set dict type sum max min abs pow round sorted open super isinstance issubclass enumerate zip repr".split(" "));
+function codeBlock(src) {
+  const pre = el("pre", {class: "code", dir: "ltr", lang: "en", tabindex: "0", "aria-label": "الشفرة"});
+  const re = /(#[^\n]*)|([rbfRBF]?(?:"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)/g;
+  let last = 0, m;
+  while ((m = re.exec(src))) {
+    if (m.index > last) pre.append(src.slice(last, m.index));
+    let cls = m[1] ? "cm" : m[2] ? "st" : m[3] ? "nu" : PY_KW.has(m[4]) ? "kw" : PY_BI.has(m[4]) ? "bi" : /^\s*\(/.test(src.slice(re.lastIndex)) ? "fn" : null;
+    pre.append(cls ? el("span", {class: cls}, m[0]) : m[0]);
+    last = re.lastIndex;
+  }
+  pre.append(src.slice(last));
+  return pre;
+}
+const isCode = (q, o) => q.mono && !/[\u0600-\u06FF]/.test(q.options[o]);
+const optText = (q, o) => isCode(q, o) ? q.options[o] : rich(q.options[o]);
+const optProps = (q, o) => isCode(q, o) ? {class: "opt mono", dir: "ltr"} : {class: "opt"};
+const optSpan = (q, o) => isCode(q, o) ? el("span", {class: "mono", dir: "ltr"}, q.options[o]) : el("span", null, rich(q.options[o]));
+const TIMERS = [[0, "بدون"], [10, "10 د"], [15, "15 د"], [30, "30 د"], [60, "ساعة"], ["exam", "زمن الامتحان"]];
+const minutesFor = (t, n) => t === "exam" ? n * MIN_PER_Q : Number(t) || 0;
+function timerChips(get, set) {
+  const bs = TIMERS.map(([v, label]) => btn(label, () => { set(v); bs.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.timer === String(v)))); }, {"data-timer": v, "aria-pressed": String(String(get()) === String(v))}));
+  return el("div", {class: "chips wrap timers", id: "timers"}, bs);
+}
+function ask(msg, yes, onYes) {
+  const ov = el("div", {class: "ov", role: "dialog", "aria-modal": "true"});
+  ov.append(el("div", {class: "ovbox"}, el("p", null, msg), el("div", {class: "row"},
+    btn("إلغاء", () => ov.remove(), {id: "ask-no"}), btn(yes, () => { ov.remove(); onYes(); }, {class: "primary", id: "ask-yes"}))));
+  document.body.append(ov); ov.querySelector("#ask-yes").focus();
+}
+function explain(text) {
+  const i = text.indexOf("تنبيه:");
+  if (i < 0) return [el("p", null, el("strong", null, "التفسير: "), rich(text))];
+  return [i > 0 && el("p", null, el("strong", null, "التفسير: "), rich(text.slice(0, i).trim())),
+          el("p", {class: "note"}, el("strong", null, "تنبيه: "), rich(text.slice(i + 6).trim()))];
+}
+
+// Latin terms are isolated so that "C++" and similar render correctly inside Arabic text
+function rich(text) {
+  return String(text).split("$").map((part, i) => i % 2 === 0 ? richBase(part) : mathNode(part)).flat();
+}
+// tiny math markup inside $...$ : @f{a}{b} fraction, @s{a} sqrt, @r{n}{a} nth root, @b{a} overline, _x / _{..} sub, ^x / ^{..} sup
+function mathNode(src) {
+  let p = 0;
+  function arg() { p++; const n = seq(true); p++; return n; }
+  function seq(stop) {
+    const out = []; let buf = "";
+    const flush = () => { if (buf) { out.push(document.createTextNode(buf)); buf = ""; } };
+    while (p < src.length) {
+      const c = src[p];
+      if (stop && c === "}") break;
+      if (c === "@") {
+        flush();
+        const cmd = src[p + 1]; p += 2;
+        if (cmd === "f") { const a = arg(), b = arg(); out.push(el("span", {class: "fr"}, el("span", null, a), el("span", null, b))); }
+        else if (cmd === "s") { const a = arg(); out.push(el("span", {class: "rad"}, "\u221a", el("span", {class: "rv"}, a))); }
+        else if (cmd === "r") { const n = arg(), a = arg(); out.push(el("span", {class: "rad"}, el("sup", null, n), "\u221a", el("span", {class: "rv"}, a))); }
+        else if (cmd === "b") { out.push(el("span", {class: "mov"}, arg())); }
+        else if (cmd === "v") { out.push(el("span", {class: "vec"}, arg())); }
+        else if (cmd === "h") { out.push(el("span", {class: "hat"}, arg())); }
+        else if (cmd === "i") { const lo = arg(), up = arg(); out.push(el("span", {class: "int"}, "\u222b", el("span", {class: "lim"}, el("span", null, up), el("span", null, lo)))); }
+        else buf += cmd;
+      } else if (c === "_" || c === "^") {
+        flush(); p++;
+        const a = src[p] === "{" ? arg() : [document.createTextNode(src[p++] || "")];
+        out.push(el(c === "_" ? "sub" : "sup", null, a));
+      } else { buf += c; p++; }
+    }
+    flush(); return out;
+  }
+  return el("span", {class: "m"}, seq(false));
+}
+function richBase(text) {
+  return String(text).split(/([A-Za-z_#\[{('"<>*.0-9][\x20-\x7E]*[A-Za-z0-9_)\]}'">+*%]|[A-Za-z_])/).map((part, i) => {
+    if (i % 2 === 0) return part;
+    const b = document.createElement("bdi"); b.dir = "ltr"; b.textContent = part; return b;
+  });
+}
+function el(tag, props, ...kids) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) node.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat(2)) if (kid != null && kid !== false) node.append(kid);
+  return node;
+}
+const btn = (label, onclick, props) => el("button", {type: "button", onclick, ...props}, label);
+let onLeave = null;
+function render(name, ...nodes) {
+  if (onLeave) { onLeave(); onLeave = null; }
+  document.body.classList.toggle("dark", name === "welcome");
+  const tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.content = name === "welcome" ? "#070d14" : "#0f191e";
+  app.dataset.screen = name;
+  app.replaceChildren(...nodes.flat(2).filter(Boolean));
+  window.scrollTo(0, 0);
+  const h = app.querySelector("h1,h2");
+  if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); }
+}
+const storageWarning = () => !storageOk && el("p", {class: "warn"}, "تعذر الحفظ في هذا المتصفح: لا تحدّث الصفحة ولا تغلقها قبل إنهاء الاختبار.");
+
+/* ==================== مدرب الامتحان ==================== */
+const X = JSON.parse(document.getElementById("extra").textContent); // {TF, FILL, CMP, ORD, CARDS, SUM, TIPS, NOTES}
+const BANK_URL = "information-systems-bank.html";
+const pct = a => a == null ? "—" : Math.round(a * 100) + "%";
+
+/* ---------- storage ---------- */
+let ST = {q: {}, cards: {}, examDate: null, sessions: 0};
+try {
+  const s = JSON.parse(localStorage.getItem(KEY) || "null");
+  if (s && typeof s === "object") {
+    if (s.q && typeof s.q === "object") for (const [id, v] of Object.entries(s.q))
+      if (BY_ID.has(id) && Array.isArray(v) && v.length === 2 && v.every(Number.isInteger)) ST.q[id] = v;
+    if (s.cards && typeof s.cards === "object") for (const [k, v] of Object.entries(s.cards)) if ([1, 2, 3].includes(v)) ST.cards[k] = v;
+    if (typeof s.examDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.examDate)) ST.examDate = s.examDate;
+    if (Number.isInteger(s.sessions)) ST.sessions = s.sessions;
+  }
+} catch (e) {}
+function persist() { try { localStorage.setItem(KEY, JSON.stringify(ST)); storageOk = true; } catch (e) { storageOk = false; } }
+function rec(id, ok) { const s = ST.q[id] || (ST.q[id] = [0, 0]); s[0]++; if (ok) s[1]++; persist(); }
+const EXAM_KEY = KEY + "-exam";
+function saveExam(z) { try { localStorage.setItem(EXAM_KEY, JSON.stringify(z)); } catch (e) {} }
+function clearExam() { try { localStorage.removeItem(EXAM_KEY); } catch (e) {} }
+function loadExam() {
+  try {
+    const z = JSON.parse(localStorage.getItem(EXAM_KEY));
+    const ok = z && Array.isArray(z.items) && z.items.length > 0 && z.items.every(it => it && BY_ID.has(it.id) && Array.isArray(it.order) && [...it.order].sort().join() === "0,1,2,3") &&
+      Array.isArray(z.answers) && z.answers.length === z.items.length && z.answers.every(v => v === null || [0, 1, 2, 3].includes(v)) &&
+      Number.isInteger(z.index) && z.index >= 0 && z.index < z.items.length && (z.deadline == null || typeof z.deadline === "number");
+    return ok ? z : null;
+  } catch (e) { return null; }
+}
+
+/* ---------- stats ---------- */
+function statOf(filter) {
+  let n = 0, c = 0, k = 0, seen = 0;
+  for (const q of BANK) if (filter(q)) { k++; const s = ST.q[q.id]; if (s) { n += s[0]; c += s[1]; seen++; } }
+  return {n, c, k, seen, acc: n ? c / n : null};
+}
+function level(s) {
+  if (s.n < 3) return ["جديد", "lv-new"];
+  return s.acc >= .8 ? ["قوي", "lv-good"] : s.acc >= .5 ? ["متوسط", "lv-mid"] : ["ضعيف", "lv-bad"];
+}
+const weight = q => { const s = ST.q[q.id]; return s ? 1 + 3 * (1 - s[1] / s[0]) + (s[0] < 2 ? .4 : 0) : 1.6; };
+function sample(pool, k, focus) {
+  return pool.map(q => ({q, key: Math.pow(Math.random(), 1 / (focus ? weight(q) : 1))}))
+    .sort((a, b) => b.key - a.key).slice(0, k).map(x => x.q);
+}
+function axisRank() {
+  return AXES.flat().map(a => {
+    const s = statOf(q => axisKey(q) === a.key);
+    return {...a, s, score: s.n < 3 ? .45 - s.seen / 100 : s.acc};
+  }).sort((x, y) => x.score - y.score);
+}
+
+/* ---------- small UI helpers ---------- */
+const back = () => btn("الرئيسية", showHome, {class: "", id: "home-btn"});
+const bar = (i, n) => el("progress", {max: n, value: i, "aria-label": "التقدم"});
+function feedback(ok, ...body) {
+  return el("div", {class: "fb " + (ok ? "good" : "bad"), role: "status"}, el("strong", null, ok ? "✔ إجابة صحيحة" : "✘ إجابة خاطئة"), ...body);
+}
+let SEL = {ch: new Set(LECTURES.map((_, i) => i + 1)), n: 10, focus: true, examN: 25, timed: "exam"};
+function chapterChips(onchange) {
+  return el("div", {class: "chips wrap", id: "ch-chips"}, LECTURES.map((name, i) =>
+    btn(`م${i + 1}`, () => { const c = i + 1; if (SEL.ch.has(c)) { if (SEL.ch.size > 1) SEL.ch.delete(c); } else SEL.ch.add(c); onchange(); },
+      {"aria-pressed": String(SEL.ch.has(i + 1)), title: name, "aria-label": `المحاضرة ${i + 1}: ${name}`})));
+}
+const chapterLegend = () => el("p", {class: "mute small"}, LECTURES.map((n, i) => `م${i + 1} ${n}`).join(" · "));
+
+/* ---------- home ---------- */
+function daysLeft() {
+  if (!ST.examDate) return null;
+  const d = new Date(ST.examDate + "T00:00:00"), t = new Date(); t.setHours(0, 0, 0, 0);
+  return Math.round((d - t) / 86400000);
+}
+function showHome() {
+  const all = statOf(() => true), dl = daysLeft(), saved = loadExam();
+  const tiles = [
+    ["📝", "تدريب مخصص", () => showSetup("practice")],
+    ["⏱", "محاكي الامتحان", () => showSetup("exam")],
+    ["🎯", "تحدي 10 أسئلة", () => startPractice(sample(BANK, 10, true), "تحدي 10 أسئلة", BANK)],
+    ["🧩", "أكمل البيت", startFill],
+    ["✅", "صح أم خطأ", startTF],
+    ["🔀", "ميّز المتشابهات", showCmpList],
+    ["🔢", "رتّب الخطوات", showOrdList],
+    ["🃏", "بطاقات المفاهيم", () => startCards(0)],
+    ["📊", "قوتي وضعفي", showStats],
+    ["📅", "خطة حتى الامتحان", showPlan],
+    ["📚", "ملخص ونصائح", showSummary],
+    ["⚠️", "تنبيهات المقرر", showNotes],
+  ].filter(([, t]) => !((t === "أكمل البيت" && !X.FILL.length) || (t === "صح أم خطأ" && !X.TF.length) || (t === "تنبيهات المقرر" && !X.NOTES.length) || (t === "ميّز المتشابهات" && !X.CMP.length) || (t === "رتّب الخطوات" && !X.ORD.length)));
+  render("home",
+    el("h1", null, "مدرب امتحان مبادئ نظم المعلومات"),
+    el("div", {class: "card hero-card"},
+      el("p", null, `${BANK.length} سؤالاً من ${LECTURES.length} محاضرات، مع ${X.TF.length} عبارة صح وخطأ${X.FILL.length ? ` و${X.FILL.length} بيتاً لإكماله` : ""} و${X.CARDS.length} بطاقة.`),
+      el("p", {class: "mute", id: "progress-line"}, all.n ? `أجبت ${all.n} مرة، ودقتك ${pct(all.acc)}، وغطيت ${all.seen} من ${BANK.length} سؤالاً.` : "لم تبدأ بعد. ابدأ بتدريب سريع."),
+      dl != null && el("p", {class: "mute"}, dl > 0 ? `باقي على امتحانك ${dl} يوماً.` : dl === 0 ? "امتحانك اليوم. بالتوفيق!" : "مرّ موعد الامتحان المحفوظ، حدّثه من الخطة."),
+      btn("⚡ تدريب سريع: 10 أسئلة تركز على ضعفك", () => startPractice(sample(BANK, 10, true), "تدريب سريع", BANK), {class: "primary", id: "quick"})),
+    saved && btn(`متابعة الامتحان المحفوظ (${saved.answers.filter(v => v !== null).length} من ${saved.items.length})`, () => { Z = saved; showExamQ(); }, {class: "primary", id: "resume"}),
+    el("div", {class: "tiles"}, tiles.map(([ic, t, f]) => btn([el("span", {class: "ic", "aria-hidden": "true"}, ic), t], f, {class: "tile"}))),
+    el("div", {class: "card tip"}, el("strong", null, "💡 نصيحة: "), rich(X.TIPS[Math.floor(Math.random() * X.TIPS.length)])),
+    el("a", {class: "link", href: BANK_URL, id: "bank-link"}, "بنك الأسئلة الكامل بنظام MCQ ←"),
+    el("p", {class: "mute small"}, "للتدريب فقط. تُحفظ نتائجك على هذا الجهاز فقط ولا تُرسل إلى أي مكان."),
+    !storageOk && el("p", {class: "warn"}, "تعذر الحفظ في هذا المتصفح، فلن تُحفظ نتائجك."));
+}
+
+/* ---------- setup ---------- */
+function showSetup(mode) {
+  const ex = mode === "exam";
+  const pool = () => BANK.filter(q => SEL.ch.has(lectureOf(q.id)));
+  const counts = ex ? [25, 40, 50] : [10, 20, 40, "all"];
+  const key = ex ? "examN" : "n";
+  const info = el("p", {class: "mute", id: "info", "aria-live": "polite"});
+  const chips = counts.map(c => btn(c === "all" ? "الكل" : String(c), () => { SEL[key] = c; upd(); }, {"data-count": c}));
+  const focus = el("input", {type: "checkbox", id: "focus", checked: SEL.focus, onchange: e => { SEL.focus = e.target.checked; }});
+  let chWrap = el("div");
+  function upd() {
+    const n = pool().length, want = SEL[key] === "all" ? n : Math.min(SEL[key], n);
+    chips.forEach(c => c.setAttribute("aria-pressed", String(String(SEL[key]) === c.dataset.count)));
+    chWrap.replaceChildren(chapterChips(upd));
+    info.textContent = `المتاح ${n} سؤالاً، وسيحتوي ${ex ? "الامتحان" : "التدريب"} على ${want}` + (ex ? (SEL.timed ? `، والزمن ${Math.round(minutesFor(SEL.timed, want))} دقيقة.` : "، بلا مؤقت.") : ".");
+  }
+  render("setup",
+    el("h2", null, ex ? "محاكي الامتحان" : "تدريب مخصص"),
+    el("p", {class: "mute"}, ex ? "مثل الامتحان الحقيقي: بلا تصحيح أثناء الحل، والنتيجة والمراجعة في النهاية." : "تصحيح فوري مع التفسير بعد كل إجابة."),
+    el("div", {class: "card"}, el("strong", null, "المحاضرات"), chWrap, chapterLegend()),
+    el("div", {class: "card"}, el("strong", null, "عدد الأسئلة"), el("div", {class: "chips"}, chips), info,
+      ex ? el("div", null, el("strong", null, "المؤقت"), timerChips(() => SEL.timed, v => { SEL.timed = v; upd(); }), el("p", {class: "mute small"}, "زمن الامتحان: ساعتان لكل 50 سؤالاً."))
+         : el("label", {class: "check"}, focus, el("span", null, "ركّز على الأسئلة التي أخطأت فيها أو لم تحلها"))),
+    el("div", {class: "stack"}, btn("ابدأ", () => {
+      const p = pool(), n = SEL[key] === "all" ? p.length : Math.min(SEL[key], p.length);
+      if (ex) startExam(shuffle(p).slice(0, n), SEL.timed); else startPractice(sample(p, n, SEL.focus), "تدريب مخصص", p);
+    }, {class: "primary", id: "start"}), back()));
+  upd();
+}
+
+/* ---------- practice (instant feedback) ---------- */
+let P = null;
+function startPractice(qs, title, pool) {
+  if (!qs.length) return;
+  P = {title, pool: pool || qs, list: shuffle(qs).map(q => ({q, order: shuffle([0, 1, 2, 3]), a: null})), i: 0};
+  ST.sessions++; persist();
+  showPracticeQ();
+}
+function questionCard(q, extra) {
+  return el("div", {class: "card", "data-id": q.id},
+    el("p", {class: "mute"}, `المحاضرة ${lectureOf(q.id)} · `, rich(q.topic)),
+    el("h2", null, rich(q.question)), q.code && codeBlock(q.code), extra);
+}
+function showPracticeQ() {
+  const it = P.list[P.i], q = it.q, n = P.list.length, last = P.i === n - 1;
+  const fbBox = el("div", {id: "fb"});
+  const nextBtn = btn(last ? "النتيجة" : "التالي", () => { if (last) showPracticeResult(); else { P.i++; showPracticeQ(); } }, {class: "primary", id: "next", disabled: it.a === null});
+  const opts = it.order.map(o => btn(optText(q, o), () => {
+    if (it.a !== null) return;
+    it.a = o; rec(q.id, o === q.correctAnswer); paint();
+  }, {...optProps(q, o), "data-original": o}));
+  function paint() {
+    if (it.a === null) return;
+    opts.forEach(b => { const o = Number(b.dataset.original); b.disabled = true;
+      if (o === q.correctAnswer) b.classList.add("right"); else if (o === it.a) b.classList.add("wrongc"); });
+    fbBox.replaceChildren(feedback(it.a === q.correctAnswer, ...explain(q.explanation), el("p", {class: "mute small"}, `المرجع: ${q.pageOrSlide} · `, rich(q.id))));
+    nextBtn.disabled = false;
+  }
+  render("practice",
+    el("p", {class: "mute"}, `${P.title} · السؤال ${P.i + 1} من ${n}`), bar(P.i + 1, n),
+    questionCard(q, el("div", {role: "group", "aria-label": "الخيارات"}, opts)), fbBox,
+    el("div", {class: "row"}, btn("إنهاء", showPracticeResult, {id: "end"}), nextBtn));
+  paint();
+}
+function showPracticeResult() {
+  const done = P.list.filter(it => it.a !== null), ok = done.filter(it => it.a === it.q.correctAnswer).length;
+  const wrong = done.filter(it => it.a !== it.q.correctAnswer).map(it => it.q);
+  render("presult",
+    el("h2", null, "نتيجة التدريب"),
+    el("div", {class: "card"}, el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${ok} / ${done.length}`)),
+      el("p", {style: "text-align:center"}, done.length ? `${Math.round(100 * ok / done.length)}%` : "لم تُجب عن أي سؤال.")),
+    el("div", {class: "stack"},
+      wrong.length > 0 && btn(`أعد الأسئلة الخاطئة (${wrong.length})`, () => startPractice(wrong, "إعادة الخاطئة"), {class: "primary", id: "retry"}),
+      btn("جولة جديدة بنفس الإعداد", () => startPractice(sample(P.pool, P.list.length, true), P.title, P.pool), {id: "again"}),
+      back()));
+}
+
+/* ---------- exam simulator ---------- */
+let Z = null, examTick = 0;
+function startExam(qs, timed) {
+  Z = {items: qs.map(q => ({id: q.id, order: shuffle([0, 1, 2, 3])})), answers: qs.map(() => null), index: 0,
+       deadline: timed ? Date.now() + Math.round(minutesFor(timed, qs.length) * 60000) : null};
+  saveExam(Z); showExamQ();
+}
+function showExamQ() {
+  const i = Z.index, it = Z.items[i], q = BY_ID.get(it.id), n = Z.items.length;
+  const go = k => { Z.index = k; saveExam(Z); showExamQ(); };
+  const cells = Z.items.map((_, k) => btn(String(k + 1), () => go(k), {class: Z.answers[k] !== null ? "done" : "", "aria-current": String(k === i), "aria-label": `السؤال ${k + 1}`}));
+  const counter = el("span", {id: "answered"}, `أجبت عن ${Z.answers.filter(v => v !== null).length} من ${n}`);
+  const opts = it.order.map(o => btn(optText(q, o), e => {
+    Z.answers[i] = o; saveExam(Z);
+    opts.forEach(b => b.setAttribute("aria-pressed", String(b === e.currentTarget)));
+    cells[i].classList.add("done"); counter.textContent = `أجبت عن ${Z.answers.filter(v => v !== null).length} من ${n}`;
+  }, {...optProps(q, o), "data-original": o, "aria-pressed": String(Z.answers[i] === o)}));
+  const clock = Z.deadline ? el("span", {class: "timer", id: "timer"}) : null;
+  render("exam",
+    el("p", {class: "mute"}, `السؤال ${i + 1} من ${n} · `, counter, clock && " · ", clock), bar(i + 1, n),
+    questionCard(q, el("div", {role: "group", "aria-label": "الخيارات"}, opts)),
+    el("div", {class: "row"}, btn("السابق", () => go(i - 1), {id: "prev", disabled: i === 0}), btn("التالي", () => go(i + 1), {id: "next", class: "primary", disabled: i === n - 1})),
+    el("details", null, el("summary", null, "الانتقال إلى سؤال"), el("div", {class: "grid"}, cells)),
+    el("div", {class: "stack"}, btn("إنهاء الامتحان وتصحيحه", () => {
+      const left = Z.answers.filter(v => v === null).length;
+      if (!left) finishExam(false); else ask(`لم تُجب عن ${left} سؤالاً وستُحسب خاطئة. هل تنهي الامتحان؟`, "نعم، أنهِ", () => finishExam(false));
+    }, {id: "finish", class: i === n - 1 ? "primary" : ""}), btn("الرئيسية (يبقى الامتحان محفوظاً)", showHome, {id: "home-btn"})));
+  if (Z.deadline) {
+    const tick = () => {
+      const left = Z.deadline - Date.now();
+      if (left <= 0) { finishExam(true); return; }
+      const s = Math.ceil(left / 1000);
+      clock.textContent = `⏱ ${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+      clock.classList.toggle("low", left < 5 * 60000);
+    };
+    tick(); examTick = setInterval(tick, 1000);
+    onLeave = () => { clearInterval(examTick); examTick = 0; };
+  }
+}
+function finishExam(timeUp) {
+  const rows = Z.items.map((it, k) => { const q = BY_ID.get(it.id); return {q, order: it.order, chosen: Z.answers[k], ok: Z.answers[k] === q.correctAnswer, number: k + 1}; });
+  rows.forEach(r => rec(r.q.id, r.ok));
+  clearExam(); Z = null;
+  showExamResult(rows, timeUp);
+}
+function showExamResult(rows, timeUp) {
+  const ok = rows.filter(r => r.ok).length, n = rows.length, skipped = rows.filter(r => r.chosen === null).length;
+  const per = new Map(), perAx = new Map();
+  for (const r of rows) {
+    const c = lectureOf(r.q.id), a = axisKey(r.q);
+    const s = per.get(c) || [0, 0]; s[0] += r.ok; s[1]++; per.set(c, s);
+    const t = perAx.get(a) || [0, 0]; t[0] += r.ok; t[1]++; perAx.set(a, t);
+  }
+  const weak = [...perAx].filter(([, v]) => v[0] < v[1]).sort((x, y) => x[1][0] / x[1][1] - y[1][0] / y[1][1]).slice(0, 5);
+  const p = Math.round(100 * ok / n);
+  const wrongQ = rows.filter(r => !r.ok).map(r => r.q);
+  render("eresult",
+    el("h2", null, "نتيجة المحاكي"),
+    timeUp && el("p", {class: "warn", id: "timeup"}, "انتهى الوقت، فصُحِّح الامتحان تلقائياً."),
+    el("div", {class: "card"}, el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${ok} / ${n}`)),
+      el("p", {style: "text-align:center"}, `${p}% · ${p >= 85 ? "ممتاز، أنت جاهز!" : p >= 70 ? "جيد جداً، راجع أخطاءك." : p >= 50 ? "جيد، ركّز على المواضع أدناه." : "تحتاج مراجعة، ابدأ بالمواضع الضعيفة."}`),
+      el("p", {class: "mute", style: "text-align:center"}, `صحيحة ${ok} · خاطئة ${n - ok - skipped} · غير مجابة ${skipped}`)),
+    el("div", {class: "card"}, el("strong", null, "حسب المحاضرة"), el("table", null, el("tbody", null,
+      [...per].sort((a, b) => a[0] - b[0]).map(([c, [o, t]]) => el("tr", null, el("td", null, `${c}. `, rich(LECTURES[c - 1])), el("td", null, el("bdi", {dir: "ltr"}, `${o} / ${t}`))))))),
+    weak.length > 0 && el("div", {class: "card"}, el("strong", null, "مواضع تحتاج مراجعة"),
+      weak.map(([k, [o, t]]) => el("div", {class: "trow"}, el("span", null, rich(AXIS_NAME.get(k).name), el("span", {class: "mute small"}, ` · م${k.split("-")[0]} · ${o} من ${t}`)),
+        btn("تدرّب", () => startPractice(BANK.filter(q => axisKey(q) === k), AXIS_NAME.get(k).name), {class: "mini"})))),
+    el("div", {class: "stack"},
+      btn("مراجعة الإجابات", () => showExamReview(rows, true), {class: "primary", id: "review"}),
+      wrongQ.length > 0 && btn(`تدرّب على أخطائي (${wrongQ.length})`, () => startPractice(wrongQ, "أخطاء المحاكي"), {id: "retry"}),
+      btn("امتحان جديد", () => showSetup("exam")), back()));
+}
+function showExamReview(rows, onlyWrong) {
+  const list = rows.filter(r => !onlyWrong || !r.ok);
+  render("ereview",
+    el("h2", null, "مراجعة الإجابات"),
+    el("div", {class: "chips"}, btn("الأخطاء", () => showExamReview(rows, true), {"aria-pressed": String(onlyWrong)}), btn("الكل", () => showExamReview(rows, false), {"aria-pressed": String(!onlyWrong)})),
+    ...(list.length ? list.map(r => el("article", {class: "card"},
+      el("p", {class: "mute"}, `السؤال ${r.number} · ${r.ok ? "✅ صحيحة" : r.chosen === null ? "⚪ غير مجابة" : "❌ خاطئة"}`),
+      el("h2", null, rich(r.q.question)), r.q.code && codeBlock(r.q.code),
+      r.order.map(o => { const right = o === r.q.correctAnswer, mine = o === r.chosen;
+        return el("div", {class: "ans" + (right ? " good" : mine ? " wrong" : "")}, (right || mine) && el("strong", {class: "tag"}, right && mine ? "إجابتك، وهي صحيحة ✓" : right ? "الإجابة الصحيحة ✓" : "إجابتك ✗"), optSpan(r.q, o)); }),
+      explain(r.q.explanation), el("p", {class: "mute small"}, `المرجع: ${r.q.pageOrSlide} · `, rich(r.q.id)))) : [el("p", {class: "card"}, "لا توجد أخطاء. أحسنت!")]),
+    el("div", {class: "stack"}, back()));
+}
+
+/* ---------- true / false ---------- */
+function startTF() {
+  const list = shuffle(X.TF).slice(0, 15);
+  let i = 0, score = 0;
+  const step = () => {
+    if (i >= list.length) return render("tfres", el("h2", null, "صح أم خطأ"),
+      el("div", {class: "card"}, el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${score} / ${list.length}`))),
+      el("div", {class: "stack"}, btn("جولة جديدة", startTF, {class: "primary"}), back()));
+    const [ch, s, truth, fix] = list[i];
+    const fb = el("div", {id: "fb"});
+    const answer = v => {
+      if (fb.childNodes.length) return;
+      const ok = v === truth; if (ok) score++;
+      btns.forEach(b => b.disabled = true);
+      fb.append(feedback(ok, el("p", null, truth ? "العبارة صحيحة. " : "العبارة خاطئة. ", rich(fix))),
+        el("div", {class: "stack"}, btn(i === list.length - 1 ? "النتيجة" : "التالي", () => { i++; step(); }, {class: "primary", id: "next"})));
+    };
+    const btns = [btn("✔ صح", () => answer(true), {class: "tf-yes", id: "tf-yes"}), btn("✘ خطأ", () => answer(false), {class: "tf-no", id: "tf-no"})];
+    render("tf", el("p", {class: "mute"}, `صح أم خطأ · ${i + 1} من ${list.length} · المحاضرة ${ch}`), bar(i + 1, list.length),
+      el("div", {class: "card"}, el("h2", {class: "stmt"}, rich(s)), el("div", {class: "row"}, btns)), fb, el("div", {class: "stack"}, back()));
+  };
+  step();
+}
+
+/* ---------- fill the code ---------- */
+function startFill() {
+  const list = shuffle(X.FILL).slice(0, 8);
+  let i = 0, score = 0;
+  const step = () => {
+    if (i >= list.length) return render("fillres", el("h2", null, "أكمل البيت"),
+      el("div", {class: "card"}, el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${score} / ${list.length}`))),
+      el("div", {class: "stack"}, btn("جولة جديدة", startFill, {class: "primary"}), back()));
+    const [ch, code, opts, out, exp] = list[i];
+    const order = shuffle([0, 1, 2, 3]);
+    const fb = el("div", {id: "fb"});
+    const pre = el("div", {class: "card fillq"}, rich(code));
+    const bs = order.map(o => btn(rich(opts[o]), e => {
+      if (fb.childNodes.length) return;
+      const ok = o === 0; if (ok) score++;
+      bs.forEach(b => { b.disabled = true; if (Number(b.dataset.o) === 0) b.classList.add("right"); else if (b === e.currentTarget) b.classList.add("wrongc"); });
+      pre.replaceWith(el("div", {class: "card fillq"}, rich(code.replace("____", opts[0]))));
+      fb.append(feedback(ok, el("p", null, rich(exp))),
+        el("div", {class: "stack"}, btn(i === list.length - 1 ? "النتيجة" : "التالي", () => { i++; step(); }, {class: "primary", id: "next"})));
+    }, {class: "opt", "data-o": o}));
+    render("fill", el("p", {class: "mute"}, `أكمل البيت · ${i + 1} من ${list.length} · المحاضرة ${ch}`), bar(i + 1, list.length),
+      el("div", {class: "card"}, el("h2", null, "اختر الشطر الذي يكمل البيت"), pre, bs), fb, el("div", {class: "stack"}, back()));
+  };
+  step();
+}
+
+/* ---------- compare (similar concepts) ---------- */
+function showCmpList() {
+  render("cmplist", el("h2", null, "ميّز المتشابهات"), el("p", {class: "mute"}, "يظهر لك وصف، واختر إلى أي مفهوم ينتمي. هذه أكثر النقاط التي تختلط في الامتحان."),
+    X.CMP.map((s, k) => btn([rich(s[0]), el("span", {class: "mute small"}, ` · م${s[3]}`)], () => playCmp(k), {class: "opt"})), el("div", {class: "stack"}, back()));
+}
+function playCmp(k) {
+  const [title, cats, items0] = X.CMP[k];
+  const items = shuffle(items0);
+  let i = 0, score = 0;
+  const step = () => {
+    if (i >= items.length) return render("cmpres", el("h2", null, rich(title)),
+      el("div", {class: "card"}, el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${score} / ${items.length}`))),
+      el("div", {class: "stack"}, btn("إعادة", () => playCmp(k), {class: "primary"}), btn("مجموعة أخرى", showCmpList), back()));
+    const [text, ans] = items[i];
+    let busy = false;
+    const bs = cats.map((c, ci) => btn(rich(c), e => {
+      if (busy) return; busy = true;
+      if (ci === ans) score++;
+      bs.forEach((b, bi) => { b.disabled = true; if (bi === ans) b.classList.add("right"); else if (bi === ci) b.classList.add("wrongc"); });
+      setTimeout(() => { i++; step(); }, ci === ans ? 700 : 1500);
+    }, {class: "opt cat"}));
+    render("cmp", el("p", {class: "mute"}, `${title} · ${i + 1} من ${items.length}`), bar(i + 1, items.length),
+      el("div", {class: "card"}, el("h2", {class: "stmt"}, rich(text)), el("div", {class: "cats"}, bs)), el("div", {class: "stack"}, back()));
+  };
+  step();
+}
+
+/* ---------- order steps ---------- */
+function showOrdList() {
+  render("ordlist", el("h2", null, "رتّب الخطوات"), el("p", {class: "mute"}, "اضغط الخطوات بالترتيب الصحيح."),
+    X.ORD.map((s, k) => btn([rich(s[0]), el("span", {class: "mute small"}, ` · م${s[2]}`)], () => playOrd(k), {class: "opt"})), el("div", {class: "stack"}, back()));
+}
+function playOrd(k) {
+  const [title, steps] = X.ORD[k];
+  let mix; do { mix = shuffle(steps.map((_, j) => j)); } while (mix.every((x, j) => x === j));
+  const picked = [];
+  const draw = () => {
+    const done = picked.length === steps.length, ok = done && picked.every((x, j) => x === j);
+    render("ord", el("h2", null, rich(title)),
+      el("div", {class: "card"}, el("p", {class: "mute small"}, "ترتيبك:"),
+        el("ol", {class: "picked", id: "picked"}, picked.length ? picked.map(j => el("li", null, rich(steps[j]))) : el("li", {class: "mute"}, "—"))),
+      !done ? el("div", {class: "card"}, mix.filter(j => !picked.includes(j)).map(j => btn(rich(steps[j]), () => { picked.push(j); draw(); }, {class: "opt step", "data-j": j})),
+          el("div", {class: "row"}, btn("↩ تراجع", () => { picked.pop(); draw(); }, {disabled: !picked.length, id: "undo"})))
+        : el("div", {class: "fb " + (ok ? "good" : "bad"), id: "ordres"}, el("strong", null, ok ? "✔ ترتيب صحيح!" : "✘ الترتيب غير صحيح. الترتيب الصحيح:"),
+          !ok && el("ol", null, steps.map(s => el("li", null, rich(s))))),
+      el("div", {class: "stack"}, done && btn("مرة أخرى", () => playOrd(k), {class: "primary"}), btn("تمرين آخر", showOrdList), back()));
+  };
+  draw();
+}
+
+/* ---------- flash cards (Leitner boxes 1..3) ---------- */
+function startCards(ch) {
+  const pool = X.CARDS.filter(c => !ch || c[2] === ch);
+  const w = c => ({1: 3, 2: 1.5, 3: .5})[ST.cards[c[0]] || 1];
+  const list = pool.map(c => ({c, key: Math.pow(Math.random(), 1 / w(c))})).sort((a, b) => b.key - a.key).slice(0, 12).map(x => x.c);
+  let i = 0, known = 0, shown = false;
+  const draw = () => {
+    if (i >= list.length) return render("cardres", el("h2", null, "بطاقات المفاهيم"),
+      el("div", {class: "card"}, el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${known} / ${list.length}`)),
+        el("p", {style: "text-align:center"}, "البطاقات التي لم تعرفها ستظهر أكثر في الجولات القادمة.")),
+      el("div", {class: "stack"}, btn("جولة جديدة", () => startCards(ch), {class: "primary"}), back()));
+    const [front, backTxt, c] = list[i];
+    render("cards",
+      el("div", {class: "chips wrap"}, btn("الكل", () => startCards(0), {"aria-pressed": String(!ch)}), LECTURES.map((_, k) => btn(`م${k + 1}`, () => startCards(k + 1), {"aria-pressed": String(ch === k + 1)}))),
+      el("p", {class: "mute"}, `بطاقة ${i + 1} من ${list.length} · المحاضرة ${c}`), bar(i + 1, list.length),
+      el("div", {class: "card flash"}, el("div", {class: "front"}, rich(front)), shown && el("div", {class: "backside"}, rich(backTxt))),
+      shown ? el("div", {class: "row"}, btn("لم أعرفها ✘", () => mark(false), {id: "no"}), btn("عرفتها ✔", () => mark(true), {class: "primary", id: "yes"}))
+            : el("div", {class: "stack"}, btn("اكشف المعنى", () => { shown = true; draw(); }, {class: "primary", id: "reveal"})),
+      el("div", {class: "stack"}, back()));
+  };
+  const mark = ok => { const k = list[i][0]; ST.cards[k] = ok ? Math.min(3, (ST.cards[k] || 1) + 1) : 1; persist(); if (ok) known++; i++; shown = false; draw(); };
+  draw();
+}
+
+/* ---------- strengths & weaknesses ---------- */
+function showStats() {
+  const all = statOf(() => true);
+  render("stats", el("h2", null, "قوتي وضعفي"),
+    el("div", {class: "card"}, el("p", null, all.n ? `إجمالي الإجابات ${all.n}، والدقة العامة ${pct(all.acc)}، وغطيت ${all.seen} من ${BANK.length} سؤالاً.` : "لا توجد بيانات بعد. تدرّب أولاً وستظهر هنا نقاط قوتك وضعفك.")),
+    LECTURES.map((name, li) => {
+      const s = statOf(q => lectureOf(q.id) === li + 1), lv = level(s);
+      return el("div", {class: "card"},
+        el("div", {class: "trow"}, el("strong", null, `م${li + 1}. `, rich(name)), el("span", {class: "lv " + lv[1]}, lv[0])),
+        el("p", {class: "mute small"}, `${s.k} سؤالاً · دقة ${pct(s.acc)}`),
+        AXES[li].map(a => { const t = statOf(q => axisKey(q) === a.key), l2 = level(t);
+          return el("div", {class: "trow sub"}, el("span", null, rich(a.name), el("span", {class: "mute small"}, ` · ${pct(t.acc)}`)), el("span", {class: "lv " + l2[1]}, l2[0]),
+            btn("تدرّب", () => startPractice(BANK.filter(q => axisKey(q) === a.key), a.name), {class: "mini"})); }));
+    }),
+    el("div", {class: "stack"}, btn("مسح نتائجي من هذا الجهاز", () => ask("سيتم مسح كل نتائجك وبطاقاتك من هذا الجهاز. هل أنت متأكد؟", "نعم، امسح", () => { ST = {q: {}, cards: {}, examDate: ST.examDate, sessions: 0}; persist(); showStats(); }), {id: "reset"}), back()));
+}
+
+/* ---------- study plan ---------- */
+function showPlan() {
+  const input = el("input", {type: "date", id: "exam-date", value: ST.examDate || "", class: "date"});
+  const dl = daysLeft();
+  const rank = axisRank();
+  let plan = null;
+  if (dl != null && dl >= 0) {
+    const days = Math.max(1, Math.min(dl, 14));
+    const study = Math.max(1, days - (days >= 3 ? 1 : 0));
+    const perDay = Math.ceil(rank.length / study);
+    plan = [];
+    for (let d = 0; d < study; d++) plan.push({axes: rank.slice(d * perDay, (d + 1) * perDay)});
+    if (days >= 3) plan.push({exam: true});
+  }
+  render("plan", el("h2", null, "خطة حتى الامتحان"),
+    el("div", {class: "card"}, el("label", {for: "exam-date"}, el("strong", null, "تاريخ الامتحان")), input,
+      el("div", {class: "row"}, btn("احفظ التاريخ", () => { ST.examDate = input.value || null; persist(); showPlan(); }, {class: "primary", id: "save-date"})),
+      el("p", {class: "mute small"}, "تُرتَّب المحاور من الأضعف إلى الأقوى حسب نتائجك، والمحاور التي لم تتدرب عليها تُعد ضعيفة.")),
+    dl == null ? el("p", {class: "card"}, "أدخل تاريخ امتحانك لتظهر لك خطة يومية.")
+      : dl < 0 ? el("p", {class: "card"}, "التاريخ المحفوظ مضى. أدخل تاريخاً جديداً.")
+      : el("div", {id: "plan"},
+          el("p", {class: "mute"}, dl === 0 ? "امتحانك اليوم: راجع الملخص وتنبيهات المقرر ثم حل تدريباً سريعاً." : `باقي ${dl} يوماً. ${dl > 14 ? "هذه خطة أول 14 يوماً، وكررها بعد ذلك." : ""}`),
+          plan.map((d, k) => el("div", {class: "card day"},
+            el("div", {class: "trow"}, el("strong", null, k === 0 ? "اليوم" : `اليوم ${k + 1}`),
+              d.exam ? btn("ابدأ المحاكي", () => { SEL.ch = new Set(LECTURES.map((_, i) => i + 1)); SEL.examN = 50; showSetup("exam"); }, {class: "mini"})
+                     : btn("ابدأ", () => startPractice(BANK.filter(q => d.axes.some(a => a.key === axisKey(q))).sort(() => Math.random() - .5).slice(0, 15), `خطة اليوم ${k + 1}`), {class: "mini", "data-day": k})),
+            d.exam ? el("p", null, "محاكي امتحان كامل: 50 سؤالاً في ساعتين، ثم راجع أخطاءك.")
+                   : el("ul", null, d.axes.map(a => el("li", null, `م${a.lecture} · `, rich(a.name), el("span", {class: "mute small"}, ` · ${a.s.n < 3 ? "جديد" : pct(a.s.acc)}`))))))),
+    el("div", {class: "stack"}, back()));
+}
+
+/* ---------- summary & book notes ---------- */
+function showSummary() {
+  render("summary", el("h2", null, "ملخص ونصائح"),
+    X.SUM.map(([t, pts], k) => el("div", {class: "card"}, el("strong", null, rich(t)), el("ul", null, pts.map(p => el("li", null, rich(p)))))),
+    el("div", {class: "card tip"}, el("strong", null, "💡 نصائح للامتحان"), el("ul", null, X.TIPS.map(t => el("li", null, rich(t))))),
+    el("div", {class: "stack"}, (X.NOTES.length ? btn("تنبيهات المقرر", showNotes) : null), back()));
+}
+function showNotes() {
+  render("notes", el("h2", null, "تنبيهات المقرر"),
+    el("p", {class: "mute"}, "مواضع في المقرر تحتاج انتباهاً. اعرف ما في المقرر، واعرف الصحيح، تحسباً لأي صيغة في الامتحان."),
+    X.NOTES.map(([t, book, real]) => el("div", {class: "card"}, el("strong", null, rich(t)),
+      el("p", {class: "book"}, el("span", {class: "lbl"}, "في المقرر: "), rich(book)),
+      el("p", {class: "real"}, el("span", {class: "lbl"}, "الصحيح: "), rich(real)))),
+    el("div", {class: "stack"}, back()));
+}
+
+/* ---------- welcome ---------- */
+let rainRaf = 0;
+const reducedMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function startRain() {
+  const c = document.getElementById("fx");
+  if (!c || reducedMotion()) return () => {};
+  const ctx = c.getContext("2d");
+  const size = 18, glyphs = "01{}<>/;=()[]ISDBCPU";
+  let drops = [], last = 0;
+  function resize() {
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    drops = Array.from({length: Math.ceil(c.width / size)}, () => Math.random() * -40);
+    ctx.font = size - 2 + "px " + getComputedStyle(document.documentElement).getPropertyValue("--mono");
+  }
+  function frame(t) {
+    rainRaf = requestAnimationFrame(frame);
+    if (t - last < 60) return;
+    last = t;
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = "rgba(0,0,0,.14)";
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "#37f2a0";
+    drops.forEach((y, i) => {
+      ctx.fillText(glyphs[Math.floor(Math.random() * glyphs.length)], i * size, y * size);
+      drops[i] = y * size > c.height && Math.random() > .96 ? 0 : y + 1;
+    });
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  rainRaf = requestAnimationFrame(frame);
+  return () => { cancelAnimationFrame(rainRaf); rainRaf = 0; window.removeEventListener("resize", resize); ctx.clearRect(0, 0, c.width, c.height); };
+}
+
+function showWelcome() {
+  const reduced = reducedMotion();
+  const lines = [
+    {c: "cmd", t: "$ batch33 --init"},
+    {c: "ok", t: `✓ units      : ${LECTURES.length}`},
+    {c: "ok", t: `✓ axes       : ${ALL_KEYS.length}`},
+    {c: "ok", t: `✓ questions  : ${BANK.length}`},
+    {c: "ok", t: `✓ reviewed   : ${BANK.length}`},
+    {c: "ok", t: `✓ modes      : 12`},
+    {c: "ok", t: "✓ accounts   : none"},
+    {c: "ok", t: "✓ tracking   : none"},
+    {c: "go-line", t: "> ready"}
+  ];
+  const caret = el("span", {class: "caret"});
+  const pre = el("pre", {"aria-hidden": "true"}, el("span", {class: "cmd"}, "$ ", caret));
+  const slot = pre.firstChild;
+  const timers = [], frames = [];
+  if (reduced) {
+    lines.forEach(L => pre.insertBefore(el("span", {class: L.c}, L.t), slot));
+  } else {
+    let li = 0, ci = 0, cur = null;
+    const tick = () => {
+      if (li >= lines.length) return;
+      const L = lines[li];
+      if (ci === 0) { cur = el("span", {class: L.c}); pre.insertBefore(cur, slot); }
+      cur.textContent = L.t.slice(0, ++ci);
+      if (ci >= L.t.length) { li++; ci = 0; timers.push(setTimeout(tick, 260)); }
+      else timers.push(setTimeout(tick, 24));
+    };
+    timers.push(setTimeout(tick, 500));
+  }
+  const stat = (n, label) => el("div", {class: "stat"}, el("div", {class: "stat-n", "data-n": n}, String(reduced ? n : 0)), el("div", {class: "stat-l"}, label));
+  const stats = el("div", {class: "stats"}, stat(BANK.length, "سؤال"), stat(LECTURES.length, "محاضرات"), stat(ALL_KEYS.length, "محوراً"));
+  if (!reduced) {
+    let t0 = 0;
+    const count = t => {
+      t0 = t0 || t;
+      const p = Math.min(1, (t - t0) / 1100);
+      stats.querySelectorAll(".stat-n").forEach(n => { n.textContent = String(Math.round(Number(n.dataset.n) * (1 - Math.pow(1 - p, 3)))); });
+      if (p < 1) frames.push(requestAnimationFrame(count));
+    };
+    frames.push(requestAnimationFrame(count));
+  }
+  const tags = ["Data", "CBIS", "ERP", "DSS", "SDLC", "Supply Chain", "BI", "Hardware", "Storage", "Software"];
+  render("welcome",
+    el("div", {class: "hero"},
+      el("span", {class: "chip"}, el("i", {class: "dot"}), "اللجنة الأكاديمية"),
+      el("h1", null,
+        el("span", {class: "batch", "data-text": "Batch 33"}, "Batch 33"),
+        el("span", {class: "subtitle"}, "IS TRAINER")),
+      el("p", {class: "tagline"}, "مدرب امتحان مبادئ نظم المعلومات التفاعلي"),
+      el("div", {class: "term"},
+        el("div", {class: "term-bar"}, el("i"), el("i"), el("i"), el("span", null, "batch33.sh")), pre),
+      stats,
+      el("section", {class: "panel"},
+        el("span", {class: "k"}, "// SUBJECT"),
+        el("h2", null, "مبادئ نظم المعلومات", el("br"), el("bdi", {dir: "ltr"}, "Introduction to IS")),
+        el("p", null, `يغطي المقرر البيانات والمعلومات والمعرفة، والنظم المعتمدة على الحاسوب ونظم الأعمال ودورة تطوير النظم، ثم المنظمات وسلاسل القيمة والتوريد وتحليلات الأعمال، والوظائف في نظم المعلومات، وأخيراً العتاد والتخزين والبرمجيات وقضاياها، موزعة على ${LECTURES.length} محاضرات و${ALL_KEYS.length} محوراً.`),
+        el("div", {class: "tags"}, tags.map(t => el("span", null, t)))),
+      el("section", {class: "panel"},
+        el("span", {class: "k"}, "// ABOUT"),
+        el("h2", null, "عن المشروع"),
+        el("p", null, "تدريب ذكي يركز على أخطائك، ومحاكي امتحان بزمن حقيقي، وأقسام: تحدي 10 أسئلة، صح أم خطأ، ميّز المتشابهات، رتّب الخطوات، بطاقات المفاهيم، ملخص ونصائح، قوتي وضعفي، وخطة يومية حتى الامتحان."),
+        el("p", null, "إعداد اللجنة الأكاديمية، دفعة ", el("bdi", {dir: "ltr"}, "Batch 33"), ".")),
+      el("div", {class: "stack"},
+        btn(["ابدأ التدريب ", el("bdi", {dir: "ltr"}, "IS")], showHome, {class: "go", id: "enter"})),
+      el("p", {class: "foot"}, "للتدريب فقط وليس امتحاناً رسمياً. تعمل على جهازك دون إرسال بيانات.")));
+  const stopRain = startRain();
+  onLeave = () => { timers.forEach(clearTimeout); frames.forEach(cancelAnimationFrame); stopRain(); };
+}
+
+showWelcome();
+</script>
+</body>
+</html>

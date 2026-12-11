@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#070d14">
+<link rel="icon" href="data:,">
+<title>Batch 33 · بنك أسئلة بنية البيانات</title>
+<style>
+:root{color-scheme:dark;--bg:#0f191e;--card:#16242b;--ink:#dce7eb;--mute:#93a8b0;--line:#2a3e47;--main:#4fc1cb;--on-main:#062528;--soft:#1c3a42;--ok:#63d394;--okbg:#14301f;--bad:#ff8f85;--badbg:#3b1d1a;--warnbg:#33290f;--warnline:#8a6d1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.7}
+main{max-width:640px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+h1{font-size:1.45rem;margin:0 0 8px;line-height:1.5}h2{font-size:1.15rem;margin:0 0 12px;line-height:1.7}
+h1:focus,h2:focus{outline:none}
+p{margin:8px 0}.mute{color:var(--mute);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;overflow-wrap:anywhere}
+button{font:inherit;min-height:48px;min-width:48px;border-radius:12px;border:1px solid var(--main);background:var(--card);color:var(--main);padding:8px 16px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span,summary:focus-visible{outline:3px solid #e09b16;outline-offset:2px}
+button.primary{background:var(--main);color:var(--on-main);font-weight:700}
+button:disabled{opacity:.4;cursor:default}
+.stack{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.row{display:flex;gap:10px;margin-top:12px}.row>button{flex:1}
+label.check{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--line);padding:6px 0;cursor:pointer}
+label.check:last-child{border-bottom:0}
+label.check input{width:22px;height:22px;accent-color:var(--main);flex:none}
+.chips{display:flex;gap:8px}.chips button{flex:1}
+[aria-pressed="true"]{background:var(--main);color:var(--on-main)}
+.opt{display:block;width:100%;text-align:right;margin-top:10px;color:var(--ink);border-color:var(--line)}
+.opt[aria-pressed="true"]{background:var(--soft);color:var(--ink);border:2px solid var(--main);font-weight:700}
+.opt[aria-pressed="true"]::before{content:"● ";color:var(--main)}
+progress{width:100%;height:10px;accent-color:var(--main)}
+details{margin-top:16px}summary{min-height:48px;display:flex;align-items:center;cursor:pointer;color:var(--main)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px}
+.grid button{padding:0}.grid .done{background:var(--soft)}.grid [aria-current="true"]{border-width:3px;font-weight:700}
+.score{font-size:2.4rem;font-weight:700;color:var(--main);text-align:center;line-height:1.4}
+table{width:100%;border-collapse:collapse}td+td{white-space:nowrap;width:1%}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right}
+.ans{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:8px}
+.ans.good{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.ans.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+label.check.sub{padding-inline-start:34px;min-height:44px}label.check.lec span{font-weight:700}.lecbox{padding:8px 16px}.lecbox .n{color:var(--mute);font-size:.85rem;font-weight:400}
+.en{direction:ltr;text-align:left;unicode-bidi:isolate}.opt.en{text-align:left}.ans .tag{display:block;text-align:right}.ans .en{display:block}
+
+.code{direction:ltr;text-align:left;unicode-bidi:isolate;background:#0a1216;border:1px solid #22343c;color:#e6edf3;border-radius:12px;padding:12px 14px;margin:10px 0;font:14.5px/1.65 var(--mono);white-space:pre;overflow-x:auto;tab-size:4;-webkit-overflow-scrolling:touch}
+.code .kw{color:#ff7b72}.code .st{color:#a5d6ff}.code .nu{color:#79c0ff}.code .cm{color:#8b949e;font-style:italic}.code .bi{color:#d2a8ff}.code .fn{color:#ffa657}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;white-space:nowrap;line-height:1.5}
+.m .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.3;font-size:.95em}
+.m .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em}
+.m .fr>span:last-child{padding:0 .25em}
+.m .mov{display:inline-block;border-top:1.5px solid currentColor;line-height:1.15}
+.m .vec{display:inline-block;position:relative;font-weight:700}
+.m .rad{display:inline-flex;align-items:stretch}
+.m .rv{border-top:1.5px solid currentColor;padding:0 .15em;margin-top:.12em}
+.m sub,.m sup{line-height:0;font-size:.72em}
+.mono{direction:ltr;text-align:left!important;unicode-bidi:isolate;font-family:var(--mono);white-space:pre-wrap;font-size:15px}
+.opt.mono[aria-pressed="true"]::before{content:"● "}
+.ans .mono{display:block}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.flag{min-height:40px;padding:4px 12px;font-size:.9rem;border-color:var(--line);color:var(--mute)}
+.flag[aria-pressed="true"]{background:var(--warnbg);border-color:#d4a21b;color:#ffd37a}
+.grid .flagged{box-shadow:inset 0 -4px 0 #d4a21b}
+.timer{font-family:var(--mono);font-weight:700;color:var(--main)}.timer.low{color:var(--bad)}
+.link{display:block;text-align:center;text-decoration:none;border:1px dashed var(--main);border-radius:12px;padding:12px;color:var(--main);font-weight:700}
+.ref h3{margin:18px 0 4px;color:var(--main)}.ref .card{break-inside:avoid}
+#ref-tabs{gap:6px;flex-wrap:wrap}#ref-tabs button{min-width:36px;padding:4px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}.ovbox{background:var(--card);border-radius:14px;padding:16px;max-width:420px;width:100%}
+.small{font-size:.85rem}.chips.wrap{flex-wrap:wrap}.chips.wrap button{flex:1 0 auto;min-width:48px;padding:4px 10px}.chips button{white-space:nowrap}.dl{display:block;text-align:center;text-decoration:none;padding:12px;border-radius:12px;border:1px solid var(--main);color:var(--main);font-weight:700}
+.note{background:var(--warnbg);border-inline-start:4px solid #d4a21b;border-radius:8px;padding:6px 10px}
+@media print{html,body,body.dark{background:#fff!important;background-image:none!important;color-scheme:light!important}article.card{break-inside:avoid}:root{--bg:#fff;--card:#fff;--ink:#000;--mute:#444;--line:#bbb;--main:#0f5c66;--ok:#176b37;--okbg:#e5f4ea;--warnbg:#fff6df}body{background:#fff;color:#000}.stack,.row,.chips,button,details,progress,.noprint{display:none!important}.card{border-color:#bbb}.code{background:#f4f4f4;color:#000;white-space:pre-wrap}.code span{color:#000!important}}
+.warn{background:var(--warnbg);border:1px solid var(--warnline);border-radius:12px;padding:10px 14px}
+
+/* ---------- welcome screen ---------- */
+body.dark{background:#070d14;color:#d7e6ee;background-image:linear-gradient(rgba(56,209,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(56,209,255,.06) 1px,transparent 1px);background-size:32px 32px}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.3;pointer-events:none;display:none}
+body.dark #fx{display:block}
+body.dark main{position:relative;z-index:1}
+:root{--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.hero{display:flex;flex-direction:column;gap:14px;padding-top:8px}
+.hero>*{animation:up .6s both}
+.hero>:nth-child(2){animation-delay:.08s}.hero>:nth-child(3){animation-delay:.16s}.hero>:nth-child(4){animation-delay:.24s}
+.hero>:nth-child(5){animation-delay:.32s}.hero>:nth-child(6){animation-delay:.4s}.hero>:nth-child(7){animation-delay:.48s}.hero>:nth-child(8){animation-delay:.56s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.chip{align-self:center;display:inline-flex;align-items:center;gap:10px;border:1px solid #1f7f8c;color:#8ff3ff;background:rgba(15,92,102,.3);border-radius:999px;padding:4px 16px;font-size:.95rem}
+.dot{width:9px;height:9px;border-radius:50%;background:#37f2a0;box-shadow:0 0 10px #37f2a0;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+.hero h1{margin:0;text-align:center;line-height:1.15}
+.batch{display:block;direction:ltr;font-family:var(--mono);font-weight:800;font-size:clamp(2.8rem,17vw,5rem);background:linear-gradient(90deg,#37f2a0,#38d1ff 55%,#9a8bff);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative;letter-spacing:-1px}
+.batch::before,.batch::after{content:attr(data-text);position:absolute;inset:0;-webkit-text-fill-color:currentColor;background:none;opacity:0;pointer-events:none}
+.batch::before{color:#38d1ff;animation:glitchA 6s infinite}
+.batch::after{color:#ff5fa2;animation:glitchB 6s infinite}
+@keyframes glitchA{0%,92%,100%{opacity:0;transform:none}93%{opacity:.8;transform:translate(-3px,1px);clip-path:inset(10% 0 55% 0)}96%{opacity:.8;transform:translate(2px,-1px);clip-path:inset(60% 0 8% 0)}}
+@keyframes glitchB{0%,92%,100%{opacity:0;transform:none}94%{opacity:.7;transform:translate(3px,0);clip-path:inset(50% 0 20% 0)}97%{opacity:.7;transform:translate(-2px,1px);clip-path:inset(5% 0 70% 0)}}
+.subtitle{display:block;direction:ltr;font-family:var(--mono);font-size:1.15rem;color:#8fb3c2;margin-top:4px;letter-spacing:.3em}
+.tagline{text-align:center;color:#a9c3cf;margin:0}
+.term{direction:ltr;text-align:left;background:rgba(5,12,19,.88);border:1px solid #1d3d4b;border-radius:14px;overflow:hidden;box-shadow:0 0 28px rgba(56,209,255,.1)}
+.term-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid #1d3d4b;font-family:var(--mono);font-size:.78rem;color:#6f8f9d}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:#2a4452}.term-bar i:first-child{background:#ff5f6d}.term-bar i:nth-child(2){background:#ffbd4a}.term-bar i:nth-child(3){background:#37f2a0}
+.term-bar span{margin-left:auto}
+.term pre{margin:0;padding:14px;font-family:var(--mono);font-size:.84rem;line-height:1.75;min-height:10.6em;color:#bfe9d5;white-space:pre-wrap}
+.term pre span{display:block}.term .cmd{color:#38d1ff}.term .ok{color:#37f2a0}.term .go-line{color:#ffd166}
+.term pre .caret,.caret{display:inline-block;width:.6em;height:1.05em;background:#37f2a0;vertical-align:-3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:rgba(9,22,33,.82);border:1px solid #1d3d4b;border-radius:12px;padding:12px 6px;text-align:center}
+.stat-n{font-family:var(--mono);font-size:1.9rem;font-weight:700;color:#38d1ff;line-height:1.3}
+.stat-l{font-size:.82rem;color:#9bb5c1;line-height:1.5}
+.panel{background:rgba(9,22,33,.84);border:1px solid #1d3d4b;border-radius:14px;padding:16px}
+.panel h2{margin:0 0 6px;font-size:1.05rem;color:#e8f6fb}
+.panel p{color:#b3cbd6;margin:6px 0}
+.panel .k{font-family:var(--mono);color:#37f2a0;font-size:.8rem;letter-spacing:.08em;direction:ltr;text-align:right;display:block;margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tags span{font-size:.85rem;border:1px solid #24596a;color:#9fe6f3;background:rgba(56,209,255,.08);border-radius:8px;padding:2px 10px}
+.tags span::before{content:"#";color:#37f2a0;margin-inline-end:2px}
+button.go{background:#37f2a0;border-color:#37f2a0;color:#04210f;font-weight:800;font-size:1.05rem;box-shadow:0 0 22px rgba(55,242,160,.35);animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 34px rgba(55,242,160,.6)}}
+.foot{font-size:.85rem;color:#8aa5b2;text-align:center;margin:0}
+body.dark :focus-visible{outline-color:#ffd166}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main id="app"><noscript>هذا التطبيق يحتاج إلى تفعيل JavaScript.</noscript></main>
+<script id="bank" type="application/json">[{"id":"L01-Q001","axis":1,"topic":"البيانات والمعلومات","question":"ما الذي يميز المعلومات عن البيانات؟","options":["حقائق خام لم تُعالج بعد ولا تحمل دلالة واضحة","بيانات عولجت فصارت مرتبة ومصنفة ومفيدة","مواقع في الذاكرة الرئيسية","وسيط تخزين خارجي"],"correctAnswer":1,"explanation":"البيانات مادة خام، وبعد معالجتها تصبح معلومات مرتبة ومصنفة وذات فائدة.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص1 من الشيت","sourceType":"lecture"},{"id":"L01-Q002","axis":2,"topic":"الهياكل الثابتة والديناميكية","question":"أي عبارة تصف الهياكل الثابتة (Static)؟","options":["يتغير حجمها أثناء التنفيذ حسب الحاجة وتُخصص ذاكرتها بالمؤشرات","حجمها محدد مسبقاً وقت الترجمة ولا يتغير أثناء التنفيذ","تُخصص ذاكرتها عادة بالمؤشرات","الوصول لعناصرها تسلسلي دائماً"],"correctAnswer":1,"explanation":"الهياكل الثابتة، ومثالها المصفوفات، يُحدد حجمها قبل التنفيذ وتُخزن غالباً في ذاكرة متجاورة.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص5 من الشيت","sourceType":"lecture"},{"id":"L02-Q001","axis":1,"topic":"تعريف المصفوفة وخواصها","question":"أي مما يلي من خواص المصفوفة؟","options":["التجانس: كل العناصر من النوع نفسه","تجمع عناصر من أنواع مختلفة","يتغير حجمها أثناء التنفيذ","فهرسة عناصرها تبدأ من 1"],"correctAnswer":0,"explanation":"من خواص المصفوفة التجانس والتجاور والحجم الثابت والفهرسة من الصفر.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص6 من الشيت","sourceType":"lecture"},{"id":"L02-Q002","axis":1,"topic":"تعريف المصفوفة وخواصها","question":"مصفوفة int تبدأ من العنوان 1000 وحجم int = 4 بايت. ما عنوان a[3]؟","options":["1012","1003","1016","1004"],"correctAnswer":0,"explanation":"عنوان العنصر = العنوان الأساسي + (الفهرس × حجم العنصر) = 1000 + (3 × 4) = 1012.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص7 من الشيت","sourceType":"lecture"},{"id":"L02-Q003","axis":2,"topic":"الإعلان والوصول والحدود","question":"ما ناتج الشيفرة التالية؟","options":["2 4 6 8 10","2 9 6 8 10","2 8 6 8 6","2 9 6 8 6"],"correctAnswer":3,"explanation":"a[1] يصبح 8+1=9، وa[4] يصبح 2×3=6، فتُطبع القيم 2 9 6 8 6.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص15 من الشيت","sourceType":"lecture","code":"int a[5] = {2, 4, 6, 8, 10};\na[1] = a[3] + 1;\na[4] = a[0] * 3;\nfor (int i = 0; i \u003c 5; i++)\n    cout \u003c\u003c a[i] \u003c\u003c \" \";"},{"id":"L02-Q004","axis":2,"topic":"الإعلان والوصول والحدود","question":"ما نتيجة الوصول إلى a[5] في مصفوفة حجمها 5؟","options":["خطأ ترجمة يمنع التشغيل","تُنشأ خانة سادسة تلقائياً","لا خطأ ترجمة، لكنه سلوك غير محدد (Undefined Behavior)","تُرجع صفراً دائماً"],"correctAnswer":2,"explanation":"لا تفحص C++ حدود الفهرس، فالقراءة أو الكتابة خارجها تمس ذاكرة لا تخص المصفوفة وقد ينهار البرنامج.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص8 من الشيت","sourceType":"lecture"},{"id":"L03-Q001","axis":1,"topic":"الإعلان والتخزين","question":"كيف تُخزَّن المصفوفة ثنائية البعد في الذاكرة؟","options":["بشكل متتالٍ صفاً تلو الآخر","عموداً تلو الآخر","بشكل عشوائي","بمؤشرات بين الصفوف"],"correctAnswer":0,"explanation":"تُخزن المصفوفة الثنائية في الذاكرة بشكل متتالٍ، صفاً بعد صف.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص17 من الشيت","sourceType":"lecture"},{"id":"L03-Q002","axis":2,"topic":"المرور بالحلقات","question":"كيف نمر على كل عناصر مصفوفة ثنائية البعد؟","options":["بحلقة while واحدة فقط","بحلقتين: الخارجية للأعمدة دائماً","لا يمكن المرور بحلقات","بحلقتي for متداخلتين: الخارجية للصفوف والداخلية للأعمدة"],"correctAnswer":3,"explanation":"نستخدم حلقتين متداخلتين، الخارجية تمر على الصفوف والداخلية على الأعمدة.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص17 من الشيت","sourceType":"lecture"},{"id":"L04-Q001","axis":1,"topic":"تعريف السجل وحقوله","question":"ما الفرق الجوهري بين السجل والمصفوفة؟","options":["السجل لا يحتوي إلا نوعاً واحداً","السجل يُعرَّف بالكلمة new فقط","السجل يجمع حقولاً مختلفة الأنواع تحت اسم واحد","لا يمكن وضع السجلات في مصفوفة"],"correctAnswer":2,"explanation":"السجل (struct) يجمع حقولاً مختلفة الأنواع، بخلاف المصفوفة المتجانسة.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص24 من الشيت","sourceType":"lecture"},{"id":"L04-Q002","axis":1,"topic":"تعريف السجل وحقوله","question":"بأي عامل نصل إلى حقل في متغير سجل عادي مثل e1؟","options":["عامل السهم فقط، مثل e1->name","عامل النقطة، مثل e1.name","الأقواس المربعة","عامل &"],"correctAnswer":1,"explanation":"يُوصل إلى حقول السجل بعامل النقطة.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص24 من الشيت","sourceType":"lecture"},{"id":"L04-Q003","axis":2,"topic":"السجلات المتداخلة","question":"كيف نصل إلى سنة الميلاد؟","options":["stud[i].year","stud.birthDate[i].year","stud[i].birthDate.year","birthDate.stud[i].year"],"correctAnswer":2,"explanation":"في السجل المتداخل نصل للحقل الداخلي بنقطتين متتاليتين.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص31 من الشيت","sourceType":"lecture","code":"struct Date { int day, month, year; };\nstruct Student { char name[30]; int id; Date birthDate; };\nStudent stud[5];"},{"id":"L05-Q001","axis":1,"topic":"أنواع الملفات","question":"أي ملف يتيح الوصول لأي سجل مباشرة دون المرور بما قبله؟","options":["الملف المتتابع","الملف النصي","الملف المؤقت","الملف العشوائي"],"correctAnswer":3,"explanation":"الملفات العشوائية تتيح الوصول المباشر لأي سجل، أما المتتابعة فتُقرأ بالترتيب من البداية.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص34 من الشيت","sourceType":"lecture"},{"id":"L05-Q002","axis":2,"topic":"دوال الملفات","question":"أي دالة تتأكد أن الملف فُتح بنجاح؟","options":["is_open()","getline()","tellg()","seekp()"],"correctAnswer":0,"explanation":"الدالة is_open تتحقق من نجاح فتح الملف، وeof تتحقق من الوصول لنهايته.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص35 من الشيت","sourceType":"lecture"},{"id":"L06-Q001","axis":1,"topic":"المكدسة ومبدأ LIFO","question":"ما مبدأ التعامل مع المكدسة؟","options":["FIFO: أول من يدخل أول من يخرج","LIFO: آخر من يدخل أول من يخرج","الوصول العشوائي لأي عنصر","الحذف من المنتصف"],"correctAnswer":1,"explanation":"الإضافة والحذف يتمان من طرف واحد هو القمة (Top)، فآخر عنصر داخل أول عنصر خارج.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص44 من الشيت","sourceType":"lecture"},{"id":"L06-Q002","axis":2,"topic":"عمليات المكدسة","question":"ماذا يحدث عند تنفيذ pop على مكدسة فارغة؟","options":["underflow","overflow","تصبح ممتلئة","يُحذف العنصر الأول"],"correctAnswer":0,"explanation":"الحذف من مكدسة فارغة يسبب underflow، والإضافة لمكدسة ممتلئة تسبب overflow.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص45 من الشيت","sourceType":"lecture"},{"id":"L06-Q003","axis":2,"topic":"عمليات المكدسة","question":"متى تكون المكدسة ممتلئة في كود الشيت؟","options":["s.top == -1","s.top == maxstack-1","s.top == maxstack+1","s.top == 0"],"correctAnswer":1,"explanation":"القمة تبدأ من -1، وآخر فهرس صالح هو maxstack-1، فإذا بلغته فالمكدسة ممتلئة.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص48 من الشيت","sourceType":"lecture"},{"id":"L06-Q004","axis":2,"topic":"عمليات المكدسة","question":"ما ناتج display؟","options":["20 10 5","5 10 20","20","5 10"],"correctAnswer":0,"explanation":"تطبع display من القمة نزولاً إلى القاع، فتظهر آخر قيمة أُضيفت أولاً.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص58 من الشيت","sourceType":"lecture","code":"Stack s; initialize(s);\npush(s, 5); push(s, 10); push(s, 20);\ndisplay(s);"},{"id":"L06-Q005","axis":2,"topic":"عمليات المكدسة","question":"بعد push للقيم 1 ثم 2 ثم 3، ثم pop، ثم push(9)، ماذا تطبع display؟","options":["9 3 2 1","9 2 1","1 2 9","3 2 9"],"correctAnswer":1,"explanation":"pop تحذف 3، ثم تدخل 9 في القمة، فتُطبع من القمة: 9 2 1.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص55 من الشيت","sourceType":"extra"},{"id":"L07-Q001","axis":2,"topic":"عمليات الصف الدائري","question":"متى يكون الصف فارغاً في كود الشيت؟","options":["q.rear == -1","q.front == maxqueue","q.rear == q.front","q.rear == maxqueue-1"],"correctAnswer":2,"explanation":"الصف فارغ عندما يشير rear وfront إلى الموقع نفسه.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص61 من الشيت","sourceType":"lecture"},{"id":"L07-Q002","axis":2,"topic":"عمليات الصف الدائري","question":"ما شرط امتلاء الصف في كود الشيت؟","options":["q.front == (q.rear + 1) % maxqueue","q.rear == (q.front + 1) % maxqueue","q.rear == maxqueue","q.front == 0"],"correctAnswer":0,"explanation":"يبقى rear دائماً على موقع فارغ، فإذا وقع خلف front مباشرة اعتُبر الصف ممتلئاً.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص62 من الشيت","sourceType":"lecture"},{"id":"L07-Q003","axis":1,"topic":"مفهوم الصف","question":"ما مبدأ الصف؟","options":["LIFO: القادم أخيراً يُخدم أولاً","الأكبر قيمة أولاً","FIFO: القادم أولاً يُخدم أولاً","عشوائي"],"correctAnswer":2,"explanation":"يُحذف من المقدمة (front) وتُضاف العناصر من المؤخرة (rear).","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص60 من الشيت","sourceType":"lecture"},{"id":"L07-Q004","axis":2,"topic":"عمليات الصف الدائري","question":"ما فائدة العامل % في insert وdelet؟","options":["يحذف العناصر القديمة","يضاعف حجم المصفوفة عند امتلاء الصف بدلاً من إعادة المؤشرات","يعيد rear وfront إلى بداية المصفوفة عند بلوغ نهايتها","يمنع استدعاء initialize"],"correctAnswer":2,"explanation":"الباقي على maxqueue يجعل المؤشرين يلتفان، فيصبح الصف دائرياً.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص62 من الشيت","sourceType":"lecture"},{"id":"L08-Q001","axis":1,"topic":"العقد والمؤشرات","question":"مم تتكون بنية البيانات المتحركة؟","options":["مصفوفة حجمها ثابت يُحدَّد وقت الترجمة","عقد (nodes) تُربط بالمؤشرات","ملف ثنائي فقط","صفوف وأعمدة فقط"],"correctAnswer":1,"explanation":"هي مجموعة عقد، وهي سجلات تُربط ببعضها بالمؤشرات، وتنمو وتنكمش أثناء التنفيذ.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص66 من الشيت","sourceType":"lecture"},{"id":"L08-Q002","axis":2,"topic":"new وnullptr والمؤشرات","question":"بأي كلمة نخصص موقعاً في الذاكرة لمؤشر؟","options":["delete","new","nullptr","typedef"],"correctAnswer":1,"explanation":"الصيغة: pointerVariable = new dataType.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص67 من الشيت","sourceType":"lecture"},{"id":"L08-Q003","axis":2,"topic":"new وnullptr والمؤشرات","question":"إذا كان المؤشران من نفس النوع، فماذا تعني y = x؟","options":["تُنسخ بيانات x إلى موقع جديد","يُحذف x","y يشير إلى الموقع نفسه الذي يشير إليه x","يشير y إلى nullptr"],"correctAnswer":2,"explanation":"الإسناد بين مؤشرين يجعلهما يشيران إلى الموقع نفسه، لا ينسخ البيانات.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص68 من الشيت","sourceType":"lecture"},{"id":"L09-Q001","axis":1,"topic":"بنية اللائحة والإضافة","question":"إلى ماذا تشير العقدة الأخيرة في اللائحة المنغلقة؟","options":["nullptr","العقدة الأولى","head","نفسها"],"correctAnswer":0,"explanation":"العقدة الأخيرة تشير إلى nullptr فيكون طرف اللائحة خالياً.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص71 من الشيت","sourceType":"lecture"},{"id":"L09-Q002","axis":1,"topic":"بنية اللائحة والإضافة","question":"أُضيفت القيم 7 ثم 3 ثم 9 ثم 5 بالدالة add إلى لائحة فارغة. ما ناتج طباعتها؟","options":["3 5 7 9","7 3 9 5","9 7 5 3","3 7 5 9"],"correctAnswer":0,"explanation":"دالة add تُدرج كل عقدة في موضعها بالترتيب التصاعدي، فتخرج 3 5 7 9.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص73 من الشيت","sourceType":"extra"},{"id":"L09-Q003","axis":2,"topic":"البحث والحذف","question":"لماذا يحتاج حذف عقدة إلى المؤشرين target وpred؟","options":["لحساب عدد العقد قبل الحذف والتأكد أن اللائحة غير فارغة","لطباعة اللائحة","ليشير pred->next إلى ما بعد المحذوفة قبل delete","لتحويلها إلى دائرية"],"correctAnswer":2,"explanation":"pred هو ما قبل العقدة المراد حذفها فيُعاد ربطه بما بعدها، ثم تُحذف target.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص74 من الشيت","sourceType":"lecture"},{"id":"L10-Q001","axis":1,"topic":"بنية اللائحة ثنائية الانغلاق","question":"ماذا تحتوي كل عقدة في اللائحة ثنائية الانغلاق؟","options":["حقل بيانات ومؤشراً واحداً","مؤشرين بلا بيانات","حقل بيانات ومؤشرين: left وright","حقلي بيانات"],"correctAnswer":2,"explanation":"لكل عقدة ثلاثة حقول: بيانات ومؤشر لليسار ومؤشر لليمين.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص80 من الشيت","sourceType":"lecture"},{"id":"L10-Q002","axis":2,"topic":"عملياتها","question":"إذا كان p يشير إلى عقدة في لائحة ثنائية الانغلاق، فأي تعبير يساوي p؟","options":["p->right->left","p->right->right","p->left->left","p->next"],"correctAnswer":0,"explanation":"هذه ميزة اللوائح ثنائية الانغلاق: p->right->left == p وp->left->right == p.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص81 من الشيت","sourceType":"lecture"},{"id":"L10-Q003","axis":2,"topic":"عملياتها","question":"في deleteNode الثنائية، ما فائدة r->right = q حيث r = p->left وq = p->right؟","options":["حذف العقدة p مباشرة","ربط العقدة السابقة بالتالية لتخطي العقدة المحذوفة","إنشاء عقدة جديدة","تحويل اللائحة إلى أحادية بإلغاء المؤشرات اليسارية لكل العقد"],"correctAnswer":1,"explanation":"بعد الربط بين الجارتين تُحذف p بـ delete.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص82 من الشيت","sourceType":"lecture"},{"id":"L01-Q003","axis":1,"topic":"البيانات والمعلومات","question":"ما أول عمليات معالجة البيانات المذكورة في المقدمة؟","options":["كتابة التقارير","فرز البيانات وترتيبها تصاعدياً حسب المفتاح","تجميع البيانات من مصادرها المختلفة","ترميز البيانات"],"correctAnswer":2,"explanation":"تبدأ القائمة بتجميع البيانات من مصادرها، ثم التحقق منها وترميزها وتخزينها وتنظيمها.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص1 من الشيت","sourceType":"lecture"},{"id":"L01-Q004","axis":1,"topic":"البيانات والمعلومات","question":"في مثال ملف الطالب، ما الوحدة الفيزيائية؟","options":["السجل داخل الكتلة","المؤشر","الدالة","الكتلة (block)"],"correctAnswer":3,"explanation":"تُعد الكتل وحدات فيزيائية، أما السجل داخل الكتلة فوحدة منطقية.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص3 من الشيت","sourceType":"lecture"},{"id":"L01-Q005","axis":1,"topic":"البيانات والمعلومات","question":"ما فائدة نقل وحدة فيزيائية كاملة إلى منطقة التخزين المؤقت (buffer)؟","options":["زيادة عدد السجلات","حذف الملف من القرص","تقليل عمليات القراءة وزيادة سرعة المعالجة","تحويل الهيكل إلى ديناميكي يتغير حجمه أثناء التنفيذ"],"correctAnswer":2,"explanation":"قراءة كتلة واحدة بدل عدة سجلات تقلل زمن تبادل المعلومات مع الذاكرة الرئيسية.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص3 من الشيت","sourceType":"lecture"},{"id":"L01-Q006","axis":2,"topic":"الهياكل الثابتة والديناميكية","question":"أي مما يلي مثال على الهياكل الديناميكية؟","options":["المصفوفات (Arrays)","السجلات","الجداول","القوائم المترابطة (Linked Lists)"],"correctAnswer":3,"explanation":"المصفوفات مثال الهياكل الثابتة، والقوائم المترابطة والأشجار أمثلة الديناميكية.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص5 من الشيت","sourceType":"lecture"},{"id":"L01-Q007","axis":2,"topic":"الهياكل الثابتة والديناميكية","question":"ما عيب الهياكل الديناميكية وفق المحاضرة؟","options":["حجمها ثابت لا يتغير","الوصول غالباً تسلسلي وتحتاج ذاكرة إضافية للمؤشرات","لا تدعم الإضافة والحذف إلا بإزاحة جميع العناصر التالية","تحتاج ذاكرة متجاورة"],"correctAnswer":1,"explanation":"من عيوبها أن الوصول للعنصر تسلسلي في الغالب وأبطأ من المصفوفات، وتحتاج ذاكرة لتخزين المؤشرات.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص5 من الشيت","sourceType":"lecture"},{"id":"L02-Q005","axis":1,"topic":"تعريف المصفوفة وخواصها","question":"ما الحاجة إلى المصفوفة عند تخزين 10 درجات؟","options":["تمنع تخزينها في الذاكرة","تغيّر أنواعها تلقائياً","تجمعها تحت اسم واحد وتسمح بمعالجتها بحلقة واحدة","تفرض 10 متغيرات منفصلة لكل منها اسم مستقل في الذاكرة"],"correctAnswer":2,"explanation":"بدون المصفوفة نحتاج 10 متغيرات منفصلة، أما المصفوفة فتجمعها باسم واحد.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص6 من الشيت","sourceType":"lecture"},{"id":"L02-Q006","axis":1,"topic":"تعريف المصفوفة وخواصها","question":"ما فهرس آخر عنصر في مصفوفة حجمها n؟","options":["n-1","n","n+1","0"],"correctAnswer":0,"explanation":"الفهرسة تبدأ من الصفر، فآخر فهرس هو n-1.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص6 من الشيت","sourceType":"lecture"},{"id":"L02-Q007","axis":1,"topic":"تعريف المصفوفة وخواصها","question":"ما زمن الوصول لأي عنصر في المصفوفة وفق المحاضرة؟","options":["يزداد مع الفهرس","ثابت O(1)","يتناسب مع حجم المصفوفة","لا يمكن تحديده"],"correctAnswer":1,"explanation":"عنوان العنصر يُحسب مباشرة، فالوصول بزمن ثابت.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص6 من الشيت","sourceType":"lecture"},{"id":"L02-Q008","axis":2,"topic":"الإعلان والوصول والحدود","question":"ما حجم المصفوفة في الإعلان int d[] = {7, 8, 9};؟","options":["0","3 يُحدَّد تلقائياً","9","خطأ ترجمة لعدم ذكر الحجم"],"correctAnswer":1,"explanation":"عند التهيئة دون ذكر الحجم يُحدَّد الحجم تلقائياً بعدد القيم.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص7 من الشيت","sourceType":"lecture"},{"id":"L02-Q009","axis":2,"topic":"الإعلان والوصول والحدود","question":"ما محتوى مصفوفة معلنة بلا تهيئة داخل main؟","options":["قيم عشوائية (Garbage Values)","أصفار","-1","فارغة"],"correctAnswer":0,"explanation":"المصفوفة غير المهيأة داخل main تحتوي قيماً عشوائية.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص7 من الشيت","sourceType":"lecture"},{"id":"L02-Q010","axis":2,"topic":"الإعلان والوصول والحدود","question":"لماذا تُمرَّر المصفوفة إلى الدوال دون &؟","options":["لأنها تُنسخ كاملة إلى الدالة فلا تتأثر المصفوفة الأصلية بالتعديلات","لأن & ممنوع في C++","لأنها ثابتة لا تتغير","اسمها يمثل عنوان أول عنصر فتنعكس التعديلات على الأصلية"],"correctAnswer":3,"explanation":"اسم المصفوفة عنوان أول عنصر، فالدالة تتعامل مع المصفوفة الأصلية.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص10 من الشيت","sourceType":"lecture"},{"id":"L02-Q011","axis":2,"topic":"الإعلان والوصول والحدود","question":"ما وظيفة دالة البناء في الصنف Array بالشيت؟","options":["تصفّر العناصر عند إنشاء الكائن","تحذف المصفوفة","تطبع العناصر","تحسب الوسط الحسابي للعناصر عند إنشاء الكائن"],"correctAnswer":0,"explanation":"دالة البناء تصفّر عناصر المصفوفة عند إنشاء الكائن.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص11 من الشيت","sourceType":"lecture"},{"id":"L02-Q012","axis":1,"topic":"تعريف المصفوفة وخواصها","question":"مصفوفة double تبدأ من العنوان 2000 وحجم double = 8 بايت. ما عنوان a[5]؟","options":["2040","2005","2008","2048"],"correctAnswer":0,"explanation":"عنوان العنصر = 2000 + (5 × 8) = 2040.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص7 من الشيت","sourceType":"extra"},{"id":"L03-Q003","axis":1,"topic":"الإعلان والتخزين","question":"ما صيغة الإعلان عن مصفوفة ثنائية البعد؟","options":["datatype array_name[size]","datatype array_name[row size][column size]","datatype [row, column] array_name","array_name(row)(column)"],"correctAnswer":1,"explanation":"تُعلن بذكر حجم الصفوف ثم حجم الأعمدة بين قوسين مربعين منفصلين.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص17 من الشيت","sourceType":"lecture"},{"id":"L03-Q004","axis":1,"topic":"الإعلان والتخزين","question":"ما فهرس أول عنصر في مصفوفة ثنائية البعد؟","options":["A[1][1]","A[1][0]","A[0][0]","A[0][1]"],"correctAnswer":2,"explanation":"ترقيم الصفوف والأعمدة يبدأ من 0.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص17 من الشيت","sourceType":"lecture"},{"id":"L03-Q005","axis":1,"topic":"الإعلان والتخزين","question":"ما قيمة C[1][2]؟","options":["3","5","6","4"],"correctAnswer":2,"explanation":"الصف الثاني فهرسه 1 والعمود الثالث فهرسه 2، وقيمته 6.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص17 من الشيت","sourceType":"lecture","code":"int C[2][3] = { {1,2,3}, {4,5,6} };"},{"id":"L03-Q006","axis":2,"topic":"المرور بالحلقات","question":"في برنامج إدخال مصفوفة 3×4 بحلقتين متداخلتين، كم مرة ينفذ جسم الحلقة الداخلية؟","options":["7","3","12","4"],"correctAnswer":2,"explanation":"3 صفوف × 4 أعمدة = 12 تنفيذاً.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص18 من الشيت","sourceType":"extra"},{"id":"L03-Q007","axis":2,"topic":"المرور بالحلقات","question":"أين تُخزَّن المصفوفات في برنامج الدوال مقارنة بالبرنامج الكائني؟","options":["العكس تماماً","في البرنامجين متغيرات عامة معرّفة خارج main ويصل إليها أي جزء من البرنامج","كلتاهما في ملف خارجي","في الدوال متغيرات محلية في main، وفي الكائني أعضاء خاصة داخل الكائن"],"correctAnswer":3,"explanation":"هذا من الفرق الذي تعرضه المحاضرة بين البرنامجين.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص23 من الشيت","sourceType":"lecture"},{"id":"L03-Q008","axis":2,"topic":"المرور بالحلقات","question":"ماذا يحقق التغليف (Encapsulation) في البرنامج الكائني؟","options":["أي دالة خارجية تصل إلى المصفوفات وتعدّلها مباشرة","تمرير المصفوفات كوسائط","حذف المصفوفات بعد الطباعة","لا يُوصل إلى المصفوفات إلا عبر دوال الكائن"],"correctAnswer":3,"explanation":"البيانات خاصة، فلا يُوصل إليها إلا عبر دوال الكائن.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص23 من الشيت","sourceType":"lecture"},{"id":"L04-Q004","axis":1,"topic":"تعريف السجل وحقوله","question":"ما حقول سجل الموظف في مثال الشيت؟","options":["الاسم والرقم والمرتب والعنوان","الاسم والرقم فقط دون المرتب أو العنوان","الملف والمجلد","الدالة والصنف"],"correctAnswer":0,"explanation":"مثّلت المحاضرة السجل ببيانات الموظف: الاسم والرقم والمرتب والعنوان.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص24 من الشيت","sourceType":"lecture"},{"id":"L04-Q005","axis":1,"topic":"تعريف السجل وحقوله","question":"ما معنى هذا الإعلان؟","options":["سجل واحد","مصفوفة من 10 سجلات","مؤشر إلى سجل","ملف ثنائي من 10 سجلات"],"correctAnswer":1,"explanation":"هو مصفوفة سجلات من النوع Employee.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص24 من الشيت","sourceType":"lecture","code":"Employee emp[10];"},{"id":"L04-Q006","axis":1,"topic":"تعريف السجل وحقوله","question":"كيف تُقرأ الحقول النصية من نوع مصفوفة حروف؟","options":["بـ new فقط","بـ delete","لا يمكن قراءتها","مباشرة بـ cin >> e1.name"],"correctAnswer":3,"explanation":"الحقول النصية تُقرأ وتُطبع مباشرة بـ cin وcout.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص25 من الشيت","sourceType":"lecture"},{"id":"L04-Q007","axis":2,"topic":"السجلات المتداخلة","question":"لماذا لا حاجة لـ getline عند قراءة حقل char name[30] بـ cin؟","options":["لأن getline ممنوعة في C++","لأن cin يقرأ سطراً كاملاً بما فيه الفراغات","لأن الحقل رقمي","لأن cin يقرأ كلمة واحدة بلا فراغات"],"correctAnswer":3,"explanation":"cin يقرأ كلمة واحدة فلا مشكلة مع الفراغات في هذا المثال.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص26 من الشيت","sourceType":"lecture"},{"id":"L04-Q008","axis":2,"topic":"السجلات المتداخلة","question":"لماذا تستقبل input السجل بالمرجع & بينما display بالقيمة؟","options":["لأن display أبطأ","لأن input تحذفه","input تعدّل السجل وdisplay لا تعدّل شيئاً","لا فرق بينهما"],"correctAnswer":2,"explanation":"التعديل الفعلي يحتاج مرجعاً، أما الطباعة فتكفيها القيمة.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص27 من الشيت","sourceType":"lecture"},{"id":"L04-Q009","axis":2,"topic":"السجلات المتداخلة","question":"ما أثر جعل حقول الصنف Employee خاصة (private)؟","options":["يصل إليها أي جزء من البرنامج","لا يُتعامل معها إلا عبر دوال الصنف العامة (التغليف)","تُحذف تلقائياً","تتحول إلى مصفوفة"],"correctAnswer":1,"explanation":"هذا مبدأ التغليف Encapsulation.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص31 من الشيت","sourceType":"lecture"},{"id":"L04-Q010","axis":2,"topic":"السجلات المتداخلة","question":"ما معنى السجل المتداخل (Nested struct)؟","options":["سجل داخل ملف","ملف داخل سجل","سجل يحتوي حقلاً من نوع سجل آخر","سجلان معرّفان في الملف نفسه بالحقول نفسها"],"correctAnswer":2,"explanation":"مثاله Student الذي يحتوي حقل birthDate من النوع Date.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص31 من الشيت","sourceType":"lecture"},{"id":"L05-Q003","axis":1,"topic":"أنواع الملفات","question":"ما الملف كهيكل بيانات؟","options":["تجميعة سجلات مترابطة تُخزَّن على وسيط خارجي بشكل دائم","متغير مؤقت في الذاكرة","مؤشر إلى سجل","مصفوفة في الذاكرة الرئيسية"],"correctAnswer":0,"explanation":"الملف سجلات مترابطة منطقياً تبقى بعد انتهاء البرنامج.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص34 من الشيت","sourceType":"lecture"},{"id":"L05-Q004","axis":1,"topic":"أنواع الملفات","question":"كيف تُخزَّن البيانات في الملفات النصية؟","options":["كأحرف قابلة للقراءة (ASCII)","بصيغتها الثنائية كما هي في الذاكرة","كمؤشرات","كعقد"],"correctAnswer":0,"explanation":"الملفات النصية أحرف مقروءة، والثنائية تخزن البيانات بصيغتها في الذاكرة.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص34 من الشيت","sourceType":"lecture"},{"id":"L05-Q005","axis":1,"topic":"أنواع الملفات","question":"كيف يُقرأ الملف المتتابع؟","options":["بالوصول المباشر لأي سجل عبر رقمه","بالترتيب من البداية إلى النهاية","من النهاية فقط","بواسطة المؤشرات"],"correctAnswer":1,"explanation":"الملف المتتابع يُقرأ ويُكتب بالترتيب.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص34 من الشيت","sourceType":"lecture"},{"id":"L05-Q006","axis":2,"topic":"دوال الملفات","question":"ما المكتبة المستخدمة للتعامل مع الملفات في الشيت؟","options":["fstream","iostream","string","cmath"],"correctAnswer":0,"explanation":"دوال الملفات تأتي من المكتبة fstream.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص35 من الشيت","sourceType":"lecture"},{"id":"L05-Q007","axis":2,"topic":"دوال الملفات","question":"أي كائن يُستخدم للكتابة على الملف فقط؟","options":["ifstream","fstream","cin","ofstream"],"correctAnswer":3,"explanation":"ofstream للكتابة فقط وifstream للقراءة فقط.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص35 من الشيت","sourceType":"lecture"},{"id":"L05-Q008","axis":2,"topic":"دوال الملفات","question":"أي وضع فتح يناسب القراءة من ملف ثنائي؟","options":["ios::out | ios::binary","ios::in | ios::binary","ios::out","ios::in | ios::out"],"correctAnswer":1,"explanation":"للقراءة نستخدم ios::in مع ios::binary.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص35 من الشيت","sourceType":"lecture"},{"id":"L05-Q009","axis":2,"topic":"دوال الملفات","question":"كيف يُكتب سجل emp على ملف ثنائي في الشيت؟","options":["file.read((char*)&emp, sizeof(emp))","file.write((char*)&emp, sizeof(char))","file.write((char*)&emp, sizeof(emp))","file.eof((char*)&emp)"],"correctAnswer":2,"explanation":"الدالة write تكتب بيانات ثنائية، وread تقرأها.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص36 من الشيت","sourceType":"lecture"},{"id":"L05-Q010","axis":2,"topic":"دوال الملفات","question":"ماذا تفعل الدالتان seekg() وseekp()؟","options":["تغلقان الملف","تتحققان من نهاية الملف","تعرفان الموضع الحالي","تنقلان مؤشر القراءة أو الكتابة لموضع معين"],"correctAnswer":3,"explanation":"تُستخدمان للوصول العشوائي، أما tellg وtellp فتعرفان الموضع الحالي.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص35 من الشيت","sourceType":"lecture"},{"id":"L06-Q006","axis":1,"topic":"المكدسة ومبدأ LIFO","question":"ما الأنواع المجردة للبيانات (ADT) وفق الشيت؟","options":["مصفوفة فقط تُعرَّف بحجم ثابت ولا ترتبط بها أي دوال أو معالجات تغيّر قيمها","مؤشر فقط","نوع بيانات على شكل كبسولة تُعرَّف بداخلها بنية معينة ومعالجات لها","ملف نصي"],"correctAnswer":2,"explanation":"الشيت يعرّفها بأنها كبسولة تضم بنية بيانات ومعالجات تغيّر قيم عناصرها.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص43 من الشيت","sourceType":"lecture"},{"id":"L06-Q007","axis":1,"topic":"المكدسة ومبدأ LIFO","question":"أين تُستخدم المكدسات وفق المحاضرة؟","options":["في نظم التشغيل المختلفة","في عمليات المحاكاة وخطوط الانتظار","في بناء المترجمات","في الملفات الثنائية"],"correctAnswer":0,"explanation":"المكدسات في نظم التشغيل، والصفوف في المحاكاة، والأشجار في المترجمات.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص43 من الشيت","sourceType":"lecture"},{"id":"L06-Q008","axis":1,"topic":"المكدسة ومبدأ LIFO","question":"من أي طرف تُجرى الإضافة والحذف في المكدسة؟","options":["القاع","المنتصف","الطرفين معاً","القمة (Top)"],"correctAnswer":3,"explanation":"الإضافة والحذف يتمان من طرف واحد هو القمة.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص44 من الشيت","sourceType":"lecture"},{"id":"L06-Q009","axis":2,"topic":"عمليات المكدسة","question":"كيف نرمز لإضافة العنصر a إلى المكدسة s؟","options":["pop(s, a)","push(s, a)","empty(s, a)","top(s, a)"],"correctAnswer":1,"explanation":"الإضافة push والحذف pop.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص44 من الشيت","sourceType":"lecture"},{"id":"L06-Q010","axis":2,"topic":"عمليات المكدسة","question":"ماذا تُرجع empty(s) إذا كانت المكدسة خالية؟","options":["false","-1","true","0"],"correctAnswer":2,"explanation":"تعطي القيمة المنطقية true إذا كانت خالية وإلا false.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص45 من الشيت","sourceType":"lecture"},{"id":"L06-Q011","axis":2,"topic":"عمليات المكدسة","question":"ماذا تفعل stacktop(s)؟","options":["تحذف عنصر القمة وتُرجع قيمته","تضيف عنصراً للقمة","تفرّغ المكدسة","تُرجع عنصر القمة دون حذفه"],"correctAnswer":3,"explanation":"هي معادلة لـ pop ثم push لنفس العنصر.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص51 من الشيت","sourceType":"lecture"},{"id":"L06-Q012","axis":2,"topic":"عمليات المكدسة","question":"ماذا تفعل الدالة initialize(s)؟","options":["تملأ المكدسة بأصفار ثم تجعل s.top = maxstack-1 فتصبح ممتلئة","تحذف أول عنصر","تطبع المكدسة","تجعل s.top = -1 فتصبح المكدسة في حالتها الابتدائية"],"correctAnswer":3,"explanation":"الحالة الابتدائية مكدسة خالية أي top يساوي -1.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص52 من الشيت","sourceType":"lecture"},{"id":"L06-Q013","axis":2,"topic":"عمليات المكدسة","question":"ما ناتج display؟","options":["20 10 5","5 10 20","25","35"],"correctAnswer":3,"explanation":"addstack تجمع كل العناصر في عنصر واحد: 5+10+20 = 35.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص58 من الشيت","sourceType":"lecture","code":"Stack s; initialize(s);\npush(s, 5); push(s, 10); push(s, 20);\naddstack(s);\ndisplay(s);"},{"id":"L06-Q014","axis":2,"topic":"عمليات المكدسة","question":"وفق كود الشيت (المكدسة الخالية top = -1)، إذا كان top = 2 فكم عنصراً في المكدسة؟","options":["2","4","1","3"],"correctAnswer":3,"explanation":"الفهارس 0 و1 و2 مشغولة، فالعدد 3.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص47 من الشيت","sourceType":"extra"},{"id":"L07-Q005","axis":1,"topic":"مفهوم الصف","question":"من أي طرف تُحذف العناصر في الصف؟","options":["المقدمة (front)","المؤخرة (rear)","المنتصف","من الطرفين (deque)"],"correctAnswer":0,"explanation":"الحذف من المقدمة والإضافة من المؤخرة.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص60 من الشيت","sourceType":"lecture"},{"id":"L07-Q006","axis":1,"topic":"مفهوم الصف","question":"ما نوعا الصفوف في لغة C++ وفق الشيت؟","options":["النصية والثنائية","العامة والخاصة","الصفوف الأحادية والثنائية","الصفوف الخطية والدائرية"],"correctAnswer":3,"explanation":"ذكرت المحاضرة الصفوف الخطية والدائرية.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص60 من الشيت","sourceType":"lecture"},{"id":"L07-Q007","axis":1,"topic":"مفهوم الصف","question":"ما الذي يحدده المؤشر rear؟","options":["أول عنصر مخزن","آخر عنصر مخزن في الصف مباشرة","موقعاً فارغاً بعد آخر عنصر","حجم الصف"],"correctAnswer":2,"explanation":"rear يحدد موقعاً فارغاً، وfront يحدد موقع أول عنصر.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص60 من الشيت","sourceType":"lecture"},{"id":"L07-Q008","axis":2,"topic":"عمليات الصف الدائري","question":"ماذا تفعل initialize(Queue &q) في الشيت؟","options":["تجعل rear وfront يساويان -1","تملأ الصف بأصفار","تجعل rear وfront يساويان 0","تحذف الصف"],"correctAnswer":2,"explanation":"الحالة الابتدائية أن يشير rear وfront إلى الموقع 0.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص63 من الشيت","sourceType":"lecture"},{"id":"L07-Q009","axis":2,"topic":"عمليات الصف الدائري","question":"ماذا تفعل insert عندما لا يكون الصف ممتلئاً؟","options":["تخزن x في front","تحذف عنصر front","تفرّغ الصف","تخزن x في q.item[q.rear] ثم تحرك rear خطوة دائرية"],"correctAnswer":3,"explanation":"الإضافة في موقع rear الفارغ ثم يتقدم rear بالباقي على maxqueue.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص62 من الشيت","sourceType":"lecture"},{"id":"L07-Q010","axis":2,"topic":"عمليات الصف الدائري","question":"إذا كان maxqueue = 5 وrear = 4 وأُضيف عنصر، فما قيمة rear بعد الإضافة؟","options":["5","4","0","-1"],"correctAnswer":2,"explanation":"(4 + 1) % 5 = 0، فيلتف rear إلى البداية.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص62 من الشيت","sourceType":"extra"},{"id":"L08-Q004","axis":1,"topic":"العقد والمؤشرات","question":"أي مشكلة تحدث مع المصفوفات ولا تحدث مع المؤشرات؟","options":["memory leak: بقاء الذاكرة محجوزة دون تحرير","فقدان الملف","تكرار الأسماء","array overflow: تجاوز المساحة المحجوزة"],"correctAnswer":3,"explanation":"المساحة المتاحة مع المؤشرات مفتوحة، فلا تحدث هذه المشكلة.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص66 من الشيت","sourceType":"lecture"},{"id":"L08-Q005","axis":1,"topic":"العقد والمؤشرات","question":"لماذا توصف البنية المتحركة بأنها مرنة؟","options":["سهولة إضافة عقدة بين عقدتين وسهولة الحذف دون إزاحة","حجمها ثابت","لا تحتاج مؤشرات","لا تحتاج ذاكرة"],"correctAnswer":0,"explanation":"يمكن إدخال عقدة بين عقدتين دون إزاحة بقية العناصر.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص66 من الشيت","sourceType":"lecture"},{"id":"L08-Q006","axis":2,"topic":"new وnullptr والمؤشرات","question":"ما الصيغة العامة للإعلان عن مؤشر؟","options":["pointerName* dataType","new dataType","dataType* pointerName","dataType.pointerName"],"correctAnswer":2,"explanation":"مثالها: node *x.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص66 من الشيت","sourceType":"lecture"},{"id":"L08-Q007","axis":2,"topic":"new وnullptr والمؤشرات","question":"ماذا تفعل العبارة delete x؟","options":["تخصص عقدة جديدة في الذاكرة وتجعل x يشير إليها","تلغي تخصيص العقدة التي يشير إليها x","تنسخ بيانات x إلى y","تقرأ قيمة x"],"correctAnswer":1,"explanation":"delete تحذف العقدة المخصصة.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص68 من الشيت","sourceType":"lecture"},{"id":"L08-Q008","axis":2,"topic":"new وnullptr والمؤشرات","question":"كيف نجعل المؤشر x يشير إلى لا شيء؟","options":["x = new nullptr","x = nullptr","delete nullptr","x = *x"],"correctAnswer":1,"explanation":"تُستخدم القيمة nullptr للدلالة على عدم الإشارة لأي موقع.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص68 من الشيت","sourceType":"lecture"},{"id":"L08-Q009","axis":2,"topic":"new وnullptr والمؤشرات","question":"ما ناتج الشيفرة؟","options":["5","88","0","خطأ ترجمة"],"correctAnswer":0,"explanation":"y = x يجعل المؤشرين يشيران إلى الموقع نفسه، فتعديل أحدهما يظهر في الآخر.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص68 من الشيت","sourceType":"extra","code":"struct node { int no; };\nnode *x = new node;\nx->no = 88;\nnode *y = x;\ny->no = 5;\ncout \u003c\u003c x->no;"},{"id":"L09-Q004","axis":1,"topic":"بنية اللائحة والإضافة","question":"ماذا يسمى مؤشر العقدة الأولى في اللائحة؟","options":["الرأس (head)","الذيل","القمة","المقدمة (front)"],"correctAnswer":0,"explanation":"مؤشر العقدة الأولى هو head.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص71 من الشيت","sourceType":"lecture"},{"id":"L09-Q005","axis":1,"topic":"بنية اللائحة والإضافة","question":"أين تُستخدم اللوائح المنغلقة وفق الشيت؟","options":["الطابعات فقط","الحسابات اليدوية والآلات الحاسبة البسيطة والطابعات فقط","المترجمات ونظم التشغيل ونظم إدارة قواعد البيانات","لا تُستخدم عملياً"],"correctAnswer":2,"explanation":"هذه التطبيقات ذكرتها المحاضرة.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص71 من الشيت","sourceType":"lecture"},{"id":"L09-Q006","axis":1,"topic":"بنية اللائحة والإضافة","question":"ماذا تُرجع الدالة creatList() في الشيت؟","options":["عقدة جديدة بقيمة 0 كرأس للائحة","head","-1","nullptr أي لائحة فارغة"],"correctAnswer":3,"explanation":"الدالة تُرجع nullptr فتبدأ اللائحة فارغة.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص72 من الشيت","sourceType":"lecture"},{"id":"L09-Q007","axis":1,"topic":"بنية اللائحة والإضافة","question":"ماذا تفعل الدالة getNode()؟","options":["تحذف عقدة","تطبع اللائحة","تبحث عن عقدة بقيمة معينة وتُرجع مؤشراً إليها أو nullptr إن لم تجدها","تنشئ عقدة جديدة وتقرأ قيمتها وتجعل next يشير إلى nullptr"],"correctAnswer":3,"explanation":"هي تجهّز العقدة الجديدة قبل إضافتها.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص72 من الشيت","sourceType":"lecture"},{"id":"L09-Q008","axis":1,"topic":"بنية اللائحة والإضافة","question":"ماذا تفعل add إذا كانت القيمة الجديدة موجودة أصلاً؟","options":["تضيفها مكررة بعد القيمة الموجودة مباشرة","تطبع أن القيمة موجودة ولا تضيفها","تحذف الموجودة","تنهي البرنامج"],"correctAnswer":1,"explanation":"الدالة تفحص التساوي وتطبع رسالة ولا تضيف.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص73 من الشيت","sourceType":"lecture"},{"id":"L09-Q009","axis":1,"topic":"بنية اللائحة والإضافة","question":"أين تُضاف العقدة الجديدة إذا كانت قيمتها أصغر من قيمة العقدة الأولى؟","options":["قبل العقدة الأولى","في آخر اللائحة","بعد العقدة الثانية","لا تُضاف"],"correctAnswer":0,"explanation":"تصبح head هي العقدة الجديدة.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص73 من الشيت","sourceType":"lecture"},{"id":"L09-Q010","axis":2,"topic":"البحث والحذف","question":"ماذا يحدث في deleteNode إذا كانت العقدة المحذوفة هي الأولى؟","options":["يصبح pred->next = nullptr","لا يحدث شيء","يصبح head = head->next ثم delete target","تُحذف اللائحة كلها"],"correctAnswer":2,"explanation":"إذا كان target هو head يُحرَّك head للعقدة الثانية ثم تُحذف الأولى.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص75 من الشيت","sourceType":"lecture"},{"id":"L09-Q011","axis":2,"topic":"البحث والحذف","question":"ماذا تُسند search إلى target وpred إذا لم تجد الهدف؟","options":["head لكليهما","nullptr لكليهما","العقدة الأخيرة","-1"],"correctAnswer":1,"explanation":"عند عدم العثور تأخذ المؤشرات القيمة nullptr.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص76 من الشيت","sourceType":"lecture"},{"id":"L09-Q012","axis":2,"topic":"البحث والحذف","question":"ما وظيفة هذا الجزء؟","options":["إضافة عقدة","حذف عقدة","البحث عن قيمة معينة في اللائحة","طباعة محتويات اللائحة"],"correctAnswer":3,"explanation":"هذه خوارزمية طباعة اللائحة.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص77 من الشيت","sourceType":"lecture","code":"while (head != nullptr) {\n    cout \u003c\u003c head->data \u003c\u003c \" \";\n    head = head->next;\n}"},{"id":"L09-Q013","axis":2,"topic":"البحث والحذف","question":"في لائحة 1 3 5 7 عند حذف العقدة 5 بـ deleteNode، إلى أي عقدة يشير pred->next بعد الحذف؟","options":["العقدة 3","nullptr","العقدة 1","العقدة 7"],"correctAnswer":3,"explanation":"pred هي العقدة 3 وتُربط بما بعد العقدة المحذوفة وهي 7.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص74 من الشيت","sourceType":"extra"},{"id":"L10-Q004","axis":1,"topic":"بنية اللائحة ثنائية الانغلاق","question":"ما عيب اللوائح أحادية الانغلاق الذي تعالجه الثنائية؟","options":["لا يمكن الرجوع إلى الوراء","لا تقبل الإضافة","حجمها ثابت","لا تستخدم عقداً"],"correctAnswer":0,"explanation":"الثنائية تسمح بالحركة للأمام والخلف.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص80 من الشيت","sourceType":"lecture"},{"id":"L10-Q005","axis":1,"topic":"بنية اللائحة ثنائية الانغلاق","question":"كيف تكون اللائحة الثنائية دائرية؟","options":["لا تحتاج مؤشرات","تحتوي كل عقدة مؤشراً واحداً يشير إلى العقدة التالية","تُخزَّن في مصفوفة","مؤشر الأولى للأخيرة ومؤشر الأخيرة للأولى"],"correctAnswer":3,"explanation":"هذا ما ذكرته المحاضرة عن الدائرية.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص80 من الشيت","sourceType":"lecture"},{"id":"L10-Q006","axis":2,"topic":"عملياتها","question":"لماذا تستخدم insertright العبارة q = new node؟","options":["لحذف p","لإنشاء العقدة الجديدة المراد إدراجها","لقراءة r","لتحويل اللائحة إلى دائرية"],"correctAnswer":1,"explanation":"تُنشأ العقدة ثم تُربط يمين p.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص82 من الشيت","sourceType":"lecture"},{"id":"L10-Q007","axis":2,"topic":"عملياتها","question":"ماذا يعني left(p)؟","options":["اختصار لـ p->right","حذف p","عنوان p","اختصار لـ p->left"],"correctAnswer":3,"explanation":"المحاضرة تشير إلى left(p) كاختصار لـ p->left.","sourceFile":"شيت بنية البيانات","pageOrSlide":"ص81 من الشيت","sourceType":"lecture"}]</script>
+<script>
+"use strict";
+const BANK = JSON.parse(document.getElementById("bank").textContent);
+const BY_ID = new Map(BANK.map(q => [q.id, q]));
+const KEY = "batch33-data-structures-bank-v2";
+const LECTURES = ["مقدمة في هياكل البيانات", "المصفوفة أحادية البعد", "المصفوفة ثنائية البعد", "السجلات (Records)", "الملفات (Files)", "الأنواع المجردة والمكدسات (Stacks)", "الصفوف (Queues)", "مقدمة عن المؤشرات (Pointers)", "اللوائح المنغلقة (Linked Lists)", "اللوائح ثنائية الانغلاق"];
+const TRAINER_URL = "data-structures-trainer.html";
+const app = document.getElementById("app");
+const lectureOf = id => Number(id.slice(1, 3));
+const axisKey = q => lectureOf(q.id) + "-" + q.axis;
+const AXES = LECTURES.map((_, i) => {
+  const m = new Map();
+  BANK.filter(q => lectureOf(q.id) === i + 1).forEach(q => m.set(q.axis, q.topic));
+  return [...m].sort((a, b) => a[0] - b[0]).map(([axis, name]) => ({key: (i + 1) + "-" + axis, lecture: i + 1, axis, name}));
+});
+const ALL_KEYS = AXES.flat().map(a => a.key);
+const AXIS_NAME = new Map(AXES.flat().map(a => [a.key, a]));
+let attempt = null;               // {items:[{id,order}], answers:[], index, flags:[], deadline}
+let timerTick = 0;
+let setup = {axes: new Set(ALL_KEYS), count: 10, timed: 0};
+let storageOk = true;
+
+/* ---------- local storage (current attempt only) ---------- */
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(attempt)); storageOk = true; }
+  catch (e) { storageOk = false; }
+}
+function clearSaved() { try { localStorage.removeItem(KEY); } catch (e) {} }
+function loadSaved() {
+  try {
+    const a = JSON.parse(localStorage.getItem(KEY));
+    const valid = a && Array.isArray(a.items) && a.items.length > 0 && Array.isArray(a.answers) &&
+      a.answers.length === a.items.length &&
+      Number.isInteger(a.index) && a.index >= 0 && a.index < a.items.length &&
+      a.items.every(it => it && BY_ID.has(it.id) && Array.isArray(it.order) && [...it.order].sort().join() === "0,1,2,3") &&
+      a.answers.every(v => v === null || [0,1,2,3].includes(v)) &&
+      (a.deadline == null || typeof a.deadline === "number");
+    if (valid && !(Array.isArray(a.flags) && a.flags.length === a.items.length)) a.flags = a.items.map(() => false);
+    return valid ? a : null;
+  } catch (e) { return null; }
+}
+
+/* ---------- logic ---------- */
+function shuffle(list) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function pick(keys, count) {
+  // distribute questions evenly across the chosen axes (round-robin)
+  const groups = shuffle([...keys]).map(k => shuffle(BANK.filter(q => axisKey(q) === k)));
+  const total = groups.reduce((s, g) => s + g.length, 0);
+  const wanted = count === "all" ? total : Math.min(count, total);
+  const out = [];
+  for (let i = 0; out.length < wanted; i++)
+    for (const g of groups) if (g[i] && out.length < wanted) out.push(g[i].id);
+  return shuffle(out);
+}
+const MIN_PER_Q = 2.4; // ساعتان لكل 50 سؤالاً
+function start(ids, timed) {
+  attempt = {items: shuffle(ids).map(id => ({id, order: shuffle([0,1,2,3])})), answers: ids.map(() => null), index: 0,
+             flags: ids.map(() => false), deadline: timed ? Date.now() + Math.round(minutesFor(timed, ids.length) * 60000) : null};
+  save();
+  showQuiz();
+}
+function grade(a) {
+  const rows = a.items.map((it, i) => {
+    const q = BY_ID.get(it.id), chosen = a.answers[i];
+    return {q, order: it.order, chosen, ok: chosen === q.correctAnswer, number: i + 1, flagged: !!(a.flags && a.flags[i])};
+  });
+  return {rows, score: rows.filter(r => r.ok).length, total: rows.length,
+          missed: rows.filter(r => !r.ok).map(r => r.q.id), flagged: rows.filter(r => r.flagged).length, skipped: rows.filter(r => r.chosen === null).length};
+}
+
+/* ---------- DOM helpers ---------- */
+const PY_KW = new Set("False None True and as break case class continue def del elif else except finally for from global if import in is lambda match not or pass raise return try while with yield".split(" "));
+const PY_BI = new Set("print input len range int float str list tuple set dict type sum max min abs pow round sorted open super isinstance issubclass enumerate zip repr".split(" "));
+function codeBlock(src) {
+  const pre = el("pre", {class: "code", dir: "ltr", lang: "en", tabindex: "0", "aria-label": "الشفرة"});
+  const re = /(#[^\n]*)|([rbfRBF]?(?:"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)/g;
+  let last = 0, m;
+  while ((m = re.exec(src))) {
+    if (m.index > last) pre.append(src.slice(last, m.index));
+    let cls = m[1] ? "cm" : m[2] ? "st" : m[3] ? "nu" : PY_KW.has(m[4]) ? "kw" : PY_BI.has(m[4]) ? "bi" : /^\s*\(/.test(src.slice(re.lastIndex)) ? "fn" : null;
+    pre.append(cls ? el("span", {class: cls}, m[0]) : m[0]);
+    last = re.lastIndex;
+  }
+  pre.append(src.slice(last));
+  return pre;
+}
+const isCode = (q, o) => q.mono && !/[\u0600-\u06FF]/.test(q.options[o]);
+const optText = (q, o) => isCode(q, o) ? q.options[o] : rich(q.options[o]);
+const optProps = (q, o) => isCode(q, o) ? {class: "opt mono", dir: "ltr"} : {class: "opt"};
+const optSpan = (q, o) => isCode(q, o) ? el("span", {class: "mono", dir: "ltr"}, q.options[o]) : el("span", null, rich(q.options[o]));
+const TIMERS = [[0, "بدون"], [10, "10 د"], [15, "15 د"], [30, "30 د"], [60, "ساعة"], ["exam", "زمن الامتحان"]];
+const minutesFor = (t, n) => t === "exam" ? n * MIN_PER_Q : Number(t) || 0;
+function timerChips(get, set) {
+  const bs = TIMERS.map(([v, label]) => btn(label, () => { set(v); bs.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.timer === String(v)))); }, {"data-timer": v, "aria-pressed": String(String(get()) === String(v))}));
+  return el("div", {class: "chips wrap timers", id: "timers"}, bs);
+}
+function ask(msg, yes, onYes) {
+  const ov = el("div", {class: "ov", role: "dialog", "aria-modal": "true"});
+  ov.append(el("div", {class: "ovbox"}, el("p", null, msg), el("div", {class: "row"},
+    btn("إلغاء", () => ov.remove(), {id: "ask-no"}), btn(yes, () => { ov.remove(); onYes(); }, {class: "primary", id: "ask-yes"}))));
+  document.body.append(ov); ov.querySelector("#ask-yes").focus();
+}
+function explain(text) {
+  const i = text.indexOf("تنبيه:");
+  if (i < 0) return [el("p", null, el("strong", null, "التفسير: "), rich(text))];
+  return [i > 0 && el("p", null, el("strong", null, "التفسير: "), rich(text.slice(0, i).trim())),
+          el("p", {class: "note"}, el("strong", null, "تنبيه: "), rich(text.slice(i + 6).trim()))];
+}
+
+// Latin terms are isolated so that "C++" and similar render correctly inside Arabic text
+function rich(text) {
+  return String(text).split("$").map((part, i) => i % 2 === 0 ? richBase(part) : mathNode(part)).flat();
+}
+// tiny math markup inside $...$ : @f{a}{b} fraction, @s{a} sqrt, @r{n}{a} nth root, @b{a} overline, _x / _{..} sub, ^x / ^{..} sup
+function mathNode(src) {
+  let p = 0;
+  function arg() { p++; const n = seq(true); p++; return n; }
+  function seq(stop) {
+    const out = []; let buf = "";
+    const flush = () => { if (buf) { out.push(document.createTextNode(buf)); buf = ""; } };
+    while (p < src.length) {
+      const c = src[p];
+      if (stop && c === "}") break;
+      if (c === "@") {
+        flush();
+        const cmd = src[p + 1]; p += 2;
+        if (cmd === "f") { const a = arg(), b = arg(); out.push(el("span", {class: "fr"}, el("span", null, a), el("span", null, b))); }
+        else if (cmd === "s") { const a = arg(); out.push(el("span", {class: "rad"}, "√", el("span", {class: "rv"}, a))); }
+        else if (cmd === "r") { const n = arg(), a = arg(); out.push(el("span", {class: "rad"}, el("sup", null, n), "√", el("span", {class: "rv"}, a))); }
+        else if (cmd === "b") { out.push(el("span", {class: "mov"}, arg())); }
+        else if (cmd === "v") { out.push(el("span", {class: "vec"}, arg())); }
+        else if (cmd === "i") { out.push(el("i", null, arg())); }
+        else buf += cmd;
+      } else if (c === "_" || c === "^") {
+        flush(); p++;
+        const a = src[p] === "{" ? arg() : [document.createTextNode(src[p++] || "")];
+        out.push(el(c === "_" ? "sub" : "sup", null, a));
+      } else { buf += c; p++; }
+    }
+    flush(); return out;
+  }
+  return el("bdi", {class: "m", dir: "ltr"}, seq(false));
+}
+function richBase(text) {
+  return String(text).split(/([A-Za-z_#\[{('"<>*.0-9][\x20-\x7E]*[A-Za-z0-9_)\]}'">+*%]|[A-Za-z_])/).map((part, i) => {
+    if (i % 2 === 0) return part;
+    const b = document.createElement("bdi"); b.dir = "ltr"; b.textContent = part; return b;
+  });
+}
+function el(tag, props, ...kids) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) node.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat(2)) if (kid != null && kid !== false) node.append(kid);
+  return node;
+}
+const btn = (label, onclick, props) => el("button", {type: "button", onclick, ...props}, label);
+let onLeave = null;
+function render(name, ...nodes) {
+  if (onLeave) { onLeave(); onLeave = null; }
+  document.body.classList.toggle("dark", name === "welcome");
+  const tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.content = name === "welcome" ? "#070d14" : "#0f191e";
+  app.dataset.screen = name;
+  app.replaceChildren(...nodes.filter(Boolean));
+  window.scrollTo(0, 0);
+  const h = app.querySelector("h1,h2");
+  if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); }
+}
+const storageWarning = () => !storageOk && el("p", {class: "warn"}, "تعذر الحفظ في هذا المتصفح: لا تحدّث الصفحة ولا تغلقها قبل إنهاء الاختبار.");
+
+/* ---------- screens ---------- */
+function showHome() {
+  const saved = loadSaved() || (storageOk ? null : attempt);
+  render("home",
+    el("h1", null, rich("Batch 33 Exam Trainer")),
+    el("p", null, "بنك أسئلة مقرر هياكل البيانات والخوارزميات (Data Structures)."),
+    el("div", {class: "card"},
+      el("p", null, `${BANK.length} سؤالاً من ${LECTURES.length} محاضرات و${ALL_KEYS.length} محوراً. الأسئلة والتفسير بالعربية مع المصطلحات والأكواد بالإنجليزية، ولكل سؤال مرجع صفحة.`),
+      el("p", {class: "mute"}, "للتدريب فقط وليس امتحاناً رسمياً. صيغت الأسئلة من المحاضرات، فراجع محاضرتك عند أي اختلاف."),
+      el("p", {class: "mute"}, "لا حسابات ولا إرسال بيانات. تُحفظ المحاولة الجارية على هذا الجهاز والمتصفح فقط، وقد تُحذف بمسح بيانات المتصفح.")),
+    el("div", {class: "stack"},
+      saved && btn(`متابعة المحاولة المحفوظة (${saved.answers.filter(v => v !== null).length} من ${saved.items.length})`,
+        () => { attempt = saved; showQuiz(); }, {class: "primary", id: "resume"}),
+      btn(saved ? "اختبار جديد" : "ابدأ اختباراً", showSetup, {class: saved ? "" : "primary", id: "new"}),
+      btn("المرجع الكامل: كل الأسئلة مع الإجابات (للمراجعة والطباعة)", showRef, {id: "ref"}),
+      el("a", {class: "link", href: TRAINER_URL, id: "trainer"}, "مدرب الامتحان التفاعلي للمادة ←")));
+}
+
+function showSetup() {
+  const available = () => BANK.filter(q => setup.axes.has(axisKey(q))).length;
+  const info = el("p", {class: "mute", id: "info", "aria-live": "polite"});
+  const startBtn = btn("بدء الاختبار", () => {
+    if (!setup.axes.size) return;
+    const go = () => start(pick(setup.axes, setup.count), setup.timed);
+    if (loadSaved()) ask("توجد محاولة محفوظة وستُحذف. هل تبدأ اختباراً جديداً؟", "نعم، ابدأ", go); else go();
+  }, {class: "primary", id: "start"});
+  const COUNTS = [10, 25, 40, 50, "all"];
+  const chips = COUNTS.map(c => btn(c === "all" ? "الكل" : String(c), () => { setup.count = c; update(); }, {"data-count": c}));
+  const lecBoxes = [], axBoxes = [], lecNotes = [];
+  const blocks = LECTURES.map((name, li) => {
+    const lecIn = el("input", {type: "checkbox", class: "lec-box", value: li + 1, onchange: e => {
+      AXES[li].forEach(a => e.target.checked ? setup.axes.add(a.key) : setup.axes.delete(a.key)); update(); }});
+    const note = el("span", {class: "n"});
+    lecBoxes.push(lecIn); lecNotes.push(note);
+    const rows = AXES[li].map(a => {
+      const input = el("input", {type: "checkbox", class: "ax-box", "data-key": a.key, onchange: e => {
+        e.target.checked ? setup.axes.add(a.key) : setup.axes.delete(a.key); update(); }});
+      axBoxes.push(input);
+      return el("label", {class: "check sub"}, input, el("span", null, `${a.axis}. `, rich(a.name)));
+    });
+    return el("div", {class: "card lecbox", "data-lecture": li + 1},
+      el("label", {class: "check lec"}, lecIn, el("span", null, `المحاضرة ${li + 1}: `, rich(name), " ", note)), rows);
+  });
+  const setAll = on => { setup.axes = new Set(on ? ALL_KEYS : []); update(); };
+  function update() {
+    const n = available();
+    if (setup.count !== "all" && n < setup.count) {
+      const fit = [50, 40, 25, 10].find(v => v <= n);
+      setup.count = fit || "all";
+    }
+    chips.forEach(c => {
+      const v = c.dataset.count;
+      c.setAttribute("aria-pressed", String(String(setup.count) === v));
+      c.disabled = v !== "all" && n < Number(v);
+    });
+    axBoxes.forEach(b => { b.checked = setup.axes.has(b.dataset.key); });
+    lecBoxes.forEach((b, li) => {
+      const on = AXES[li].filter(a => setup.axes.has(a.key)).length;
+      b.checked = on === AXES[li].length;
+      b.indeterminate = on > 0 && on < AXES[li].length;
+      const q = BANK.filter(x => lectureOf(x.id) === li + 1 && setup.axes.has(axisKey(x))).length;
+      lecNotes[li].textContent = `(${q} سؤالاً)`;
+    });
+    const used = setup.count === "all" ? n : Math.min(setup.count, n);
+    info.textContent = n ? `المتاح ${n} سؤالاً، وسيحتوي اختبارك على ${used}` + (setup.timed ? `، والزمن ${Math.round(minutesFor(setup.timed, used))} دقيقة.` : "، بلا مؤقت.") : "اختر محوراً واحداً على الأقل.";
+    startBtn.disabled = !n;
+  }
+  render("setup",
+    el("h2", null, "إعداد الاختبار"),
+    el("div", {class: "card"}, el("strong", null, "عدد الأسئلة"), el("div", {class: "chips wrap"}, chips), info,
+      el("strong", null, "المؤقت"), timerChips(() => setup.timed, v => { setup.timed = v; update(); }),
+      el("p", {class: "mute small"}, "زمن الامتحان: ساعتان لكل 50 سؤالاً، أي 2.4 دقيقة لكل سؤال.")),
+    el("div", {class: "card"}, el("strong", null, "المحاضرات والمحاور"),
+      el("p", {class: "mute"}, "تحديد المحاضرة يحدد كل محاوره، ويمكنك إلغاء محور بعينه."),
+      el("div", {class: "row"}, btn("تحديد الكل", () => setAll(true), {id: "all"}), btn("إلغاء الكل", () => setAll(false), {id: "none"}))),
+    ...blocks,
+    el("div", {class: "stack"}, startBtn, btn("رجوع", showHome)));
+  update();
+}
+
+function showQuiz() {
+  const i = attempt.index, item = attempt.items[i], q = BY_ID.get(item.id), total = attempt.items.length;
+  const answered = attempt.answers.filter(v => v !== null).length;
+  const go = n => { attempt.index = n; save(); showQuiz(); };
+  const options = item.order.map(original => btn(optText(q, original), e => {
+    attempt.answers[i] = original; save();
+    options.forEach(o => o.setAttribute("aria-pressed", String(o === e.currentTarget)));
+    counter.textContent = `أجبت عن ${attempt.answers.filter(v => v !== null).length} من ${total}`;
+    cells[i].classList.add("done");
+    if (!storageOk && !app.querySelector(".warn")) app.prepend(storageWarning());
+  }, {...optProps(q, original), "data-original": original, "aria-pressed": String(attempt.answers[i] === original)}));
+  const flagBtn = btn(attempt.flags[i] ? "★ معلَّم" : "☆ علّم للمراجعة", () => {
+    attempt.flags[i] = !attempt.flags[i]; save();
+    flagBtn.textContent = attempt.flags[i] ? "★ معلَّم" : "☆ علّم للمراجعة";
+    flagBtn.setAttribute("aria-pressed", String(attempt.flags[i]));
+    cells[i].classList.toggle("flagged", attempt.flags[i]);
+  }, {class: "flag", id: "flag", "aria-pressed": String(attempt.flags[i])});
+  const clock = attempt.deadline ? el("span", {class: "timer", id: "timer"}) : null;
+  const counter = el("span", {id: "answered"}, `أجبت عن ${answered} من ${total}`);
+  const cells = attempt.items.map((_, n) => btn(String(n + 1), () => go(n), {
+    class: (attempt.answers[n] !== null ? "done" : "") + (attempt.flags[n] ? " flagged" : ""), "aria-current": String(n === i),
+    "aria-label": `السؤال ${n + 1}`}));
+  render("quiz",
+    ...[storageWarning()].filter(Boolean),
+    el("p", {class: "mute"}, el("span", {id: "position"}, `السؤال ${i + 1} من ${total}`), " · ", counter, clock && " · ", clock),
+    el("progress", {max: total, value: i + 1, "aria-label": "موضع السؤال"}),
+    el("div", {class: "card", "data-id": q.id},
+      el("div", {class: "qhead"}, el("p", {class: "mute"}, `المحاضرة ${lectureOf(q.id)} · `, rich(q.topic)), flagBtn),
+      el("h2", null, rich(q.question)),
+      q.code && codeBlock(q.code),
+      el("div", {role: "group", "aria-label": "الخيارات"}, options)),
+    el("div", {class: "row"},
+      btn("السابق", () => go(i - 1), {id: "prev", disabled: i === 0}),
+      btn("التالي", () => go(i + 1), {id: "next", class: "primary", disabled: i === total - 1})),
+    el("details", null, el("summary", null, "الانتقال إلى سؤال"), el("div", {class: "grid"}, cells)),
+    el("div", {class: "stack"},
+      btn("إنهاء الاختبار", showConfirm, {id: "finish", class: i === total - 1 ? "primary" : ""}),
+      btn("الرئيسية (تبقى المحاولة محفوظة)", showHome, {id: "home"})));
+  if (attempt.deadline) {
+    const tick = () => {
+      const left = attempt.deadline - Date.now();
+      if (left <= 0) { finishNow(); return; }
+      const s = Math.ceil(left / 1000);
+      clock.textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+      clock.classList.toggle("low", left < 5 * 60000);
+    };
+    tick(); timerTick = setInterval(tick, 1000);
+    onLeave = () => { clearInterval(timerTick); timerTick = 0; };
+  }
+}
+function finishNow() { const result = grade(attempt); clearSaved(); attempt = null; showResult(result, true); }
+
+function showConfirm() {
+  const left = attempt.answers.filter(v => v === null).length;
+  render("confirm",
+    el("h2", null, "تأكيد الإنهاء"),
+    el("div", {class: "card"},
+      el("p", {id: "left"}, left ? `عدد الأسئلة غير المجابة: ${left}. ستُحسب خاطئة.` : "أجبت عن جميع الأسئلة."),
+      el("p", {class: "mute"}, "بعد التأكيد لا يمكن تعديل الإجابات.")),
+    el("div", {class: "stack"},
+      btn("تأكيد وعرض النتيجة", () => { const result = grade(attempt); clearSaved(); attempt = null; showResult(result); }, {class: "primary", id: "confirm"}),
+      attempt.flags.some(Boolean) && el("p", {class: "mute"}, `لديك ${attempt.flags.filter(Boolean).length} سؤالاً معلَّماً للمراجعة.`),
+      btn("رجوع إلى الاختبار", showQuiz, {id: "back"})));
+}
+
+function retryButtons(result) {
+  return el("div", {class: "stack"},
+    result.missed.length > 0 && btn(`إعادة الخاطئة وغير المجابة (${result.missed.length})`, () => start(result.missed), {class: "primary", id: "retry-missed"}),
+    btn("إعادة كل أسئلة هذا الاختبار", () => start(result.rows.map(r => r.q.id)), {id: "retry-all"}),
+    btn("اختبار جديد", showSetup, {id: "new"}));
+}
+
+function showResult(result, timeUp) {
+  const per = new Map(), perAxis = new Map();
+  for (const r of result.rows) {
+    const n = lectureOf(r.q.id), s = per.get(n) || [0, 0];
+    s[0] += r.ok ? 1 : 0; s[1]++; per.set(n, s);
+    const k = axisKey(r.q), t = perAxis.get(k) || [0, 0];
+    t[0] += r.ok ? 1 : 0; t[1]++; perAxis.set(k, t);
+  }
+  const axisOrder = k => { const [l, a] = k.split("-").map(Number); return l * 100 + a; };
+  render("result",
+    el("h2", null, "النتيجة"),
+    timeUp && el("p", {class: "warn", id: "timeup"}, "انتهى الوقت، فصُحِّح الاختبار تلقائياً."),
+    el("div", {class: "card"},
+      el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${result.score} / ${result.total}`)),
+      el("p", {id: "percent", style: "text-align:center"}, `${Math.round(100 * result.score / result.total)}%`),
+      el("p", {class: "mute", style: "text-align:center"}, `صحيحة: ${result.score} · خاطئة: ${result.total - result.score - result.skipped} · غير مجابة: ${result.skipped}`)),
+    el("div", {class: "card"}, el("strong", null, "الأداء حسب المحاضرة"),
+      el("table", null, el("tbody", null, [...per].sort((a, b) => a[0] - b[0]).map(([n, [ok, all]]) =>
+        el("tr", null, el("td", null, `${n}. `, rich(LECTURES[n - 1])), el("td", null, el("bdi", {dir: "ltr"}, `${ok} / ${all}`))))))),
+    el("div", {class: "card"}, el("strong", null, "الأداء حسب المحور"),
+      el("table", {id: "by-axis"}, el("tbody", null, [...perAxis].sort((a, b) => axisOrder(a[0]) - axisOrder(b[0])).map(([k, [ok, all]]) =>
+        el("tr", null, el("td", null, `م${k.split("-")[0]} · `, rich(AXIS_NAME.get(k).name)), el("td", null, el("bdi", {dir: "ltr"}, `${ok} / ${all}`))))))),
+    el("div", {class: "stack"}, btn("مراجعة الإجابات", () => showReview(result, false), {id: "review", class: "primary"})),
+    retryButtons(result),
+    el("p", {class: "mute"}, "لا تُحفظ النتيجة: ستفقدها عند تحديث الصفحة أو إغلاقها."));
+}
+
+function showReview(result, onlyMissed) {
+  const rows = result.rows.filter(r => onlyMissed === "flag" ? r.flagged : !onlyMissed || !r.ok);
+  const cards = rows.map(r => el("article", {class: "card", "data-id": r.q.id},
+    el("p", {class: "mute"}, `السؤال ${r.number} · ${r.ok ? "✅ صحيحة" : r.chosen === null ? "⚪ غير مجابة" : "❌ خاطئة"}${r.flagged ? " · ★ معلَّم" : ""}`),
+    el("h2", null, rich(r.q.question)),
+    r.q.code && codeBlock(r.q.code),
+    r.order.map(o => {
+      const right = o === r.q.correctAnswer, mine = o === r.chosen;
+      const tag = right && mine ? "إجابتك، وهي صحيحة ✓ " : right ? "الإجابة الصحيحة ✓ " : mine ? "إجابتك ✗ " : "";
+      return el("div", {class: "ans" + (right ? " good" : mine ? " wrong" : ""), "data-original": o},
+        tag && el("strong", {class: "tag"}, tag), optSpan(r.q, o));
+    }),
+    explain(r.q.explanation),
+    el("p", {class: "mute"}, `المرجع: ${r.q.sourceFile} · المحاضرة ${lectureOf(r.q.id)} · ${r.q.pageOrSlide} · `, rich(r.q.id))));
+  const filter = (label, value, id) => btn(label, () => showReview(result, value), {"aria-pressed": String(onlyMissed === value), id});
+  render("review",
+    el("h2", null, "مراجعة الإجابات"),
+    el("div", {class: "chips"}, filter("الكل", false, "f-all"), filter("الأخطاء", true, "f-missed"), result.flagged > 0 && filter(`المعلَّمة (${result.flagged})`, "flag", "f-flag")),
+    ...(cards.length ? cards : [el("p", {class: "card"}, onlyMissed === "flag" ? "لا توجد أسئلة معلَّمة." : "لا توجد أخطاء. أحسنت!")]),
+    el("div", {class: "stack"}, btn("العودة إلى النتيجة", () => showResult(result), {id: "to-result"})),
+    retryButtons(result));
+}
+
+/* ---------- welcome screen ---------- */
+
+function showRef(chapter) {
+  if (chapter === undefined) chapter = 1;
+  const qs = BANK.filter(q => !chapter || lectureOf(q.id) === chapter);
+  const blocks = [];
+  let ax = null, ch = 0;
+  for (const q of qs) {
+    if (!chapter && lectureOf(q.id) !== ch) { ch = lectureOf(q.id); blocks.push(el("h2", {class: "chap"}, `المحاضرة ${ch}: `, rich(LECTURES[ch - 1]))); }
+    if (q.axis !== ax) { ax = q.axis; blocks.push(el("h3", null, `${q.axis}. `, rich(q.topic))); }
+    blocks.push(el("article", {class: "card", "data-id": q.id},
+      el("p", {class: "mute"}, rich(q.id), ` · ${q.pageOrSlide}`),
+      el("h2", null, rich(q.question)),
+      q.code && codeBlock(q.code),
+      el("div", {class: "ans good"}, el("strong", {class: "tag"}, "الإجابة الصحيحة ✓ "),
+        optSpan(q, q.correctAnswer)),
+      explain(q.explanation)));
+  }
+  const tabs = LECTURES.map((name, i) => btn(String(i + 1), () => showRef(i + 1), {"aria-pressed": String(chapter === i + 1), "aria-label": `المحاضرة ${i + 1}: ${name}`}));
+  render("ref",
+    el("h2", null, "المرجع الكامل"),
+    el("p", {class: "mute noprint"}, "كل أسئلة المحاضرة مع الإجابة الصحيحة والتفسير. لتنزيل المرجع كاملاً في ملف واحد استخدم زر التنزيل بالأسفل."),
+    el("div", {class: "chips", id: "ref-tabs"}, tabs),
+    el("div", {class: "ref"}, chapter ? el("h2", null, `المحاضرة ${chapter}: `, rich(LECTURES[chapter - 1]), ` (${qs.length} سؤالاً)`) : el("h2", null, `بنك أسئلة بنية البيانات: المرجع الكامل (${qs.length} سؤالاً)`), blocks),
+    el("div", {class: "stack noprint"},
+      el("a", {class: "dl", id: "pdf", href: "data-structures-reference.pdf", download: "data-structures-reference.pdf"}, "تنزيل المرجع كاملاً PDF"),
+      btn("طباعة هذه المحاضرة", () => window.print(), {id: "print"}), btn("الرئيسية", showHome)));
+}
+
+let rainRaf = 0;
+const reducedMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function startRain() {
+  const c = document.getElementById("fx");
+  if (!c || reducedMotion()) return () => {};
+  const ctx = c.getContext("2d");
+  const size = 18, glyphs = "01{}<>/;=()[]*&|->";
+  let drops = [], last = 0;
+  function resize() {
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    drops = Array.from({length: Math.ceil(c.width / size)}, () => Math.random() * -40);
+    ctx.font = size - 2 + "px " + getComputedStyle(document.documentElement).getPropertyValue("--mono");
+  }
+  function frame(t) {
+    rainRaf = requestAnimationFrame(frame);
+    if (t - last < 60) return;
+    last = t;
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = "rgba(0,0,0,.14)";
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "#37f2a0";
+    drops.forEach((y, i) => {
+      ctx.fillText(glyphs[Math.floor(Math.random() * glyphs.length)], i * size, y * size);
+      drops[i] = y * size > c.height && Math.random() > .96 ? 0 : y + 1;
+    });
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  rainRaf = requestAnimationFrame(frame);
+  return () => { cancelAnimationFrame(rainRaf); rainRaf = 0; window.removeEventListener("resize", resize); ctx.clearRect(0, 0, c.width, c.height); };
+}
+
+function showWelcome() {
+  const reduced = reducedMotion();
+  const lines = [
+    {c: "cmd", t: "$ batch33 --init"},
+    {c: "ok", t: `✓ units      : ${LECTURES.length}`},
+    {c: "ok", t: `✓ axes       : ${ALL_KEYS.length}`},
+    {c: "ok", t: `✓ questions  : ${BANK.length}`},
+    {c: "ok", t: "✓ accounts   : none"},
+    {c: "ok", t: "✓ tracking   : none"},
+    {c: "go-line", t: "> ready"}
+  ];
+  const caret = el("span", {class: "caret"});
+  const pre = el("pre", {"aria-hidden": "true"}, el("span", {class: "cmd"}, "$ ", caret));
+  const slot = pre.firstChild;
+  const timers = [], frames = [];
+  if (reduced) {
+    lines.forEach(L => pre.insertBefore(el("span", {class: L.c}, L.t), slot));
+  } else {
+    let li = 0, ci = 0, cur = null;
+    const tick = () => {
+      if (li >= lines.length) return;
+      const L = lines[li];
+      if (ci === 0) { cur = el("span", {class: L.c}); pre.insertBefore(cur, slot); }
+      cur.textContent = L.t.slice(0, ++ci);
+      if (ci >= L.t.length) { li++; ci = 0; timers.push(setTimeout(tick, 260)); }
+      else timers.push(setTimeout(tick, 24));
+    };
+    timers.push(setTimeout(tick, 500));
+  }
+  const stat = (n, label) => el("div", {class: "stat"}, el("div", {class: "stat-n", "data-n": n}, String(reduced ? n : 0)), el("div", {class: "stat-l"}, label));
+  const stats = el("div", {class: "stats"}, stat(BANK.length, "سؤال"), stat(LECTURES.length, "محاضرات"), stat(ALL_KEYS.length, "محوراً"));
+  if (!reduced) {
+    let t0 = 0;
+    const count = t => {
+      t0 = t0 || t;
+      const p = Math.min(1, (t - t0) / 1100);
+      stats.querySelectorAll(".stat-n").forEach(n => { n.textContent = String(Math.round(Number(n.dataset.n) * (1 - Math.pow(1 - p, 3)))); });
+      if (p < 1) frames.push(requestAnimationFrame(count));
+    };
+    frames.push(requestAnimationFrame(count));
+  }
+  const tags = ["Array", "Record", "File", "Stack", "Queue", "Pointer", "Linked List"];
+  render("welcome",
+    el("div", {class: "hero"},
+      el("span", {class: "chip"}, el("i", {class: "dot"}), "اللجنة الأكاديمية"),
+      el("h1", null,
+        el("span", {class: "batch", "data-text": "Batch 33"}, "Batch 33"),
+        el("span", {class: "subtitle"}, "EXAM TRAINER")),
+      el("p", {class: "tagline"}, "بنك أسئلة بنية البيانات بنظام الامتحان MCQ"),
+      el("div", {class: "term"},
+        el("div", {class: "term-bar"}, el("i"), el("i"), el("i"), el("span", null, "batch33.sh")), pre),
+      stats,
+      el("section", {class: "panel"},
+        el("span", {class: "k"}, "// SUBJECT"),
+        el("h2", null, "بنية البيانات", el("br"), el("bdi", {dir: "ltr"}, "Data Structures")),
+        el("p", null, `يغطي المقرر أنواع هياكل البيانات، والمصفوفات والسجلات والملفات، ثم الأنواع المجردة كالمكدسات والصفوف، والمؤشرات واللوائح المنغلقة بلغة C++، موزعة على ${LECTURES.length} محاضرات و${ALL_KEYS.length} محوراً.`),
+        el("div", {class: "tags"}, tags.map(t => el("span", null, t)))),
+      el("section", {class: "panel"},
+        el("span", {class: "k"}, "// ABOUT"),
+        el("h2", null, "عن المشروع"),
+        el("p", null, "اختر عدد الأسئلة ثم المحاضرات والمحاور، وأجب عن أسئلة اختيار من متعدد، ثم راجع إجاباتك مع التفسير ومرجع كل سؤال، وأعد الأسئلة التي أخطأت فيها."),
+        el("p", null, "إعداد اللجنة الأكاديمية، دفعة ", el("bdi", {dir: "ltr"}, "Batch 33"), ".")),
+      el("div", {class: "stack"},
+        btn(["ابدأ التدريب ", el("bdi", {dir: "ltr"}, "</>")], showHome, {class: "go", id: "enter"})),
+      el("p", {class: "foot"}, "للتدريب فقط وليس امتحاناً رسمياً. تعمل على جهازك دون إرسال بيانات.")));
+  const stopRain = startRain();
+  onLeave = () => { timers.forEach(clearTimeout); frames.forEach(cancelAnimationFrame); stopRain(); };
+}
+
+showWelcome();
+</script>
+</body>
+</html>
