@@ -393,6 +393,7 @@ function showHome() {
     el("div", {class: "tiles"}, tiles.map(([ic, t, f]) => btn([el("span", {class: "ic", "aria-hidden": "true"}, ic), t], f, {class: "tile"}))),
     el("div", {class: "card tip"}, el("strong", null, "💡 نصيحة: "), rich(X.TIPS[Math.floor(Math.random() * X.TIPS.length)])),
     el("a", {class: "link", href: BANK_URL, id: "bank-link"}, "بنك الأسئلة الكامل بنظام MCQ ←"),
+    el("a", {class: "link", href: "index.html#home", id: "hub"}, "منصة البرنامج الأكاديمي ←"),
     el("p", {class: "mute small"}, "للتدريب فقط. تُحفظ نتائجك على هذا الجهاز فقط ولا تُرسل إلى أي مكان."),
     !storageOk && el("p", {class: "warn"}, "تعذر الحفظ في هذا المتصفح، فلن تُحفظ نتائجك."));
 }

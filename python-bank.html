@@ -276,7 +276,8 @@ function showHome() {
         () => { attempt = saved; showQuiz(); }, {class: "primary", id: "resume"}),
       btn(saved ? "اختبار جديد" : "ابدأ اختباراً", showSetup, {class: saved ? "" : "primary", id: "new"}),
       btn("المرجع الكامل: كل الأسئلة مع الإجابات (للمراجعة والطباعة)", showRef, {id: "ref"}),
-      el("a", {class: "link", href: TRAINER_URL, id: "trainer"}, "مدرب الامتحان: صح وخطأ، ما الناتج، المتشابهات، المحاكي ←")));
+      el("a", {class: "link", href: TRAINER_URL, id: "trainer"}, "مدرب الامتحان: صح وخطأ، ما الناتج، المتشابهات، المحاكي ←"),
+      el("a", {class: "link", href: "index.html#home", id: "hub"}, "منصة البرنامج الأكاديمي ←")));
 }
 
 function showSetup() {
