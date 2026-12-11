@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#070d14">
+<link rel="icon" href="data:,">
+<title>Batch 33 · بنك أسئلة مبادئ تقانة المعلومات</title>
+<style>
+:root{color-scheme:dark;--bg:#0f191e;--card:#16242b;--ink:#dce7eb;--mute:#93a8b0;--line:#2a3e47;--main:#4fc1cb;--on-main:#062528;--soft:#1c3a42;--ok:#63d394;--okbg:#14301f;--bad:#ff8f85;--badbg:#3b1d1a;--warnbg:#33290f;--warnline:#8a6d1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.7}
+main{max-width:640px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+h1{font-size:1.45rem;margin:0 0 8px;line-height:1.5}h2{font-size:1.15rem;margin:0 0 12px;line-height:1.7}
+h1:focus,h2:focus{outline:none}
+p{margin:8px 0}.mute{color:var(--mute);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;overflow-wrap:anywhere}
+button{font:inherit;min-height:48px;min-width:48px;border-radius:12px;border:1px solid var(--main);background:var(--card);color:var(--main);padding:8px 16px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span,summary:focus-visible{outline:3px solid #e09b16;outline-offset:2px}
+button.primary{background:var(--main);color:var(--on-main);font-weight:700}
+button:disabled{opacity:.4;cursor:default}
+.stack{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.row{display:flex;gap:10px;margin-top:12px}.row>button{flex:1}
+label.check{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--line);padding:6px 0;cursor:pointer}
+label.check:last-child{border-bottom:0}
+label.check input{width:22px;height:22px;accent-color:var(--main);flex:none}
+.chips{display:flex;gap:8px}.chips button{flex:1}
+[aria-pressed="true"]{background:var(--main);color:var(--on-main)}
+.opt{display:block;width:100%;text-align:right;margin-top:10px;color:var(--ink);border-color:var(--line)}
+.opt[aria-pressed="true"]{background:var(--soft);color:var(--ink);border:2px solid var(--main);font-weight:700}
+.opt[aria-pressed="true"]::before{content:"● ";color:var(--main)}
+progress{width:100%;height:10px;accent-color:var(--main)}
+details{margin-top:16px}summary{min-height:48px;display:flex;align-items:center;cursor:pointer;color:var(--main)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px}
+.grid button{padding:0}.grid .done{background:var(--soft)}.grid [aria-current="true"]{border-width:3px;font-weight:700}
+.score{font-size:2.4rem;font-weight:700;color:var(--main);text-align:center;line-height:1.4}
+table{width:100%;border-collapse:collapse}td+td{white-space:nowrap;width:1%}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right}
+.ans{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:8px}
+.ans.good{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.ans.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+label.check.sub{padding-inline-start:34px;min-height:44px}label.check.lec span{font-weight:700}.lecbox{padding:8px 16px}.lecbox .n{color:var(--mute);font-size:.85rem;font-weight:400}
+.en{direction:ltr;text-align:left;unicode-bidi:isolate}.opt.en{text-align:left}.ans .tag{display:block;text-align:right}.ans .en{display:block}
+
+.code{direction:ltr;text-align:left;unicode-bidi:isolate;background:#0a1216;border:1px solid #22343c;color:#e6edf3;border-radius:12px;padding:12px 14px;margin:10px 0;font:14.5px/1.65 var(--mono);white-space:pre;overflow-x:auto;tab-size:4;-webkit-overflow-scrolling:touch}
+.code .kw{color:#ff7b72}.code .st{color:#a5d6ff}.code .nu{color:#79c0ff}.code .cm{color:#8b949e;font-style:italic}.code .bi{color:#d2a8ff}.code .fn{color:#ffa657}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;white-space:nowrap;line-height:1.5}
+.m .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.3;font-size:.95em}
+.m .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em}
+.m .fr>span:last-child{padding:0 .25em}
+.m .mov{display:inline-block;border-top:1.5px solid currentColor;line-height:1.15}
+.m .vec{display:inline-block;position:relative;font-weight:700}
+.m .rad{display:inline-flex;align-items:stretch}
+.m .rv{border-top:1.5px solid currentColor;padding:0 .15em;margin-top:.12em}
+.m sub,.m sup{line-height:0;font-size:.72em}
+.mono{direction:ltr;text-align:left!important;unicode-bidi:isolate;font-family:var(--mono);white-space:pre-wrap;font-size:15px}
+.opt.mono[aria-pressed="true"]::before{content:"● "}
+.ans .mono{display:block}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.flag{min-height:40px;padding:4px 12px;font-size:.9rem;border-color:var(--line);color:var(--mute)}
+.flag[aria-pressed="true"]{background:var(--warnbg);border-color:#d4a21b;color:#ffd37a}
+.grid .flagged{box-shadow:inset 0 -4px 0 #d4a21b}
+.timer{font-family:var(--mono);font-weight:700;color:var(--main)}.timer.low{color:var(--bad)}
+.link{display:block;text-align:center;text-decoration:none;border:1px dashed var(--main);border-radius:12px;padding:12px;color:var(--main);font-weight:700}
+.ref h3{margin:18px 0 4px;color:var(--main)}.ref .card{break-inside:avoid}
+#ref-tabs{gap:6px;flex-wrap:wrap}#ref-tabs button{min-width:36px;padding:4px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}.ovbox{background:var(--card);border-radius:14px;padding:16px;max-width:420px;width:100%}
+.small{font-size:.85rem}.chips.wrap{flex-wrap:wrap}.chips.wrap button{flex:1 0 auto;min-width:48px;padding:4px 10px}.chips button{white-space:nowrap}.dl{display:block;text-align:center;text-decoration:none;padding:12px;border-radius:12px;border:1px solid var(--main);color:var(--main);font-weight:700}
+.note{background:var(--warnbg);border-inline-start:4px solid #d4a21b;border-radius:8px;padding:6px 10px}
+@media print{html,body,body.dark{background:#fff!important;background-image:none!important;color-scheme:light!important}article.card{break-inside:avoid}:root{--bg:#fff;--card:#fff;--ink:#000;--mute:#444;--line:#bbb;--main:#0f5c66;--ok:#176b37;--okbg:#e5f4ea;--warnbg:#fff6df}body{background:#fff;color:#000}.stack,.row,.chips,button,details,progress,.noprint{display:none!important}.card{border-color:#bbb}.code{background:#f4f4f4;color:#000;white-space:pre-wrap}.code span{color:#000!important}}
+.warn{background:var(--warnbg);border:1px solid var(--warnline);border-radius:12px;padding:10px 14px}
+
+/* ---------- welcome screen ---------- */
+body.dark{background:#070d14;color:#d7e6ee;background-image:linear-gradient(rgba(56,209,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(56,209,255,.06) 1px,transparent 1px);background-size:32px 32px}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.3;pointer-events:none;display:none}
+body.dark #fx{display:block}
+body.dark main{position:relative;z-index:1}
+:root{--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.hero{display:flex;flex-direction:column;gap:14px;padding-top:8px}
+.hero>*{animation:up .6s both}
+.hero>:nth-child(2){animation-delay:.08s}.hero>:nth-child(3){animation-delay:.16s}.hero>:nth-child(4){animation-delay:.24s}
+.hero>:nth-child(5){animation-delay:.32s}.hero>:nth-child(6){animation-delay:.4s}.hero>:nth-child(7){animation-delay:.48s}.hero>:nth-child(8){animation-delay:.56s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.chip{align-self:center;display:inline-flex;align-items:center;gap:10px;border:1px solid #1f7f8c;color:#8ff3ff;background:rgba(15,92,102,.3);border-radius:999px;padding:4px 16px;font-size:.95rem}
+.dot{width:9px;height:9px;border-radius:50%;background:#37f2a0;box-shadow:0 0 10px #37f2a0;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+.hero h1{margin:0;text-align:center;line-height:1.15}
+.batch{display:block;direction:ltr;font-family:var(--mono);font-weight:800;font-size:clamp(2.8rem,17vw,5rem);background:linear-gradient(90deg,#37f2a0,#38d1ff 55%,#9a8bff);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative;letter-spacing:-1px}
+.batch::before,.batch::after{content:attr(data-text);position:absolute;inset:0;-webkit-text-fill-color:currentColor;background:none;opacity:0;pointer-events:none}
+.batch::before{color:#38d1ff;animation:glitchA 6s infinite}
+.batch::after{color:#ff5fa2;animation:glitchB 6s infinite}
+@keyframes glitchA{0%,92%,100%{opacity:0;transform:none}93%{opacity:.8;transform:translate(-3px,1px);clip-path:inset(10% 0 55% 0)}96%{opacity:.8;transform:translate(2px,-1px);clip-path:inset(60% 0 8% 0)}}
+@keyframes glitchB{0%,92%,100%{opacity:0;transform:none}94%{opacity:.7;transform:translate(3px,0);clip-path:inset(50% 0 20% 0)}97%{opacity:.7;transform:translate(-2px,1px);clip-path:inset(5% 0 70% 0)}}
+.subtitle{display:block;direction:ltr;font-family:var(--mono);font-size:1.15rem;color:#8fb3c2;margin-top:4px;letter-spacing:.3em}
+.tagline{text-align:center;color:#a9c3cf;margin:0}
+.term{direction:ltr;text-align:left;background:rgba(5,12,19,.88);border:1px solid #1d3d4b;border-radius:14px;overflow:hidden;box-shadow:0 0 28px rgba(56,209,255,.1)}
+.term-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid #1d3d4b;font-family:var(--mono);font-size:.78rem;color:#6f8f9d}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:#2a4452}.term-bar i:first-child{background:#ff5f6d}.term-bar i:nth-child(2){background:#ffbd4a}.term-bar i:nth-child(3){background:#37f2a0}
+.term-bar span{margin-left:auto}
+.term pre{margin:0;padding:14px;font-family:var(--mono);font-size:.84rem;line-height:1.75;min-height:10.6em;color:#bfe9d5;white-space:pre-wrap}
+.term pre span{display:block}.term .cmd{color:#38d1ff}.term .ok{color:#37f2a0}.term .go-line{color:#ffd166}
+.term pre .caret,.caret{display:inline-block;width:.6em;height:1.05em;background:#37f2a0;vertical-align:-3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:rgba(9,22,33,.82);border:1px solid #1d3d4b;border-radius:12px;padding:12px 6px;text-align:center}
+.stat-n{font-family:var(--mono);font-size:1.9rem;font-weight:700;color:#38d1ff;line-height:1.3}
+.stat-l{font-size:.82rem;color:#9bb5c1;line-height:1.5}
+.panel{background:rgba(9,22,33,.84);border:1px solid #1d3d4b;border-radius:14px;padding:16px}
+.panel h2{margin:0 0 6px;font-size:1.05rem;color:#e8f6fb}
+.panel p{color:#b3cbd6;margin:6px 0}
+.panel .k{font-family:var(--mono);color:#37f2a0;font-size:.8rem;letter-spacing:.08em;direction:ltr;text-align:right;display:block;margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tags span{font-size:.85rem;border:1px solid #24596a;color:#9fe6f3;background:rgba(56,209,255,.08);border-radius:8px;padding:2px 10px}
+.tags span::before{content:"#";color:#37f2a0;margin-inline-end:2px}
+button.go{background:#37f2a0;border-color:#37f2a0;color:#04210f;font-weight:800;font-size:1.05rem;box-shadow:0 0 22px rgba(55,242,160,.35);animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 34px rgba(55,242,160,.6)}}
+.foot{font-size:.85rem;color:#8aa5b2;text-align:center;margin:0}
+body.dark :focus-visible{outline-color:#ffd166}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main id="app"><noscript>هذا التطبيق يحتاج إلى تفعيل JavaScript.</noscript></main>
+<script id="bank" type="application/json">[{"id":"L01-Q001","subject":"مبادئ تقانة المعلومات","topic":"قياس البيانات","question":"كم عدد البتات (Bits) في البايت الواحد (Byte)؟","options":["4","8","16","1024"],"correctAnswer":1,"explanation":"البايت يساوي 8 بتات.","sourceFile":"مبادئ تقانة المعلومات 1.pdf","pageOrSlide":"شريحة «قياس بيانات الحاسوب»","sourceType":"lecture","axis":1},{"id":"L01-Q002","subject":"مبادئ تقانة المعلومات","topic":"وحدات الحاسوب","question":"أي مما يلي من وحدات الإدخال؟","options":["الرسام (Plotter)","جهاز العرض","عصا التحكم","السماعات"],"correctAnswer":2,"explanation":"عصا التحكم ترسل أوامر المستخدم إلى الحاسوب، والبقية وحدات إخراج.","sourceFile":"مبادئ تقانة المعلومات 1.pdf","pageOrSlide":"شريحة «وحدات الإدخال»","sourceType":"lecture","axis":2},{"id":"L01-Q003","subject":"مبادئ تقانة المعلومات","topic":"وظائف الحاسوب","question":"أي العبارات تذكر وظائف الحاسوب الرئيسية كاملة؟","options":["الإدخال والمعالجة والنسخ والعرض","الإدخال والمعالجة والإخراج والتخزين","الإدخال والإخراج والطباعة والتخزين","المعالجة والإخراج والاتصال والتخزين"],"correctAnswer":1,"explanation":"وظائف الحاسوب هي الإدخال والمعالجة والإخراج والتخزين.","sourceFile":"مبادئ تقانة المعلومات 1.pdf","pageOrSlide":"شريحة «التعريفات»","sourceType":"lecture","axis":3},{"id":"L01-Q004","subject":"مبادئ تقانة المعلومات","topic":"مميزات الحاسوب","question":"أداء الحاسوب للمهام تلقائياً بجهد بشري قليل يسمى:","options":["تعدد المهام","التواصل","الأتمتة","الدقة"],"correctAnswer":2,"explanation":"الأتمتة هي تنفيذ المهام تلقائياً.","sourceFile":"مبادئ تقانة المعلومات 1.pdf","pageOrSlide":"شريحة «مميزات الحاسوب»","sourceType":"lecture","axis":4},{"id":"L01-Q005","subject":"مبادئ تقانة المعلومات","topic":"مميزات الحاسوب","question":"قدرة الحاسوب على العمل المستمر دون إرهاق تشير إلى:","options":["سعة التخزين","تعدد المهام","الموثوقية","السرعة"],"correctAnswer":2,"explanation":"ذكرت المحاضرة العمل المستمر دون إرهاق ضمن الموثوقية.","sourceFile":"مبادئ تقانة المعلومات 1.pdf","pageOrSlide":"شريحة «مميزات الحاسوب»","sourceType":"lecture","axis":4},{"id":"L01-Q006","subject":"مبادئ تقانة المعلومات","topic":"سرعة المعالج","question":"ماذا تعني سرعة معالج قدرها 300MHz؟","options":["300 ألف دورة في الثانية","300 مليون بايت من الذاكرة","300 دورة في الدقيقة","300 مليون دورة في الثانية"],"correctAnswer":3,"explanation":"الميغاهرتز (MHz) يعني مليون دورة في الثانية، فسرعة 300MHz تعني 300 مليون دورة في الثانية. تنبيه: تذكر الشرائح أن المعالج يقوم بـ«300 مليون عملية في الثانية»، والأدق «دورة»؛ لأن العملية الواحدة قد تستغرق أكثر من دورة أو أقل.","sourceFile":"مبادئ تقانة المعلومات 1.pdf","pageOrSlide":"شريحة «سرعة وحدة المعالجة المركزية»","sourceType":"lecture","axis":5},{"id":"L01-Q007","subject":"مبادئ تقانة المعلومات","topic":"قياس البيانات","question":"وفق المحاضرة، كم بايت في الكيلوبايت (KB) الواحد؟","options":["1024","1000000","512","8"],"correctAnswer":0,"explanation":"1KB = 1024 Byte حسب الاصطلاح الثنائي المستخدم في المحاضرة.","sourceFile":"مبادئ تقانة المعلومات 1.pdf","pageOrSlide":"شريحة «قياس بيانات الحاسوب»","sourceType":"lecture","axis":1},{"id":"L01-Q008","subject":"مبادئ تقانة المعلومات","topic":"وحدات الإدخال والإخراج","question":"أي جهاز يُعد وحدة إدخال وإخراج في الوقت نفسه؟","options":["لوحة المفاتيح","الماسح الضوئي","الطابعة الليزرية","الشاشة اللمسية"],"correctAnswer":3,"explanation":"الشاشة اللمسية تعرض المعلومات وتستقبل اللمس.","sourceFile":"مبادئ تقانة المعلومات 1.pdf","pageOrSlide":"شريحة «وحدات الإدخال والإخراج»","sourceType":"lecture","axis":6},{"id":"L01-Q009","subject":"مبادئ تقانة المعلومات","topic":"اللوحة الأم","question":"ما المكون الذي تتصل به أجزاء الحاسوب وينقل البيانات بينها؟","options":["القرص الصلب","بطاقة الذاكرة","وحدة الحساب والمنطق","اللوحة الأم"],"correctAnswer":3,"explanation":"اللوحة الأم تربط الأجزاء وتوزع الكهرباء وتنقل البيانات.","sourceFile":"مبادئ تقانة المعلومات 1.pdf","pageOrSlide":"شريحة «اللوحة الأم»","sourceType":"lecture","axis":7},{"id":"L01-Q010","subject":"مبادئ تقانة المعلومات","topic":"وحدات التخزين","question":"أي مما يلي وسيلة تخزين خارجية؟","options":["ذاكرة USB","الذاكرة العشوائية (RAM)","السجلات (Registers)","القرص الصلب الداخلي"],"correctAnswer":0,"explanation":"ذاكرة USB تخزن البيانات وتوصل بالحاسوب من الخارج.","sourceFile":"مبادئ تقانة المعلومات 1.pdf","pageOrSlide":"شريحة «التخزين الخارجي»","sourceType":"lecture","axis":8},{"id":"L02-Q001","subject":"مبادئ تقانة المعلومات","topic":"مكونات تقانة المعلومات","question":"أي مما يلي ليس من المكونات الستة لتقانة المعلومات المذكورة في المحاضرة؟","options":["الشبكات والاتصالات","الأشخاص","الإجراءات","الطاقة الكهربائية"],"correctAnswer":3,"explanation":"المكونات: الأجهزة، البرمجيات، البيانات، الشبكات، الأشخاص، الإجراءات.","sourceFile":"مبادئ تقانة المعلومات 2.pdf","pageOrSlide":"شريحة «المقدمة»","sourceType":"lecture","axis":1},{"id":"L02-Q002","subject":"مبادئ تقانة المعلومات","topic":"هدف تقانة المعلومات","question":"ما الهدف من جمع البيانات ومعالجتها في تعريف تقانة المعلومات؟","options":["زيادة حجم البيانات الخام","تقليل عدد البرمجيات","إنتاج معلومات مفيدة","الاستغناء عن المستخدمين"],"correctAnswer":2,"explanation":"تنتهي عبارة التعريف بهدف إنتاج معلومات مفيدة.","sourceFile":"مبادئ تقانة المعلومات 2.pdf","pageOrSlide":"شريحة «تعريف تقانة المعلومات»","sourceType":"lecture","axis":2},{"id":"L02-Q003","subject":"مبادئ تقانة المعلومات","topic":"خصائص المعلومات الجيدة","question":"تقرير صحيح عن العام قبل الماضي استُخدم لقرار اليوم. أي خاصية تنقصه غالباً؟","options":["حسن التنسيق","الوضوح","الحداثة","إمكانية الوصول"],"correctAnswer":2,"explanation":"الحداثة تعني أن المعلومات تعكس الوضع الحالي.","sourceFile":"مبادئ تقانة المعلومات 2.pdf","pageOrSlide":"شريحة «خصائص المعلومات الجيدة»","sourceType":"lecture","axis":3},{"id":"L02-Q004","subject":"مبادئ تقانة المعلومات","topic":"الإدخال والإخراج في نظام جامعي","question":"في نظام الطلاب، أي مما يلي يعد من مخرجات النظام؟","options":["كشف الدرجات","اسم الطالب الذي يكتبه","التخصص الذي يختاره","الرقم الجامعي الذي يدخله الطالب"],"correctAnswer":0,"explanation":"كشف الدرجات ينتج بعد المعالجة، والبقية مدخلات.","sourceFile":"مبادئ تقانة المعلومات 2.pdf","pageOrSlide":"شريحة «تعريف تقانة المعلومات»","sourceType":"lecture","axis":4},{"id":"L02-Q005","subject":"مبادئ تقانة المعلومات","topic":"مسار المعلومات","question":"وفق ملخص المحاضرة، ما الترتيب الصحيح لمسار البيانات حتى اتخاذ القرار؟","options":["معلومات ثم بيانات ثم قرار ثم معالجة","معالجة ثم قرار ثم بيانات ثم معلومات","بيانات ثم معالجة ثم معلومات ثم اتخاذ قرار","قرار ثم معلومات ثم معالجة ثم بيانات"],"correctAnswer":2,"explanation":"تعالج البيانات فتصبح معلومات تدعم القرار.","sourceFile":"مبادئ تقانة المعلومات 2.pdf","pageOrSlide":"شريحة «ملخص المحاضرة»","sourceType":"lecture","axis":5},{"id":"L02-Q006","subject":"مبادئ تقانة المعلومات","topic":"الإجراءات","question":"«خطوات محددة لإدخال الدرجات في النظام» تمثل أي مكون؟","options":["الإجراءات","الأجهزة","البيانات","الشبكات"],"correctAnswer":0,"explanation":"الإجراءات هي القواعد والخطوات المحددة لاستخدام النظام.","sourceFile":"مبادئ تقانة المعلومات 2.pdf","pageOrSlide":"شريحة «مكونات إضافية مهمة»","sourceType":"lecture","axis":6},{"id":"L02-Q007","subject":"مبادئ تقانة المعلومات","topic":"البرمجيات","question":"أي مما يلي من برمجيات النظام؟","options":["Microsoft Excel","Microsoft Word","متصفح الإنترنت","Android"],"correctAnswer":3,"explanation":"Android نظام تشغيل، والبقية برمجيات تطبيقية.","sourceFile":"مبادئ تقانة المعلومات 2.pdf","pageOrSlide":"شريحة «مكونات تقانة المعلومات - البرمجيات»","sourceType":"lecture","axis":7},{"id":"L02-Q008","subject":"مبادئ تقانة المعلومات","topic":"الاتجاهات الحالية","question":"ربط أجهزة منزلية بالإنترنت لتتبادل البيانات مثال على:","options":["البيانات الضخمة","الذكاء الاصطناعي (AI)","إنترنت الأشياء (IoT)","جداول البيانات"],"correctAnswer":2,"explanation":"إنترنت الأشياء يربط الأشياء والأجهزة بالشبكة.","sourceFile":"مبادئ تقانة المعلومات 2.pdf","pageOrSlide":"شريحة «الاتجاهات الحالية في تقانة المعلومات»","sourceType":"lecture","axis":8},{"id":"L02-Q009","subject":"مبادئ تقانة المعلومات","topic":"تطبيقات تقانة المعلومات","question":"أي مما يلي تطبيق لتقانة المعلومات في مجال الصحة؟","options":["الاستشارات الطبية عن بعد","الصراف الآلي","المتاجر الإلكترونية","الفصول الافتراضية"],"correctAnswer":0,"explanation":"ذكرت المحاضرة الاستشارات عن بعد ضمن تطبيقات الصحة.","sourceFile":"مبادئ تقانة المعلومات 2.pdf","pageOrSlide":"شريحة «تطبيقات تقانة المعلومات»","sourceType":"lecture","axis":9},{"id":"L02-Q010","subject":"مبادئ تقانة المعلومات","topic":"تقانة المعلومات والمجتمع","question":"أي مما يلي من تحديات تقانة المعلومات على المجتمع؟","options":["سرعة الحصول على المعلومات","ظهور وظائف جديدة","انتهاك الخصوصية","تحسين الخدمات"],"correctAnswer":2,"explanation":"انتهاك الخصوصية من تحديات تقانة المعلومات على المجتمع، أما سرعة الحصول على المعلومات وظهور وظائف جديدة وتحسين الخدمات فهي آثار إيجابية.","sourceFile":"مبادئ تقانة المعلومات 2.pdf","pageOrSlide":"شريحة «تقانة المعلومات والمجتمع»","sourceType":"lecture","axis":10},{"id":"L03-Q001","subject":"مبادئ تقانة المعلومات","topic":"أمن المعلومات","question":"أي مبدأ في مثلث CIA يعني منع التعديل غير المصرح به؟","options":["السرية","التكامل/السلامة","التوافر","المصادقة"],"correctAnswer":1,"explanation":"التكامل (Integrity) يمنع تغيير البيانات دون تصريح.","sourceFile":"مبادئ تقانة المعلومات 3.pdf","pageOrSlide":"شريحة 10","sourceType":"lecture","axis":1},{"id":"L03-Q002","subject":"مبادئ تقانة المعلومات","topic":"التخصصات","question":"أي تخصص يهتم بتحويل احتياجات العمل إلى أنظمة تدعم العمليات واتخاذ القرار؟","options":["نظم المعلومات","علوم الحاسوب","هندسة الحاسوب","شبكات الحاسوب"],"correctAnswer":0,"explanation":"نظم المعلومات تربط التقنية باحتياجات المؤسسة والإدارة.","sourceFile":"مبادئ تقانة المعلومات 3.pdf","pageOrSlide":"شريحة 7","sourceType":"lecture","axis":2},{"id":"L03-Q003","subject":"مبادئ تقانة المعلومات","topic":"علوم الحاسوب","question":"أي تخصص يركز على الأسس العلمية للحوسبة والخوارزميات؟","options":["تقنية المعلومات","علوم الحاسوب","نظم المعلومات","شبكات الحاسوب"],"correctAnswer":1,"explanation":"علوم الحاسوب تهتم بالأسس العلمية والبرمجة والخوارزميات.","sourceFile":"مبادئ تقانة المعلومات 3.pdf","pageOrSlide":"شريحة 5","sourceType":"lecture","axis":3},{"id":"L03-Q004","subject":"مبادئ تقانة المعلومات","topic":"تقنية المعلومات","question":"أي تخصص يركز على تشغيل التقنية وإدارتها داخل المؤسسة ودعمها فنياً؟","options":["هندسة البرمجيات","تقنية المعلومات","علم البيانات","الذكاء الاصطناعي"],"correctAnswer":1,"explanation":"تقنية المعلومات تركز على الاستخدام والتشغيل والإدارة.","sourceFile":"مبادئ تقانة المعلومات 3.pdf","pageOrSlide":"شريحة 6","sourceType":"lecture","axis":4},{"id":"L03-Q005","subject":"مبادئ تقانة المعلومات","topic":"هندسة البرمجيات","question":"أي تخصص يهتم بتطوير البرمجيات بطريقة منظمة ومنهجية؟","options":["الذكاء الاصطناعي","قواعد البيانات","هندسة البرمجيات","هندسة الحاسوب"],"correctAnswer":2,"explanation":"هندسة البرمجيات تنظم مراحل تطوير البرمجيات.","sourceFile":"مبادئ تقانة المعلومات 3.pdf","pageOrSlide":"شريحة 8","sourceType":"lecture","axis":5},{"id":"L03-Q006","subject":"مبادئ تقانة المعلومات","topic":"هندسة الحاسوب","question":"تصميم المعالجات والأنظمة المدمجة من اهتمامات:","options":["هندسة الحاسوب","تطوير الويب","علم البيانات","نظم المعلومات"],"correctAnswer":0,"explanation":"هندسة الحاسوب تجمع علوم الحاسوب والهندسة الكهربائية والإلكترونية.","sourceFile":"مبادئ تقانة المعلومات 3.pdf","pageOrSlide":"شريحة 9","sourceType":"lecture","axis":6},{"id":"L03-Q007","subject":"مبادئ تقانة المعلومات","topic":"قواعد البيانات","question":"أي مما يلي نظام لإدارة قواعد البيانات؟","options":["HTTP","PostgreSQL","Wi-Fi","Linux"],"correctAnswer":1,"explanation":"PostgreSQL نظام إدارة قواعد بيانات.","sourceFile":"مبادئ تقانة المعلومات 3.pdf","pageOrSlide":"شريحة 12","sourceType":"lecture","axis":7},{"id":"L03-Q008","subject":"مبادئ تقانة المعلومات","topic":"علم البيانات","question":"استخراج أنماط مفيدة من كميات كبيرة من بيانات الطلاب هو مجال:","options":["هندسة الحاسوب","شبكات الحاسوب","علم البيانات","الدعم الفني"],"correctAnswer":2,"explanation":"علم البيانات يستخرج المعلومات والأنماط من البيانات الكبيرة.","sourceFile":"مبادئ تقانة المعلومات 3.pdf","pageOrSlide":"شريحة 14","sourceType":"lecture","axis":8},{"id":"L03-Q009","subject":"مبادئ تقانة المعلومات","topic":"تطوير الويب","question":"في تطوير الويب، ما الجزء الذي يعالج البيانات والعمليات على الخادم؟","options":["قاعدة البيانات","متصفح الإنترنت","Front-End","Back-End"],"correctAnswer":3,"explanation":"Back-End يعمل على الخادم، وFront-End هو ما يراه المستخدم.","sourceFile":"مبادئ تقانة المعلومات 3.pdf","pageOrSlide":"شريحة 15","sourceType":"lecture","axis":9},{"id":"L03-Q010","subject":"مبادئ تقانة المعلومات","topic":"الحوسبة السحابية","question":"استخدام التخزين والخوادم عبر الإنترنت يسمى:","options":["الأنظمة المدمجة","علم البيانات","الشبكة المحلية (LAN)","الحوسبة السحابية"],"correctAnswer":3,"explanation":"الحوسبة السحابية توفر موارد الحوسبة عبر الإنترنت.","sourceFile":"مبادئ تقانة المعلومات 3.pdf","pageOrSlide":"شريحة 16","sourceType":"lecture","axis":10},{"id":"L04-Q001","subject":"مبادئ تقانة المعلومات","topic":"مكونات النظام الذكي","question":"ما المكون الذي يحلل المعرفة ويستخلص النتائج؟","options":["قاعدة المعرفة","محرك الاستدلال","واجهة المستخدم","آلية التعلم"],"correctAnswer":1,"explanation":"قاعدة المعرفة تخزن القواعد، ومحرك الاستدلال يطبقها للوصول إلى نتيجة.","sourceFile":"مباديء تقنيه المعلومات (4).pdf","pageOrSlide":"شريحة 7","sourceType":"lecture","axis":1},{"id":"L04-Q002","subject":"مبادئ تقانة المعلومات","topic":"خصائص الأنظمة الذكية","question":"تعامل النظام مع التغيرات في بيئته يسمى:","options":["التفاعل","معالجة البيانات","الاستنتاج","التكيف"],"correctAnswer":3,"explanation":"التكيف هو التعامل مع تغيرات البيئة.","sourceFile":"مباديء تقنيه المعلومات (4).pdf","pageOrSlide":"شريحة 6","sourceType":"lecture","axis":2},{"id":"L04-Q003","subject":"مبادئ تقانة المعلومات","topic":"الأنظمة الخبيرة","question":"أي نظام يحاكي طريقة تفكير المختص في مجال معين باستخدام قاعدة معرفة وقواعد؟","options":["النظام الخبير","نظام معالجة المعاملات","نظام التشغيل","نظام إدارة الملفات"],"correctAnswer":0,"explanation":"النظام الخبير يحاكي تفكير الخبير لتقديم توصيات.","sourceFile":"مباديء تقنيه المعلومات (4).pdf","pageOrSlide":"شريحة 10","sourceType":"lecture","axis":3},{"id":"L04-Q004","subject":"مبادئ تقانة المعلومات","topic":"التعلم الآلي","question":"ما الذي يميز أنظمة التعلم الآلي؟","options":["تعتمد فقط على قواعد ثابتة يكتبها خبير","تنفذ تعليمات محددة ولا تستفيد من البيانات السابقة","تكتشف الأنماط من البيانات دون برمجة كل حالة مباشرة","تحتاج إلى برمجة كل حالة بصورة منفصلة"],"correctAnswer":2,"explanation":"التعلم الآلي يتعلم الأنماط من البيانات.","sourceFile":"مباديء تقنيه المعلومات (4).pdf","pageOrSlide":"شريحة 11","sourceType":"lecture","axis":4},{"id":"L04-Q005","subject":"مبادئ تقانة المعلومات","topic":"الرؤية الحاسوبية","question":"تحليل الصور والفيديو والتعرف على الأنماط فيها هو:","options":["الأنظمة الخبيرة","الرؤية الحاسوبية","معالجة المعاملات","معالجة اللغة"],"correctAnswer":1,"explanation":"الرؤية الحاسوبية تختص بالصور والفيديو.","sourceFile":"مباديء تقنيه المعلومات (4).pdf","pageOrSlide":"شريحة 12","sourceType":"lecture","axis":5},{"id":"L04-Q006","subject":"مبادئ تقانة المعلومات","topic":"تطبيقات الأنظمة الذكية","question":"ما تطبيق الأنظمة الذكية المذكور في مجال البنوك؟","options":["تنظيم حركة المرور","مراقبة المحاصيل","اكتشاف العمليات المشبوهة","تحليل الصور الطبية"],"correctAnswer":2,"explanation":"تساعد الأنظمة الذكية البنوك على كشف العمليات المشبوهة.","sourceFile":"مباديء تقنيه المعلومات (4).pdf","pageOrSlide":"شريحة 13","sourceType":"lecture","axis":6},{"id":"L04-Q007","subject":"مبادئ تقانة المعلومات","topic":"النظام الطبي الذكي","question":"ما دور النظام الطبي الذكي في مثال المحاضرة؟","options":["إجراء الفحوصات المخبرية للمريض","حفظ سجلات المرضى فقط دون تحليلها","تقديم توصية تساعد الطبيب في القرار","إصدار القرار النهائي بدلاً من الطبيب"],"correctAnswer":2,"explanation":"النظام يدعم قرار الطبيب ولا يعني بالضرورة أنه يحل محله.","sourceFile":"مباديء تقنيه المعلومات (4).pdf","pageOrSlide":"شريحة 15","sourceType":"lecture","axis":7},{"id":"L04-Q008","subject":"مبادئ تقانة المعلومات","topic":"تحديات الأنظمة الذكية","question":"إذا دُرب نظام ذكي على بيانات خاطئة فتأثرت نتائجه، فالتحدي هو:","options":["جودة البيانات","العمل المستمر","سهولة الاستخدام","سرعة المعالجة"],"correctAnswer":0,"explanation":"جودة البيانات تؤثر مباشرة على النتائج.","sourceFile":"مباديء تقنيه المعلومات (4).pdf","pageOrSlide":"شريحة 19","sourceType":"lecture","axis":8},{"id":"L04-Q009","subject":"مبادئ تقانة المعلومات","topic":"النظام التقليدي والذكي","question":"مقارنة بالنظام الذكي، بماذا يتصف النظام التقليدي غالباً؟","options":["أكثر قدرة على التكيف","يعتمد على قواعد محددة مسبقاً","يستنتج قواعده بنفسه","يتعلم أنماطاً جديدة من البيانات"],"correctAnswer":1,"explanation":"النظام التقليدي ينفذ قواعد محددة وقدرته على التكيف محدودة.","sourceFile":"مباديء تقنيه المعلومات (4).pdf","pageOrSlide":"شريحة 20","sourceType":"lecture","axis":9},{"id":"L04-Q010","subject":"مبادئ تقانة المعلومات","topic":"معالجة اللغة","question":"فهم الأسئلة المكتوبة بلغة البشر من مهام:","options":["الروبوتات الصناعية","معالجة اللغة","الرؤية الحاسوبية","إدارة المخزون"],"correctAnswer":1,"explanation":"معالجة اللغة تفهم الأوامر والأسئلة باللغة البشرية.","sourceFile":"مباديء تقنيه المعلومات (4).pdf","pageOrSlide":"شريحة 12","sourceType":"lecture","axis":10},{"id":"L05-Q001","subject":"مبادئ تقانة المعلومات","topic":"متطلبات البرمجيات","question":"أي مما يلي متطلب غير وظيفي؟","options":["تسجيل طالب جديد","إضافة مقرر","إصدار كشف النتائج","سرعة استجابة النظام"],"correctAnswer":3,"explanation":"المتطلب غير الوظيفي يصف كيف يعمل النظام، والبقية تصف ماذا يفعل.","sourceFile":"مباديء تقنيه المعلومات (5).pdf","pageOrSlide":"شريحة 21","sourceType":"lecture","axis":1},{"id":"L05-Q002","subject":"مبادئ تقانة المعلومات","topic":"البرنامج ونظام البرمجيات","question":"ما الفرق الأساسي بين البرنامج ونظام البرمجيات؟","options":["نطاق العمل وترابط المكونات","لغة البرمجة المستخدمة","عدد أسطر الكود فقط","وجود واجهة رسومية فقط"],"correctAnswer":0,"explanation":"النظام يجمع مكونات مترابطة لتقديم خدمة متكاملة.","sourceFile":"مباديء تقنيه المعلومات (5).pdf","pageOrSlide":"شريحة 7","sourceType":"lecture","axis":2},{"id":"L05-Q003","subject":"مبادئ تقانة المعلومات","topic":"أدوات التطوير","question":"أي أداة تستخدم لتتبع التنفيذ واكتشاف الأخطاء؟","options":["محرر الأكواد (Code Editor)","أداة التصحيح (Debugger)","متصفح الملفات","جدول البيانات"],"correctAnswer":1,"explanation":"أدوات التصحيح تتتبع تنفيذ البرنامج.","sourceFile":"مباديء تقنيه المعلومات (5).pdf","pageOrSlide":"شريحة 13","sourceType":"lecture","axis":3},{"id":"L05-Q004","subject":"مبادئ تقانة المعلومات","topic":"البرمجيات الوسيطة","question":"خدمة تربط نظام الجامعة بخدمة البريد لتبادل الرسائل تعد:","options":["برمجيات وسيطة","برمجيات ثابتة","برنامج تشغيل طابعة","برمجيات مدمجة"],"correctAnswer":0,"explanation":"البرمجيات الوسيطة تربط التطبيقات والمكونات.","sourceFile":"مباديء تقنيه المعلومات (5).pdf","pageOrSlide":"شريحة 14","sourceType":"lecture","axis":4},{"id":"L05-Q005","subject":"مبادئ تقانة المعلومات","topic":"البرمجيات المدمجة","question":"برنامج التحكم داخل الغسالة مثال على:","options":["أدوات التطوير","البرمجيات الوسيطة","البرمجيات المدمجة","تطبيقات الويب"],"correctAnswer":2,"explanation":"البرمجيات المدمجة تعمل داخل جهاز لأداء وظائف محددة.","sourceFile":"مباديء تقنيه المعلومات (5).pdf","pageOrSlide":"شريحة 14","sourceType":"lecture","axis":5},{"id":"L05-Q006","subject":"مبادئ تقانة المعلومات","topic":"جودة البرمجيات","question":"عمل النظام باستقرار دون توقف غير مبرر يعبر عن:","options":["سهولة الاستخدام","قابلية التوسع","الموثوقية","قابلية الصيانة"],"correctAnswer":2,"explanation":"الموثوقية هي الاستقرار في الظروف المتوقعة.","sourceFile":"مباديء تقنيه المعلومات (5).pdf","pageOrSlide":"شريحة 17","sourceType":"lecture","axis":6},{"id":"L05-Q007","subject":"مبادئ تقانة المعلومات","topic":"جودة البرمجيات","question":"تعديل وحدة التقارير دون تعطيل بقية النظام يدل على:","options":["صحة المدخلات","قابلية الصيانة","سهولة الاستخدام","الأداء"],"correctAnswer":1,"explanation":"قابلية الصيانة تعني سهولة إصلاح النظام وتطويره.","sourceFile":"مباديء تقنيه المعلومات (5).pdf","pageOrSlide":"شريحة 17","sourceType":"lecture","axis":6},{"id":"L05-Q008","subject":"مبادئ تقانة المعلومات","topic":"جودة البرمجيات","question":"قدرة النظام على استيعاب زيادة عدد الطلاب تسمى:","options":["صحة الوظائف","التوثيق","قابلية الصيانة","قابلية التوسع"],"correctAnswer":3,"explanation":"قابلية التوسع هي استيعاب زيادة الاستخدام.","sourceFile":"مباديء تقنيه المعلومات (5).pdf","pageOrSlide":"شريحة 17","sourceType":"lecture","axis":6},{"id":"L05-Q009","subject":"مبادئ تقانة المعلومات","topic":"مكونات النظام البرمجي","question":"ما الذي يوفر قواعد للتواصل بين البرامج والخدمات؟","options":["واجهات البرمجة (APIs)","دليل التثبيت","التوثيق","الإعدادات"],"correctAnswer":0,"explanation":"واجهات البرمجة تتيح التواصل بين البرامج.","sourceFile":"مباديء تقنيه المعلومات (5).pdf","pageOrSlide":"شريحة 15","sourceType":"lecture","axis":7},{"id":"L05-Q010","subject":"مبادئ تقانة المعلومات","topic":"برمجيات النظام","question":"البرنامج الذي يمكّن نظام التشغيل من التواصل مع الطابعة هو:","options":["برنامج محاسبة","برنامج تشغيل الجهاز (Driver)","البرنامج الخدمي للنسخ الاحتياطي","تطبيق ويب"],"correctAnswer":1,"explanation":"برامج تشغيل الأجهزة تربط النظام بالعتاد.","sourceFile":"مباديء تقنيه المعلومات (5).pdf","pageOrSlide":"شريحة 11","sourceType":"lecture","axis":8},{"id":"L06-Q001","subject":"مبادئ تقانة المعلومات","topic":"أجهزة الشبكات","question":"ما الجهاز الذي يوجه البيانات بين شبكات مختلفة؟","options":["المبدل (Switch)","الموجه (Router)","نقطة الوصول (Access Point)","الخادم (Server)"],"correctAnswer":1,"explanation":"الموجه يربط الشبكات المختلفة، أما المبدل فيربط الأجهزة داخل الشبكة المحلية.","sourceFile":"مبادئ تقانة المعلومات 6.pdf","pageOrSlide":"شريحة 13","sourceType":"lecture","axis":1},{"id":"L06-Q002","subject":"مبادئ تقانة المعلومات","topic":"البروتوكولات","question":"أي بروتوكول يحول أسماء النطاقات إلى عناوين IP؟","options":["DHCP","HTTPS","DNS","TCP"],"correctAnswer":2,"explanation":"DNS يترجم اسم النطاق إلى عنوان IP، أما DHCP فيوزع إعدادات الشبكة.","sourceFile":"مبادئ تقانة المعلومات 6.pdf","pageOrSlide":"شريحة 14","sourceType":"lecture","axis":2},{"id":"L06-Q003","subject":"مبادئ تقانة المعلومات","topic":"أنواع الشبكات","question":"شبكة تربط فروع مؤسسة داخل مدينة واحدة تصنف غالباً:","options":["PAN","MAN","WAN","LAN"],"correctAnswer":1,"explanation":"MAN تغطي مدينة أو نطاقاً حضرياً.","sourceFile":"مبادئ تقانة المعلومات 6.pdf","pageOrSlide":"شريحة 11","sourceType":"lecture","axis":3},{"id":"L06-Q004","subject":"مبادئ تقانة المعلومات","topic":"طرق الاتصال","question":"في أي نموذج تتبادل الأجهزة الموارد مباشرة دون خادم مخصص بالضرورة؟","options":["العميل والخادم (Client–Server)","الحوسبة المركزية","الشبكة الواسعة","الند للند (Peer-to-Peer)"],"correctAnswer":3,"explanation":"في الند للند تتشارك الأجهزة مباشرة.","sourceFile":"مبادئ تقانة المعلومات 6.pdf","pageOrSlide":"شريحة 12","sourceType":"lecture","axis":4},{"id":"L06-Q005","subject":"مبادئ تقانة المعلومات","topic":"أنواع نظم المعلومات","question":"أي نظام يسجل العمليات اليومية مثل تسجيل الرسوم؟","options":["DSS","MIS","TPS","EIS"],"correctAnswer":2,"explanation":"نظام معالجة المعاملات يسجل العمليات اليومية.","sourceFile":"مبادئ تقانة المعلومات 6.pdf","pageOrSlide":"شريحة 7","sourceType":"lecture","axis":5},{"id":"L06-Q006","subject":"مبادئ تقانة المعلومات","topic":"أنواع نظم المعلومات","question":"مدير يريد مقارنة بدائل وسيناريوهات لمشكلة غير روتينية. أي نظام يناسبه؟","options":["DBMS","DSS","MIS","TPS"],"correctAnswer":1,"explanation":"نظم دعم القرار تحلل البدائل والسيناريوهات للمشكلات غير الروتينية، أما MIS فيقدم تقارير دورية.","sourceFile":"مبادئ تقانة المعلومات 6.pdf","pageOrSlide":"شريحة 7","sourceType":"lecture","axis":5},{"id":"L06-Q007","subject":"مبادئ تقانة المعلومات","topic":"أنواع نظم المعلومات","question":"أي نظام يقدم للإدارة العليا ملخصات ومؤشرات أداء استراتيجية؟","options":["DBMS","TPS","ESS/EIS","DNS"],"correctAnswer":2,"explanation":"نظم المعلومات التنفيذية تخدم الإدارة العليا.","sourceFile":"مبادئ تقانة المعلومات 6.pdf","pageOrSlide":"شريحة 7","sourceType":"lecture","axis":5},{"id":"L06-Q008","subject":"مبادئ تقانة المعلومات","topic":"بروتوكولات الويب","question":"ما الذي يضيفه HTTPS مقارنة بـ HTTP؟","options":["حماية الاتصال بالتشفير","ربط أجهزة المعمل سلكياً","تحويل أسماء النطاقات","توزيع عناوين IP"],"correctAnswer":0,"explanation":"HTTPS يشفر تبادل محتوى الويب.","sourceFile":"مبادئ تقانة المعلومات 6.pdf","pageOrSlide":"شريحة 14","sourceType":"lecture","axis":6},{"id":"L06-Q009","subject":"مبادئ تقانة المعلومات","topic":"عمل نظام المعلومات","question":"مراجعة النتائج وتصحيح الأخطاء لتحسين الأداء تسمى:","options":["التخزين","التوجيه","الإدخال","التغذية الراجعة"],"correctAnswer":3,"explanation":"التغذية الراجعة تستخدم النتائج لتحسين النظام.","sourceFile":"مبادئ تقانة المعلومات 6.pdf","pageOrSlide":"شريحة 6","sourceType":"lecture","axis":7},{"id":"L06-Q010","subject":"مبادئ تقانة المعلومات","topic":"أمن الشبكات","question":"ما وسيلة الحماية المقابلة لتهديد فقدان البيانات؟","options":["تحديث برامج الحماية","نسخ احتياطية دورية واختبار استعادتها","كلمات مرور قوية ومصادقة متعددة العوامل","التحقق من الروابط وعنوان المرسل"],"correctAnswer":1,"explanation":"النسخ الاحتياطي المختبر يتيح استعادة البيانات.","sourceFile":"مبادئ تقانة المعلومات 6.pdf","pageOrSlide":"شريحة 16","sourceType":"lecture","axis":8},{"id":"L07-Q001","subject":"مبادئ تقانة المعلومات","topic":"التهديدات الأمنية","question":"وصلتك رسالة مزيفة باسم الجامعة تطلب كلمة مرورك عبر رابط. ما نوع التهديد؟","options":["التصيد الإلكتروني","برامج الفدية","حجب الخدمة","التنصت على الشبكة"],"correctAnswer":0,"explanation":"التصيد يستخدم رسائل أو مواقع مزيفة لسرقة بيانات الدخول.","sourceFile":"مباديء تقنيه المعلومات (7).pdf","pageOrSlide":"شريحة «التهديدات والمخاطر الأمنية»","sourceType":"lecture","axis":1},{"id":"L07-Q002","subject":"مبادئ تقانة المعلومات","topic":"الأعمال الإلكترونية","question":"ما المقصود بالأعمال الإلكترونية؟","options":["استخدام التقنية والإنترنت لتنفيذ وإدارة الأنشطة التجارية والإدارية","تطوير البرمجيات بطريقة منظمة ومنهجية","ربط الأجهزة لتبادل البيانات ومشاركة الموارد","سياسات وأدوات تحمي البيانات من الوصول غير المصرح به"],"correctAnswer":0,"explanation":"تشمل الأنشطة داخل المؤسسة ومع الأطراف الخارجية.","sourceFile":"مباديء تقنيه المعلومات (7).pdf","pageOrSlide":"شريحة «مفهوم الأعمال الإلكترونية»","sourceType":"lecture","axis":2},{"id":"L07-Q003","subject":"مبادئ تقانة المعلومات","topic":"نماذج الأعمال","question":"بيع شركة موادَّ لشركة أخرى إلكترونياً نموذج:","options":["B2C","C2C","G2C","B2B"],"correctAnswer":3,"explanation":"B2B تعني من شركة إلى شركة.","sourceFile":"مباديء تقنيه المعلومات (7).pdf","pageOrSlide":"شريحة «نماذج الأعمال الإلكترونية»","sourceType":"lecture","axis":3},{"id":"L07-Q004","subject":"مبادئ تقانة المعلومات","topic":"نماذج الأعمال","question":"طالب يبيع حاسوبه المستعمل لشخص آخر عبر منصة. النموذج:","options":["B2B","C2C","G2C","B2C"],"correctAnswer":1,"explanation":"C2C تعني من مستهلك إلى مستهلك.","sourceFile":"مباديء تقنيه المعلومات (7).pdf","pageOrSlide":"شريحة «نماذج الأعمال الإلكترونية»","sourceType":"lecture","axis":3},{"id":"L07-Q005","subject":"مبادئ تقانة المعلومات","topic":"نماذج الأعمال","question":"خدمة حكومية إلكترونية تقدم للمواطن تمثل:","options":["G2C","C2C","B2B","B2C"],"correctAnswer":0,"explanation":"G2C تعني من الحكومة إلى المواطن (Government to Citizen)، كما في شريحة نماذج الأعمال الإلكترونية.","sourceFile":"مباديء تقنيه المعلومات (7).pdf","pageOrSlide":"شريحة «نماذج الأعمال الإلكترونية»","sourceType":"lecture","axis":3},{"id":"L07-Q006","subject":"مبادئ تقانة المعلومات","topic":"أهداف أمن المعلومات","question":"منع غير المصرح لهم من الاطلاع على الدرجات يحقق:","options":["قابلية التوسع","سرعة الاستجابة","السرية","التوافر"],"correctAnswer":2,"explanation":"السرية تمنع الاطلاع غير المصرح به.","sourceFile":"مباديء تقنيه المعلومات (7).pdf","pageOrSlide":"شريحة «الأهداف الأساسية لأمن المعلومات»","sourceType":"lecture","axis":4},{"id":"L07-Q007","subject":"مبادئ تقانة المعلومات","topic":"التهديدات الأمنية","question":"برنامج يشفر ملفاتك ويطلب مالاً لفكها هو:","options":["التصيد الإلكتروني","برنامج الفدية","برنامج النسخ الاحتياطي","جدار الحماية"],"correctAnswer":1,"explanation":"برامج الفدية تشفر الملفات وتطلب المال.","sourceFile":"مباديء تقنيه المعلومات (7).pdf","pageOrSlide":"شريحة «التهديدات والمخاطر الأمنية»","sourceType":"lecture","axis":1},{"id":"L07-Q008","subject":"مبادئ تقانة المعلومات","topic":"وسائل الحماية","question":"أي إجراء يطلب تحققاً إضافياً يحمي الحساب إذا سُرقت كلمة المرور؟","options":["تشفير الملفات المخزنة","إنشاء نسخة احتياطية","المصادقة متعددة العوامل","استخدام كلمة مرور أطول فقط"],"correctAnswer":2,"explanation":"المصادقة متعددة العوامل تطلب دليلاً إضافياً على الهوية.","sourceFile":"مباديء تقنيه المعلومات (7).pdf","pageOrSlide":"شريحة «وسائل حماية المعلومات»","sourceType":"lecture","axis":5},{"id":"L07-Q009","subject":"مبادئ تقانة المعلومات","topic":"خصائص الأعمال الإلكترونية","question":"إتاحة الطلب من المتجر في أي ساعة من اليوم تمثل خاصية:","options":["تقييد الوصول بمنطقة واحدة","الاعتماد على الإجراءات التقليدية","تتبع المخزون الورقي","الخدمة على مدار الساعة"],"correctAnswer":3,"explanation":"الأعمال الإلكترونية تتيح الخدمات طوال اليوم.","sourceFile":"مباديء تقنيه المعلومات (7).pdf","pageOrSlide":"شريحة «خصائص الأعمال الإلكترونية»","sourceType":"lecture","axis":6},{"id":"L07-Q010","subject":"مبادئ تقانة المعلومات","topic":"متطلبات الأعمال الإلكترونية","question":"أي مما يلي من المتطلبات الأساسية للأعمال الإلكترونية؟","options":["اتصال موثوق بالإنترنت وشبكات آمنة","ضعف ثقة بعض المستخدمين","تكلفة إنشاء الأنظمة وصيانتها","مخاطر الاحتيال والاختراق وتسريب البيانات"],"correctAnswer":0,"explanation":"الاتصال الموثوق متطلب، والبقية تحديات.","sourceFile":"مباديء تقنيه المعلومات (7).pdf","pageOrSlide":"شريحة «متطلبات وتحديات الأعمال الإلكترونية»","sourceType":"lecture","axis":7},{"id":"L08-Q001","subject":"مبادئ تقانة المعلومات","topic":"الذاكرة","question":"أي مما يلي يفقد محتواه عند انقطاع الكهرباء؟","options":["ROM","SSD","HDD","RAM"],"correctAnswer":3,"explanation":"RAM ذاكرة مؤقتة، والبقية تحتفظ بمحتواها دون كهرباء.","sourceFile":"مباديء تقنيه المعلومات (8).pdf","pageOrSlide":"شريحة 18","sourceType":"lecture","axis":1},{"id":"L08-Q002","subject":"مبادئ تقانة المعلومات","topic":"مكونات نظام الحاسوب","question":"المبرمجون ومسؤولو قواعد البيانات يمثلون:","options":["Data","Peopleware","Software","Hardware"],"correctAnswer":1,"explanation":"Peopleware تعني العنصر البشري.","sourceFile":"مباديء تقنيه المعلومات (8).pdf","pageOrSlide":"شريحة 10","sourceType":"lecture","axis":2},{"id":"L08-Q003","subject":"مبادئ تقانة المعلومات","topic":"وحدة المعالجة المركزية","question":"أي جزء ينفذ العمليات الحسابية والمنطقية؟","options":["ROM","ALU","CU","SSD"],"correctAnswer":1,"explanation":"ALU هي وحدة الحساب والمنطق.","sourceFile":"مباديء تقنيه المعلومات (8).pdf","pageOrSlide":"شريحة «وحدة المعالجة المركزية (CPU)»","sourceType":"lecture","axis":3},{"id":"L08-Q004","subject":"مبادئ تقانة المعلومات","topic":"وحدة المعالجة المركزية","question":"أي جزء ينظم تنفيذ التعليمات؟","options":["CU","ALU","USB","HDD"],"correctAnswer":0,"explanation":"CU وحدة التحكم.","sourceFile":"مباديء تقنيه المعلومات (8).pdf","pageOrSlide":"شريحة «وحدة المعالجة المركزية (CPU)»","sourceType":"lecture","axis":3},{"id":"L08-Q005","subject":"مبادئ تقانة المعلومات","topic":"وحدة المعالجة المركزية","question":"ما الذي يخزن بيانات مؤقتة بسرعة عالية داخل المعالج؟","options":["السجلات (Registers)","القرص الصلب","القرص الضوئي","ذاكرة USB"],"correctAnswer":0,"explanation":"السجلات أماكن تخزين صغيرة وسريعة داخل CPU.","sourceFile":"مباديء تقنيه المعلومات (8).pdf","pageOrSlide":"شريحة «وحدة المعالجة المركزية (CPU)»","sourceType":"lecture","axis":3},{"id":"L08-Q006","subject":"مبادئ تقانة المعلومات","topic":"أنواع الحواسيب","question":"حاسوب يقدم خدمات للأجهزة الأخرى يسمى:","options":["اللوحي","المحمول","المكتبي الشخصي","الخادم"],"correctAnswer":3,"explanation":"الخادم يقدم الخدمات لأجهزة أخرى.","sourceFile":"مباديء تقنيه المعلومات (8).pdf","pageOrSlide":"شريحة 17","sourceType":"lecture","axis":4},{"id":"L08-Q007","subject":"مبادئ تقانة المعلومات","topic":"أنواع الحواسيب","question":"أي نوع مخصص للعمليات العلمية شديدة التعقيد؟","options":["الحاسوب اللوحي","الحاسوب المحمول","الحاسوب الشخصي","الحاسوب العملاق"],"correctAnswer":3,"explanation":"الحاسوب العملاق ذو قدرة معالجة عالية جداً.","sourceFile":"مباديء تقنيه المعلومات (8).pdf","pageOrSlide":"شريحة 17","sourceType":"lecture","axis":4},{"id":"L08-Q008","subject":"مبادئ تقانة المعلومات","topic":"المكونات المادية","question":"أي مما يلي من المكونات المادية؟","options":["برنامج Excel","إجراءات النسخ الاحتياطي","نظام Linux","المعالج"],"correctAnswer":3,"explanation":"المكونات المادية أجزاء ملموسة.","sourceFile":"مباديء تقنيه المعلومات (8).pdf","pageOrSlide":"شريحة 5","sourceType":"lecture","axis":5},{"id":"L08-Q009","subject":"مبادئ تقانة المعلومات","topic":"الذاكرة","question":"أي مجموعة تمثل الذاكرة الرئيسية وفق المحاضرة؟","options":["RAM و ROM","SSD و USB","HDD و SSD","USB و HDD"],"correctAnswer":0,"explanation":"الذاكرة الرئيسية تشمل RAM وROM، والبقية تخزين ثانوي.","sourceFile":"مباديء تقنيه المعلومات (8).pdf","pageOrSlide":"شريحة 18","sourceType":"lecture","axis":1},{"id":"L08-Q010","subject":"مبادئ تقانة المعلومات","topic":"مفهوم نظام الحاسوب","question":"نظام الحاسوب هو:","options":["مجموعة وسائط التخزين الداخلية والخارجية","مجموعة المكونات المادية الملموسة فقط","مجموعة البرامج التطبيقية فقط","مجموعة متكاملة من مكونات مادية وبرمجية تعمل معاً"],"correctAnswer":3,"explanation":"تتكامل المكونات لتنفيذ العمليات.","sourceFile":"مباديء تقنيه المعلومات (8).pdf","pageOrSlide":"شريحة 3","sourceType":"lecture","axis":6},{"id":"L09-Q001","subject":"مبادئ تقانة المعلومات","topic":"مخططات الانسياب","question":"ماذا يمثل متوازي الأضلاع في مخطط الانسياب؟","options":["البداية والنهاية","الإدخال والإخراج","المعالجة","اتخاذ القرار"],"correctAnswer":1,"explanation":"يستخدم متوازي الأضلاع لإدخال البيانات أو عرض النتائج.","sourceFile":"مباديء تقنيه المعلومات (9).pdf","pageOrSlide":"شريحة «مخطط انسياب: مجموع عددين»","sourceType":"lecture","axis":1},{"id":"L09-Q002","subject":"مبادئ تقانة المعلومات","topic":"النمذجة والبرمجة","question":"أي سؤال تجيب عنه النمذجة وفق المحاضرة؟","options":["من يستخدمه؟","كيف نبنيه؟","ماذا نبني؟","متى نسلّمه؟"],"correctAnswer":2,"explanation":"النمذجة تجيب عن ماذا نبني، والبرمجة عن كيف نبنيه.","sourceFile":"مباديء تقنيه المعلومات (9).pdf","pageOrSlide":"شريحة «مقدمة»","sourceType":"lecture","axis":2},{"id":"L09-Q003","subject":"مبادئ تقانة المعلومات","topic":"UML","question":"ماذا يوضح مخطط حالات الاستخدام؟","options":["تسلسل أسطر الكود داخل البرنامج","طريقة توصيل أجهزة النظام","ما يستطيع المستخدم فعله داخل النظام","العلاقات بين جداول البيانات"],"correctAnswer":2,"explanation":"يوضح تفاعل الفاعل مع وظائف النظام.","sourceFile":"مباديء تقنيه المعلومات (9).pdf","pageOrSlide":"شريحة «UML: مخطط حالات الاستخدام»","sourceType":"lecture","axis":3},{"id":"L09-Q004","subject":"مبادئ تقانة المعلومات","topic":"نمذجة البيانات","question":"ما العلاقة بين الطالب والقسم في مثال المحاضرة؟","options":["كل طالب ينتمي لعدة أقسام، والقسم يضم طالباً واحداً","كل قسم يضم طالباً واحداً فقط","لا توجد علاقة بينهما","كل طالب ينتمي لقسم واحد، والقسم يضم عدة طلاب"],"correctAnswer":3,"explanation":"العلاقة متعدد (طلاب) إلى واحد (قسم).","sourceFile":"مباديء تقنيه المعلومات (9).pdf","pageOrSlide":"شريحة «نمذجة البيانات (ER Diagram)»","sourceType":"lecture","axis":4},{"id":"L09-Q005","subject":"مبادئ تقانة المعلومات","topic":"أنواع النمذجة","question":"توضيح خطوات تنفيذ العمليات داخل النظام هو:","options":["صيانة البرنامج","نمذجة البيانات","نمذجة العمليات","لغة الآلة"],"correctAnswer":2,"explanation":"نمذجة العمليات تركز على خطوات التنفيذ.","sourceFile":"مباديء تقنيه المعلومات (9).pdf","pageOrSlide":"شريحة «أنواع النمذجة»","sourceType":"lecture","axis":5},{"id":"L09-Q006","subject":"مبادئ تقانة المعلومات","topic":"لغات البرمجة","question":"أي لغة تعد منخفضة المستوى؟","options":["JavaScript","Python","Java","لغة التجميع (Assembly)"],"correctAnswer":3,"explanation":"لغة التجميع قريبة من العتاد.","sourceFile":"مباديء تقنيه المعلومات (9).pdf","pageOrSlide":"شريحة «لغات البرمجة»","sourceType":"lecture","axis":6},{"id":"L09-Q007","subject":"مبادئ تقانة المعلومات","topic":"الخوارزميات","question":"ما الخوارزمية؟","options":["خطوات منطقية مرتبة لحل مشكلة","نوع من وسائط التخزين","رسم لواجهة المستخدم فقط","جهاز لإدخال البيانات"],"correctAnswer":0,"explanation":"الخوارزمية مجموعة من الخطوات المنطقية الواضحة والمرتبة لحل مشكلة معينة، وتنتهي بعد عدد محدود من الخطوات.","sourceFile":"مباديء تقنيه المعلومات (9).pdf","pageOrSlide":"شريحة «الخوارزميات»","sourceType":"lecture","axis":7},{"id":"L09-Q008","subject":"مبادئ تقانة المعلومات","topic":"أهداف النمذجة","question":"أي مما يلي من أهداف النمذجة؟","options":["تشغيل البرنامج لدى المستخدم","ترجمة التعليمات إلى لغة الآلة","اكتشاف الأخطاء قبل تنفيذ النظام","كتابة الأكواد بلغة برمجة"],"correctAnswer":2,"explanation":"تساعد النمذجة على كشف الأخطاء مبكراً قبل التنفيذ.","sourceFile":"مباديء تقنيه المعلومات (9).pdf","pageOrSlide":"شريحة «أهداف النمذجة»","sourceType":"lecture","axis":8},{"id":"L09-Q009","subject":"مبادئ تقانة المعلومات","topic":"أوامر C++","question":"ما وظيفة cout في لغة C++؟","options":["تعريف متغير رقمي","عرض النتائج على الشاشة","استقبال قيمة من المستخدم","إنهاء البرنامج"],"correctAnswer":1,"explanation":"cout للإخراج، وcin للإدخال.","sourceFile":"مباديء تقنيه المعلومات (9).pdf","pageOrSlide":"شريحة «مثال برمجي بلغة C++»","sourceType":"lecture","axis":9},{"id":"L09-Q010","subject":"مبادئ تقانة المعلومات","topic":"مراحل تطوير البرنامج","question":"من مراحل تطوير البرنامج، في أي مرحلتين تقع النمذجة غالباً؟","options":["التحليل والتصميم","الاختبار والتنفيذ","التنفيذ والصيانة","البرمجة والاختبار"],"correctAnswer":0,"explanation":"النمذجة تساعد على فهم المشكلة وتصميم الحل.","sourceFile":"مباديء تقنيه المعلومات (9).pdf","pageOrSlide":"شريحة «مراحل تطوير البرنامج»","sourceType":"lecture","axis":10},{"id":"L10-Q001","subject":"مبادئ تقانة المعلومات","topic":"دورة إدارة المعلومات","question":"البحث عن سجل طالب برقمه الجامعي مثال على:","options":["استخدام المعلومات","توزيع المعلومات","استرجاع المعلومات","تخزين المعلومات"],"correctAnswer":2,"explanation":"الاسترجاع هو الوصول إلى معلومات مخزنة عند الحاجة.","sourceFile":"مبادئ تقنية المعلومات (10).pdf","pageOrSlide":"شريحة 11","sourceType":"lecture","axis":1},{"id":"L10-Q002","subject":"مبادئ تقانة المعلومات","topic":"أهداف إدارة المعلومات","question":"أي مما يلي من أهداف إدارة المعلومات؟","options":["تحسين عملية الاتصال","تطوير لغات البرمجة","تصميم الدوائر الإلكترونية","تصنيع أجهزة الحاسوب"],"correctAnswer":0,"explanation":"تحسين عملية الاتصال من أهداف إدارة المعلومات، إلى جانب توفير معلومات دقيقة وموثوقة وتسهيل الوصول إليها وحمايتها. أما البقية فلا علاقة لها بإدارة المعلومات.","sourceFile":"مبادئ تقنية المعلومات (10).pdf","pageOrSlide":"شريحة 4","sourceType":"lecture","axis":2},{"id":"L10-Q003","subject":"مبادئ تقانة المعلومات","topic":"مصادر المعلومات","question":"أي مما يلي مصدر داخلي للمعلومات؟","options":["الكتب","الإنترنت","سجلات المؤسسة","الدراسات والإحصاءات الخارجية"],"correctAnswer":2,"explanation":"السجلات والتقارير مصادر داخلية.","sourceFile":"مبادئ تقنية المعلومات (10).pdf","pageOrSlide":"شريحة 7","sourceType":"lecture","axis":3},{"id":"L10-Q004","subject":"مبادئ تقانة المعلومات","topic":"مصادر المعلومات","question":"الخبراء والموظفون والعملاء يمثلون المصادر:","options":["الورقية","المادية","البرمجية","البشرية"],"correctAnswer":3,"explanation":"هؤلاء مصادر بشرية للمعلومات.","sourceFile":"مبادئ تقنية المعلومات (10).pdf","pageOrSlide":"شريحة 7","sourceType":"lecture","axis":3},{"id":"L10-Q005","subject":"مبادئ تقانة المعلومات","topic":"جمع المعلومات","question":"ما الأداة المناسبة لقياس درجة حرارة قاعة بصورة تلقائية؟","options":["المقابلات","أجهزة الاستشعار","الكتب","الاستبيانات"],"correctAnswer":1,"explanation":"أجهزة الاستشعار تجمع القراءات من البيئة.","sourceFile":"مبادئ تقنية المعلومات (10).pdf","pageOrSlide":"شريحة 8","sourceType":"lecture","axis":4},{"id":"L10-Q006","subject":"مبادئ تقانة المعلومات","topic":"معالجة المعلومات","question":"أي مما يلي من عمليات معالجة المعلومات؟","options":["التلخيص","الاستخدام","الاسترجاع","التوزيع"],"correctAnswer":0,"explanation":"المعالجة تشمل التصنيف والترتيب والفرز والحساب والتلخيص والتحليل، أما البقية فمراحل أخرى في الدورة.","sourceFile":"مبادئ تقنية المعلومات (10).pdf","pageOrSlide":"شريحة 9","sourceType":"lecture","axis":5},{"id":"L10-Q007","subject":"مبادئ تقانة المعلومات","topic":"توزيع المعلومات","question":"إرسال تقرير بالبريد الإلكتروني إلى قسم يحتاجه هو:","options":["جمع البيانات","معالجة البيانات","توزيع المعلومات","تخزين المعلومات"],"correctAnswer":2,"explanation":"التوزيع إيصال المعلومات لمن يحتاجها.","sourceFile":"مبادئ تقنية المعلومات (10).pdf","pageOrSlide":"شريحة 12","sourceType":"lecture","axis":6},{"id":"L10-Q008","subject":"مبادئ تقانة المعلومات","topic":"نظم المعلومات الإدارية","question":"ما الوظيفة المرتبطة بنظام MIS؟","options":["تصنيع المكونات المادية","إعداد التقارير الإدارية","تصميم الدوائر الإلكترونية","توزيع عناوين IP"],"correctAnswer":1,"explanation":"MIS يزود الإدارة بالتقارير.","sourceFile":"مبادئ تقنية المعلومات (10).pdf","pageOrSlide":"شريحة 16","sourceType":"lecture","axis":7},{"id":"L10-Q009","subject":"مبادئ تقانة المعلومات","topic":"دورة إدارة المعلومات","question":"وفق دورة إدارة المعلومات، ما المرحلة التالية مباشرة لمعالجة البيانات؟","options":["استخدام المعلومات","توزيع المعلومات","جمع البيانات","تخزين المعلومات"],"correctAnswer":3,"explanation":"الترتيب: جمع، معالجة، تخزين، استرجاع، توزيع، استخدام.","sourceFile":"مبادئ تقنية المعلومات (10).pdf","pageOrSlide":"شريحة 6","sourceType":"lecture","axis":1},{"id":"L10-Q010","subject":"مبادئ تقانة المعلومات","topic":"تحديات إدارة المعلومات","question":"أي مما يلي من تحديات إدارة المعلومات؟","options":["تحسين عملية الاتصال","تسهيل الوصول إلى المعلومات","دعم التخطيط والتنظيم","صعوبة تنظيم المعلومات"],"correctAnswer":3,"explanation":"صعوبة التنظيم من التحديات، والبقية أهداف وفوائد.","sourceFile":"مبادئ تقنية المعلومات (10).pdf","pageOrSlide":"شريحة 18","sourceType":"lecture","axis":8},{"id":"L11-Q001","subject":"مبادئ تقانة المعلومات","topic":"أساليب التطوير","question":"أي أسلوب تطوير تنتهي فيه كل مرحلة قبل بدء التالية؟","options":["التكراري (Iterative)","الحلزوني","الشلال (Waterfall)","الرشيق (Agile)"],"correctAnswer":2,"explanation":"أسلوب الشلال ينفذ المراحل بالتتابع.","sourceFile":"مباديء تقنيه المعلومات (11).pdf","pageOrSlide":"شريحة 12","sourceType":"lecture","axis":1},{"id":"L11-Q002","subject":"مبادئ تقانة المعلومات","topic":"اختبار البرمجيات","question":"ما الاختبار الذي يفحص عمل أجزاء البرنامج معاً؟","options":["اختبار الوحدات","اختبار التكامل","اختبار النظام","اختبار القبول"],"correctAnswer":1,"explanation":"اختبار التكامل يفحص ترابط الأجزاء، أما اختبار النظام فيفحص النظام كاملاً.","sourceFile":"مباديء تقنيه المعلومات (11).pdf","pageOrSlide":"شريحة 18","sourceType":"lecture","axis":2},{"id":"L11-Q003","subject":"مبادئ تقانة المعلومات","topic":"مرحلة التخطيط","question":"في أي مرحلة تجرى دراسة الجدوى؟","options":["التخطيط","الصيانة","البرمجة","الاختبار"],"correctAnswer":0,"explanation":"دراسة الجدوى من أعمال التخطيط.","sourceFile":"مباديء تقنيه المعلومات (11).pdf","pageOrSlide":"شريحة 5","sourceType":"lecture","axis":3},{"id":"L11-Q004","subject":"مبادئ تقانة المعلومات","topic":"مرحلة التحليل","question":"مقابلة المستخدمين لتحديد احتياجاتهم تقع أساساً في مرحلة:","options":["التشغيل والصيانة","الصيانة","البرمجة","تحليل النظام"],"correctAnswer":3,"explanation":"التحليل يجمع المعلومات ويحدد المتطلبات.","sourceFile":"مباديء تقنيه المعلومات (11).pdf","pageOrSlide":"شريحة 6","sourceType":"lecture","axis":4},{"id":"L11-Q005","subject":"مبادئ تقانة المعلومات","topic":"الأسلوب التكراري","question":"أي أسلوب تعرّفه المحاضرة بأنه دورات متكررة، في كل دورة: بناء جزء ثم اختباره ثم تحسينه؟","options":["الأسلوب الرشيق","الأسلوب التكراري","التطوير السريع (RAD)","أسلوب الشلال"],"correctAnswer":1,"explanation":"التكرار يطور النظام تدريجياً.","sourceFile":"مباديء تقنيه المعلومات (11).pdf","pageOrSlide":"شريحة 13","sourceType":"lecture","axis":5},{"id":"L11-Q006","subject":"مبادئ تقانة المعلومات","topic":"الأسلوب الحلزوني","question":"أي أسلوب يبرز تحليل المخاطر في كل دورة؟","options":["أسلوب الشلال","التطوير السريع (RAD)","الأسلوب الرشيق","الأسلوب الحلزوني"],"correctAnswer":3,"explanation":"الأسلوب الحلزوني يهتم بتحليل المخاطر وتقليلها.","sourceFile":"مباديء تقنيه المعلومات (11).pdf","pageOrSlide":"شريحة «الأسلوب الحلزوني»","sourceType":"lecture","axis":6},{"id":"L11-Q007","subject":"مبادئ تقانة المعلومات","topic":"الأسلوب الرشيق","question":"ماذا تسمى المراحل القصيرة في المنهج الرشيق كما عرضته المحاضرة؟","options":["Modules","Sprints","Registers","Protocols"],"correctAnswer":1,"explanation":"يقسم المشروع إلى Sprints.","sourceFile":"مباديء تقنيه المعلومات (11).pdf","pageOrSlide":"شريحة 16","sourceType":"lecture","axis":7},{"id":"L11-Q008","subject":"مبادئ تقانة المعلومات","topic":"التطوير السريع","question":"ما الذي يعتمد عليه RAD لتقليل مدة التطوير؟","options":["النماذج الأولية ومشاركة المستخدم المستمرة","تحليل المخاطر في حلقات طويلة","إكمال التوثيق كله قبل بناء أي نموذج","تنفيذ المراحل بالتتابع دون رجوع"],"correctAnswer":0,"explanation":"RAD يبني نماذج أولية ويعدلها حسب التغذية الراجعة.","sourceFile":"مباديء تقنيه المعلومات (11).pdf","pageOrSlide":"شريحة «التطوير السريع (RAD)»","sourceType":"lecture","axis":8},{"id":"L11-Q009","subject":"مبادئ تقانة المعلومات","topic":"اختبار القبول","question":"ما الاختبار الذي يتأكد من تلبية النظام لاحتياجات المستخدم؟","options":["اختبار التكامل","اختبار القبول","اختبار التوافق","اختبار الوحدات"],"correctAnswer":1,"explanation":"اختبار القبول يقيم النظام من منظور احتياج المستخدم.","sourceFile":"مباديء تقنيه المعلومات (11).pdf","pageOrSlide":"شريحة 18","sourceType":"lecture","axis":9},{"id":"L11-Q010","subject":"مبادئ تقانة المعلومات","topic":"أساليب الاختبار","question":"تنفيذ الاختبارات تلقائياً باستخدام أدوات وبرامج هو:","options":["تصميم الواجهات","الاختبار الآلي","دراسة الجدوى","الاختبار اليدوي"],"correctAnswer":1,"explanation":"الاختبار الآلي يستخدم أدوات لتشغيل الاختبارات.","sourceFile":"مباديء تقنيه المعلومات (11).pdf","pageOrSlide":"شريحة 19","sourceType":"lecture","axis":10}]</script>
+<script>
+"use strict";
+const BANK = JSON.parse(document.getElementById("bank").textContent);
+const BY_ID = new Map(BANK.map(q => [q.id, q]));
+const KEY = "batch33-it-principles-bank-v2";
+const LECTURES = ["مقدمة عن الحاسوب","نظرة عامة على تقانة المعلومات","التخصصات ذات العلاقة","الأنظمة الذكية","نظم البرمجيات","نظم المعلومات والشبكات","الأعمال الإلكترونية وأمن المعلومات","أنظمة الحاسوب","النمذجة والبرمجة","إدارة المعلومات","تطوير برامج النظم واختبارها"];
+const TRAINER_URL = "it-principles-trainer.html";
+const app = document.getElementById("app");
+const lectureOf = id => Number(id.slice(1, 3));
+const axisKey = q => lectureOf(q.id) + "-" + q.axis;
+const AXES = LECTURES.map((_, i) => {
+  const m = new Map();
+  BANK.filter(q => lectureOf(q.id) === i + 1).forEach(q => m.set(q.axis, q.topic));
+  return [...m].sort((a, b) => a[0] - b[0]).map(([axis, name]) => ({key: (i + 1) + "-" + axis, lecture: i + 1, axis, name}));
+});
+const ALL_KEYS = AXES.flat().map(a => a.key);
+const AXIS_NAME = new Map(AXES.flat().map(a => [a.key, a]));
+let attempt = null;               // {items:[{id,order}], answers:[], index, flags:[], deadline}
+let timerTick = 0;
+let setup = {axes: new Set(ALL_KEYS), count: 10, timed: 0};
+let storageOk = true;
+
+/* ---------- local storage (current attempt only) ---------- */
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(attempt)); storageOk = true; }
+  catch (e) { storageOk = false; }
+}
+function clearSaved() { try { localStorage.removeItem(KEY); } catch (e) {} }
+function loadSaved() {
+  try {
+    const a = JSON.parse(localStorage.getItem(KEY));
+    const valid = a && Array.isArray(a.items) && a.items.length > 0 && Array.isArray(a.answers) &&
+      a.answers.length === a.items.length &&
+      Number.isInteger(a.index) && a.index >= 0 && a.index < a.items.length &&
+      a.items.every(it => it && BY_ID.has(it.id) && Array.isArray(it.order) && [...it.order].sort().join() === "0,1,2,3") &&
+      a.answers.every(v => v === null || [0,1,2,3].includes(v)) &&
+      (a.deadline == null || typeof a.deadline === "number");
+    if (valid && !(Array.isArray(a.flags) && a.flags.length === a.items.length)) a.flags = a.items.map(() => false);
+    return valid ? a : null;
+  } catch (e) { return null; }
+}
+
+/* ---------- logic ---------- */
+function shuffle(list) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function pick(keys, count) {
+  // distribute questions evenly across the chosen axes (round-robin)
+  const groups = shuffle([...keys]).map(k => shuffle(BANK.filter(q => axisKey(q) === k)));
+  const total = groups.reduce((s, g) => s + g.length, 0);
+  const wanted = count === "all" ? total : Math.min(count, total);
+  const out = [];
+  for (let i = 0; out.length < wanted; i++)
+    for (const g of groups) if (g[i] && out.length < wanted) out.push(g[i].id);
+  return shuffle(out);
+}
+const MIN_PER_Q = 2.4; // ساعتان لكل 50 سؤالاً
+function start(ids, timed) {
+  attempt = {items: shuffle(ids).map(id => ({id, order: shuffle([0,1,2,3])})), answers: ids.map(() => null), index: 0,
+             flags: ids.map(() => false), deadline: timed ? Date.now() + Math.round(minutesFor(timed, ids.length) * 60000) : null};
+  save();
+  showQuiz();
+}
+function grade(a) {
+  const rows = a.items.map((it, i) => {
+    const q = BY_ID.get(it.id), chosen = a.answers[i];
+    return {q, order: it.order, chosen, ok: chosen === q.correctAnswer, number: i + 1, flagged: !!(a.flags && a.flags[i])};
+  });
+  return {rows, score: rows.filter(r => r.ok).length, total: rows.length,
+          missed: rows.filter(r => !r.ok).map(r => r.q.id), flagged: rows.filter(r => r.flagged).length, skipped: rows.filter(r => r.chosen === null).length};
+}
+
+/* ---------- DOM helpers ---------- */
+const PY_KW = new Set("False None True and as break case class continue def del elif else except finally for from global if import in is lambda match not or pass raise return try while with yield".split(" "));
+const PY_BI = new Set("print input len range int float str list tuple set dict type sum max min abs pow round sorted open super isinstance issubclass enumerate zip repr".split(" "));
+function codeBlock(src) {
+  const pre = el("pre", {class: "code", dir: "ltr", lang: "en", tabindex: "0", "aria-label": "الشفرة"});
+  const re = /(#[^\n]*)|([rbfRBF]?(?:"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)/g;
+  let last = 0, m;
+  while ((m = re.exec(src))) {
+    if (m.index > last) pre.append(src.slice(last, m.index));
+    let cls = m[1] ? "cm" : m[2] ? "st" : m[3] ? "nu" : PY_KW.has(m[4]) ? "kw" : PY_BI.has(m[4]) ? "bi" : /^\s*\(/.test(src.slice(re.lastIndex)) ? "fn" : null;
+    pre.append(cls ? el("span", {class: cls}, m[0]) : m[0]);
+    last = re.lastIndex;
+  }
+  pre.append(src.slice(last));
+  return pre;
+}
+const isCode = (q, o) => q.mono && !/[\u0600-\u06FF]/.test(q.options[o]);
+const optText = (q, o) => isCode(q, o) ? q.options[o] : rich(q.options[o]);
+const optProps = (q, o) => isCode(q, o) ? {class: "opt mono", dir: "ltr"} : {class: "opt"};
+const optSpan = (q, o) => isCode(q, o) ? el("span", {class: "mono", dir: "ltr"}, q.options[o]) : el("span", null, rich(q.options[o]));
+const TIMERS = [[0, "بدون"], [10, "10 د"], [15, "15 د"], [30, "30 د"], [60, "ساعة"], ["exam", "زمن الامتحان"]];
+const minutesFor = (t, n) => t === "exam" ? n * MIN_PER_Q : Number(t) || 0;
+function timerChips(get, set) {
+  const bs = TIMERS.map(([v, label]) => btn(label, () => { set(v); bs.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.timer === String(v)))); }, {"data-timer": v, "aria-pressed": String(String(get()) === String(v))}));
+  return el("div", {class: "chips wrap timers", id: "timers"}, bs);
+}
+function ask(msg, yes, onYes) {
+  const ov = el("div", {class: "ov", role: "dialog", "aria-modal": "true"});
+  ov.append(el("div", {class: "ovbox"}, el("p", null, msg), el("div", {class: "row"},
+    btn("إلغاء", () => ov.remove(), {id: "ask-no"}), btn(yes, () => { ov.remove(); onYes(); }, {class: "primary", id: "ask-yes"}))));
+  document.body.append(ov); ov.querySelector("#ask-yes").focus();
+}
+function explain(text) {
+  const i = text.indexOf("تنبيه:");
+  if (i < 0) return [el("p", null, el("strong", null, "التفسير: "), rich(text))];
+  return [i > 0 && el("p", null, el("strong", null, "التفسير: "), rich(text.slice(0, i).trim())),
+          el("p", {class: "note"}, el("strong", null, "تنبيه: "), rich(text.slice(i + 6).trim()))];
+}
+
+// Latin terms are isolated so that "C++" and similar render correctly inside Arabic text
+function rich(text) {
+  return String(text).split("$").map((part, i) => i % 2 === 0 ? richBase(part) : mathNode(part)).flat();
+}
+// tiny math markup inside $...$ : @f{a}{b} fraction, @s{a} sqrt, @r{n}{a} nth root, @b{a} overline, _x / _{..} sub, ^x / ^{..} sup
+function mathNode(src) {
+  let p = 0;
+  function arg() { p++; const n = seq(true); p++; return n; }
+  function seq(stop) {
+    const out = []; let buf = "";
+    const flush = () => { if (buf) { out.push(document.createTextNode(buf)); buf = ""; } };
+    while (p < src.length) {
+      const c = src[p];
+      if (stop && c === "}") break;
+      if (c === "@") {
+        flush();
+        const cmd = src[p + 1]; p += 2;
+        if (cmd === "f") { const a = arg(), b = arg(); out.push(el("span", {class: "fr"}, el("span", null, a), el("span", null, b))); }
+        else if (cmd === "s") { const a = arg(); out.push(el("span", {class: "rad"}, "√", el("span", {class: "rv"}, a))); }
+        else if (cmd === "r") { const n = arg(), a = arg(); out.push(el("span", {class: "rad"}, el("sup", null, n), "√", el("span", {class: "rv"}, a))); }
+        else if (cmd === "b") { out.push(el("span", {class: "mov"}, arg())); }
+        else if (cmd === "v") { out.push(el("span", {class: "vec"}, arg())); }
+        else if (cmd === "i") { out.push(el("i", null, arg())); }
+        else buf += cmd;
+      } else if (c === "_" || c === "^") {
+        flush(); p++;
+        const a = src[p] === "{" ? arg() : [document.createTextNode(src[p++] || "")];
+        out.push(el(c === "_" ? "sub" : "sup", null, a));
+      } else { buf += c; p++; }
+    }
+    flush(); return out;
+  }
+  return el("bdi", {class: "m", dir: "ltr"}, seq(false));
+}
+function richBase(text) {
+  return String(text).split(/([A-Za-z_#\[{('"<>*.0-9][\x20-\x7E]*[A-Za-z0-9_)\]}'">+*%]|[A-Za-z_])/).map((part, i) => {
+    if (i % 2 === 0) return part;
+    const b = document.createElement("bdi"); b.dir = "ltr"; b.textContent = part; return b;
+  });
+}
+function el(tag, props, ...kids) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) node.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat(2)) if (kid != null && kid !== false) node.append(kid);
+  return node;
+}
+const btn = (label, onclick, props) => el("button", {type: "button", onclick, ...props}, label);
+let onLeave = null;
+function render(name, ...nodes) {
+  if (onLeave) { onLeave(); onLeave = null; }
+  document.body.classList.toggle("dark", name === "welcome");
+  const tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.content = name === "welcome" ? "#070d14" : "#0f191e";
+  app.dataset.screen = name;
+  app.replaceChildren(...nodes.filter(Boolean));
+  window.scrollTo(0, 0);
+  const h = app.querySelector("h1,h2");
+  if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); }
+}
+const storageWarning = () => !storageOk && el("p", {class: "warn"}, "تعذر الحفظ في هذا المتصفح: لا تحدّث الصفحة ولا تغلقها قبل إنهاء الاختبار.");
+
+/* ---------- screens ---------- */
+function showHome() {
+  const saved = loadSaved() || (storageOk ? null : attempt);
+  render("home",
+    el("h1", null, rich("Batch 33 Exam Trainer")),
+    el("p", null, "بنك أسئلة مقرر مبادئ تقنية المعلومات."),
+    el("div", {class: "card"},
+      el("p", null, `${BANK.length} سؤالاً من ${LECTURES.length} محاضرة، مع تفسير ومرجع لكل سؤال.`),
+      el("p", {class: "mute"}, "للتدريب فقط وليس امتحاناً رسمياً. صيغت الأسئلة من المحاضرات، فراجع محاضرتك عند أي اختلاف."),
+      el("p", {class: "mute"}, "لا حسابات ولا إرسال بيانات. تُحفظ المحاولة الجارية على هذا الجهاز والمتصفح فقط، وقد تُحذف بمسح بيانات المتصفح.")),
+    el("div", {class: "stack"},
+      saved && btn(`متابعة المحاولة المحفوظة (${saved.answers.filter(v => v !== null).length} من ${saved.items.length})`,
+        () => { attempt = saved; showQuiz(); }, {class: "primary", id: "resume"}),
+      btn(saved ? "اختبار جديد" : "ابدأ اختباراً", showSetup, {class: saved ? "" : "primary", id: "new"}),
+      btn("المرجع الكامل: كل الأسئلة مع الإجابات (للمراجعة والطباعة)", showRef, {id: "ref"}),
+      el("a", {class: "link", href: TRAINER_URL, id: "trainer"}, "مدرب الامتحان التفاعلي للمادة ←")));
+}
+
+function showSetup() {
+  const available = () => BANK.filter(q => setup.axes.has(axisKey(q))).length;
+  const info = el("p", {class: "mute", id: "info", "aria-live": "polite"});
+  const startBtn = btn("بدء الاختبار", () => {
+    if (!setup.axes.size) return;
+    const go = () => start(pick(setup.axes, setup.count), setup.timed);
+    if (loadSaved()) ask("توجد محاولة محفوظة وستُحذف. هل تبدأ اختباراً جديداً؟", "نعم، ابدأ", go); else go();
+  }, {class: "primary", id: "start"});
+  const COUNTS = [10, 25, 40, 50, "all"];
+  const chips = COUNTS.map(c => btn(c === "all" ? "الكل" : String(c), () => { setup.count = c; update(); }, {"data-count": c}));
+  const lecBoxes = [], axBoxes = [], lecNotes = [];
+  const blocks = LECTURES.map((name, li) => {
+    const lecIn = el("input", {type: "checkbox", class: "lec-box", value: li + 1, onchange: e => {
+      AXES[li].forEach(a => e.target.checked ? setup.axes.add(a.key) : setup.axes.delete(a.key)); update(); }});
+    const note = el("span", {class: "n"});
+    lecBoxes.push(lecIn); lecNotes.push(note);
+    const rows = AXES[li].map(a => {
+      const input = el("input", {type: "checkbox", class: "ax-box", "data-key": a.key, onchange: e => {
+        e.target.checked ? setup.axes.add(a.key) : setup.axes.delete(a.key); update(); }});
+      axBoxes.push(input);
+      return el("label", {class: "check sub"}, input, el("span", null, `${a.axis}. `, rich(a.name)));
+    });
+    return el("div", {class: "card lecbox", "data-lecture": li + 1},
+      el("label", {class: "check lec"}, lecIn, el("span", null, `المحاضرة ${li + 1}: `, rich(name), " ", note)), rows);
+  });
+  const setAll = on => { setup.axes = new Set(on ? ALL_KEYS : []); update(); };
+  function update() {
+    const n = available();
+    if (setup.count !== "all" && n < setup.count) {
+      const fit = [50, 40, 25, 10].find(v => v <= n);
+      setup.count = fit || "all";
+    }
+    chips.forEach(c => {
+      const v = c.dataset.count;
+      c.setAttribute("aria-pressed", String(String(setup.count) === v));
+      c.disabled = v !== "all" && n < Number(v);
+    });
+    axBoxes.forEach(b => { b.checked = setup.axes.has(b.dataset.key); });
+    lecBoxes.forEach((b, li) => {
+      const on = AXES[li].filter(a => setup.axes.has(a.key)).length;
+      b.checked = on === AXES[li].length;
+      b.indeterminate = on > 0 && on < AXES[li].length;
+      const q = BANK.filter(x => lectureOf(x.id) === li + 1 && setup.axes.has(axisKey(x))).length;
+      lecNotes[li].textContent = `(${q} سؤالاً)`;
+    });
+    const used = setup.count === "all" ? n : Math.min(setup.count, n);
+    info.textContent = n ? `المتاح ${n} سؤالاً، وسيحتوي اختبارك على ${used}` + (setup.timed ? `، والزمن ${Math.round(minutesFor(setup.timed, used))} دقيقة.` : "، بلا مؤقت.") : "اختر محوراً واحداً على الأقل.";
+    startBtn.disabled = !n;
+  }
+  render("setup",
+    el("h2", null, "إعداد الاختبار"),
+    el("div", {class: "card"}, el("strong", null, "عدد الأسئلة"), el("div", {class: "chips wrap"}, chips), info,
+      el("strong", null, "المؤقت"), timerChips(() => setup.timed, v => { setup.timed = v; update(); }),
+      el("p", {class: "mute small"}, "زمن الامتحان: ساعتان لكل 50 سؤالاً، أي 2.4 دقيقة لكل سؤال.")),
+    el("div", {class: "card"}, el("strong", null, "المحاضرات والمحاور"),
+      el("p", {class: "mute"}, "تحديد المحاضرة يحدد كل محاوره، ويمكنك إلغاء محور بعينه."),
+      el("div", {class: "row"}, btn("تحديد الكل", () => setAll(true), {id: "all"}), btn("إلغاء الكل", () => setAll(false), {id: "none"}))),
+    ...blocks,
+    el("div", {class: "stack"}, startBtn, btn("رجوع", showHome)));
+  update();
+}
+
+function showQuiz() {
+  const i = attempt.index, item = attempt.items[i], q = BY_ID.get(item.id), total = attempt.items.length;
+  const answered = attempt.answers.filter(v => v !== null).length;
+  const go = n => { attempt.index = n; save(); showQuiz(); };
+  const options = item.order.map(original => btn(optText(q, original), e => {
+    attempt.answers[i] = original; save();
+    options.forEach(o => o.setAttribute("aria-pressed", String(o === e.currentTarget)));
+    counter.textContent = `أجبت عن ${attempt.answers.filter(v => v !== null).length} من ${total}`;
+    cells[i].classList.add("done");
+    if (!storageOk && !app.querySelector(".warn")) app.prepend(storageWarning());
+  }, {...optProps(q, original), "data-original": original, "aria-pressed": String(attempt.answers[i] === original)}));
+  const flagBtn = btn(attempt.flags[i] ? "★ معلَّم" : "☆ علّم للمراجعة", () => {
+    attempt.flags[i] = !attempt.flags[i]; save();
+    flagBtn.textContent = attempt.flags[i] ? "★ معلَّم" : "☆ علّم للمراجعة";
+    flagBtn.setAttribute("aria-pressed", String(attempt.flags[i]));
+    cells[i].classList.toggle("flagged", attempt.flags[i]);
+  }, {class: "flag", id: "flag", "aria-pressed": String(attempt.flags[i])});
+  const clock = attempt.deadline ? el("span", {class: "timer", id: "timer"}) : null;
+  const counter = el("span", {id: "answered"}, `أجبت عن ${answered} من ${total}`);
+  const cells = attempt.items.map((_, n) => btn(String(n + 1), () => go(n), {
+    class: (attempt.answers[n] !== null ? "done" : "") + (attempt.flags[n] ? " flagged" : ""), "aria-current": String(n === i),
+    "aria-label": `السؤال ${n + 1}`}));
+  render("quiz",
+    ...[storageWarning()].filter(Boolean),
+    el("p", {class: "mute"}, el("span", {id: "position"}, `السؤال ${i + 1} من ${total}`), " · ", counter, clock && " · ", clock),
+    el("progress", {max: total, value: i + 1, "aria-label": "موضع السؤال"}),
+    el("div", {class: "card", "data-id": q.id},
+      el("div", {class: "qhead"}, el("p", {class: "mute"}, `المحاضرة ${lectureOf(q.id)} · `, rich(q.topic)), flagBtn),
+      el("h2", null, rich(q.question)),
+      q.code && codeBlock(q.code),
+      el("div", {role: "group", "aria-label": "الخيارات"}, options)),
+    el("div", {class: "row"},
+      btn("السابق", () => go(i - 1), {id: "prev", disabled: i === 0}),
+      btn("التالي", () => go(i + 1), {id: "next", class: "primary", disabled: i === total - 1})),
+    el("details", null, el("summary", null, "الانتقال إلى سؤال"), el("div", {class: "grid"}, cells)),
+    el("div", {class: "stack"},
+      btn("إنهاء الاختبار", showConfirm, {id: "finish", class: i === total - 1 ? "primary" : ""}),
+      btn("الرئيسية (تبقى المحاولة محفوظة)", showHome, {id: "home"})));
+  if (attempt.deadline) {
+    const tick = () => {
+      const left = attempt.deadline - Date.now();
+      if (left <= 0) { finishNow(); return; }
+      const s = Math.ceil(left / 1000);
+      clock.textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+      clock.classList.toggle("low", left < 5 * 60000);
+    };
+    tick(); timerTick = setInterval(tick, 1000);
+    onLeave = () => { clearInterval(timerTick); timerTick = 0; };
+  }
+}
+function finishNow() { const result = grade(attempt); clearSaved(); attempt = null; showResult(result, true); }
+
+function showConfirm() {
+  const left = attempt.answers.filter(v => v === null).length;
+  render("confirm",
+    el("h2", null, "تأكيد الإنهاء"),
+    el("div", {class: "card"},
+      el("p", {id: "left"}, left ? `عدد الأسئلة غير المجابة: ${left}. ستُحسب خاطئة.` : "أجبت عن جميع الأسئلة."),
+      el("p", {class: "mute"}, "بعد التأكيد لا يمكن تعديل الإجابات.")),
+    el("div", {class: "stack"},
+      btn("تأكيد وعرض النتيجة", () => { const result = grade(attempt); clearSaved(); attempt = null; showResult(result); }, {class: "primary", id: "confirm"}),
+      attempt.flags.some(Boolean) && el("p", {class: "mute"}, `لديك ${attempt.flags.filter(Boolean).length} سؤالاً معلَّماً للمراجعة.`),
+      btn("رجوع إلى الاختبار", showQuiz, {id: "back"})));
+}
+
+function retryButtons(result) {
+  return el("div", {class: "stack"},
+    result.missed.length > 0 && btn(`إعادة الخاطئة وغير المجابة (${result.missed.length})`, () => start(result.missed), {class: "primary", id: "retry-missed"}),
+    btn("إعادة كل أسئلة هذا الاختبار", () => start(result.rows.map(r => r.q.id)), {id: "retry-all"}),
+    btn("اختبار جديد", showSetup, {id: "new"}));
+}
+
+function showResult(result, timeUp) {
+  const per = new Map(), perAxis = new Map();
+  for (const r of result.rows) {
+    const n = lectureOf(r.q.id), s = per.get(n) || [0, 0];
+    s[0] += r.ok ? 1 : 0; s[1]++; per.set(n, s);
+    const k = axisKey(r.q), t = perAxis.get(k) || [0, 0];
+    t[0] += r.ok ? 1 : 0; t[1]++; perAxis.set(k, t);
+  }
+  const axisOrder = k => { const [l, a] = k.split("-").map(Number); return l * 100 + a; };
+  render("result",
+    el("h2", null, "النتيجة"),
+    timeUp && el("p", {class: "warn", id: "timeup"}, "انتهى الوقت، فصُحِّح الاختبار تلقائياً."),
+    el("div", {class: "card"},
+      el("div", {class: "score", id: "score"}, el("bdi", {dir: "ltr"}, `${result.score} / ${result.total}`)),
+      el("p", {id: "percent", style: "text-align:center"}, `${Math.round(100 * result.score / result.total)}%`),
+      el("p", {class: "mute", style: "text-align:center"}, `صحيحة: ${result.score} · خاطئة: ${result.total - result.score - result.skipped} · غير مجابة: ${result.skipped}`)),
+    el("div", {class: "card"}, el("strong", null, "الأداء حسب المحاضرة"),
+      el("table", null, el("tbody", null, [...per].sort((a, b) => a[0] - b[0]).map(([n, [ok, all]]) =>
+        el("tr", null, el("td", null, `${n}. `, rich(LECTURES[n - 1])), el("td", null, el("bdi", {dir: "ltr"}, `${ok} / ${all}`))))))),
+    el("div", {class: "card"}, el("strong", null, "الأداء حسب المحور"),
+      el("table", {id: "by-axis"}, el("tbody", null, [...perAxis].sort((a, b) => axisOrder(a[0]) - axisOrder(b[0])).map(([k, [ok, all]]) =>
+        el("tr", null, el("td", null, `م${k.split("-")[0]} · `, rich(AXIS_NAME.get(k).name)), el("td", null, el("bdi", {dir: "ltr"}, `${ok} / ${all}`))))))),
+    el("div", {class: "stack"}, btn("مراجعة الإجابات", () => showReview(result, false), {id: "review", class: "primary"})),
+    retryButtons(result),
+    el("p", {class: "mute"}, "لا تُحفظ النتيجة: ستفقدها عند تحديث الصفحة أو إغلاقها."));
+}
+
+function showReview(result, onlyMissed) {
+  const rows = result.rows.filter(r => onlyMissed === "flag" ? r.flagged : !onlyMissed || !r.ok);
+  const cards = rows.map(r => el("article", {class: "card", "data-id": r.q.id},
+    el("p", {class: "mute"}, `السؤال ${r.number} · ${r.ok ? "✅ صحيحة" : r.chosen === null ? "⚪ غير مجابة" : "❌ خاطئة"}${r.flagged ? " · ★ معلَّم" : ""}`),
+    el("h2", null, rich(r.q.question)),
+    r.q.code && codeBlock(r.q.code),
+    r.order.map(o => {
+      const right = o === r.q.correctAnswer, mine = o === r.chosen;
+      const tag = right && mine ? "إجابتك، وهي صحيحة ✓ " : right ? "الإجابة الصحيحة ✓ " : mine ? "إجابتك ✗ " : "";
+      return el("div", {class: "ans" + (right ? " good" : mine ? " wrong" : ""), "data-original": o},
+        tag && el("strong", {class: "tag"}, tag), optSpan(r.q, o));
+    }),
+    explain(r.q.explanation),
+    el("p", {class: "mute"}, `المرجع: ${r.q.sourceFile} · المحاضرة ${lectureOf(r.q.id)} · ${r.q.pageOrSlide} · `, rich(r.q.id))));
+  const filter = (label, value, id) => btn(label, () => showReview(result, value), {"aria-pressed": String(onlyMissed === value), id});
+  render("review",
+    el("h2", null, "مراجعة الإجابات"),
+    el("div", {class: "chips"}, filter("الكل", false, "f-all"), filter("الأخطاء", true, "f-missed"), result.flagged > 0 && filter(`المعلَّمة (${result.flagged})`, "flag", "f-flag")),
+    ...(cards.length ? cards : [el("p", {class: "card"}, onlyMissed === "flag" ? "لا توجد أسئلة معلَّمة." : "لا توجد أخطاء. أحسنت!")]),
+    el("div", {class: "stack"}, btn("العودة إلى النتيجة", () => showResult(result), {id: "to-result"})),
+    retryButtons(result));
+}
+
+/* ---------- welcome screen ---------- */
+
+function showRef(chapter) {
+  if (chapter === undefined) chapter = 1;
+  const qs = BANK.filter(q => !chapter || lectureOf(q.id) === chapter);
+  const blocks = [];
+  let ax = null, ch = 0;
+  for (const q of qs) {
+    if (!chapter && lectureOf(q.id) !== ch) { ch = lectureOf(q.id); blocks.push(el("h2", {class: "chap"}, `المحاضرة ${ch}: `, rich(LECTURES[ch - 1]))); }
+    if (q.axis !== ax) { ax = q.axis; blocks.push(el("h3", null, `${q.axis}. `, rich(q.topic))); }
+    blocks.push(el("article", {class: "card", "data-id": q.id},
+      el("p", {class: "mute"}, rich(q.id), ` · ${q.pageOrSlide}`),
+      el("h2", null, rich(q.question)),
+      q.code && codeBlock(q.code),
+      el("div", {class: "ans good"}, el("strong", {class: "tag"}, "الإجابة الصحيحة ✓ "),
+        optSpan(q, q.correctAnswer)),
+      explain(q.explanation)));
+  }
+  const tabs = LECTURES.map((name, i) => btn(String(i + 1), () => showRef(i + 1), {"aria-pressed": String(chapter === i + 1), "aria-label": `المحاضرة ${i + 1}: ${name}`}));
+  render("ref",
+    el("h2", null, "المرجع الكامل"),
+    el("p", {class: "mute noprint"}, "كل أسئلة المحاضرة مع الإجابة الصحيحة والتفسير. لتنزيل المرجع كاملاً في ملف واحد استخدم زر التنزيل بالأسفل."),
+    el("div", {class: "chips", id: "ref-tabs"}, tabs),
+    el("div", {class: "ref"}, chapter ? el("h2", null, `المحاضرة ${chapter}: `, rich(LECTURES[chapter - 1]), ` (${qs.length} سؤالاً)`) : el("h2", null, `بنك أسئلة مبادئ تقانة المعلومات: المرجع الكامل (${qs.length} سؤالاً)`), blocks),
+    el("div", {class: "stack noprint"},
+      el("a", {class: "dl", id: "pdf", href: "it-principles-reference.pdf", download: "it-principles-reference.pdf"}, "تنزيل المرجع كاملاً PDF"),
+      btn("طباعة هذه المحاضرة", () => window.print(), {id: "print"}), btn("الرئيسية", showHome)));
+}
+
+let rainRaf = 0;
+const reducedMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function startRain() {
+  const c = document.getElementById("fx");
+  if (!c || reducedMotion()) return () => {};
+  const ctx = c.getContext("2d");
+  const size = 18, glyphs = "01ITCPUALANWANDNSKBMBGB<>/";
+  let drops = [], last = 0;
+  function resize() {
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    drops = Array.from({length: Math.ceil(c.width / size)}, () => Math.random() * -40);
+    ctx.font = size - 2 + "px " + getComputedStyle(document.documentElement).getPropertyValue("--mono");
+  }
+  function frame(t) {
+    rainRaf = requestAnimationFrame(frame);
+    if (t - last < 60) return;
+    last = t;
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = "rgba(0,0,0,.14)";
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "#37f2a0";
+    drops.forEach((y, i) => {
+      ctx.fillText(glyphs[Math.floor(Math.random() * glyphs.length)], i * size, y * size);
+      drops[i] = y * size > c.height && Math.random() > .96 ? 0 : y + 1;
+    });
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  rainRaf = requestAnimationFrame(frame);
+  return () => { cancelAnimationFrame(rainRaf); rainRaf = 0; window.removeEventListener("resize", resize); ctx.clearRect(0, 0, c.width, c.height); };
+}
+
+function showWelcome() {
+  const reduced = reducedMotion();
+  const lines = [
+    {c: "cmd", t: "$ batch33 --init"},
+    {c: "ok", t: `✓ units      : ${LECTURES.length}`},
+    {c: "ok", t: `✓ axes       : ${ALL_KEYS.length}`},
+    {c: "ok", t: `✓ questions  : ${BANK.length}`},
+    {c: "ok", t: "✓ accounts   : none"},
+    {c: "ok", t: "✓ tracking   : none"},
+    {c: "go-line", t: "> ready"}
+  ];
+  const caret = el("span", {class: "caret"});
+  const pre = el("pre", {"aria-hidden": "true"}, el("span", {class: "cmd"}, "$ ", caret));
+  const slot = pre.firstChild;
+  const timers = [], frames = [];
+  if (reduced) {
+    lines.forEach(L => pre.insertBefore(el("span", {class: L.c}, L.t), slot));
+  } else {
+    let li = 0, ci = 0, cur = null;
+    const tick = () => {
+      if (li >= lines.length) return;
+      const L = lines[li];
+      if (ci === 0) { cur = el("span", {class: L.c}); pre.insertBefore(cur, slot); }
+      cur.textContent = L.t.slice(0, ++ci);
+      if (ci >= L.t.length) { li++; ci = 0; timers.push(setTimeout(tick, 260)); }
+      else timers.push(setTimeout(tick, 24));
+    };
+    timers.push(setTimeout(tick, 500));
+  }
+  const stat = (n, label) => el("div", {class: "stat"}, el("div", {class: "stat-n", "data-n": n}, String(reduced ? n : 0)), el("div", {class: "stat-l"}, label));
+  const stats = el("div", {class: "stats"}, stat(BANK.length, "سؤال"), stat(LECTURES.length, "محاضرات"), stat(ALL_KEYS.length, "محوراً"));
+  if (!reduced) {
+    let t0 = 0;
+    const count = t => {
+      t0 = t0 || t;
+      const p = Math.min(1, (t - t0) / 1100);
+      stats.querySelectorAll(".stat-n").forEach(n => { n.textContent = String(Math.round(Number(n.dataset.n) * (1 - Math.pow(1 - p, 3)))); });
+      if (p < 1) frames.push(requestAnimationFrame(count));
+    };
+    frames.push(requestAnimationFrame(count));
+  }
+  const tags = ["الحاسوب", "الشبكات", "أمن المعلومات", "الأنظمة الذكية", "البرمجيات", "النمذجة والبرمجة", "إدارة المعلومات", "تطوير النظم"];
+  render("welcome",
+    el("div", {class: "hero"},
+      el("span", {class: "chip"}, el("i", {class: "dot"}), "اللجنة الأكاديمية"),
+      el("h1", null,
+        el("span", {class: "batch", "data-text": "Batch 33"}, "Batch 33"),
+        el("span", {class: "subtitle"}, "EXAM TRAINER")),
+      el("p", {class: "tagline"}, "بنك أسئلة مبادئ تقانة المعلومات بنظام الامتحان MCQ"),
+      el("div", {class: "term"},
+        el("div", {class: "term-bar"}, el("i"), el("i"), el("i"), el("span", null, "batch33.sh")), pre),
+      stats,
+      el("section", {class: "panel"},
+        el("span", {class: "k"}, "// SUBJECT"),
+        el("h2", null, "مبادئ تقانة المعلومات", el("br"), el("bdi", {dir: "ltr"}, "Introduction to IT")),
+        el("p", null, `يغطي المقرر أساسيات الحاسوب والشبكات وأمن المعلومات والأنظمة الذكية والبرمجيات وتطوير النظم، موزعة على ${LECTURES.length} محاضرة.`),
+        el("div", {class: "tags"}, tags.map(t => el("span", null, t)))),
+      el("section", {class: "panel"},
+        el("span", {class: "k"}, "// ABOUT"),
+        el("h2", null, "عن المشروع"),
+        el("p", null, "اختر المحاضرات وعدد الأسئلة، وأجب عن أسئلة اختيار من متعدد، ثم راجع إجاباتك مع التفسير ومرجع كل سؤال، وأعد الأسئلة التي أخطأت فيها."),
+        el("p", null, "إعداد اللجنة الأكاديمية، دفعة ", el("bdi", {dir: "ltr"}, "Batch 33"), ".")),
+      el("div", {class: "stack"},
+        btn(["ابدأ التدريب ", el("bdi", {dir: "ltr"}, "</>")], showHome, {class: "go", id: "enter"})),
+      el("p", {class: "foot"}, "للتدريب فقط وليس امتحاناً رسمياً. تعمل على جهازك دون إرسال بيانات.")));
+  const stopRain = startRain();
+  onLeave = () => { timers.forEach(clearTimeout); frames.forEach(cancelAnimationFrame); stopRain(); };
+}
+
+showWelcome();
+</script>
+</body>
+</html>
