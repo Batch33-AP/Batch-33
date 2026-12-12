@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-18QPC22JLC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-18QPC22JLC");</script>
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#070d14">
 <link rel="icon" href="data:,">
