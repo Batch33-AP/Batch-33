@@ -54,6 +54,7 @@ main{max-width:860px;margin:0 auto;padding:18px 16px 30px}
 .brand b{font-family:var(--mono);direction:ltr;text-align:right;font-size:1.3rem;color:#effcff}
 .brand span{color:var(--main);font-size:.88rem;font-weight:700}
 .navb{display:flex;gap:8px}
+.chip-top{font-family:var(--mono);direction:ltr;font-size:.74rem;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:3px 10px}
 .nb{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px;font-size:.86rem;white-space:nowrap}
 @media(max-width:350px){.nb{padding:6px 7px;font-size:.8rem}.navb{gap:5px}.brand b{font-size:1.1rem}}
 .nb[aria-current="page"]{border-color:var(--main);color:var(--main)}
@@ -82,6 +83,12 @@ main{max-width:860px;margin:0 auto;padding:18px 16px 30px}
 .b:hover{border-color:var(--main)}
 .soon{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px dashed #5a4b22;border-radius:10px;color:var(--gold);font-weight:700;font-size:.95rem;background:rgba(44,38,20,.35)}
 .soon i{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pulse 1.4s infinite}
+.arc-cta{position:relative;display:flex;align-items:center;gap:12px;width:100%;margin:24px 0 0;padding:14px 16px;border-radius:16px;border:1px solid #2e5b62;background:linear-gradient(135deg,#0e2a2f,#16242b);color:var(--ink);text-align:right;text-decoration:none;overflow:hidden;box-shadow:0 0 0 1px rgba(79,193,203,.08),0 8px 26px rgba(0,0,0,.25)}
+.arc-cta .emo{font-size:1.9rem}
+.arc-cta b{display:block;color:var(--main);font-size:1.05rem}
+.arc-cta span{color:var(--mute);font-size:.86rem}
+.arc-cta .new{position:absolute;top:10px;left:12px;font-family:var(--mono);font-size:.7rem;font-weight:700;color:var(--on-main);background:var(--neon);border-radius:6px;padding:0 6px;animation:pulse 1.6s infinite}
+.arc-cta:hover{border-color:var(--main)}
 .faith-cta{display:flex;align-items:center;gap:12px;width:100%;margin:24px 0 0;padding:14px 16px;border-radius:16px;border:1px solid #5a4b22;background:linear-gradient(135deg,#221f12,#16242b);color:var(--ink);text-align:right}
 .faith-cta .emo{font-size:1.8rem}
 .faith-cta b{display:block;color:var(--gold)}
@@ -148,6 +155,60 @@ footer b{color:var(--ink)}
 .st.ok{color:var(--neon)}.st.now{color:var(--neon);font-weight:700}
 .xa{font-size:.8rem;color:var(--main);text-decoration:none;border:1px solid #2e5b62;border-radius:8px;padding:2px 8px;white-space:nowrap}
 .xa.off{color:var(--mute);border-style:dashed}
+
+/* ---------- app navigation ---------- */
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;padding:0 8px env(safe-area-inset-bottom);background:rgba(10,18,22,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.tabbar-in{display:flex;width:100%;max-width:560px}
+.tb-i{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;padding:6px 2px;border:0;background:none;color:var(--mute);font:700 .74rem Cairo,"Noto Sans Arabic",Tahoma,sans-serif;text-decoration:none;position:relative;cursor:pointer}
+.tb-i svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tb-i[aria-current="page"]{color:var(--main)}
+.tb-i[aria-current="page"]::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--main),var(--neon))}
+.tb-i.tb-soon{color:#4d5c63}
+.tb-i.tb-soon:hover{color:#6f8088}
+.tb-i .soon-b{position:absolute;top:-9px;left:50%;transform:translateX(-50%);display:block;font-style:normal;font-size:.62rem;font-weight:700;line-height:1;padding:4px 8px 5px;border-radius:999px;background:#2a2412;border:1px solid #6b5a22;color:#f2c14e;white-space:nowrap}
+.soon-ov{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,9,12,.72);backdrop-filter:blur(4px);animation:fadeIn .2s ease}
+.soon-card{max-width:400px;width:100%;padding:24px 22px 18px;border-radius:20px;border:1px solid #2e5b62;background:linear-gradient(160deg,#10262c,#141e24);box-shadow:0 20px 50px rgba(0,0,0,.5);text-align:center}
+.soon-card .s-ic{font-size:2.2rem;line-height:1}
+.soon-card h3{margin:10px 0 6px;color:var(--main);font-size:1.3rem}
+.soon-card p{margin:8px 0;color:var(--ink);line-height:1.9;font-size:.98rem}
+.soon-card p.m{color:var(--mute);font-size:.92rem}
+.soon-card button{margin-top:14px;min-width:120px;padding:10px 18px;border:0;border-radius:12px;background:var(--main);color:var(--on-main);font:inherit;font-weight:700;cursor:pointer}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.tb-i .dotn{position:absolute;top:8px;left:calc(50% - 18px);width:7px;height:7px;border-radius:50%;background:var(--neon);box-shadow:0 0 8px var(--neon)}
+.ph{margin:18px 0 4px}
+.ph h1{margin:0;font-size:1.45rem}
+.ph p{margin:2px 0 0;color:var(--mute);font-size:.92rem}
+/* ---------- main page ---------- */
+.hello{margin:16px 0 0;font-size:1.05rem;color:var(--mute)}
+.hello b{color:#effcff;font-size:1.25rem;display:block}
+.mini-cd{display:flex;align-items:center;gap:14px;width:100%;margin:14px 0 0;padding:14px 16px;border-radius:16px;border:1px solid #2e5b62;background:linear-gradient(135deg,#0e2a2f,#16242b);color:var(--ink);text-align:right;cursor:pointer}
+.mini-cd .n{font-family:var(--mono);font-size:2.2rem;font-weight:800;color:var(--neon);line-height:1;min-width:2ch;text-align:center;text-shadow:0 0 14px rgba(55,242,160,.35)}
+.mini-cd b{display:block;font-size:1rem}
+.mini-cd span{color:var(--mute);font-size:.84rem}
+.mini-cd .go2{margin-inline-start:auto;color:var(--main);font-size:1.3rem}
+.qk{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}
+.qk a,.qk button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;text-align:right;font:inherit;cursor:pointer;min-height:78px}
+.qk a:hover,.qk button:hover{border-color:var(--main)}
+.qk svg{width:22px;height:22px;fill:none;stroke:var(--main);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:2px}
+.qk b{font-size:.95rem}
+.qk span{font-size:.78rem;color:var(--mute);line-height:1.5}
+.qk .wide{grid-column:1/-1}
+.about{margin:22px 0 0;border-radius:16px;border:1px solid var(--line);background:var(--card);overflow:hidden}
+.about-h{padding:16px;background:linear-gradient(135deg,#102a30,#16242b);border-bottom:1px solid var(--line)}
+.about-h small{display:block;font-family:var(--mono);direction:ltr;text-align:right;color:var(--main);font-size:.72rem;letter-spacing:.08em}
+.about-h h2{margin:4px 0 2px;font-size:1.15rem}
+.about-h p{margin:0;color:var(--mute);font-size:.88rem}
+.majors{display:grid;gap:10px;padding:14px}
+@media(min-width:640px){.majors{grid-template-columns:repeat(3,1fr)}}
+.mj{padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.mj .tag{display:inline-block;font-family:var(--mono);direction:ltr;font-size:.74rem;font-weight:700;color:var(--on-main);background:var(--main);border-radius:7px;padding:0 7px}
+.mj b{display:block;margin:6px 0 2px;font-size:.98rem}
+.mj p{margin:0;color:var(--mute);font-size:.84rem;line-height:1.7}
+.pstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 0}
+.pstats div{padding:10px 4px;border-radius:12px;background:var(--card);border:1px solid var(--line);text-align:center}
+.pstats b{display:block;font-family:var(--mono);font-size:1.3rem;color:var(--neon);line-height:1.3}
+.pstats span{font-size:.74rem;color:var(--mute)}
 /* ---------- faith ---------- */
 .fh{margin:18px 0 6px;text-align:center}
 .fh h1{margin:0;font-size:1.4rem;color:var(--gold)}
@@ -470,17 +531,14 @@ function examSection() {
 function topBar(cur) {
   return el("div", {class: "top"},
     el("div", {class: "brand"}, el("b", null, "Batch 33"), el("span", null, "البرنامج الأكاديمي")),
-    el("nav", {class: "navb"},
-      el("button", {class: "nb", type: "button", "aria-current": cur === "home" ? "page" : null, onclick: () => go("home")}, "المواد"),
-      el("button", {class: "nb", type: "button", id: "nav-exams", onclick: () => { if (cur !== "home") go("home"); setTimeout(() => document.getElementById("exams")?.scrollIntoView({behavior: "smooth"}), 60); }}, "الامتحانات"),
-      el("button", {class: "nb", type: "button", "aria-current": cur === "faith" ? "page" : null, onclick: () => go("faith")}, emo("🤲"), " الإيماني")));
+    el("span", {class: "chip-top"}, "IUA · CCS"));
 }
 function card(id) {
   const c = COURSES[id];
   const body = c.trainer || c.bank
     ? el("div", {class: "l"},
-        c.trainer && el("a", {class: "b p", href: `${id}-trainer.html`}, emo("🎓"), "مدرب الامتحان"),
-        c.bank && el("a", {class: "b", href: `${id}-bank.html`}, emo("📝"), "بنك الأسئلة"),
+        c.trainer && el("a", {class: "b p", href: `${id}-trainer.html`, onclick: () => set("b33-last", id)}, emo("🎓"), "مدرب الامتحان"),
+        c.bank && el("a", {class: "b", href: `${id}-bank.html`, onclick: () => set("b33-last", id)}, emo("📝"), "بنك الأسئلة"),
         c.pdf && el("a", {class: "b", href: `${id}-reference.pdf`, download: ""}, emo("📄"), "المرجع PDF"))
     : el("div", {class: "soon"}, el("i"), "قريباً إن شاء الله..");
   return el("article", {class: "c", "data-course": id}, el("h3", null, c.ar), el("p", {class: "en"}, c.en), body);
@@ -490,23 +548,6 @@ function section(s) {
   return el("section", {class: "sec", id: "sec-" + s.key},
     el("div", {class: "sec-h"}, el("span", {class: "tag"}, s.tag), el("h2", null, s.name), el("span", {class: "n"}, `${ready} من ${s.list.length} جاهزة`)),
     el("div", {class: "g"}, s.list.map(card)));
-}
-function showHome() {
-  const major = get("b33-major", "all");
-  const shown = major === "all" ? SECTIONS : SECTIONS.filter(s => s.key === major || s.key === "common");
-  const tab = (k, label) => el("button", {class: "tab", type: "button", "data-major": k, "aria-pressed": String(major === k), onclick: () => { set("b33-major", k); showHome(); }}, label);
-  app.replaceChildren(...[
-    topBar("home"),
-    daily(),
-    el("div", {class: "tabs", role: "group", "aria-label": "اختر تخصصك"}, tab("it", "IT"), tab("cs", "CS & IS"), tab("all", "كل المواد")),
-    el("p", {class: "hint"}, major === "all" ? "اختر تخصصك ليظهر لك مواده مع المواد المشتركة، ويُحفظ اختيارك على جهازك." : "تظهر مواد تخصصك مع المواد المشتركة. اختر «كل المواد» لعرض الجميع."),
-    shown.map(section),
-    examSection(),
-    el("button", {class: "faith-cta", type: "button", id: "faith-cta", onclick: () => go("faith")}, emo("🤲"),
-      el("div", null, el("b", null, "الركن الإيماني"), el("span", null, "أدعية المذاكرة، أذكار الصباح والمساء، آيات وأحاديث تعين على الصبر والاجتهاد"))),
-    contact(),
-    footer()].flat(3).filter(Boolean));
-  window.scrollTo(0, 0);
 }
 const TG = "https://t.me/naitro";
 const TG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M21.9 4.3 18.6 19.9c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6.1 13.4 1.2 11.9c-1.1-.3-1.1-1.1.2-1.6L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg>';
@@ -524,6 +565,82 @@ function footer() {
   return el("footer", null, el("p", null, FOOT),
     el("p", null, el("b", null, "جميع الحقوق محفوظة لإدارة البرنامج الأكاديمي ولـ "), el("b", null, ltr("Batch 33")), " ", emo("🔰🚶‍♂️")),
     el("p", {class: "en", dir: "ltr", style: "text-align:center"}, "International University of Africa · IUA - College of Computer Studies"));
+}
+
+/* ---------- app navigation ---------- */
+const ICON = {"home": "<svg viewBox=\"0 0 24 24\"><path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9.5V21h5v-6h4v6h5V9.5\"/></svg>", "courses": "<svg viewBox=\"0 0 24 24\"><path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z\"/><path d=\"M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5\"/><path d=\"M8 7h8M8 11h6\"/></svg>", "exams": "<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4.5\" width=\"18\" height=\"17\" rx=\"2.5\"/><path d=\"M3 9.5h18M8 2.5v4M16 2.5v4\"/><path d=\"M12 13v3l2 1.5\"/></svg>", "arcade": "<svg viewBox=\"0 0 24 24\"><path d=\"M6.5 7h11a4.5 4.5 0 0 1 4.3 5.8l-1.2 4A3 3 0 0 1 15.5 18l-1.7-2h-3.6l-1.7 2a3 3 0 0 1-5.1-1.2l-1.2-4A4.5 4.5 0 0 1 6.5 7z\"/><path d=\"M8 10v4M6 12h4\"/><circle cx=\"15.5\" cy=\"11\" r=\".6\"/><circle cx=\"17.5\" cy=\"13\" r=\".6\"/></svg>", "faith": "<svg viewBox=\"0 0 24 24\"><path d=\"M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z\"/><path d=\"M17 3.5l.6 1.6 1.6.6-1.6.6L17 7.9l-.6-1.6-1.6-.6 1.6-.6z\"/></svg>", "play": "<svg viewBox=\"0 0 24 24\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg>", "fire": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 22c4 0 7-2.7 7-6.8 0-3.6-2.6-6-4.3-8.2-.3 2.1-1.3 3.4-2.7 4C12.4 7.6 10.8 4.5 8.5 2c.2 3.8-3.5 6.3-3.5 11.2C5 18.6 8 22 12 22z\"/></svg>", "tg": "<svg viewBox=\"0 0 24 24\"><path d=\"M21.5 4.5 2.8 11.4c-.9.3-.9 1.1 0 1.4l4.6 1.5 1.8 5.5c.2.6.9.7 1.3.3l2.6-2.3 4.7 3.5c.6.4 1.3.1 1.5-.6L22.6 5.6c.2-.9-.4-1.4-1.1-1.1z\"/><path d=\"M7.4 14.3 18 7.5l-8.2 8.1\"/></svg>"};
+function ico(k) { const s = el("span", {"aria-hidden": "true", style: "display:contents"}); s.innerHTML = ICON[k]; return s; }
+function tabBar(cur) {
+  const it = (k, label, h) => k === "arcade"
+    ? el("button", {class: "tb-i tb-soon", type: "button", "aria-label": "الاستراحة · قريباً", onclick: soonBox}, ico(k), label, el("i", {class: "soon-b"}, "قريباً"))
+    : el("button", {class: "tb-i", type: "button", "aria-current": cur === k ? "page" : null, onclick: () => go(h)}, ico(k), label);
+  return el("nav", {class: "tabbar", "aria-label": "أقسام المنصة"}, el("div", {class: "tabbar-in"},
+    it("home", "الرئيسية", "home"), it("courses", "المواد", "courses"), it("exams", "الامتحانات", "exams"), it("arcade", "الاستراحة"), it("faith", "السكينة", "faith")));
+}
+function soonBox() {
+  if (document.querySelector(".soon-ov")) return;
+  const close = () => { ov.remove(); document.removeEventListener("keydown", esc); };
+  const esc = e => { if (e.key === "Escape") close(); };
+  const ov = el("div", {class: "soon-ov", role: "dialog", "aria-modal": "true", onclick: e => { if (e.target === ov) close(); }},
+    el("div", {class: "soon-card"},
+      el("div", {class: "s-ic"}, emo("👀")),
+      el("h3", null, "قريباً.."),
+      el("p", null, "في حاجة جديدة جاية في الطريق! تابع قروب الواتساب الخاص بالبرنامج الأكاديمي عشان تعرف أول بأول."),
+      el("p", {class: "m"}, "وشاركنا في القروب العام: توقّعك للتحديث القادم شنو؟ ممكن تكسب جائزة زي أخونا باشمهندس مجتبى المرة الفاتت ", emo("🙃")),
+      el("button", {type: "button", onclick: close}, "تمام")));
+  document.addEventListener("keydown", esc);
+  document.body.append(ov); ov.querySelector("button").focus();
+}
+function pageHead(title, sub) { return el("div", {class: "ph"}, el("h1", null, title), sub ? el("p", null, sub) : null); }
+function render(cur, nodes) {
+  app.replaceChildren(...[topBar(cur), nodes, footer(), tabBar(cur)].flat(4).filter(Boolean));
+}
+function miniCountdown() {
+  const s = new Date(EXAM_START).getTime(), e = new Date(EXAM_END).getTime() + DAY, now = Date.now();
+  const days = n => n === 1 ? "يوم واحد" : n === 2 ? "يومان" : n + " يوماً";
+  let n, title, sub;
+  if (now < s) { n = Math.ceil((s - now) / DAY); title = "باقي " + days(n) + " على الامتحانات"; sub = "تبدأ يوم 3 يناير 2027 · اضغط لجدول تخصصك"; }
+  else if (now < e) { n = Math.ceil((e - now) / DAY); title = "باقي " + days(n) + " على نهاية الامتحانات"; sub = "بالتوفيق يا أبطال · اضغط لجدول اليوم"; }
+  else { n = "✓"; title = "انتهت الامتحانات بحمد الله"; sub = "نسأل الله التوفيق للجميع"; }
+  return el("button", {class: "mini-cd", type: "button", onclick: () => go("exams")}, el("span", {class: "n"}, String(n)), el("div", null, el("b", null, title), el("span", null, sub)), el("span", {class: "go2", "aria-hidden": "true"}, "‹"));
+}
+function showMain() {
+  const last = get("b33-last", ""), lc = last && COURSES[last];
+  const hr = new Date().getHours(), greet = hr < 12 ? "صباح الخير" : hr < 18 ? "مساء الخير" : "مساء النور";
+  const ready = Object.values(COURSES).filter(c => c.trainer).length;
+  render("home", [
+    el("p", {class: "hello"}, greet + " 👋", el("b", null, "أهلاً بك في منصة Batch 33")),
+    daily(),
+    miniCountdown(),
+    el("div", {class: "qk"},
+      lc ? el("a", {class: "wide", href: last + "-trainer.html"}, ico("play"), el("b", null, "تابع من حيث وقفت"), el("span", null, "آخر مادة فتحتها: " + lc.ar)) : null,
+      el("button", {type: "button", onclick: () => go("courses")}, ico("courses"), el("b", null, "المواد"), el("span", null, "مدرب الامتحان وبنك الأسئلة")),
+      el("button", {type: "button", onclick: () => go("exams")}, ico("exams"), el("b", null, "الامتحانات"), el("span", null, "الجدول والعداد لتخصصك"))),
+    el("div", {class: "pstats"},
+      el("div", null, el("b", null, String(ready)), el("span", null, "مادة جاهزة")),
+      el("div", null, el("b", null, String(ready)), el("span", null, "مدرب امتحان")),
+      el("div", null, el("b", null, String(ready)), el("span", null, "بنك أسئلة")),
+      el("div", null, el("b", null, "3"), el("span", null, "تخصصات"))),
+    el("section", {class: "about"},
+      el("div", {class: "about-h"}, el("small", null, "IUA · COLLEGE OF COMPUTER STUDIES"), el("h2", null, "كلية دراسات الحاسوب"), el("p", null, "جامعة أفريقيا العالمية · ثلاثة تخصصات تجمعها دفعة واحدة")),
+      el("div", {class: "majors"},
+        el("div", {class: "mj"}, el("span", {class: "tag"}, "IT"), el("b", null, "تقنية المعلومات"), el("p", null, "البنية التقنية للمؤسسات: الشبكات والأنظمة وأمن المعلومات، وتشغيلها ودعم مستخدميها.")),
+        el("div", {class: "mj"}, el("span", {class: "tag"}, "CS"), el("b", null, "علوم الحاسوب"), el("p", null, "أساس الحوسبة: البرمجة والخوارزميات وبنية البيانات، وتصميم البرمجيات وحل المشكلات.")),
+        el("div", {class: "mj"}, el("span", {class: "tag"}, "IS"), el("b", null, "نظم المعلومات"), el("p", null, "الجسر بين التقنية والإدارة: تحليل النظم وتصميمها وقواعد البيانات لخدمة المؤسسات.")))),
+    contact()]);
+}
+function showCourses() {
+  const major = get("b33-major", "all");
+  const shown = major === "all" ? SECTIONS : SECTIONS.filter(s => s.key === major || s.key === "common");
+  const tab = (k, label) => el("button", {class: "tab", type: "button", "data-major": k, "aria-pressed": String(major === k), onclick: () => { set("b33-major", k); showCourses(); }}, label);
+  render("courses", [
+    pageHead("المواد", "مدرب الامتحان وبنك الأسئلة والمرجع لكل مادة"),
+    el("div", {class: "tabs", role: "group", "aria-label": "اختر تخصصك"}, tab("it", "IT"), tab("cs", "CS & IS"), tab("all", "كل المواد")),
+    el("p", {class: "hint"}, major === "all" ? "اختر تخصصك ليظهر لك مواده مع المواد المشتركة، ويُحفظ اختيارك على جهازك." : "تظهر مواد تخصصك مع المواد المشتركة. اختر «كل المواد» لعرض الجميع."),
+    shown.map(section)]);
+}
+function showExams() {
+  render("exams", [pageHead("الامتحانات", "العداد التنازلي وجدول امتحانات تخصصك"), examSection()]);
 }
 /* ---------- faith ---------- */
 function item(x, extra) {
@@ -544,17 +661,20 @@ function showFaith(tabKey) {
   else if (t === "ayat") body = AYAT.map(x => item({...x, q: 1}));
   else if (t === "hadith") body = HADITH.map(x => item(x));
   else body = STORIES.map(x => el("div", {class: "it"}, el("h3", null, x.h), el("p", {class: "story"}, x.t), el("div", {class: "meta"}, el("span", null, x.s))));
-  app.replaceChildren(...[
-    topBar("faith"),
-    el("div", {class: "fh"}, el("h1", null, "الركن الإيماني"), el("p", null, "زاد قصير يعينك على المذاكرة، ويذكّرك أن التوفيق من الله")),
+  render("faith", [
+    pageHead("السكينة", "زاد قصير يعينك على المذاكرة، ويذكّرك أن التوفيق من الله"),
     el("div", {class: "ftabs", role: "group"}, tabs.map(([k, label]) => el("button", {class: "ft", type: "button", "data-tab": k, "aria-pressed": String(k === t), onclick: () => go("faith/" + k)}, label))),
-    body, footer()].flat(3).filter(Boolean));
+    body]);
 }
 /* ---------- routing ---------- */
 function go(h) { if (location.hash !== "#" + h) location.hash = h; else route(); }
 function route() {
+  clearInterval(tickId);
   const h = location.hash.slice(1);
-  if (h.startsWith("faith")) showFaith(h.split("/")[1]); else showHome();
+  if (h.startsWith("faith")) showFaith(h.split("/")[1]);
+  else if (h === "courses") showCourses();
+  else if (h === "exams") showExams();
+  else showMain();
   window.scrollTo(0, 0);
 }
 addEventListener("hashchange", () => { if (!app.hidden) route(); });
