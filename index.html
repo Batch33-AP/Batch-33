@@ -164,9 +164,8 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .tb-i svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tb-i[aria-current="page"]{color:var(--main)}
 .tb-i[aria-current="page"]::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--main),var(--neon))}
-.tb-i.tb-soon{color:#4d5c63}
-.tb-i.tb-soon:hover{color:#6f8088}
-.tb-i .soon-b{position:absolute;top:-9px;left:50%;transform:translateX(-50%);display:block;font-style:normal;font-size:.62rem;font-weight:700;line-height:1;padding:4px 8px 5px;border-radius:999px;background:#2a2412;border:1px solid #6b5a22;color:#f2c14e;white-space:nowrap}
+.tb-i .soon-t{display:inline-block;padding:5px 12px 6px;border-radius:999px;border:1px dashed #6b5a22;background:#1c1a10;color:#f2c14e;font-size:.8rem;line-height:1.2}
+.tb-i.tb-soon:hover .soon-t{border-style:solid}
 .soon-ov{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,9,12,.72);backdrop-filter:blur(4px);animation:fadeIn .2s ease}
 .soon-card{max-width:400px;width:100%;padding:24px 22px 18px;border-radius:20px;border:1px solid #2e5b62;background:linear-gradient(160deg,#10262c,#141e24);box-shadow:0 20px 50px rgba(0,0,0,.5);text-align:center}
 .soon-card .s-ic{font-size:2.2rem;line-height:1}
@@ -572,10 +571,10 @@ const ICON = {"home": "<svg viewBox=\"0 0 24 24\"><path d=\"M3 10.5 12 3l9 7.5\"
 function ico(k) { const s = el("span", {"aria-hidden": "true", style: "display:contents"}); s.innerHTML = ICON[k]; return s; }
 function tabBar(cur) {
   const it = (k, label, h) => k === "arcade"
-    ? el("button", {class: "tb-i tb-soon", type: "button", "aria-label": "الاستراحة · قريباً", onclick: soonBox}, ico(k), label, el("i", {class: "soon-b"}, "قريباً"))
+    ? el("button", {class: "tb-i tb-soon", type: "button", onclick: soonBox}, el("span", {class: "soon-t"}, "قريباً"))
     : el("button", {class: "tb-i", type: "button", "aria-current": cur === k ? "page" : null, onclick: () => go(h)}, ico(k), label);
   return el("nav", {class: "tabbar", "aria-label": "أقسام المنصة"}, el("div", {class: "tabbar-in"},
-    it("home", "الرئيسية", "home"), it("courses", "المواد", "courses"), it("exams", "الامتحانات", "exams"), it("arcade", "الاستراحة"), it("faith", "السكينة", "faith")));
+    it("home", "الرئيسية", "home"), it("courses", "المواد", "courses"), it("exams", "الامتحانات", "exams"), it("arcade", "قريباً"), it("faith", "السكينة", "faith")));
 }
 function soonBox() {
   if (document.querySelector(".soon-ov")) return;
