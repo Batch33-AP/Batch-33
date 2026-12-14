@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-18QPC22JLC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-18QPC22JLC");</script>
+<meta name="theme-color" content="#0f191e">
+<title>الفيزياء · الملخص · Batch 33</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--bg:#0f191e;--card:#16242b;--ink:#dce7eb;--mute:#93a8b0;--line:#2a3e47;--main:#4fc1cb;--on-main:#062528;--soft:#1c3a42;
+--def:#4fc1cb;--rule:#8fb3ff;--ex:#63d394;--warn:#f2c14e;--tip:#c59bff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;font-size:16.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+main{max-width:760px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--main)}
+bdi.l{unicode-bidi:isolate;direction:ltr}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(15,25,30,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 16px}
+.top a.back{text-decoration:none;font-weight:700;font-size:.9rem;white-space:nowrap}
+.top .tt{flex:1;min-width:0;font-weight:700;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.top .pg{font-family:var(--mono);font-size:.8rem;color:var(--mute);white-space:nowrap}
+.prog{height:3px;background:linear-gradient(90deg,var(--main),#37f2a0);width:0;transition:width .2s}
+/* cover */
+.cover{margin:18px 0 8px;padding:22px 18px;border-radius:20px;border:1px solid #2e5b62;background:radial-gradient(120% 140% at 100% 0,#16404a 0,#10262c 45%,#121c22 100%);position:relative;overflow:hidden}
+.cover small{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;color:#7fd6e0;direction:ltr;text-align:right}
+.cover h1{margin:6px 0 2px;font-size:1.75rem;line-height:1.4}
+.cover .en{direction:ltr;text-align:right;font-family:var(--mono);color:#8fb3c2;font-size:.95rem}
+.cover p{margin:10px 0 0;color:var(--mute);font-size:.95rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.meta span{font-size:.8rem;padding:3px 10px;border-radius:999px;background:#0c1a1f;border:1px solid var(--line);color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:14px 0 4px;font-size:.82rem;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:middle}
+/* toc */
+.toc{margin:16px 0;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.toc h2{margin:0 0 8px;font-size:1.05rem}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.toc a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;text-decoration:none;color:var(--ink);background:#111d23;border:1px solid transparent}
+.toc a:hover{border-color:var(--line)}
+.toc .n{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;background:var(--soft);color:var(--main)}
+.toc .t{flex:1;min-width:0}
+.toc .d{flex:none;font-size:.75rem;color:var(--mute)}
+.toc a.done .n{background:#14301f;color:#63d394}
+.toc a.done .d{color:#63d394}
+/* lecture */
+.lec{margin:26px 0 0;padding-top:6px}
+.lec-h{display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#123039,#152229);border:1px solid #2e5b62}
+.lec-h .n{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:var(--mono);font-weight:800;font-size:1.15rem;background:var(--main);color:var(--on-main)}
+.lec-h h2{margin:0;font-size:1.22rem;line-height:1.5}
+.lec-h p{margin:2px 0 0;color:var(--mute);font-size:.9rem}
+h3{font-size:1.05rem;margin:22px 0 6px;color:#e8f6fb;display:flex;align-items:center;gap:8px}
+h3::before{content:"";width:4px;height:1.1em;border-radius:2px;background:var(--main)}
+p{margin:8px 0}
+ul.pl{margin:6px 0;padding-inline-start:22px}
+ul.pl li{margin:3px 0}
+/* boxes */
+.bx{position:relative;margin:12px 0;padding:12px 14px 12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--c);overflow-wrap:anywhere;break-inside:avoid}
+.bx .lb{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:800;color:var(--c);margin-bottom:2px}
+.bx .hd{font-weight:800;font-size:1.02rem;margin:0 0 2px}
+.bx .hd .en{font-family:var(--mono);font-weight:500;font-size:.85rem;color:var(--mute);margin:0 8px;display:inline-block}
+.bx p{margin:4px 0}
+.bx.def{--c:var(--def)}
+.bx.rule{--c:var(--rule)}
+.bx.ex{--c:var(--ex)}
+.bx.warn{--c:var(--warn);background:#221f12;border-color:#4a4120}
+.bx.tip{--c:var(--tip)}
+.steps{margin:6px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding-inline-start:30px;margin:6px 0;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.25em;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:800;background:#14301f;color:var(--ex);font-family:var(--mono)}
+.ans{margin-top:8px;padding:6px 10px;border-radius:10px;background:#14301f;color:#bff0d2;font-weight:700;display:inline-block}
+/* math */
+.m{font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Noto Serif","Times New Roman",serif;font-size:1.08em;unicode-bidi:isolate;direction:ltr;padding:0 1px}
+.mblock .m{white-space:nowrap}
+.m sub,.m sup{font-size:.7em;line-height:0}
+.mblock{background:#0a1216;border:1px solid #22343c;border-radius:12px;padding:8px 14px;margin:8px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mblock div{margin:5px 0;white-space:nowrap;text-align:center}
+.mblock div.ar{white-space:normal;font-weight:700}
+.mat{display:inline-flex;vertical-align:middle;position:relative;margin:3px 4px;padding:1px 7px}
+.mat .mg{display:inline-grid;gap:2px 12px;text-align:center;line-height:1.4}
+.mat::before,.mat::after{content:"";position:absolute;top:0;bottom:0;width:5px;border:1.6px solid currentColor}
+.mat.brk::before{left:0;border-right:0}.mat.brk::after{right:0;border-left:0}
+.mat.det::before{left:1px;width:0;border-width:0 0 0 1.6px}.mat.det::after{right:1px;width:0;border-width:0 1.6px 0 0}
+/* code */
+.code{direction:ltr;text-align:left;font-family:var(--mono);font-size:.88rem;line-height:1.6;background:#0a1216;border:1px solid #22343c;border-radius:12px;padding:10px 12px;margin:8px 0;overflow-x:auto;white-space:pre;font-variant-ligatures:none;-webkit-overflow-scrolling:touch}
+.out{direction:ltr;text-align:left;font-family:var(--mono);font-size:.86rem;background:#0d1a12;border:1px dashed #2f5a3c;color:#bff0d2;border-radius:10px;padding:6px 12px;margin:4px 0 8px;white-space:pre;overflow-x:auto;font-variant-ligatures:none}
+.out::before{content:"Output ▸ ";color:#63d394;font-weight:700}
+/* table */
+.tw{overflow-x:auto;margin:10px 0;border-radius:12px;border:1px solid var(--line);-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:100%}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+th{background:#12242b;color:#cfeff3;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child,th:first-child{text-align:start}
+/* keys + check */
+.keys{margin:16px 0 0;padding:14px;border-radius:16px;background:linear-gradient(135deg,#1d2a14,#16242b);border:1px solid #3b5a2a}
+.keys h4{margin:0 0 6px;color:#a6e37a;font-size:1rem}
+.keys ol{margin:0;padding-inline-start:22px}
+.keys li{margin:4px 0}
+.lec-f{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.lec-f button,.lec-f a{flex:1 1 200px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 14px;border-radius:12px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.lec-f button{border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.lec-f button[aria-pressed="true"]{background:#14301f;border-color:#2f6b44;color:#8ff0b5}
+.lec-f a{border:1px solid var(--main);background:transparent;color:var(--main)}
+.end{margin:30px 0 0;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:center}
+.end .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.end .row a{flex:1 1 180px;min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid var(--main);text-decoration:none;font-weight:700}
+.end .row a.pri{background:var(--main);color:var(--on-main)}
+footer{margin:26px 0 0;text-align:center;color:var(--mute);font-size:.8rem;line-height:1.9}
+.totop{position:fixed;bottom:16px;left:16px;z-index:15;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(22,36,43,.95);color:var(--main);font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.on{opacity:1;pointer-events:auto}
+:focus-visible{outline:3px solid #e09b16;outline-offset:2px}
+@media (max-width:420px){body{font-size:16px}.cover h1{font-size:1.5rem}.lec-h h2{font-size:1.1rem}}
+/* print */
+@media print{
+ :root{--bg:#fff;--card:#fff;--ink:#111;--mute:#555;--line:#c9d3d6;--main:#0f5c66;--def:#0f7c88;--rule:#2f5bd3;--ex:#1d8a4a;--warn:#a87400;--tip:#7a3fc9}
+ @page{size:A4;margin:14mm 13mm 16mm}
+ :root{color-scheme:light}
+ html{background:#fff}
+ body{background:#fff;color:#111;font-size:11.5pt;line-height:1.75}
+ main{max-width:none;padding:0}
+ .top,.totop,.lec-f,.end .row,.toc .d,.noprint{display:none!important}
+ .cover{background:#eef7f8;border-color:#9cc7cc;break-after:avoid}
+ .cover small,.cover .en{color:#2b6670}.cover p,.meta span{color:#333}
+ .meta span{background:#fff}
+ .toc{break-after:page;background:#fff}.toc a{background:#f4f8f9;color:#111}.toc .n{background:#d9eef0;color:#0f5c66}
+ .lec{break-before:page;margin-top:0}
+ .lec-h{background:#e7f3f5;border-color:#9cc7cc}.lec-h .n{background:#0f5c66;color:#fff}.lec-h p{color:#444}
+ h3{color:#0b3d44;break-after:avoid}
+ .bx{background:#fff}.bx.warn{background:#fff8e6;border-color:#e6cf8c}
+ .mblock,.code{background:#f5f7f8;border-color:#d5dde0;color:#111;white-space:pre-wrap;overflow:visible}
+ .mblock div{white-space:normal}
+ .out{background:#eef8f1;border-color:#9bcfae;color:#0f4d26}
+ .ans{background:#e5f4ea;color:#0f4d26}
+ .steps li::before{background:#e5f4ea}
+ .tw{overflow:visible;border-color:#c9d3d6}th{background:#e7f3f5;color:#0b3d44}
+ .keys{background:#f3f9ee;border-color:#b9d9a3;break-inside:avoid}.keys h4{color:#2f6b14}
+ table{min-width:0!important}
+ table,tr,.bx,.keys,.mblock,.code{break-inside:avoid}
+ a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<script type="application/json" id="data">{"slug": "physics", "title": "الفيزياء", "en": "Physics", "intro": "سبع محاضرات: المجال الكهربائي وتطبيقاته، قانون غاوس والموصلات، الجهد والطاقة، المكثفات، المجال المغناطيسي، ودوائر التيار المتردد. كل قانون بوحدته، وكل مثال عددي محسوب من جديد خطوة بخطوة، مع مربعات «انتبه» للصيغ المتشابهة في الخيارات.", "meta": ["قوانين ووحدات وأمثلة محلولة", "مبني على بنك الأسئلة"], "lectures": [{"n": 1, "title": "المجال الكهربائي", "goal": "تعريف المجال ووحدته، مجال الشحنة النقطية، مبدأ التراكب، خصائص خطوط المجال، ومثال الشحنات الثلاث.", "blocks": [{"t": "def", "title": "المجال الكهربائي", "en": "Electric field", "text": "نضع عند النقطة $P$ **شحنة اختبار موجبة وصغيرة** $q_0$ (صغيرة حتى لا تغيّر توزيع الشحنات المولدة للمجال)، ونقيس القوة عليها. المجال هو القوة لكل وحدة شحنة موجبة:", "math": "E⃗ = F⃗ / q_0", "after": "وحدته **نيوتن/كولوم** $N/C$. وهو **كمية متجهة**."}, {"t": "tip", "text": "تشبيه الجاذبية: $F⃗ = m g⃗$ و$F⃗ = q E⃗$. الشحنة $q$ تناظر **الكتلة** $m$، والمجال $E⃗$ يناظر $g⃗$."}, {"t": "rule", "title": "مجال شحنة نقطية", "math": "E = k_e |q| / r^2 = (1/4πε_0) · |q| / r^2\nk_e ≈ 9 × 10^9 N·m²/C²", "after": "الاتجاه: **خارجاً** من الشحنة الموجبة و**داخلاً** نحو الشحنة السالبة."}, {"t": "ex", "title": "شحنة $q = 2 μC$، والنقطة على بعد $0.3 m$", "steps": ["$E = (9 × 10^9)(2 × 10^{−6}) / (0.3)^2$", "$E = 18 × 10^3 / 0.09$"], "ans": "$2 × 10^5 N/C$"}, {"t": "warn", "text": "$E ∝ 1/r^2$: لو تضاعفت المسافة يصبح المجال **الربع** (مش النص). ووحدة $J/C$ هي وحدة **الجهد** (فولت) وليست وحدة المجال."}, {"t": "h", "text": "مبدأ التراكب"}, {"t": "rule", "title": "مجال عدة شحنات", "math": "E⃗ = Σ E⃗_i\nE = √(E_x^2 + E_y^2)\ntanθ = E_y / E_x", "after": "المجال متجه، فنجمع **اتجاهياً** بتحليل المركبات، مش جمع مقادير. ولتوزيع متصل نقسمه إلى عناصر $dq$ ونكامل: $E⃗ = (1/4πε_0) ∫ dq r̂ / r^2$."}, {"t": "rule", "title": "خطوات حل مجال عدة شحنات", "items": ["احسب مقدار كل مجال $E = k_e|q|/r^2$.", "حدد اتجاه كل مجال (بعيداً عن الموجبة، نحو السالبة).", "حلل إلى $E_x$ و$E_y$.", "اجمع المركبات.", "احسب المحصلة $√(E_x^2 + E_y^2)$ والزاوية."]}, {"t": "h", "text": "خطوط المجال"}, {"t": "list", "items": ["خطوط وهمية تبدأ من الشحنة **الموجبة** وتنتهي عند **السالبة** أو في اللانهاية.", "المماس لخط المجال عند نقطة يحدد **اتجاه** $E⃗$ عندها.", "**لا تتقاطع**، لأن التقاطع يعني اتجاهين للمجال عند نقطة واحدة، وده مستحيل.", "شدة المجال تتناسب طردياً مع **كثافة الخطوط** (عدد الخطوط لوحدة المساحة العمودية)."]}, {"t": "h", "text": "المثال المحلول: ثلاث شحنات حول $P$"}, {"t": "ex", "title": "$q_1 = +2 μC$ يسار، $q_2 = +12 μC$ يمين، $q_3 = −8 μC$ أعلى، وكلها على بعد $0.5 m$ من $P$", "steps": ["$E_1 = (9 × 10^9)(2 × 10^{−6}) / 0.25 = 7.2 × 10^4 N/C$ نحو $+x$ (موجبة على اليسار، فالمجال يبتعد عنها لليمين).", "$E_2 = (9 × 10^9)(12 × 10^{−6}) / 0.25 = 4.32 × 10^5 N/C$ نحو $−x$.", "$E_3 = (9 × 10^9)(8 × 10^{−6}) / 0.25 = 2.88 × 10^5 N/C$ نحو $+y$ (سالبة فوق، فالمجال يتجه نحوها لأعلى).", "$E_x = E_1 − E_2 = −3.6 × 10^5 N/C$ و$E_y = +2.88 × 10^5 N/C$.", "$E = √((3.6 × 10^5)^2 + (2.88 × 10^5)^2)$، والاتجاه لليسار ولأعلى (حوالي $141°$ من محور $+x$)."], "ans": "$E ≈ 4.61 × 10^5 N/C$"}, {"t": "warn", "text": "اتجاه مجال الشحنة السالبة **نحوها**: $q_3$ فوق $P$ فمجالها لأعلى $+y$. وما تجمع $7.2 × 10^4 + 4.32 × 10^5 + 2.88 × 10^5$ عددياً؛ الخيار $7.2 × 10^4$ هو $E_1$ فقط."}], "keys": ["$E⃗ = F⃗/q_0$ بشحنة اختبار موجبة صغيرة، ووحدته $N/C$.", "$E = k_e|q|/r^2$، و$k_e ≈ 9 × 10^9$، ومضاعفة $r$ تجعل $E$ ربعاً.", "الاتجاه: خارج من الموجبة، داخل إلى السالبة.", "التراكب جمع متجهات: $E = √(E_x^2 + E_y^2)$.", "خطوط المجال من الموجب للسالب، لا تتقاطع، وكثافتها تعبّر عن الشدة."]}, {"n": 2, "title": "تطبيقات المجال الكهربائي والتدفق", "goal": "ثنائي القطب الكهربائي، مجال الحلقة المشحونة على محورها، وفيض (تدفق) المجال الكهربائي.", "blocks": [{"t": "def", "title": "عزم ثنائي القطب", "en": "Dipole moment", "text": "شحنتان $+q$ و$−q$ بينهما مسافة $2a$:", "math": "p = 2qa", "after": "كمية **متجهة** اتجاهها من الشحنة **السالبة** إلى **الموجبة** ($−q → +q$)."}, {"t": "rule", "title": "مجال ثنائي القطب على العمود المنصف", "math": "E = 2E_1 cosθ = (1/4πε_0) · 2qa / (r^2 + a^2)^{3/2}\nr ≫ a :   E = (1/4πε_0) · p / r^3", "after": "على العمود المنصف **تلغي** المركبتان العموديتان على المحور بعضهما، و**تُجمع** المركبتان الموازيتان للمحور."}, {"t": "rule", "title": "مجال ثنائي القطب على امتداد المحور", "math": "r ≫ a :   E = (1/4πε_0) · 4qa / r^3 = (1/4πε_0) · 2p / r^3", "after": "عند نفس البعد الكبير: المجال المحوري **ضعف** مجال العمود المنصف (النسبة = 2). وفي الحالتين يتناسب مع $1/r^3$."}, {"t": "warn", "text": "العمود المنصف $p/r^3$، والمحور $2p/r^3$. الخيارات بـ$r^2$ في المقام غلط لثنائي القطب (دي للشحنة النقطية)."}, {"t": "rule", "title": "حلقة مشحونة (نصف قطرها $a$ وشحنتها $q$) على محورها", "math": "E = (1/4πε_0) · q y / (a^2 + y^2)^{3/2}", "items": ["في **المركز** $y = 0$: $E = 0$ (التماثل يلغي المركبات).", "بعيداً جداً $y ≫ a$: $(a^2 + y^2)^{3/2} ≈ y^3$ فتصبح كشحنة نقطية $E = (1/4πε_0) q/y^2$."]}, {"t": "h", "text": "فيض (تدفق) المجال الكهربائي"}, {"t": "def", "title": "الفيض الكهربائي", "en": "Electric flux", "text": "العدد الكلي لخطوط المجال اللي تخترق السطح باتجاه عمودي عليه. وحدته $N·m²/C$ وهو كمية **قياسية**.", "math": "Φ_E = E⃗ · S⃗ = E S cosθ", "after": "$θ$ هي الزاوية بين $E⃗$ و**العمودي على السطح** $S⃗$ (مش بين المجال والسطح نفسه)."}, {"t": "table", "head": ["الزاوية $θ$", "$cosθ$", "الفيض"], "rows": [["$0°$ (المجال عمودي على السطح)", "1", "$Φ = ES$ أكبر ما يمكن"], ["$60°$", "1/2", "$Φ = ES/2$"], ["$90°$ (المجال موازٍ للسطح)", "0", "$Φ = 0$"]]}, {"t": "rule", "title": "الحالة العامة", "math": "Φ_E = ∫ E⃗ · dS⃗ = ∫ E dS cosθ", "after": "للمجال غير المنتظم أو السطح غير المستوي."}, {"t": "ex", "title": "فيض شحنة نقطية $q$ عبر كرة نصف قطرها $r$ حولها", "steps": ["المجال عمودي على السطح في كل نقطة: $E = (1/4πε_0) q/r^2$.", "مساحة الكرة $4πr^2$، فـ $Φ = (1/4πε_0)(q/r^2) × 4πr^2$."], "ans": "$Φ = q/ε_0$"}, {"t": "warn", "text": "الفيض $q/ε_0$ **لا يعتمد** على نصف قطر الكرة: لو تضاعف $r$، الفيض **لا يتغير**."}], "keys": ["$p = 2qa$ واتجاهه من $−q$ إلى $+q$.", "بعيداً: العمود المنصف $(1/4πε_0)p/r^3$، والمحور $(1/4πε_0)2p/r^3$، والنسبة 2.", "الحلقة: $E = (1/4πε_0)qy/(a^2+y^2)^{3/2}$؛ صفر في المركز، وكشحنة نقطية بعيداً.", "$Φ = ES cosθ$ و$θ$ مع العمودي: $0°$ أكبر فيض، $90°$ صفر، $60°$ نصف.", "فيض شحنة داخل كرة يساوي $q/ε_0$ مهما كان نصف القطر."]}, {"n": 3, "title": "قانون غاوس والموصلات", "goal": "رموز الكثافات، نص قانون غاوس، تطبيقاته على الكرة والقشرة والسلك والمستوى، خصائص الموصلات، والأمثلة العددية.", "blocks": [{"t": "table", "head": ["الرمز", "المعنى", "الوحدة"], "rows": [["$ρ = Q/V$", "الكثافة الحجمية للشحنة", "$C/m³$"], ["$σ = Q/A$", "الكثافة السطحية", "$C/m²$"], ["$λ = Q/l$", "الكثافة الخطية", "$C/m$"], ["$ε_0 = 8.85 × 10^{−12}$", "سماحية الفراغ", "$C²/(N·m²)$"], ["$q_{in}$", "الشحنة المحتواة داخل السطح المغلق", "$C$"]]}, {"t": "rule", "title": "قانون غاوس", "en": "Gauss's law", "math": "Φ_c = ∮ E⃗ · dA⃗ = q_{in} / ε_0", "after": "صافي الفيض عبر **سطح مغلق** (سطح غاوس الافتراضي) = الشحنة المحتواة داخله ÷ $ε_0$."}, {"t": "list", "items": ["اتجاه العمودي $dA⃗$ على السطح المغلق **دائماً نحو الخارج**.", "$θ < 90°$ ⇐ فيض **موجب** (خارج)، و$θ > 90°$ ⇐ فيض **سالب** (داخل).", "الفيض الكلي يعتمد على **الشحنة المحتواة فقط**، لا على شكل السطح ولا مساحته ولا الشحنات الخارجية.", "شحنة خارج السطح ⇐ $q_{in} = 0$ ⇐ $Φ_c = 0$ (ما يدخل يخرج)."]}, {"t": "ex", "title": "مكعب ضلعه $l$ في مجال منتظم $E$ باتجاه $x$", "steps": ["الوجه الداخل: $Φ_1 = −El^2$، والوجه الخارج: $Φ_2 = +El^2$.", "الأوجه الأربعة الباقية: $cos90° = 0$."], "ans": "$Φ_c = 0$"}, {"t": "h", "text": "تطبيقات التماثل"}, {"t": "table", "head": ["التوزيع", "المجال", "ملاحظة"], "rows": [["كرة عازلة، **خارجها** $r > a$", "$E = k_e Q / r^2$", "كأن الشحنة كلها في المركز"], ["كرة عازلة، **داخلها** $r < a$", "$E = k_e Q r / a^3 = ρ r / 3ε_0$", "يزداد **خطياً** مع $r$، وصفر في المركز"], ["قشرة كروية رقيقة، **داخلها**", "$E = 0$", "لأن $q_{in} = 0$"], ["سلك لا نهائي", "$E = λ / 2πε_0 r = 2k_e λ / r$", "$E ∝ 1/r$ (سطح غاوس أسطواني)"], ["مستوى عازل لا نهائي", "$E = σ / 2ε_0$", "**لا يعتمد** على البعد"]]}, {"t": "warn", "text": "تذكّر الأسس: شحنة نقطية $1/r^2$، سلك $1/r$، مستوى ثابت، داخل الكرة العازلة $∝ r$، ثنائي القطب $1/r^3$."}, {"t": "h", "text": "الموصلات في الاتزان الكهروستاتيكي"}, {"t": "list", "items": ["المجال **داخل** الموصل $E = 0$: الشحنات المستحثة على السطح تلغي المجال الخارجي بالداخل.", "الشحنة الزائدة على موصل معزول تستقر على **السطح الخارجي فقط**.", "عند الأجزاء **المدببة** تزداد $σ$ فتزداد شدة المجال قربها.", "المجال خارج سطح الموصل مباشرة **عمودي** على السطح ومقداره $E = σ/ε_0$ (ضعف مجال المستوى العازل)."]}, {"t": "rule", "title": "صفيحتان موصلتان متوازيتان $+σ$ و$−σ$", "math": "E = σ/2ε_0 + σ/2ε_0 = σ/ε_0", "after": "ده **بين** الصفيحتين (المجالان في نفس الاتجاه)، أما **خارجهما** فيلغي المجالان بعضهما: $E = 0$."}, {"t": "warn", "text": "$σ/2ε_0$ للمستوى **العازل** الواحد، و$σ/ε_0$ عند سطح **الموصل** وبين صفيحتين متضادتين. ما تبدّلهم."}, {"t": "h", "text": "الأمثلة العددية"}, {"t": "ex", "title": "كرة عازلة: $a = 40 cm$ و$Q = 26 μC$ (مع $k_e = 8.99 × 10^9$)", "table": [["الموضع", "القانون", "النتيجة"], ["المركز $r = 0$", "$E ∝ r$", "$0$"], ["$r = 10 cm$ (داخل)", "$k_e Q r / a^3$", "$365 kN/C$"], ["السطح $r = 40 cm$", "$k_e Q / a^2$", "$1.46 MN/C$"], ["$r = 60 cm$ (خارج)", "$k_e Q / r^2$", "$649 kN/C$"]], "after": "عند $r = 10 cm$: $(8.99 × 10^9)(26 × 10^{−6})(0.100) / (0.400)^3 ≈ 3.65 × 10^5 N/C$. حوّل $cm$ إلى $m$ قبل التعويض."}, {"t": "ex", "title": "شحنات $+5$ و$−9$ و$−27$ و$−84 μC$ داخل سطح مغلق", "steps": ["$q_{in} = 5 − 9 − 27 − 84 = −115 μC$.", "$Φ_c = (−115 × 10^{−6}) / (8.85 × 10^{−12})$"], "ans": "$≈ −1.3 × 10^7 N·m²/C$", "after": "الإشارة السالبة تعني أن الخطوط **الداخلة** أكثر من الخارجة."}, {"t": "ex", "title": "صفيحة غير موصلة $σ = 9 μC/m²$", "steps": ["$E = σ / 2ε_0 = (9 × 10^{−6}) / (2 × 8.85 × 10^{−12})$"], "ans": "$≈ 508 kN/C$"}], "keys": ["$∮ E⃗·dA⃗ = q_{in}/ε_0$، و$dA⃗$ نحو الخارج دائماً.", "الفيض يعتمد على الشحنة المحتواة فقط، وشحنة خارجية تعطي صفراً.", "داخل الكرة العازلة $k_eQr/a^3$، داخل القشرة صفر، السلك $λ/2πε_0r$، المستوى $σ/2ε_0$.", "داخل الموصل $E = 0$، والشحنة على السطح الخارجي، وعند السطح $σ/ε_0$ عمودياً.", "أمثلة: $365 kN/C$، $−1.3 × 10^7 N·m²/C$، $508 kN/C$."]}, {"n": 4, "title": "الجهد الكهربائي والطاقة الكامنة", "goal": "تعريف الجهد وفرق الجهد، جهد الشحنة النقطية والموصل الكروي، سطوح تساوي الجهد، العلاقة بين V وE، والطاقة الكامنة.", "blocks": [{"t": "def", "title": "الجهد الكهربائي", "en": "Electric potential", "text": "الشغل لوحدة الشحنة اللازم لنقل شحنة اختبار موجبة **من اللانهاية** إلى النقطة **دون تسارع**:", "math": "V = W / q_0\nVolt = Joule / Coulomb", "after": "الجهد كمية **قياسية**."}, {"t": "rule", "title": "فرق الجهد", "math": "V_B − V_A = W_{AB} / q_0 = −∫_A^B E⃗ · dL⃗", "after": "انتبه للإشارة **السالبة** قبل التكامل."}, {"t": "rule", "title": "جهد شحنة نقطية (مع $V_{∞} = 0$)", "math": "V = k_e q / r = (1/4πε_0) · q / r\nV_P = Σ k_e q_i / r_i", "after": "جهد عدة شحنات يُجمع **جبرياً بالإشارات** (لأنه قياسي)، لا اتجاهياً."}, {"t": "ex", "title": "الجهد على بعد $3 m$ من شحنة $4 nC$", "steps": ["$V = (9 × 10^9)(4 × 10^{−9}) / 3 = 36 / 3$"], "ans": "$12 V$"}, {"t": "warn", "text": "الجهد $∝ 1/r$ والمجال $∝ 1/r^2$. الخيار $k_e q/r^2$ هو **المجال**، و$36 V$ ناتج نسيان القسمة على $r$."}, {"t": "rule", "title": "موصل كروي مشحون (نصف قطره $R$)", "items": ["**داخله وعلى سطحه** ($r ≤ R$): $E = 0$ فالجهد **ثابت** = جهد السطح $k_e q / R$.", "**خارجه** ($r > R$): $V = k_e q / r$ كشحنة نقطية في المركز."]}, {"t": "h", "text": "سطوح تساوي الجهد والعلاقة بين $V$ و$E$"}, {"t": "list", "items": ["سطح تساوي الجهد: كل نقاطه بنفس الجهد، وهو **عمودي دائماً** على خطوط المجال.", "الشغل لتحريك شحنة عليه **صفر**: $W = q_0 ΔV = 0$.", "خطوط المجال تتجه نحو الجهد **الأقل**."]}, {"t": "rule", "title": "من الجهد إلى المجال", "math": "ΔV = E d\nE = V / d   (V/m)\nE_x = −∂V/∂x\nE_r = −dV/dr", "after": "السطر الأول للمجال **المنتظم** والحركة موازية لخطوطه. والمجال أعظم في الاتجاه اللي يتغير فيه الجهد بأسرع ما يمكن. ووحدة $V/m$ تكافئ $N/C$."}, {"t": "ex", "title": "مجال منتظم: فرق جهد $120 V$ بين نقطتين بينهما $0.04 m$", "steps": ["$E = V/d = 120 / 0.04$"], "ans": "$3000 V/m$"}, {"t": "h", "text": "الطاقة الكامنة الكهربائية"}, {"t": "rule", "title": "طاقة شحنتين", "math": "U = (1/4πε_0) · q_1 q_2 / r", "after": "الشغل اللازم لتجميع الشحنتين من اللانهاية، بوحدة الجول. ولثلاث شحنات نجمع الأزواج الثلاثة: $q_1q_2/r_{12} + q_1q_3/r_{13} + q_2q_3/r_{23}$ مضروبة في $k_e$."}, {"t": "ex", "title": "شحنتان $+2 μC$ و$+3 μC$ بينهما $0.3 m$", "steps": ["$U = (9 × 10^9)(2 × 10^{−6})(3 × 10^{−6}) / 0.3$", "$U = 0.054 / 0.3$"], "ans": "$0.18 J$"}, {"t": "warn", "text": "الطاقة الكامنة فيها **حاصل ضرب** الشحنتين على $r$ (مش $r^2$ ولا مجموع الشحنتين). والخيار $0.054 J$ هو البسط قبل القسمة."}, {"t": "rule", "title": "موصلان يُربطان بسلك رفيع", "text": "تنتقل الشحنة حتى **يتساوى الجهدان** $V_a = V_b$ (مش الشحنتان). وتكون $σ$ **أكبر على الكرة الأصغر** نصف قطر.", "after": "وده يفسر **ظاهرة الأسنة**: هروب الشحنة من الرؤوس المدببة لأن $σ$ والمجال أكبر عندها."}, {"t": "def", "title": "مولد فان دي غراف", "text": "صممه روبرت فان دي غراف عام **1929** لتوليد جهود عالية جداً لتعجيل الجسيمات. فكرته: الشحنة تنتقل **كاملة** من السطح الداخلي لكرة موصلة مجوفة إلى سطحها **الخارجي**."}], "keys": ["$V = W/q_0$ ووحدته $J/C$ = فولت، و$V_B − V_A = −∫ E⃗·dL⃗$.", "$V = k_eq/r$ ويُجمع جبرياً؛ مثال: $12 V$.", "الموصل الكروي: الجهد ثابت بالداخل = $k_eq/R$، وخارجه $k_eq/r$.", "سطوح تساوي الجهد عمودية على المجال والشغل عليها صفر؛ $E = V/d$ و$E_x = −∂V/∂x$.", "$U = k_eq_1q_2/r$ (مثال $0.18 J$)، والموصلان المربوطان يتساوى جهداهما و$σ$ أكبر على الأصغر."]}, {"n": 5, "title": "المكثفات والعوازل", "goal": "السعة وأشكال المكثفات، التوصيل على التوالي والتوازي، الطاقة وكثافتها والقوة بين اللوحين، توصيل مكثفين مشحونين، والمادة العازلة.", "blocks": [{"t": "def", "title": "السعة", "en": "Capacitance", "math": "C = Q / V\nFarad = Coulomb / Volt", "after": "النسبة بين شحنة أحد اللوحين وفرق الجهد بينهما."}, {"t": "table", "head": ["المكثف", "السعة في الفراغ"], "rows": [["متوازي اللوحين", "$C = ε_0 A / d$ (طردياً مع المساحة، عكسياً مع المسافة)"], ["متعدد الألواح ($N$ لوح)", "$C = (N − 1) ε_0 A / d$"], ["كروي ($a < b$)", "$C = 4πε_0 · ab / (b − a)$"], ["أسطواني (طول $L$)", "$C = 2πε_0 L / ln(b/a)$"]]}, {"t": "warn", "text": "في الكروي المقام $b − a$ (مش $b + a$)، وفي الأسطواني $ln(b/a)$ **في المقام** ومعامله $2π$ (مش $4π$)."}, {"t": "h", "text": "التوصيل"}, {"t": "table", "head": ["", "التوالي", "التوازي"], "rows": [["الكمية المتساوية", "**الشحنة** $Q = Q_1 = Q_2$", "**فرق الجهد** $V = V_1 = V_2$"], ["الكمية اللي تتجزأ", "الجهد $V = V_1 + V_2 + …$", "الشحنة $Q = Q_1 + Q_2 + …$"], ["السعة المكافئة", "$1/C_{eq} = 1/C_1 + 1/C_2 + …$", "$C_{eq} = C_1 + C_2 + …$"], ["مقارنة", "أقل من **أصغر** مكثف", "أكبر من **أكبر** مكثف"]]}, {"t": "ex", "title": "مكثفان $6 μF$ و$3 μF$", "steps": ["توالي: $1/C_{eq} = 1/6 + 1/3 = 1/2$ ⇐ $C_{eq} = 2 μF$.", "توازي: $C_{eq} = 6 + 3 = 9 μF$.", "وبالمثل $2 μF$ و$4 μF$: توالي $4/3 μF ≈ 1.33 μF$، وتوازي $6 μF$."]}, {"t": "h", "text": "الطاقة والقوة"}, {"t": "rule", "title": "الطاقة المخزنة", "math": "U = ½ C V^2 = ½ Q V = Q^2 / 2C\nu = U / (A d) = ½ ε_0 E^2\nF = Q^2 / (2 ε_0 A) = σ^2 A / (2 ε_0)", "after": "السطر التاني **كثافة الطاقة** (جول لكل متر مكعب)، والتالت **قوة التجاذب** بين اللوحين."}, {"t": "rule", "title": "توصيل مكثفين مشحونين معاً (موجب بموجب)", "math": "V = (C_1 V_1 + C_2 V_2) / (C_1 + C_2)\nΔU = C_1 C_2 (V_1 − V_2)^2 / (2 (C_1 + C_2))", "after": "الجهد المشترك من **حفظ الشحنة**، والطاقة المفقودة $ΔU$ تتحول إلى **حرارة أو شرارة**."}, {"t": "ex", "title": "$20 μF$ على $1000 V$ يوصل بـ$10 μF$ على $100 V$", "steps": ["$V = (20 × 1000 + 10 × 100) / 30 = 21000 / 30 = 700 V$.", "الطاقة قبل: $½(20 × 10^{−6})(1000)^2 + ½(10 × 10^{−6})(100)^2 = 10 + 0.05 = 10.05 J$.", "الطاقة بعد: $½(30 × 10^{−6})(700)^2 = 7.35 J$.", "$ΔU = (20 × 10^{−6})(10 × 10^{−6})(900)^2 / (2 × 30 × 10^{−6}) = 2.7 J$ (ويساوي $10.05 − 7.35$)."], "ans": "$V = 700 V$ و$ΔU = 2.7 J$"}, {"t": "h", "text": "المادة العازلة"}, {"t": "rule", "title": "ثابت العزل $k > 1$", "math": "k = C / C_0 = V_0 / V = E_0 / E = ε / ε_0\nC = k C_0 = k ε_0 A / d", "after": "مع بقاء الشحنة، يقل المجال والجهد بين اللوحين وتزيد السعة $k$ مرة."}, {"t": "rule", "title": "شدة العزل $E_{max}$", "text": "أقصى مجال تتحمله المادة العازلة قبل **الانهيار الكهربائي** (التفريغ).", "math": "V_{max} = E_{max} · d\nQ_{max} = C V_{max}"}, {"t": "ex", "title": "عازل $E_{max} = 3 × 10^6 V/m$ وسمكه $2 mm$", "steps": ["$d = 2 mm = 2 × 10^{−3} m$.", "$V_{max} = (3 × 10^6)(2 × 10^{−3})$"], "ans": "$6000 V$"}, {"t": "warn", "text": "العازل **يضرب** السعة في $k$ ($C = kC_0$) مش يقسمها. وفي $V_{max}$ ما تنسَ تحويل $mm$ إلى $m$ (الخيار $6 V$ من نسيان التحويل)."}], "keys": ["$C = Q/V$ بالفاراد، ومتوازي اللوحين $ε_0A/d$، والكروي $4πε_0ab/(b−a)$، والأسطواني $2πε_0L/ln(b/a)$.", "التوالي: الشحنة متساوية و$1/C_{eq}$ تجمع (6 و3 ⇐ 2). التوازي: الجهد متساوٍ والسعات تجمع (9).", "$U = ½CV^2$، $u = ½ε_0E^2$، $F = Q^2/2ε_0A$.", "مكثفان مشحونان: $V = (C_1V_1 + C_2V_2)/(C_1 + C_2)$؛ المثال $700 V$ والفقد $2.7 J$.", "العازل: $C = kC_0$، و$V_{max} = E_{max}d$ (مثال $6000 V$)."]}, {"n": 6, "title": "المجال المغناطيسي", "goal": "قانون بيوت-سافار وقانون أمبير، القوة بين سلكين متوازيين وتعريف الأمبير، قوة لورنتز ومرشح السرعة ومطياف الكتلة.", "blocks": [{"t": "rule", "title": "قانون بيوت-سافار", "en": "Biot–Savart", "math": "dB⃗ = (μ_0/4π) · I ds⃗ × r̂ / r^2\ndB = (μ_0/4π) · I ds sinθ / r^2", "after": "مجال عنصر طوله $ds$ من سلك يحمل تياراً $I$، و$θ$ الزاوية بين $ds⃗$ و$r̂$."}, {"t": "rule", "title": "نفاذية الفراغ", "math": "μ_0 = 4π × 10^{−7} Wb/(A·m)\nk_m = μ_0/4π = 10^{−7}"}, {"t": "warn", "text": "في بيوت-سافار: $sinθ$ (مش $cosθ$) و$r^2$ في المقام. وما تخلط $μ_0 = 4π × 10^{−7}$ مع $ε_0 = 8.85 × 10^{−12}$ ولا مع $k_e = 9 × 10^9$."}, {"t": "rule", "title": "قانون أمبير", "en": "Ampère's law", "math": "∮ B⃗ · dl⃗ = μ_0 I_{enclosed}", "after": "يُستخدم في المسائل **عالية التماثل** عبر مسار مغلق يحيط بالتيار."}, {"t": "h", "text": "القوة بين سلكين متوازيين"}, {"t": "rule", "title": "القوة لكل وحدة طول", "math": "B_2 = μ_0 I_2 / (2π a)\nF_1 = I_1 l B_2\nF / l = μ_0 I_1 I_2 / (2π a)", "after": "تتناسب طردياً مع حاصل ضرب التيارين وعكسياً مع البعد $a$ (مش $a^2$)."}, {"t": "table", "head": ["اتجاه التيارين", "نوع القوة"], "rows": [["نفس الاتجاه", "**تجاذب**"], ["متعاكسان", "**تنافر**"]]}, {"t": "ex", "title": "تعريف الأمبير: $I_1 = I_2 = 1 A$ و$a = 1 m$ في الفراغ", "steps": ["$F/l = (4π × 10^{−7})(1)(1) / (2π × 1)$"], "ans": "$2 × 10^{−7} N/m$"}, {"t": "warn", "text": "في الكهرباء الساكنة الشحنات المتشابهة تتنافر، لكن هنا التيارات **المتشابهة الاتجاه تتجاذب**. والخيار $4π × 10^{−7}$ هو $μ_0$ مش قوة تعريف الأمبير."}, {"t": "h", "text": "قوة لورنتز ومرشح السرعة ومطياف الكتلة"}, {"t": "rule", "title": "قوة لورنتز", "en": "Lorentz force", "math": "F⃗ = q E⃗ + q (v⃗ × B⃗)", "after": "محصلة القوة الكهربائية والمغناطيسية على شحنة متحركة."}, {"t": "rule", "title": "مرشح السرعة", "text": "مجالان كهربائي ومغناطيسي **متعامدان**. الجسيم يمر **مستقيماً دون انحراف** لما تتساوى القوتان في المقدار وتتعاكسان في الاتجاه:", "math": "q E = q v B    ⇒    v = E / B"}, {"t": "ex", "title": "$E = 3 × 10^5 V/m$ و$B = 0.5 T$", "steps": ["$v = E/B = (3 × 10^5) / 0.5$"], "ans": "$6 × 10^5 m/s$"}, {"t": "rule", "title": "مطياف الكتلة", "text": "بعد المرشح يدخل الأيون مجالاً $B_0$، والقوة المغناطيسية هي قوة الجذب المركزي فيتحرك في **مسار دائري**:", "math": "q v B_0 = m v^2 / r    ⇒    r = m v / (q B_0)\nm / q = r B_0 / v = r B_0 B / E"}, {"t": "list", "items": ["$r ∝ m$: مضاعفة الكتلة تضاعف نصف القطر.", "$r ∝ 1/B_0$: زيادة $B_0$ تقلل نصف القطر.", "الترتيب: مرشح ($qE = qvB$) ← $v = E/B$ ← مسار دائري في $B_0$ ← $r = mv/qB_0$ ← $m/q = rB_0B/E$."]}, {"t": "warn", "text": "مرشح السرعة = مسار **مستقيم** و$v = E/B$؛ المطياف = مسار **دائري** و$r = mv/qB_0$. والخيار $mv^2/qB_0$ غلط (السرعة أُسها 1)."}], "keys": ["بيوت-سافار: $dB = (μ_0/4π) I ds sinθ / r^2$، و$μ_0 = 4π × 10^{−7} Wb/(A·m)$.", "أمبير: $∮ B⃗·dl⃗ = μ_0 I_{enclosed}$ للمسائل عالية التماثل.", "$F/l = μ_0I_1I_2/2πa$؛ نفس الاتجاه تجاذب، ومتعاكسان تنافر؛ والأمبير يعطي $2 × 10^{−7} N/m$ عند $1 m$.", "لورنتز $F⃗ = qE⃗ + q(v⃗ × B⃗)$، ومرشح السرعة $v = E/B$ (مثال $6 × 10^5 m/s$).", "المطياف: $r = mv/qB_0$ و$m/q = rB_0B/E$."]}, {"n": 7, "title": "دوائر التيار المتردد وتطبيقاتها", "goal": "أساسيات التيار المتردد والقيم الفعالة، سلوك R وL وC، دائرة RLC على التوالي، الرنين، المرشحات، والمحول.", "blocks": [{"t": "rule", "title": "الأساسيات", "math": "v = V_m sin(ωt)\nω = 2π f = 2π / T   (rad/s)\nV_{rms} = V_m / √2 ≈ 0.707 V_m\nI_{rms} = I_m / √2\nP_{av} = I_{rms}^2 R", "after": "$V_m$ القيمة العظمى، و$V_{rms}$ القيمة الفعالة، والقدرة المتوسطة تُحسب بالقيمة الفعالة."}, {"t": "ex", "title": "$V_m = 100 V$", "steps": ["$V_{rms} = 100 / √2 = 100 × 0.707$"], "ans": "$≈ 70.7 V$"}, {"t": "h", "text": "سلوك العناصر"}, {"t": "table", "head": ["العنصر", "العلاقة بين التيار والجهد", "المفاعلة", "مع زيادة التردد"], "rows": [["مقاومة $R$", "**متفقان** في الطور $φ = 0$", "$I_m = V_m / R$", "لا تتغير"], ["ملف حثي $L$", "التيار **يتأخر** عن الجهد $90°$", "$X_L = ωL = 2πfL$", "**تزداد**"], ["مكثف $C$", "التيار **يتقدم** على الجهد $90°$", "$X_C = 1/ωC = 1/(2πfC)$", "**تقل**"]]}, {"t": "ex", "title": "ملف $L = 0.1 H$ عند $f = 50 Hz$", "steps": ["$X_L = 2π × 50 × 0.1 = 10π$"], "ans": "$≈ 31.4 Ω$"}, {"t": "warn", "text": "الملف: التيار **يتأخر** و$X_L = ωL$. المكثف: التيار **يتقدم** و$X_C = 1/ωC$. الخيارات بتبدّل الصيغتين أو الاتجاهين."}, {"t": "h", "text": "دائرة RLC على التوالي"}, {"t": "rule", "title": "المعاوقة وزاوية الطور", "math": "Z = √(R^2 + (X_L − X_C)^2)\nV_m = I_m Z\ntanφ = (X_L − X_C) / R", "after": "خطوات الحل: احسب $X_L$ و$X_C$ ← $Z$ ← $I_m = V_m/Z$ ← $tanφ$ ← حدد هل الدائرة حثية أم سعوية."}, {"t": "ex", "title": "$R = 3 Ω$ و$X_L = 8 Ω$ و$X_C = 4 Ω$", "steps": ["$Z = √(3^2 + (8 − 4)^2) = √(9 + 16) = √25$.", "$tanφ = 4/3$ ⇐ $φ ≈ 53.1°$ موجبة، فالدائرة **حثية** والتيار متأخر."], "ans": "$Z = 5 Ω$"}, {"t": "table", "head": ["الحالة", "$φ$", "الطبيعة", "التيار"], "rows": [["$X_L > X_C$", "$φ > 0$", "حثية (ترددات عالية)", "يتأخر عن الجهد"], ["$X_L < X_C$", "$φ < 0$", "سعوية (ترددات منخفضة)", "يتقدم على الجهد"], ["$X_L = X_C$", "$φ = 0$", "**رنين**", "أكبر ما يمكن"]]}, {"t": "warn", "text": "$Z$ مش $R + X_L + X_C$ ولا $√(R^2 + X_L^2 + X_C^2)$؛ المفاعلتان **تُطرحان** داخل المربع (الخياران $15 Ω$ و$7 Ω$ غلط)."}, {"t": "h", "text": "الرنين"}, {"t": "rule", "title": "تردد الرنين", "math": "X_L = X_C   ⇒   ω_0 L = 1 / (ω_0 C)\nω_0 = 1 / √(LC)\nf_0 = 1 / (2π √(LC))", "after": "عند الرنين: $Z = R$ **أقل ما يمكن**، والتيار **أكبر ما يمكن** $I_{rms} = V_{rms}/R$."}, {"t": "h", "text": "المرشحات والمحول"}, {"t": "table", "head": ["المرشح (دائرة RC)", "الخرج من طرفي", "يمرر", "يحجب"], "rows": [["الترددات العالية High-Pass", "المقاومة $R$", "العالية", "المنخفضة"], ["الترددات المنخفضة Low-Pass", "المكثف $C$", "المنخفضة", "العالية"]]}, {"t": "tip", "text": "للمرشح العالي: $V_{out}/V_{in} = R / √(R^2 + (1/ωC)^2)$. عند التردد العالي $1/ωC$ صغيرة فالنسبة تقترب من 1، وده سبب إنه يمرر العالي."}, {"t": "rule", "title": "المحول المثالي", "math": "V_2 / V_1 = N_2 / N_1\nI_1 V_1 = I_2 V_2", "items": ["**رافع** Step-up: $N_2 > N_1$. **خافض**: $N_2 < N_1$.", "يحفظ القدرة: إذا ارتفع الجهد **انخفض** التيار بنفس النسبة."]}, {"t": "ex", "title": "$N_1 = 100$ و$N_2 = 500$ و$V_1 = 12 V$", "steps": ["$V_2 = 12 × 500/100 = 12 × 5$", "$N_2 > N_1$ فالمحول رافع."], "ans": "$60 V$"}], "keys": ["$ω = 2πf = 2π/T$، و$V_{rms} = V_m/√2 ≈ 0.707V_m$ (مثال $70.7 V$).", "R: متفقان. L: التيار يتأخر $90°$ و$X_L = ωL$. C: التيار يتقدم $90°$ و$X_C = 1/ωC$.", "$Z = √(R^2 + (X_L − X_C)^2)$ (مثال $5 Ω$)، و$X_L > X_C$ ⇐ $φ > 0$ وتيار متأخر.", "الرنين $X_L = X_C$: $Z = R$ أقل ما يمكن، و$f_0 = 1/(2π√(LC))$.", "Low-pass خرجه من C، وHigh-pass من R. المحول $V_2/V_1 = N_2/N_1$ (مثال $60 V$ رافع)."]}]}</script>
+<div class="top"><div class="top-in">
+  <a class="back" href="index.html#courses">→ المواد</a>
+  <span class="tt" id="tt"></span>
+  <span class="pg" id="pg"></span>
+</div><div class="prog" id="prog"></div></div>
+<main id="app"></main>
+<button class="totop" id="totop" type="button" aria-label="إلى الأعلى">↑</button>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const KEY = "b33-sum-" + D.slug;
+const store = (() => { try { const k = "__t"; localStorage.setItem(k, "1"); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+const doneSet = new Set(JSON.parse((store && store.getItem(KEY)) || "[]"));
+const save = () => store && store.setItem(KEY, JSON.stringify([...doneSet]));
+function el(tag, props, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat(4)) if (k != null && k !== false) n.append(k);
+  return n;
+}
+/* math: text between $...$ ; M[a,b;c,d] matrix, D[..] determinant, x_1 / x_{ij}, x^2 / x^{n-1} */
+function matEl(kind, body) {
+  const rows = body.split(";").map(r => r.split(","));
+  const cols = Math.max(...rows.map(r => r.length));
+  return el("span", {class: "mat " + (kind === "D" ? "det" : "brk")},
+    el("span", {class: "mg", style: `grid-template-columns:repeat(${cols},auto)`}, rows.flat().map(c => el("span", null, mathNodes(c.trim())))));
+}
+function mathNodes(s) {
+  const out = [], re = /([MD])\[([^\]]*)\]|_\{([^}]*)\}|_([A-Za-z0-9])|\^\{([^}]*)\}|\^([A-Za-z0-9])/g;
+  const txt = t => t.replace(/(^|[^A-Za-z])-/g, "$1−");
+  let last = 0, m;
+  while ((m = re.exec(s))) {
+    if (m.index > last) out.push(txt(s.slice(last, m.index)));
+    if (m[1]) out.push(matEl(m[1], m[2]));
+    else if (m[3] != null || m[4] != null) out.push(el("sub", null, mathNodes(m[3] ?? m[4])));
+    else out.push(el("sup", null, mathNodes(m[5] ?? m[6])));
+    last = re.lastIndex;
+  }
+  if (last < s.length) out.push(txt(s.slice(last)));
+  return out;
+}
+/* inline: $math$, `code`, **bold** ; Latin runs are isolated so they read correctly inside Arabic */
+function latin(text) {
+  return String(text).split(/([A-Za-z_#\[{('"<>*.0-9][\x20-\x7E]*[A-Za-z0-9_)\]}'">+*%]|[A-Za-z_])/).map((p, i) => i % 2 ? el("bdi", {class: "l"}, p) : p);
+}
+function rich(text) {
+  return String(text).split(/(\$[^$]+\$|`[^`]+`|\*\*[^*]+\*\*)/).map(part => {
+    if (!part) return null;
+    if (part[0] === "$") return el("span", {class: "m"}, mathNodes(part.slice(1, -1)));
+    if (part[0] === "`") return el("code", {class: "m", style: "font-family:var(--mono);font-size:.9em"}, part.slice(1, -1));
+    if (part.startsWith("**")) return el("strong", null, rich(part.slice(2, -2)));
+    return latin(part);
+  });
+}
+const AR = /[\u0600-\u06FF]/;
+const mblock = src => el("div", {class: "mblock"}, String(src).split("\n").map(l => AR.test(l)
+  ? el("div", {dir: "rtl", class: "ar"}, rich(l))
+  : el("div", null, el("span", {class: "m"}, mathNodes(l)))));
+const LABEL = {def: "📘 تعريف", rule: "📐 قانون", ex: "✏️ مثال محلول", warn: "⚠️ انتبه · فخ شائع في الـMCQ", tip: "💡 فكرة تساعدك"};
+function block(b) {
+  switch (b.t) {
+    case "h": return el("h3", null, rich(b.text));
+    case "p": return el("p", null, rich(b.text));
+    case "list": return el("ul", {class: "pl"}, b.items.map(i => el("li", null, rich(i))));
+    case "math": return mblock(b.text);
+    case "code": return [el("pre", {class: "code"}, b.code), b.out != null && el("pre", {class: "out"}, b.out)];
+    case "table": return el("div", {class: "tw"}, el("table", {style: `min-width:max(100%,${b.head.length * (b.head.length > 6 ? 46 : 112)}px)`},
+      el("thead", null, el("tr", null, b.head.map(h => el("th", null, rich(h))))),
+      el("tbody", null, b.rows.map(r => el("tr", null, r.map(c => el("td", null, rich(c))))))));
+    default: {
+      const kids = [el("div", {class: "lb"}, LABEL[b.t])];
+      if (b.title) kids.push(el("div", {class: "hd"}, rich(b.title), b.en && el("bdi", {class: "en"}, b.en)));
+      if (b.text) kids.push(el("p", null, rich(b.text)));
+      if (b.math) kids.push(mblock(b.math));
+      if (b.items) kids.push(el("ul", {class: "pl"}, b.items.map(i => el("li", null, rich(i)))));
+      if (b.steps) kids.push(el("ol", {class: "steps"}, b.steps.map(s => el("li", null, rich(s)))));
+      if (b.table) kids.push(block({t: "table", head: b.table[0], rows: b.table.slice(1)}));
+      if (b.code) kids.push(el("pre", {class: "code"}, b.code), b.out != null && el("pre", {class: "out"}, b.out));
+      if (b.after) kids.push(el("p", null, rich(b.after)));
+      if (b.ans) kids.push(el("div", {class: "ans"}, "الناتج: ", rich(b.ans)));
+      return el("div", {class: "bx " + b.t}, kids);
+    }
+  }
+}
+function tocItem(L) {
+  return el("li", null, el("a", {href: "#l" + L.n, class: doneSet.has(L.n) ? "done" : null, "data-n": L.n},
+    el("span", {class: "n"}, String(L.n)), el("span", {class: "t"}, rich(L.title)), el("span", {class: "d"}, doneSet.has(L.n) ? "✓ تمت" : "")));
+}
+function lecture(L) {
+  const mark = el("button", {type: "button", "aria-pressed": String(doneSet.has(L.n)), onclick: () => {
+    doneSet.has(L.n) ? doneSet.delete(L.n) : doneSet.add(L.n); save();
+    mark.setAttribute("aria-pressed", String(doneSet.has(L.n))); mark.textContent = doneSet.has(L.n) ? "✓ خلّصت المحاضرة دي" : "علّمها كمكتملة";
+    document.querySelector(".toc ol").replaceWith(el("ol", null, D.lectures.map(tocItem)));
+  }}, doneSet.has(L.n) ? "✓ خلّصت المحاضرة دي" : "علّمها كمكتملة");
+  return el("section", {class: "lec", id: "l" + L.n, "data-title": L.title},
+    el("div", {class: "lec-h"}, el("span", {class: "n"}, String(L.n)), el("div", null, el("h2", null, rich(L.title)), L.goal && el("p", null, rich(L.goal)))),
+    L.blocks.map(block),
+    L.keys && el("div", {class: "keys"}, el("h4", null, "🎯 أهم ما يُسأل عنه في هذه المحاضرة"), el("ol", null, L.keys.map(k => el("li", null, rich(k))))),
+    el("div", {class: "lec-f"}, mark, el("a", {href: D.slug + "-trainer.html"}, "اختبر نفسك في المدرب ←")));
+}
+const app = document.getElementById("app");
+const nBlocks = D.lectures.reduce((a, L) => a + L.blocks.length, 0);
+app.append(...[
+  el("section", {class: "cover"},
+    el("small", null, "BATCH 33 · SUMMARY"),
+    el("h1", null, "ملخص " + D.title),
+    el("div", {class: "en"}, D.en),
+    el("p", null, rich(D.intro)),
+    el("div", {class: "meta"}, el("span", null, D.lectures.length + " محاضرات"), el("span", null, "مطابق لبنك الأسئلة"), D.meta && D.meta.map(m => el("span", null, m))),
+    el("div", {class: "legend"}, [["def", "تعريف"], ["rule", "قانون"], ["ex", "مثال محلول"], ["warn", "فخ شائع"], ["tip", "فكرة"]].map(([k, t]) => el("span", null, el("i", {style: `background:var(--${k})`}), t)))),
+  el("nav", {class: "toc", "aria-label": "الفهرس"}, el("h2", null, "الفهرس"), el("ol", null, D.lectures.map(tocItem))),
+  D.lectures.map(lecture),
+  el("section", {class: "end"}, el("b", null, "خلصت الملخص؟ ممتاز 👏"), el("p", {style: "color:var(--mute);margin:4px 0 0"}, "ثبّت المعلومة بالتدريب على الأسئلة"),
+    el("div", {class: "row"}, el("a", {class: "pri", href: D.slug + "-trainer.html"}, "مدرب الامتحان"), el("a", {href: D.slug + "-bank.html"}, "بنك الأسئلة"), el("a", {href: D.slug + "-summary.pdf", download: ""}, "تنزيل الملخص PDF"))),
+  el("footer", null, el("p", null, "ملخص مراجعة للمساعدة في الاستعداد، ولا يغني عن المرجع الأصلي."), el("p", null, el("b", null, "جميع الحقوق محفوظة لإدارة البرنامج الأكاديمي ولـ "), el("bdi", {class: "l"}, el("b", null, "Batch 33"))))].flat());
+/* top bar: current lecture + reading progress */
+const tt = document.getElementById("tt"), pg = document.getElementById("pg"), prog = document.getElementById("prog"), totop = document.getElementById("totop");
+tt.textContent = "ملخص " + D.title;
+const secs = [...document.querySelectorAll(".lec")];
+let raf = 0;
+function onScroll() {
+  raf = 0;
+  const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+  prog.style.width = (max > 0 ? Math.min(100, 100 * h.scrollTop / max) : 0) + "%";
+  let cur = null; for (const s of secs) if (s.getBoundingClientRect().top < 90) cur = s;
+  tt.textContent = cur ? cur.dataset.title : "ملخص " + D.title;
+  pg.textContent = cur ? `${secs.indexOf(cur) + 1}/${secs.length}` : "";
+  totop.classList.toggle("on", h.scrollTop > 600);
+}
+addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(onScroll); }, {passive: true});
+totop.addEventListener("click", () => scrollTo({top: 0}));
+onScroll();
+</script>
+</body>
+</html>

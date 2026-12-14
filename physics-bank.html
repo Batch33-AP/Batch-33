@@ -340,11 +340,13 @@ function showSetup() {
   const lecBoxes = [], axBoxes = [], lecNotes = [];
   const blocks = LECTURES.map((name, li) => {
     const lecIn = el("input", {type: "checkbox", class: "lec-box", value: li + 1, onchange: e => {
+      if (setup.axes.size === ALL_KEYS.length) { setup.axes = new Set(AXES[li].map(a => a.key)); update(); return; }
       AXES[li].forEach(a => e.target.checked ? setup.axes.add(a.key) : setup.axes.delete(a.key)); update(); }});
     const note = el("span", {class: "n"});
     lecBoxes.push(lecIn); lecNotes.push(note);
     const rows = AXES[li].map(a => {
       const input = el("input", {type: "checkbox", class: "ax-box", "data-key": a.key, onchange: e => {
+        if (setup.axes.size === ALL_KEYS.length) { setup.axes = new Set([a.key]); update(); return; }
         e.target.checked ? setup.axes.add(a.key) : setup.axes.delete(a.key); update(); }});
       axBoxes.push(input);
       return el("label", {class: "check sub"}, input, el("span", null, `${a.axis}. `, rich(a.name)));
@@ -382,7 +384,7 @@ function showSetup() {
       el("strong", null, "المؤقت"), timerChips(() => setup.timed, v => { setup.timed = v; update(); }),
       el("p", {class: "mute small"}, "زمن الامتحان: ساعتان لكل 50 سؤالاً، أي 2.4 دقيقة لكل سؤال.")),
     el("div", {class: "card"}, el("strong", null, "المحاضرات والمحاور"),
-      el("p", {class: "mute"}, "تحديد المحاضرة يحدد كل محاوره، ويمكنك إلغاء محور بعينه."),
+      el("p", {class: "mute"}, "لما يكون الكل محدداً، اضغط المحاضرة لتختارها وحدها، وبعدها أضف غيرها. وتحديد المحاضرة يحدد كل محاورها."),
       el("div", {class: "row"}, btn("تحديد الكل", () => setAll(true), {id: "all"}), btn("إلغاء الكل", () => setAll(false), {id: "none"}))),
     ...blocks,
     el("div", {class: "stack"}, startBtn, btn("رجوع", showHome)));

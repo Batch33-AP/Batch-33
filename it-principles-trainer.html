@@ -353,9 +353,10 @@ function feedback(ok, ...body) {
 }
 let SEL = {ch: new Set(LECTURES.map((_, i) => i + 1)), n: 10, focus: true, examN: 25, timed: "exam"};
 function chapterChips(onchange) {
-  return el("div", {class: "chips wrap", id: "ch-chips"}, LECTURES.map((name, i) =>
-    btn(`م${i + 1}`, () => { const c = i + 1; if (SEL.ch.has(c)) { if (SEL.ch.size > 1) SEL.ch.delete(c); } else SEL.ch.add(c); onchange(); },
-      {"aria-pressed": String(SEL.ch.has(i + 1)), title: name, "aria-label": `المحاضرة ${i + 1}: ${name}`})));
+  const allOn = SEL.ch.size === LECTURES.length;
+  return el("div", {class: "chips wrap", id: "ch-chips"}, btn("الكل", () => { SEL.ch = new Set(LECTURES.map((_, j) => j + 1)); onchange(); }, {"aria-pressed": String(allOn), id: "ch-all"}), LECTURES.map((name, i) =>
+    btn(`م${i + 1}`, () => { const c = i + 1; if (SEL.ch.size === LECTURES.length) SEL.ch = new Set([c]); else if (SEL.ch.has(c)) { SEL.ch.delete(c); if (!SEL.ch.size) SEL.ch = new Set(LECTURES.map((_, j) => j + 1)); } else SEL.ch.add(c); onchange(); },
+      {"aria-pressed": String(!allOn && SEL.ch.has(i + 1)), title: name, "aria-label": `المحاضرة ${i + 1}: ${name}`})));
 }
 const chapterLegend = () => el("p", {class: "mute small"}, LECTURES.map((n, i) => `م${i + 1} ${n}`).join(" · "));
 

@@ -80,6 +80,7 @@ main{max-width:860px;margin:0 auto;padding:18px 16px 30px}
 .l{display:flex;flex-wrap:wrap;gap:8px}
 .b{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;text-align:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:.9rem;background:var(--card2)}
 .b.p{background:var(--soft);border-color:#2e5b62;color:#d9f6f8}
+.b.s{border-color:#5b4c8a;color:#e2d6ff;background:#1d1a2e}
 .b:hover{border-color:var(--main)}
 .soon{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px dashed #5a4b22;border-radius:10px;color:var(--gold);font-weight:700;font-size:.95rem;background:rgba(44,38,20,.35)}
 .soon i{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pulse 1.4s infinite}
@@ -164,16 +165,6 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .tb-i svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tb-i[aria-current="page"]{color:var(--main)}
 .tb-i[aria-current="page"]::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--main),var(--neon))}
-.tb-i .soon-t{display:inline-block;padding:5px 12px 6px;border-radius:999px;border:1px dashed #6b5a22;background:#1c1a10;color:#f2c14e;font-size:.8rem;line-height:1.2}
-.tb-i.tb-soon:hover .soon-t{border-style:solid}
-.soon-ov{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,9,12,.72);backdrop-filter:blur(4px);animation:fadeIn .2s ease}
-.soon-card{max-width:400px;width:100%;padding:24px 22px 18px;border-radius:20px;border:1px solid #2e5b62;background:linear-gradient(160deg,#10262c,#141e24);box-shadow:0 20px 50px rgba(0,0,0,.5);text-align:center}
-.soon-card .s-ic{font-size:2.2rem;line-height:1}
-.soon-card h3{margin:10px 0 6px;color:var(--main);font-size:1.3rem}
-.soon-card p{margin:8px 0;color:var(--ink);line-height:1.9;font-size:.98rem}
-.soon-card p.m{color:var(--mute);font-size:.92rem}
-.soon-card button{margin-top:14px;min-width:120px;padding:10px 18px;border:0;border-radius:12px;background:var(--main);color:var(--on-main);font:inherit;font-weight:700;cursor:pointer}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .tb-i .dotn{position:absolute;top:8px;left:calc(50% - 18px);width:7px;height:7px;border-radius:50%;background:var(--neon);box-shadow:0 0 8px var(--neon)}
 .ph{margin:18px 0 4px}
 .ph h1{margin:0;font-size:1.45rem}
@@ -532,12 +523,14 @@ function topBar(cur) {
     el("div", {class: "brand"}, el("b", null, "Batch 33"), el("span", null, "البرنامج الأكاديمي")),
     el("span", {class: "chip-top"}, "IUA · CCS"));
 }
+const SUMMARY = new Set(["statistics","python","programming-methods","linear-algebra","data-structures","it-principles","arabic","management","physics","information-systems","islamic-thought"]);
 function card(id) {
   const c = COURSES[id];
   const body = c.trainer || c.bank
     ? el("div", {class: "l"},
         c.trainer && el("a", {class: "b p", href: `${id}-trainer.html`, onclick: () => set("b33-last", id)}, emo("🎓"), "مدرب الامتحان"),
         c.bank && el("a", {class: "b", href: `${id}-bank.html`, onclick: () => set("b33-last", id)}, emo("📝"), "بنك الأسئلة"),
+        SUMMARY.has(id) && el("a", {class: "b s", href: `${id}-summary.html`, onclick: () => set("b33-last", id)}, emo("📘"), "الملخص"),
         c.pdf && el("a", {class: "b", href: `${id}-reference.pdf`, download: ""}, emo("📄"), "المرجع PDF"))
     : el("div", {class: "soon"}, el("i"), "قريباً إن شاء الله..");
   return el("article", {class: "c", "data-course": id}, el("h3", null, c.ar), el("p", {class: "en"}, c.en), body);
@@ -571,24 +564,10 @@ const ICON = {"home": "<svg viewBox=\"0 0 24 24\"><path d=\"M3 10.5 12 3l9 7.5\"
 function ico(k) { const s = el("span", {"aria-hidden": "true", style: "display:contents"}); s.innerHTML = ICON[k]; return s; }
 function tabBar(cur) {
   const it = (k, label, h) => k === "arcade"
-    ? el("button", {class: "tb-i tb-soon", type: "button", onclick: soonBox}, el("span", {class: "soon-t"}, "قريباً"))
+    ? el("a", {class: "tb-i", href: "arcade.html"}, ico(k), label, get("b33-arc-seen", "") ? null : el("i", {class: "dotn"}))
     : el("button", {class: "tb-i", type: "button", "aria-current": cur === k ? "page" : null, onclick: () => go(h)}, ico(k), label);
   return el("nav", {class: "tabbar", "aria-label": "أقسام المنصة"}, el("div", {class: "tabbar-in"},
-    it("home", "الرئيسية", "home"), it("courses", "المواد", "courses"), it("exams", "الامتحانات", "exams"), it("arcade", "قريباً"), it("faith", "السكينة", "faith")));
-}
-function soonBox() {
-  if (document.querySelector(".soon-ov")) return;
-  const close = () => { ov.remove(); document.removeEventListener("keydown", esc); };
-  const esc = e => { if (e.key === "Escape") close(); };
-  const ov = el("div", {class: "soon-ov", role: "dialog", "aria-modal": "true", onclick: e => { if (e.target === ov) close(); }},
-    el("div", {class: "soon-card"},
-      el("div", {class: "s-ic"}, emo("👀")),
-      el("h3", null, "قريباً.."),
-      el("p", null, "في حاجة جديدة جاية في الطريق! تابع قروب الواتساب الخاص بالبرنامج الأكاديمي عشان تعرف أول بأول."),
-      el("p", {class: "m"}, "وشاركنا في القروب العام: توقّعك للتحديث القادم شنو؟ ممكن تكسب جائزة زي أخونا باشمهندس مجتبى المرة الفاتت ", emo("🙃")),
-      el("button", {type: "button", onclick: close}, "تمام")));
-  document.addEventListener("keydown", esc);
-  document.body.append(ov); ov.querySelector("button").focus();
+    it("home", "الرئيسية", "home"), it("courses", "المواد", "courses"), it("exams", "الامتحانات", "exams"), it("arcade", "الاستراحة"), it("faith", "السكينة", "faith")));
 }
 function pageHead(title, sub) { return el("div", {class: "ph"}, el("h1", null, title), sub ? el("p", null, sub) : null); }
 function render(cur, nodes) {
@@ -614,12 +593,12 @@ function showMain() {
     el("div", {class: "qk"},
       lc ? el("a", {class: "wide", href: last + "-trainer.html"}, ico("play"), el("b", null, "تابع من حيث وقفت"), el("span", null, "آخر مادة فتحتها: " + lc.ar)) : null,
       el("button", {type: "button", onclick: () => go("courses")}, ico("courses"), el("b", null, "المواد"), el("span", null, "مدرب الامتحان وبنك الأسئلة")),
-      el("button", {type: "button", onclick: () => go("exams")}, ico("exams"), el("b", null, "الامتحانات"), el("span", null, "الجدول والعداد لتخصصك"))),
+      el("a", {href: "arcade.html#daily"}, ico("fire"), el("b", null, "تحدي اليوم"), el("span", null, "5 أسئلة جديدة كل يوم"))),
     el("div", {class: "pstats"},
       el("div", null, el("b", null, String(ready)), el("span", null, "مادة جاهزة")),
       el("div", null, el("b", null, String(ready)), el("span", null, "مدرب امتحان")),
       el("div", null, el("b", null, String(ready)), el("span", null, "بنك أسئلة")),
-      el("div", null, el("b", null, "3"), el("span", null, "تخصصات"))),
+      el("div", null, el("b", null, "9"), el("span", null, "ألعاب"))),
     el("section", {class: "about"},
       el("div", {class: "about-h"}, el("small", null, "IUA · COLLEGE OF COMPUTER STUDIES"), el("h2", null, "كلية دراسات الحاسوب"), el("p", null, "جامعة أفريقيا العالمية · ثلاثة تخصصات تجمعها دفعة واحدة")),
       el("div", {class: "majors"},
