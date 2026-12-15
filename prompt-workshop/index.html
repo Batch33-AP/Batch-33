@@ -76,6 +76,11 @@ h2.sec{font-size:clamp(24px,2.8vw,34px);line-height:1.15;margin:0 0 6px}
 .lgrid div{background:var(--panel);border-radius:14px;padding:16px;font-weight:600;font-size:17px;display:flex;gap:12px;align-items:flex-start}
 .lgrid div::before{counter-increment:l;content:counter(l);flex:none;width:34px;height:34px;border-radius:10px;background:var(--ieee);color:#fff;display:grid;place-items:center;font-size:16px}
 .tools-home{padding-block:36px 12px}
+.venue{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:36px;background:var(--panel);border-radius:18px;overflow:hidden}
+.venue img{display:block;width:100%;height:100%;min-height:220px;object-fit:cover}
+.venue>div{padding:20px 24px}
+@media(max-width:760px){.venue{grid-template-columns:minmax(0,1fr)}.venue>div{padding:0 18px 20px}}
+.about{margin:22px 0 0;background:var(--panel);border-radius:12px;padding:14px 16px;color:var(--muted);font-size:15px}.about b{color:var(--ink)}
 .tcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
 .tcard{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;background:var(--navy);color:#fff;border-radius:16px;padding:20px;position:relative;overflow:hidden;transition:transform .2s}
 .tcard:hover{transform:translateY(-3px)}
@@ -163,7 +168,7 @@ textarea{width:100%;min-height:260px;resize:vertical;border:2px solid var(--line
 <span class="kick">IEEE IUA Tech Week · ورشة عمل</span>
 <h1>AI Tools &amp; <em>Prompt Engineering</em></h1>
 <p class="lead">هل تستخدم أدوات الذكاء الاصطناعي، لكنك لا تحصل دائماً على النتائج التي تتوقعها؟ الفرق يكمن في كيفية اختيار الأداة المناسبة وتوجيهها بالتعليمات الصحيحة.</p>
-<ul class="facts"><li><b>التاريخ</b>15 ديسمبر 2026</li><li><b>الزمن</b>1:00 ظهراً – 3:00 عصراً</li><li><b>المكان</b>جامعة أفريقيا العالمية (IUA)</li></ul>
+<ul class="facts"><li><b>الموعد</b>اليوم، الثلاثاء 15 ديسمبر 2026</li><li><b>القاعة</b>قاعة محمدو إنديمي</li><li><b>الكلية</b>كلية إنديمي للمعادن والنفط، جامعة أفريقيا العالمية</li></ul>
 <div class="cta"><a href="#playground">ابدأ التجربة</a><a class="ghost" href="#speaker">تعرّف على المتحدثة</a></div>
 <p class="motto">Learn the Tools. Master the Prompts. Unlock Your Potential.</p>
 </div>
@@ -194,6 +199,13 @@ textarea{width:100%;min-height:260px;resize:vertical;border:2px solid var(--line
 <div>تحليل البيانات وحل المشكلات بمساعدة أدوات الذكاء الاصطناعي</div>
 <div>التحقق من النتائج والاستخدام المسؤول للذكاء الاصطناعي</div>
 </div></div>
+<div class="venue">
+<img src="assets/venue.jpg" alt="مبنى كلية إنديمي للمعادن والنفط بجامعة أفريقيا العالمية">
+<div><p class="kick" style="color:var(--acc);margin:0 0 6px">المكان</p>
+<h2 class="sec">قاعة محمدو إنديمي</h2>
+<p class="sub" style="margin:0 0 12px">كلية إنديمي للمعادن والنفط، جامعة أفريقيا العالمية</p>
+<p style="margin:0">اليوم، الثلاثاء 15 ديسمبر 2026، ضمن فعاليات IEEE IUA Tech Week.</p></div>
+</div>
 <div class="tools-home">
 <h2 class="sec">جرّب بنفسك</h2>
 <p class="sub">ثلاث أدوات تفاعلية تشتغل في المتصفح، وما محتاجة إنترنت.</p>
@@ -201,6 +213,8 @@ textarea{width:100%;min-height:260px;resize:vertical;border:2px solid var(--line
 <a class="tcard" href="#playground"><span class="n">الأداة 1</span><h3>برومبت ضعيف مقابل قوي</h3><p>نفس المهمة ببرومبتين، وشوف الفرق في الرد جنب بعض.</p><span class="go">افتح الأداة ←</span></a>
 <a class="tcard" href="#grader"><span class="n">الأداة 2</span><h3>مُقيّم البرومبت</h3><p>اكتب برومبت وخذ درجة من 100 مع اقتراحات للتحسين.</p><span class="go">افتح الأداة ←</span></a>
 <a class="tcard" href="#tools"><span class="n">الأداة 3</span><h3>أي أداة لأي مهمة؟</h3><p>اختار مجالك، تطلع ليك الأدوات المناسبة وبرومبت جاهز.</p><span class="go">افتح الأداة ←</span></a>
+</div>
+<p class="about"><b>عن المنصة:</b> ما فيها نموذج ذكاء اصطناعي حي. الردود في أداة «ضعيف مقابل قوي» أمثلة مكتوبة مسبقاً للتوضيح، والمقيّم شغال بقواعد ثابتة، عشان المنصة تشتغل بدون إنترنت. للتجربة الحية انسخ أي برومبت وجرّبو في ChatGPT أو Claude أو Gemini.</p>
 </div></div>
 </div>
 </section>
@@ -274,9 +288,9 @@ textarea{width:100%;min-height:260px;resize:vertical;border:2px solid var(--line
 const T={role:['t-role','الدور'],ctx:['t-ctx','السياق'],task:['t-task','المهمة'],fmt:['t-fmt','التنسيق'],ex:['t-ex','مثال'],con:['t-con','القيود']};
 const S=[
 {n:'بوست إعلان',w:'اكتب بوست عن ورشة الذكاء الاصطناعي',
-s:[['role','أنت مسؤول سوشيال ميديا لفرع طلابي تقني.'],['ctx','عندنا ورشة "أدوات الذكاء الاصطناعي وهندسة البرومبت" يوم الثلاثاء 15 ديسمبر من 1 إلى 3 الظهر في جامعة أفريقيا العالمية، والجمهور طلاب من كل الكليات.'],['task','اكتب بوست فيسبوك يشجعهم يحضروا.'],['fmt','ابدأ بسؤال يشد الانتباه، بعده 3 نقاط بالفوائد، واختم بدعوة واضحة للتسجيل.'],['con','ما يزيد عن 80 كلمة، لغة بسيطة وودودة، بدون مبالغة.']],
+s:[['role','أنت مسؤول سوشيال ميديا لفرع طلابي تقني.'],['ctx','عندنا ورشة "أدوات الذكاء الاصطناعي وهندسة البرومبت" اليوم الثلاثاء 15 ديسمبر في قاعة محمدو إنديمي بكلية إنديمي للمعادن والنفط، جامعة أفريقيا العالمية، والجمهور طلاب من كل الكليات.'],['task','اكتب بوست فيسبوك يشجعهم يحضروا.'],['fmt','ابدأ بسؤال يشد الانتباه، بعده 3 نقاط بالفوائد، واختم بدعوة واضحة للتسجيل.'],['con','ما يزيد عن 80 كلمة، لغة بسيطة وودودة، بدون مبالغة.']],
 wo:'الذكاء الاصطناعي هو مستقبل العالم! 🚀\nانضموا إلينا في ورشة الذكاء الاصطناعي لتتعرفوا على هذا المجال المثير. الذكاء الاصطناعي يغير كل شيء من حولنا، ومن المهم أن نواكب هذا التطور.\nلا تفوتوا الفرصة!\n#ذكاء_اصطناعي #تقنية',
-so:'بتضيّع ساعات في واجب كان ممكن يخلص في دقائق؟ 🤔\n\nتعال ورشة «أدوات الذكاء الاصطناعي وهندسة البرومبت»:\n• تعرف تكتب برومبت يديك نتيجة من أول مرة\n• تختار الأداة الصح للكود، البحث والتصميم\n• تطبّق عملي على أمثلة من دراستك\n\n📅 الثلاثاء 15 ديسمبر، 1 إلى 3 الظهر\n📍 جامعة أفريقيا العالمية\nسجّل هسي، المقاعد محدودة!',
+so:'بتضيّع ساعات في واجب كان ممكن يخلص في دقائق؟ 🤔\n\nتعال ورشة «أدوات الذكاء الاصطناعي وهندسة البرومبت»:\n• تعرف تكتب برومبت يديك نتيجة من أول مرة\n• تختار الأداة الصح للكود، البحث والتصميم\n• تطبّق عملي على أمثلة من دراستك\n\n📅 اليوم، الثلاثاء 15 ديسمبر\n📍 قاعة محمدو إنديمي، كلية إنديمي للمعادن والنفط\nسجّل هسي، المقاعد محدودة!',
 q:[25,92],l:'البوست الأول عام وما فيه تاريخ ولا مكان ولا سبب يخليك تحضر. لما <b>أديناهو السياق</b> (متين ووين ولمنو) و<b>شكل محدد</b> و<b>حد للطول</b>، طلع بوست جاهز للنشر.'},
 {n:'شرح مفهوم',w:'اشرح الـ recursion',
 s:[['role','أنت مدرّس برمجة صبور.'],['ctx','أنا طالب سنة أولى، بعرف الـ loops بس الـ recursion ملخبطني وعندي امتحان بكرة.'],['task','اشرح لي الـ recursion.'],['ex','استخدم مثال من الحياة اليومية، وبعده مثال كود Python لحساب المضروب (factorial).'],['fmt','قسّم الشرح: الفكرة، المثال اليومي، الكود، الخطأ الشائع.'],['con','بدون مصطلحات معقدة، وما يزيد عن 150 كلمة.']],
