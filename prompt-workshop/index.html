@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Tools &amp; Prompt Engineering · IEEE IUA</title>
+<meta name="claude:search" content="منصة ورشة أدوات الذكاء الاصطناعي وهندسة البرومبت ضمن أسبوع تقني لفرع طلابي. صفحة رئيسية بتعريف الورشة والمتحدثة ومحاورها، وثلاث أدوات تفاعلية: مقارنة برومبت ضعيف وقوي، مقيّم برومبت بدرجة من 100، ودليل أدوات حسب المجال مع برومبت جاهز. واجهة عربية بأزرق IEEE وكحلي ولمسة وردية، تشبه موقع فعالية أو منصة تعليمية.">
+<link rel="icon" href="assets/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#060d1f);--panel:light-dark(#f1f5fa,#0d1a36);--ink:light-dark(#0a1630,#e8eef8);--muted:light-dark(#4a5a78,#a6b3cf);
+--navy:#081329;--ieee:light-dark(#00629b,#3aa0e0);--line:light-dark(#d6dfeb,#1c2c52);--weak:light-dark(#6a7896,#8f9cbc);
+--acc:light-dark(#d4146a,#ff4f97);--ok:light-dark(#128a4c,#35c47c);--warn:light-dark(#b86e00,#f0a73a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}html{scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+button,textarea,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+a{color:var(--ieee)}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(4vw,16px)}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;border-bottom:1px solid #1a2a50}
+nav .wrap{display:flex;align-items:center;gap:12px 20px;min-height:66px;flex-wrap:wrap;padding-block:8px}
+nav .logo img{height:34px;display:block}
+nav .links{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+nav .links a{color:#c9d4ec;text-decoration:none;font-weight:600;padding:9px 14px;border-radius:9px;min-height:44px;display:flex;align-items:center}
+nav .links a:hover{background:rgba(255,255,255,.08);color:#fff}
+nav .links a[aria-current=page]{background:#fff;color:var(--navy)}
+@media(max-width:760px){nav .links{margin:0;width:100%;overflow-x:auto;flex-wrap:nowrap}nav .links a{flex:none}}
+/* bands */
+.band{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.band::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 15% 110%,rgba(255,79,151,.28),transparent 60%),radial-gradient(50% 70% at 90% -10%,rgba(58,160,224,.35),transparent 60%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/44px 44px;pointer-events:none}
+.band>.wrap{position:relative}
+.vh{padding-block:clamp(20px,3vw,36px)}
+.vh h1{font-size:clamp(28px,3.6vw,44px);line-height:1.08;margin:0 0 6px}
+.vh p{margin:0;color:#c6d0ea;max-width:72ch}
+section.view{display:none}section.view.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+main.body{padding-block:22px 44px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font-weight:600}
+.chips button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.foot{color:var(--muted);font-size:13px;margin-top:24px}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(28px,5vw,64px)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kick{display:inline-block;color:#ff8fbd;font-weight:700;margin-bottom:10px}
+.hero h1{font-size:clamp(36px,5.4vw,66px);line-height:1.02;margin:0 0 14px;direction:ltr;text-align:right;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:#5fb8f0}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);color:#d3dbef;max-width:58ch;margin:0 0 18px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px;padding:0;list-style:none}
+.facts li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 14px}
+.facts b{display:block;font-size:13px;color:#9fb0d6;font-weight:600}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.cta a{min-height:48px;display:inline-flex;align-items:center;padding:0 20px;border-radius:12px;font-weight:700;text-decoration:none;background:var(--acc);color:#fff}
+.cta a.ghost{background:transparent;border:1px solid rgba(255,255,255,.35)}
+.motto{direction:ltr;text-align:right;color:#8fa2cc;font-weight:600;margin-top:22px;font-size:15px}
+.poster{border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.15);max-width:420px;justify-self:center}
+.poster img{display:block;width:100%;height:auto}
+h2.sec{font-size:clamp(24px,2.8vw,34px);line-height:1.15;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 20px}
+.speaker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;padding-block:44px 12px}
+@media(max-width:860px){.speaker{grid-template-columns:minmax(0,1fr)}}
+.sname{font-size:clamp(26px,3vw,38px);margin:0;line-height:1.15}
+.sname small{display:block;direction:ltr;text-align:right;font-size:15px;color:var(--ieee);font-weight:700;margin-top:4px}
+.srole{color:var(--muted);margin:12px 0 0;font-size:17px}
+.exp{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.exp li{background:var(--panel);border-radius:12px;padding:12px 16px;border-inline-start:4px solid var(--ieee)}
+.learn{padding-block:36px 12px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;counter-reset:l}
+.lgrid div{background:var(--panel);border-radius:14px;padding:16px;font-weight:600;font-size:17px;display:flex;gap:12px;align-items:flex-start}
+.lgrid div::before{counter-increment:l;content:counter(l);flex:none;width:34px;height:34px;border-radius:10px;background:var(--ieee);color:#fff;display:grid;place-items:center;font-size:16px}
+.tools-home{padding-block:36px 12px}
+.tcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.tcard{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;background:var(--navy);color:#fff;border-radius:16px;padding:20px;position:relative;overflow:hidden;transition:transform .2s}
+.tcard:hover{transform:translateY(-3px)}
+.tcard .n{font-size:13px;color:#ff8fbd;font-weight:700}
+.tcard h3{margin:0;font-size:22px}
+.tcard p{margin:0;color:#c6d0ea}
+.tcard span.go{margin-top:auto;padding-top:10px;font-weight:700;color:#5fb8f0}
+footer{background:var(--navy);color:#9fb0d6;margin-top:44px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-block:22px}
+footer img{height:30px;display:block}
+footer p{margin:0;font-size:14px}
+/* playground */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.side{background:var(--panel);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;border-top:6px solid var(--weak)}
+.side.s{border-top-color:var(--ieee)}
+.side h2{margin:0;font-size:clamp(20px,2vw,24px);display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.side h2 small{font-size:14px;color:var(--muted);font-weight:400}
+.pr{background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;font-size:17px}
+.lb{display:block;font-size:13px;color:var(--muted);margin-bottom:4px;white-space:normal}
+.seg{border-radius:5px;padding:1px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.out{background:var(--bg);border-radius:10px;padding:14px;min-height:240px;white-space:pre-wrap;line-height:1.75}
+.cur::after{content:"▍";color:var(--acc);animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.meter{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted)}
+.meter i{flex:1;height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.meter i b{display:block;height:100%;width:0;border-radius:5px;transition:width .8s}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.legend span{font-size:14px;padding:4px 10px;border-radius:999px;font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.lesson{margin-top:18px;background:var(--navy);color:#fff;border-radius:14px;padding:16px 18px;font-size:17px}
+.lesson b{color:#ff8fbd}.lesson[hidden]{display:none}
+.t-role{background:light-dark(#ffe1ec,#5a1530)}.t-ctx{background:light-dark(#dcecf8,#123a5c)}.t-task{background:light-dark(#fff1c9,#5a4410)}
+.t-fmt{background:light-dark(#d9f5e6,#123f2a)}.t-ex{background:light-dark(#efe0ff,#3d1e63)}.t-con{background:light-dark(#ffe6d4,#5c2b0e)}
+/* grader */
+.ggrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px}
+@media(max-width:900px){.ggrid{grid-template-columns:minmax(0,1fr)}}
+textarea{width:100%;min-height:260px;resize:vertical;border:2px solid var(--line);border-radius:14px;padding:14px;background:var(--panel);font-size:17px;line-height:1.7}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.row span{color:var(--muted);font-size:14px}
+.score{display:flex;align-items:center;gap:18px;background:var(--navy);color:#fff;border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.ring{--p:0;flex:none;width:110px;height:110px;border-radius:50%;background:conic-gradient(var(--c,#ff4f97) calc(var(--p)*1%),rgba(255,255,255,.15) 0);display:grid;place-items:center}
+.ring b{width:84px;height:84px;border-radius:50%;background:var(--navy);display:grid;place-items:center;font-size:34px;font-variant-numeric:tabular-nums}
+.score h2{margin:0;font-size:clamp(22px,2.4vw,28px);line-height:1.2}
+.score p{margin:4px 0 0;color:#c6d0ea}
+.el{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--panel);border-radius:12px;padding:10px 14px;margin-bottom:8px;border-inline-start:6px solid var(--line)}
+.el.ok{border-inline-start-color:var(--ok)}.el.half{border-inline-start-color:var(--warn)}.el.no{border-inline-start-color:var(--acc)}
+.el .ic{font-size:20px;font-weight:700;width:24px;text-align:center}
+.el.ok .ic{color:var(--ok)}.el.half .ic{color:var(--warn)}.el.no .ic{color:var(--acc)}
+.el h3{margin:0;font-size:17px}.el .pt{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.el p{grid-column:2/4;margin:0;font-size:15px;color:var(--muted)}.el p q{color:var(--ink);font-weight:600}
+/* guide */
+.doms{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:18px}
+.doms button{min-height:80px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.07);color:#fff;text-align:start;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between}
+.doms button b{font-size:19px}.doms button span{font-size:13px;color:#c6d0ea}
+.doms button[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}.doms button[aria-pressed=true] span{color:#fff}
+.need{color:var(--muted);margin:-2px 0 16px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.tool{background:var(--panel);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.tool h3{margin:0;font-size:19px;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.tool h3 small{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--bg);color:var(--muted)}
+.tool h3 small.f{color:var(--ok)}
+.tool p{margin:0;font-size:15px;color:var(--muted)}
+.tool a{font-size:14px;font-weight:600;margin-top:auto}
+.pbox{margin-top:22px;background:var(--navy);color:#fff;border-radius:14px;padding:16px 18px}
+.pbox .ph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.pbox h3{margin:0;font-size:20px}
+.pbox pre{margin:0;white-space:pre-wrap;font:inherit;font-size:17px;line-height:1.75;background:rgba(255,255,255,.07);border-radius:10px;padding:14px}
+.pbox .btn{background:#fff;color:var(--navy);border:0}
+.tip{margin:12px 0 0;color:#c6d0ea;font-size:15px}.tip b{color:#ff8fbd}
+.dt{font-size:clamp(22px,2.4vw,28px);margin:0 0 8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="#home" aria-label="IEEE IUA Student Branch"><img src="assets/ieeeiua-white.png" alt="IEEE IUA"></a>
+<div class="links" id="nav">
+<a href="#home">الرئيسية</a><a href="#playground">ضعيف مقابل قوي</a><a href="#grader">مُقيّم البرومبت</a><a href="#tools">أي أداة لأي مهمة</a>
+</div></div></nav>
+
+<section class="view" id="v-home">
+<div class="band"><div class="wrap hero">
+<div>
+<span class="kick">IEEE IUA Tech Week · ورشة عمل</span>
+<h1>AI Tools &amp; <em>Prompt Engineering</em></h1>
+<p class="lead">هل تستخدم أدوات الذكاء الاصطناعي، لكنك لا تحصل دائماً على النتائج التي تتوقعها؟ الفرق يكمن في كيفية اختيار الأداة المناسبة وتوجيهها بالتعليمات الصحيحة.</p>
+<ul class="facts"><li><b>التاريخ</b>15 ديسمبر 2026</li><li><b>الزمن</b>1:00 ظهراً – 3:00 عصراً</li><li><b>المكان</b>جامعة أفريقيا العالمية (IUA)</li></ul>
+<div class="cta"><a href="#playground">ابدأ التجربة</a><a class="ghost" href="#speaker">تعرّف على المتحدثة</a></div>
+<p class="motto">Learn the Tools. Master the Prompts. Unlock Your Potential.</p>
+</div>
+<div class="poster"><img src="assets/speaker.jpg" alt="بوستر المتحدثة ريان عبد الغني، IEEE IUA Tech Week"></div>
+</div></div>
+<div class="wrap">
+<div class="speaker" id="speaker">
+<div>
+<p class="kick" style="color:var(--acc);margin:0 0 6px">المتحدثة</p>
+<h2 class="sname">ريان عبد الغني<small>RAYAN ABDELGHANI</small></h2>
+<p class="srole">خريجة تقنية المعلومات من جامعة أفريقيا العالمية، مهتمة بمجالات الذكاء الاصطناعي وتعلم الآلة وتحليل البيانات.</p>
+</div>
+<ul class="exp">
+<li>إتمام تدريب SAiR Classical Machine Learning Bootcamp، وتنفيذ مشاريع عملية في مجال تعلم الآلة التقليدي.</li>
+<li>العمل كمحللة بيانات مستقلة لدعم الأبحاث الأكاديمية.</li>
+<li>شغلت منصب نائب رئيس مكتب الميديا في IEEE IUA Student Branch خلال دورة 2025–2026، وتتولى مسؤولية المكتب الأكاديمي بجمعية الحاسوب.</li>
+<li>متطوعة ضمن الفريق التقني لـ VMC 2026.</li>
+</ul>
+</div>
+<div class="learn">
+<h2 class="sec">ماذا سنتعلم في هذه الورشة؟</h2>
+<p class="sub">ستة محاور من الأداة إلى النتيجة الموثوقة.</p>
+<div class="lgrid">
+<div>أبرز أدوات الذكاء الاصطناعي واستخداماتها</div>
+<div>أساسيات هندسة الأوامر (Prompt Engineering) وتحسين النتائج</div>
+<div>توظيف AI في البحث الأكاديمي والتعلم وتنظيم المعلومات</div>
+<div>صناعة المحتوى وإعداد العروض التقديمية باستخدام AI</div>
+<div>تحليل البيانات وحل المشكلات بمساعدة أدوات الذكاء الاصطناعي</div>
+<div>التحقق من النتائج والاستخدام المسؤول للذكاء الاصطناعي</div>
+</div></div>
+<div class="tools-home">
+<h2 class="sec">جرّب بنفسك</h2>
+<p class="sub">ثلاث أدوات تفاعلية تشتغل في المتصفح، وما محتاجة إنترنت.</p>
+<div class="tcards">
+<a class="tcard" href="#playground"><span class="n">الأداة 1</span><h3>برومبت ضعيف مقابل قوي</h3><p>نفس المهمة ببرومبتين، وشوف الفرق في الرد جنب بعض.</p><span class="go">افتح الأداة ←</span></a>
+<a class="tcard" href="#grader"><span class="n">الأداة 2</span><h3>مُقيّم البرومبت</h3><p>اكتب برومبت وخذ درجة من 100 مع اقتراحات للتحسين.</p><span class="go">افتح الأداة ←</span></a>
+<a class="tcard" href="#tools"><span class="n">الأداة 3</span><h3>أي أداة لأي مهمة؟</h3><p>اختار مجالك، تطلع ليك الأدوات المناسبة وبرومبت جاهز.</p><span class="go">افتح الأداة ←</span></a>
+</div></div>
+</div>
+</section>
+
+<section class="view" id="v-playground">
+<div class="band"><div class="wrap vh">
+<h1>نفس المهمة… برومبتين مختلفين</h1>
+<p>اختار مهمة واضغط «تشغيل» عشان تقارن الردين. الألوان في البرومبت القوي بتوضح كل عنصر زاد شنو.</p>
+<div class="chips" id="tabs"></div>
+</div></div>
+<main class="wrap body">
+<div class="bar"><div class="legend" id="legend"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" id="run">▶ تشغيل</button><button class="btn" id="skip">اعرض فوراً</button></div></div>
+<div class="cols">
+<section class="side"><h2>البرومبت الضعيف <small id="wn"></small></h2>
+<div class="pr"><span class="lb">المستخدم كتب:</span><span id="wp"></span></div>
+<div class="meter">الجودة <i><b id="wm" style="background:var(--weak)"></b></i></div>
+<div class="out" id="wo"></div></section>
+<section class="side s"><h2>البرومبت القوي <small id="sn"></small></h2>
+<div class="pr"><span class="lb">المستخدم كتب:</span><span id="sp"></span></div>
+<div class="meter">الجودة <i><b id="sm" style="background:var(--ieee)"></b></i></div>
+<div class="out" id="so"></div></section>
+</div>
+<div class="lesson" id="lesson" hidden></div>
+<p class="foot">الردود مكتوبة مسبقاً كمثال توضيحي عشان المنصة تشتغل بدون إنترنت. جرّب نفس البرومبتين في أي مساعد ذكاء اصطناعي وقارن بنفسك.</p>
+</main>
+</section>
+
+<section class="view" id="v-grader">
+<div class="band"><div class="wrap vh">
+<h1>قيّم البرومبت بتاعك</h1>
+<p>اكتب البرومبت والدرجة بتتغير وإنت بتكتب. كل عنصر ناقص ليهو اقتراح، وزر «كمّل الناقص» بيضيف ليك قالب تملاهو.</p>
+</div></div>
+<main class="wrap body">
+<div class="ggrid">
+<section>
+<textarea id="p" placeholder="مثلاً: أنت مدرّس رياضيات. أنا طالب سنة أولى… اشرح لي…" aria-label="البرومبت"></textarea>
+<div class="row"><span>جرّب مثال:</span><button class="btn" data-s="0">ضعيف</button><button class="btn" data-s="1">متوسط</button><button class="btn" data-s="2">قوي</button></div>
+<div class="row"><button class="btn pri" id="fill">كمّل الناقص</button><button class="btn" id="clr">امسح</button><span id="wc"></span></div>
+</section>
+<section>
+<div class="score"><div class="ring" id="ring"><b id="num">0</b></div><div><h2 id="verdict">ابدأ اكتب…</h2><p id="hint">الدرجة من 100 على ستة عناصر.</p></div></div>
+<div id="els"></div>
+</section></div>
+<p class="foot">التقييم بقواعد ثابتة بتدور على كلمات وإشارات معينة، فهو مرشد للتمرين وما بديل لتجربة البرومبت فعلياً.</p>
+</main>
+</section>
+
+<section class="view" id="v-tools">
+<div class="band"><div class="wrap vh">
+<h1>أي أداة لأي مهمة؟</h1>
+<p>اختار المجال، تطلع ليك أدوات مناسبة وبرومبت بداية جاهز تنسخو وتعدّل الأقواس.</p>
+<div class="doms" id="doms"></div>
+</div></div>
+<main class="wrap body">
+<h2 class="dt" id="dt"></h2><p class="need" id="dn"></p>
+<div class="tgrid" id="tlist"></div>
+<div class="pbox"><div class="ph"><h3>برومبت البداية</h3><button class="btn" id="copy">نسخ</button></div>
+<pre id="pr"></pre><p class="tip" id="tip"></p></div>
+<p class="foot">الخطط المجانية والأسعار بتتغير باستمرار، فاتأكد من موقع الأداة قبل ما تعتمد عليها.</p>
+</main>
+</section>
+
+<footer><div class="wrap">
+<img src="assets/ieeeiua-white.png" alt="IEEE IUA Student Branch">
+<p>IEEE IUA Student Branch · Tech Week 2026 · #IUA_TechWeek</p>
+</div></footer>
+
+<script>
+{
+const T={role:['t-role','الدور'],ctx:['t-ctx','السياق'],task:['t-task','المهمة'],fmt:['t-fmt','التنسيق'],ex:['t-ex','مثال'],con:['t-con','القيود']};
+const S=[
+{n:'بوست إعلان',w:'اكتب بوست عن ورشة الذكاء الاصطناعي',
+s:[['role','أنت مسؤول سوشيال ميديا لفرع طلابي تقني.'],['ctx','عندنا ورشة "أدوات الذكاء الاصطناعي وهندسة البرومبت" يوم الثلاثاء 15 ديسمبر من 1 إلى 3 الظهر في جامعة أفريقيا العالمية، والجمهور طلاب من كل الكليات.'],['task','اكتب بوست فيسبوك يشجعهم يحضروا.'],['fmt','ابدأ بسؤال يشد الانتباه، بعده 3 نقاط بالفوائد، واختم بدعوة واضحة للتسجيل.'],['con','ما يزيد عن 80 كلمة، لغة بسيطة وودودة، بدون مبالغة.']],
+wo:'الذكاء الاصطناعي هو مستقبل العالم! 🚀\nانضموا إلينا في ورشة الذكاء الاصطناعي لتتعرفوا على هذا المجال المثير. الذكاء الاصطناعي يغير كل شيء من حولنا، ومن المهم أن نواكب هذا التطور.\nلا تفوتوا الفرصة!\n#ذكاء_اصطناعي #تقنية',
+so:'بتضيّع ساعات في واجب كان ممكن يخلص في دقائق؟ 🤔\n\nتعال ورشة «أدوات الذكاء الاصطناعي وهندسة البرومبت»:\n• تعرف تكتب برومبت يديك نتيجة من أول مرة\n• تختار الأداة الصح للكود، البحث والتصميم\n• تطبّق عملي على أمثلة من دراستك\n\n📅 الثلاثاء 15 ديسمبر، 1 إلى 3 الظهر\n📍 جامعة أفريقيا العالمية\nسجّل هسي، المقاعد محدودة!',
+q:[25,92],l:'البوست الأول عام وما فيه تاريخ ولا مكان ولا سبب يخليك تحضر. لما <b>أديناهو السياق</b> (متين ووين ولمنو) و<b>شكل محدد</b> و<b>حد للطول</b>، طلع بوست جاهز للنشر.'},
+{n:'شرح مفهوم',w:'اشرح الـ recursion',
+s:[['role','أنت مدرّس برمجة صبور.'],['ctx','أنا طالب سنة أولى، بعرف الـ loops بس الـ recursion ملخبطني وعندي امتحان بكرة.'],['task','اشرح لي الـ recursion.'],['ex','استخدم مثال من الحياة اليومية، وبعده مثال كود Python لحساب المضروب (factorial).'],['fmt','قسّم الشرح: الفكرة، المثال اليومي، الكود، الخطأ الشائع.'],['con','بدون مصطلحات معقدة، وما يزيد عن 150 كلمة.']],
+wo:'الاستدعاء الذاتي (Recursion) هو تقنية برمجية تقوم فيها الدالة باستدعاء نفسها بشكل مباشر أو غير مباشر. يُستخدم في حل المسائل التي يمكن تقسيمها إلى مسائل فرعية متشابهة، مثل خوارزميات الفرز والبحث في الأشجار والرسوم البيانية. يتطلب الاستدعاء الذاتي وجود حالة أساسية (base case) لإيقاف الاستدعاء، وإلا سيحدث تجاوز للمكدس (stack overflow). من أمثلته خوارزمية Quicksort وMerge sort وبرمجة الـ DFS…',
+so:'① الفكرة\nدالة بتحل مشكلة كبيرة بإنها تنادي نفسها على نسخة أصغر من نفس المشكلة، لحدي ما توصل لحالة بسيطة بتعرف إجابتها.\n\n② مثال يومي\nواقف في صف طويل وعايز تعرف ترتيبك. بتسأل الزول القدامك: «إنت رقم كم؟» وهو يسأل القدامه… لحدي أول واحد يقول «أنا 1». بعدها كل واحد يزيد 1 ويرجع الإجابة.\n\n③ الكود\ndef fact(n):\n    if n == 1:        # الحالة البسيطة\n        return 1\n    return n * fact(n - 1)\n\n④ الخطأ الشائع\nتنسى الحالة البسيطة (if n == 1)، فالدالة تنادي نفسها بلا نهاية والبرنامج يقع.',
+q:[35,95],l:'الرد الأول صحيح بس مكتوب لزول فاهم أصلاً. لما قلنا <b>نحن منو</b> (طالب سنة أولى) و<b>طلبنا مثال</b> و<b>قسمنا الشرح</b>، الرد بقى مناسب للمستوى ومفيد قبل الامتحان.'},
+{n:'كود',w:'اكتب كود يتحقق من رقم التلفون',
+s:[['role','أنت مطوّر Python.'],['ctx','بنعمل فورم تسجيل لطلاب سودانيين، والناس بتكتب أرقامها بأشكال مختلفة.'],['task','اكتب دالة تتحقق من رقم موبايل سوداني وترجعه بصيغة موحدة.'],['ex','الأشكال المقبولة: 0912345678 أو ‎+249912345678 أو ‎00249912345678.'],['fmt','الدالة أولاً، بعدها 4 أسطر اختبار.'],['con','بدون مكتبات خارجية، ترجع None لو الرقم غلط.']],
+wo:'import re\n\ndef validate_phone(phone):\n    pattern = r"^\\d{10}$"\n    return bool(re.match(pattern, phone))\n\n# هذا الكود يتحقق من أن الرقم مكون من 10 أرقام.',
+so:'import re\n\ndef normalize_sd_phone(raw):\n    s = re.sub(r"[\\s-]", "", raw)\n    m = re.fullmatch(r"(?:\\+249|00249|0)([19]\\d{8})", s)\n    return "+249" + m.group(1) if m else None\n\nprint(normalize_sd_phone("0912345678"))      # +249912345678\nprint(normalize_sd_phone("+249 91 234 5678")) # +249912345678\nprint(normalize_sd_phone("00249123456789"))  # None\nprint(normalize_sd_phone("12345"))           # None',
+q:[20,90],l:'الكود الأول بيقبل أي 10 أرقام وبيرفض ‎+249. الذكاء الاصطناعي ما بيعرف قواعد الأرقام عندنا إلا لو <b>اديتو أمثلة</b>. <b>السياق والأمثلة والقيود</b> هي الخلت الكود يشتغل في الواقع.'},
+{n:'خطة مذاكرة',w:'اعمل لي جدول مذاكرة',
+s:[['role','أنت مرشد أكاديمي.'],['ctx','عندي امتحان Data Structures بعد 5 أيام. المواضيع: Arrays، Linked Lists، Stacks & Queues، Trees، Sorting. أضعف حاجة عندي Trees، وبقدر أذاكر 3 ساعات في اليوم.'],['task','اعمل لي خطة مذاكرة يوم بيوم.'],['fmt','جدول: اليوم، الموضوع، النشاط، الزمن.'],['con','خلّي اليوم الأخير للمراجعة وحل امتحانات سابقة، وأدي Trees وقت أكتر.']],
+wo:'إليك جدول مذاكرة مقترح:\n- السبت: مذاكرة\n- الأحد: مذاكرة\n- الاثنين: مراجعة\n- الثلاثاء: مذاكرة\n- الأربعاء: راحة\n\nنصائح: نظّم وقتك، نم جيداً، اشرب الماء، وابتعد عن المشتتات.',
+so:'اليوم | الموضوع | النشاط | الزمن\n1 | Arrays + Linked Lists | تلخيص + 10 مسائل | 3 س\n2 | Stacks & Queues | تطبيق بالكود + مسائل | 3 س\n3 | Trees (1) | Binary Trees والـ traversal | 3 س\n4 | Trees (2) + Sorting | BST + مقارنة خوارزميات الترتيب | 3 س\n5 | مراجعة شاملة | امتحانين سابقين بزمن حقيقي + تصحيح | 3 س\n\nملاحظة: Trees أخدت يوم ونص لأنها نقطة ضعفك.',
+q:[15,93],l:'البرومبت الأول ما قال الامتحان في شنو ولا متين، فالرد طلع جدول فاضي. <b>السياق</b> (المواضيع، الأيام، نقطة الضعف) هو أهم عنصر هنا.'},
+{n:'إيميل تدريب',w:'اكتب إيميل أطلب فيه تدريب',
+s:[['role','أنت كاتب محترف للمراسلات الرسمية.'],['ctx','أنا طالب علوم حاسوب سنة تالتة، عملت مشروعين بـ Flutter، وعايز تدريب صيفي في شركة برمجيات محلية.'],['task','اكتب إيميل لمسؤول الموارد البشرية أطلب فيه فرصة تدريب.'],['fmt','عنوان للإيميل، تحية، 3 فقرات قصيرة، خاتمة.'],['con','رسمي بس مش متكلف، أقل من 150 كلمة، واذكر إن السيرة الذاتية مرفقة.']],
+wo:'الموضوع: طلب تدريب\n\nعزيزي السيد/السيدة،\nأكتب إليكم لأطلب فرصة تدريب في شركتكم الموقرة. أنا شخص مجتهد وأحب التعلم وأعتقد أنني سأكون إضافة رائعة لفريقكم.\nشكراً لكم.\nمع التحية',
+so:'الموضوع: طلب تدريب صيفي، مطوّر تطبيقات Flutter\n\nالأستاذ/ة مسؤول الموارد البشرية، تحية طيبة،\n\nأنا طالب في السنة الثالثة علوم حاسوب، وأتابع أعمال شركتكم في تطوير التطبيقات.\n\nبنيت مشروعين بـ Flutter: تطبيق لحجز القاعات الجامعية وتطبيق لتتبع المصروفات، وتعلمت منهم التعامل مع APIs وقواعد البيانات.\n\nأتمنى أكون جزء من فريقكم في تدريب صيفي أتعلم فيه وأساهم بشكل عملي. أرفقت سيرتي الذاتية للاطلاع.\n\nشاكر لوقتكم، وفي انتظار ردكم.\n[الاسم] · [رقم التلفون]',
+q:[30,90],l:'الإيميل الأول ممكن يرسله أي زول لأي شركة، وده بالضبط سبب إنه ما بيتقرأ. لما <b>اديناهو تفاصيلنا</b> و<b>شكل الإيميل</b>، طلع إيميل بيعرض مهارات حقيقية.'}];
+
+const E=[
+{k:'role',n:'الدور',w:15,re:/(^|\s)(أنت|انت|إنت|انتَ|تصرّف|تصرف|بصفتك|كأنك|كانك|اتقمص|دورك)(\s|$)|act as|you are|pretend/i,
+ tip:'قول للذكاء الاصطناعي يتقمص شخصية مين.',eg:'أنت مدرّس برمجة صبور.',tpl:'أنت [الدور: مدرّس / مصمم / مبرمج خبير].'},
+{k:'ctx',n:'السياق',w:20,re:/(^|\s)(أنا|انا|عندي|عندنا|نحن|نحنا|الجمهور|مستواي|مستوى|لطلاب|للطلاب|لأن|عشان|بخصوص|المشروع|الشركة|الامتحان)(\s|$)|\bI am\b|\bI'm\b|\bmy\b|audience|because/i,
+ tip:'وضّح إنت منو، الموضوع لمنو، وليه محتاجو.',eg:'أنا طالب سنة أولى وعندي امتحان بكرة.',tpl:'السياق: أنا [منو]، والموضوع ده عشان [الهدف / الجمهور].'},
+{k:'task',n:'المهمة',w:20,re:/(^|\s)(اكتب|أكتب|اشرح|إشرح|لخص|لخّص|اعمل|أعمل|صمم|صمّم|حلل|حلّل|ترجم|اقترح|قارن|رتب|رتّب|صحح|صحّح|أنشئ|انشئ|ولد|ولّد|حول|حوّل|راجع|ساعدني|جهز|جهّز|ادّيني|اديني|أعطني|اعطني|حدد|اختصر|وضح|وضّح)|\b(write|explain|summari[sz]e|create|generate|list|compare|translate|design|review|fix)\b/i,
+ tip:'ابدأ بفعل واضح: اكتب، اشرح، لخّص، قارن…',eg:'اشرح لي الـ recursion.',tpl:'المطلوب: [فعل واضح + الشيء المطلوب].'},
+{k:'fmt',n:'التنسيق',w:15,re:/جدول|نقاط|قائمة|خطوات|فقرات|فقرة|عنوان|عناوين|بصيغة|بشكل|قسّم|قسم|أعمدة|سطر|أسطر|JSON|markdown|table|bullet|steps|format/i,
+ tip:'حدد شكل الرد: جدول، نقاط، خطوات، عدد الفقرات.',eg:'الرد في جدول: اليوم، الموضوع، الزمن.',tpl:'الشكل: [جدول / نقاط / خطوات / عدد الفقرات].'},
+{k:'ex',n:'الأمثلة',w:15,re:/مثال|أمثلة|امثلة|مثلاً|مثلا|زي كده|على سبيل|على شاكلة|بنفس أسلوب|example|e\.g\.|for instance|«|"/i,
+ tip:'ادّيهو مثال للي عايزو، أو اطلب منو أمثلة.',eg:'زي كده: «0912345678» أو «‎+249912345678».',tpl:'مثال للنتيجة الأنا عايزها: «[مثال]».'},
+{k:'con',n:'القيود',w:15,re:/لا تزيد|ما يزيد|ما تزيد|أقل من|اقل من|أكثر من|بدون|لا تستخدم|ما تستخدم|تجنب|تجنّب|حد أقصى|كلمة|كلمات|فقط|بس |باللغة|بلغة|بالعربي|نبرة|أسلوب|رسمي|بسيطة|بسيط|no more than|under|avoid|without|limit|words/i,
+ tip:'حط حدود: الطول، اللغة، النبرة، الحاجات الممنوعة.',eg:'ما يزيد عن 100 كلمة، لغة بسيطة.',tpl:'القيود: [الطول، اللغة، النبرة، الممنوع].'}];
+const SM=['اكتب لي بحث عن الذكاء الاصطناعي',
+'اشرح لي الذكاء الاصطناعي في نقاط بسيطة عشان عندي عرض تقديمي.',
+'أنت أستاذ جامعي متخصص في الذكاء الاصطناعي.\nأنا طالب سنة تانية هندسة، وعندي عرض تقديمي 5 دقائق لزملائي ما عندهم خلفية تقنية.\nاكتب لي محتوى العرض عن استخدامات الذكاء الاصطناعي في الزراعة بالسودان.\nالشكل: 5 شرائح، كل شريحة عنوان و3 نقاط.\nمثال لنقطة: «حساسات بتقيس رطوبة التربة وتحدد متين تسقي».\nالقيود: لغة بسيطة، بدون مصطلحات معقدة، كل نقطة أقل من 15 كلمة.'];
+
+const D=[
+{n:'برمجة',s:'كتابة كود وتصحيح أخطاء',need:'لما تكتب كود، تفهم كود غيرك، أو تلقى سبب خطأ.',
+t:[['GitHub Copilot','مساعد داخل محرر الكود بيكمّل ويقترح وبيشرح. مجاني للطلاب عبر GitHub Education.','مجاني للطلاب','https://github.com/features/copilot'],
+['Cursor','محرر كود مبني حول الذكاء الاصطناعي، بتكلمو عن المشروع كلو.','نسخة مجانية','https://cursor.com'],
+['Claude','قوي في شرح الكود الطويل وإعادة كتابته وكشف الأخطاء.','نسخة مجانية','https://claude.ai'],
+['ChatGPT','سؤال سريع، شرح خطأ، أو كتابة دالة صغيرة.','نسخة مجانية','https://chatgpt.com']],
+p:'أنت مطوّر [اللغة] خبير ومدرّس صبور.\nأنا طالب [السنة] وبشتغل على [وصف المشروع].\nالكود ده بيطلع الخطأ ده: [الصق الخطأ]\n\n[الصق الكود]\n\nاشرح لي سبب الخطأ في 3 أسطر، بعدها ادّيني الكود المصحح، ووضّح بالتعليقات السطور الاتغيرت.',
+tip:'<b>ما تنسخ وتمشي.</b> اطلب منو يشرح كل تعديل، وإلا حتتعلم أقل وتقع في الامتحان.'},
+{n:'تصميم',s:'صور، بوسترات، شعارات',need:'لما تحتاج بوستر، صورة لعرض، أو فكرة شعار.',
+t:[['Canva','تصميم بوسترات وبوستات بقوالب جاهزة، وفيهو أدوات ذكاء اصطناعي لتوليد الصور والنصوص.','نسخة مجانية','https://www.canva.com'],
+['Ideogram','توليد صور فيها نصوص مكتوبة بوضوح، مناسب للبوسترات.','نسخة مجانية','https://ideogram.ai'],
+['Google Gemini','توليد وتعديل الصور بالكلام من داخل المحادثة.','نسخة مجانية','https://gemini.google.com'],
+['Napkin AI','بيحوّل النص لرسومات توضيحية ومخططات جاهزة.','نسخة مجانية','https://www.napkin.ai']],
+p:'صمّم بوستر لـ [الفعالية] بعنوان «[العنوان]».\nالجمهور: [طلاب جامعة / …].\nالأسلوب: [حديث / بسيط / تقني]، الألوان: [أزرق داكن ووردي].\nالعناصر: [أيقونة دماغ إلكتروني، لابتوب].\nالنص في البوستر: التاريخ [..] والمكان [..] فقط.\nالمقاس: مربع للانستغرام.',
+tip:'<b>صِف الأسلوب والألوان والمقاس.</b> ولو النص العربي طلع مكسّر في الصورة، ولّد الصورة بدون نص وأضف الكلام بعدين في Canva.'},
+{n:'بحث علمي',s:'مراجع وأوراق علمية',need:'لما تحتاج مصادر موثوقة لبحث تخرج أو تقرير.',
+t:[['Perplexity','بحث في الويب بيرد عليك مع روابط المصادر.','نسخة مجانية','https://www.perplexity.ai'],
+['NotebookLM','ارفع ملفاتك ومراجعك، واسألو منها هي بس مع الإشارة للمكان.','مجاني','https://notebooklm.google.com'],
+['Elicit','بيلقى أوراق علمية ويلخص نتائجها في جدول.','نسخة مجانية','https://elicit.com'],
+['Consensus','سؤال علمي، والإجابة مبنية على أوراق محكّمة.','نسخة مجانية','https://consensus.app']],
+p:'أنت باحث أكاديمي في مجال [المجال].\nأنا بكتب بحث تخرج عن [الموضوع] في [البلد / السياق].\nلقى لي 5 أوراق علمية منشورة بعد [السنة] عن [السؤال البحثي].\nلكل ورقة: العنوان، المؤلفين، السنة، النتيجة الأساسية في سطرين، والرابط.\nلو ما متأكد من ورقة، قول كده بدل ما تألف.',
+tip:'<b>الذكاء الاصطناعي ممكن يألّف مراجع ما موجودة.</b> افتح كل رابط بنفسك قبل ما تكتب المرجع في البحث.'},
+{n:'كتابة',s:'تقارير، إيميلات، مقالات',need:'لما تكتب أو تراجع تقرير، إيميل رسمي، أو مقال.',
+t:[['Claude','كتابة طويلة بأسلوب طبيعي، ومراجعة النصوص وإعادة صياغتها.','نسخة مجانية','https://claude.ai'],
+['ChatGPT','مسودات سريعة وأفكار وإعادة صياغة.','نسخة مجانية','https://chatgpt.com'],
+['Grammarly','تصحيح القواعد والأسلوب في الإنجليزي.','نسخة مجانية','https://www.grammarly.com'],
+['QuillBot','إعادة صياغة وتلخيص النصوص الإنجليزية.','نسخة مجانية','https://quillbot.com']],
+p:'أنت محرر لغوي محترف.\nده [نوع النص: تقرير / إيميل / مقال] كتبتو لـ [الجمهور]:\n\n[الصق النص]\n\nراجعو من ناحية الوضوح والقواعد والتسلسل. ادّيني:\n1) النسخة المحسنة\n2) قائمة بأهم 5 تعديلات وسببها\nحافظ على أسلوبي وما تزيد الطول أكتر من 10٪.',
+tip:'<b>اكتب المسودة الأولى بنفسك</b> وخلّي الأداة تراجع. النتيجة بتطلع بصوتك إنت، مش بصوت الآلة.'},
+{n:'مذاكرة',s:'فهم، تلخيص، اختبار نفسك',need:'لما تذاكر لامتحان وعايز تفهم أو تختبر نفسك.',
+t:[['NotebookLM','ارفع محاضراتك، يطلع ليك ملخص وأسئلة وحتى بودكاست صوتي منها.','مجاني','https://notebooklm.google.com'],
+['ChatGPT','اطلب منو يختبرك سؤال سؤال ويصحح ليك.','نسخة مجانية','https://chatgpt.com'],
+['Claude','شرح المفاهيم الصعبة بمستويات مختلفة وأمثلة.','نسخة مجانية','https://claude.ai'],
+['Google Gemini','مرتبط بخدمات قوقل، وبيقرا الصور والملفات الكبيرة.','نسخة مجانية','https://gemini.google.com']],
+p:'أنت مدرّس [المادة] صبور.\nعندي امتحان في [الموضوع] بعد [المدة]، ومستواي [مبتدئ / متوسط].\nاختبرني بـ 5 أسئلة، سؤال واحد كل مرة، وانتظر إجابتي.\nبعد كل إجابة: قول لي صح أو غلط، واشرح السبب في سطرين.\nفي الآخر: ادّيني أضعف نقطتين عندي أراجعهم.',
+tip:'<b>خلّيهو يسألك، ما يجاوب ليك.</b> الاختبار الذاتي بيثبّت المعلومة أكتر من قراية الملخص.'},
+{n:'عروض تقديمية',s:'شرائح وعروض',need:'لما تجهز عرض لمحاضرة، مشروع، أو مسابقة.',
+t:[['Gamma','بيعمل عرض كامل من وصف أو مستند، وتعدلو بعدها.','نسخة مجانية','https://gamma.app'],
+['Canva','قوالب عروض كتيرة ومولد شرائح بالذكاء الاصطناعي.','نسخة مجانية','https://www.canva.com'],
+['Napkin AI','رسومات ومخططات توضيحية تحطها في الشرائح.','نسخة مجانية','https://www.napkin.ai'],
+['Claude / ChatGPT','كتابة المحتوى وهيكلة الشرائح وملاحظات المتحدث.','نسخة مجانية','https://claude.ai']],
+p:'أنت خبير في العروض التقديمية.\nعندي عرض [المدة] دقائق عن [الموضوع] لـ [الجمهور].\nاعمل لي هيكل من [العدد] شرائح.\nلكل شريحة: عنوان قصير، 3 نقاط ما تزيد عن 10 كلمات، اقتراح لصورة أو رسم، وملاحظة للمتحدث في سطرين.\nابدأ بشريحة تشد الانتباه واختم بشريحة فيها خلاصة واحدة.',
+tip:'<b>المحتوى أول، التصميم بعدين.</b> جهّز الهيكل هنا، بعدها الصقو في Gamma أو Canva.'}];
+
+const $=id=>document.getElementById(id);
+/* router */
+const V=['home','playground','grader','tools'];
+function route(){const h=location.hash.slice(1);let v=V.includes(h)?h:'home';
+  if(h=='speaker'){v='home'}
+  for(const n of V)$('v-'+n).classList.toggle('on',n==v);
+  for(const a of $('nav').children){if(a.getAttribute('href')=='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+  requestAnimationFrame(()=>h=='speaker'?$('speaker').scrollIntoView():scrollTo(0,0));
+  document.title=(v=='home'?'':({playground:'ضعيف مقابل قوي',grader:'مُقيّم البرومبت',tools:'أي أداة لأي مهمة'})[v]+' · ')+'AI Tools & Prompt Engineering · IEEE IUA';}
+addEventListener('hashchange',route);
+/* playground */
+let cur=0,timer=null;
+$('legend').innerHTML=Object.values(T).map(([c,n])=>`<span class="${c}">${n}</span>`).join('');
+$('tabs').innerHTML=S.map((s,i)=>`<button data-i="${i}" aria-pressed="${i==0}">${s.n}</button>`).join('');
+const blank='<span class="lb">رد الذكاء الاصطناعي</span>';
+function show(i){cur=i;clearInterval(timer);const s=S[i];
+  for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.i==i);
+  $('wp').textContent=s.w;$('wn').textContent=s.w.split(/\s+/).length+' كلمات';
+  $('sp').innerHTML=s.s.map(([t,x])=>`<span class="seg ${T[t][0]}" title="${T[t][1]}">${x}</span>`).join(' ');
+  $('sn').textContent=s.s.map(x=>x[1]).join(' ').split(/\s+/).length+' كلمة';
+  $('wo').innerHTML=$('so').innerHTML=blank;$('wm').style.width=$('sm').style.width='0';$('lesson').hidden=true}
+function finish(){const s=S[cur];$('wm').style.width=s.q[0]+'%';$('sm').style.width=s.q[1]+'%';$('lesson').innerHTML=s.l;$('lesson').hidden=false}
+function run(instant){const s=S[cur];clearInterval(timer);
+  const w=document.createElement('span'),o=document.createElement('span');
+  $('wo').innerHTML=$('so').innerHTML=blank;$('wo').append(w);$('so').append(o);
+  if(instant||matchMedia('(prefers-reduced-motion:reduce)').matches){w.textContent=s.wo;o.textContent=s.so;finish();return}
+  let a=0,b=0;w.className=o.className='cur';
+  timer=setInterval(()=>{a=Math.min(s.wo.length,a+3);b=Math.min(s.so.length,b+3);
+    w.textContent=s.wo.slice(0,a);o.textContent=s.so.slice(0,b);if(a>=s.wo.length)w.className='';
+    if(a>=s.wo.length&&b>=s.so.length){o.className='';clearInterval(timer);finish()}},22)}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
+$('run').onclick=()=>run(false);$('skip').onclick=()=>run(true);
+document.addEventListener('keydown',e=>{if(!$('v-playground').classList.contains('on')||/TEXTAREA|BUTTON|A/.test(e.target.tagName))return;
+  if(e.key==' '||e.key=='Enter'){e.preventDefault();run(false)}
+  if(e.key=='ArrowLeft')show((cur+1)%S.length);if(e.key=='ArrowRight')show((cur+S.length-1)%S.length)});
+show(0);
+/* grader */
+const ta=$('p');
+function grade(){
+  const t=ta.value.trim(),words=t?t.split(/\s+/).length:0;let sc=0;
+  const tm=t.split('\n').filter(l=>!/\[[^\]]*\]/.test(l)).join('\n'),pend=t.split('\n').filter(l=>/\[[^\]]*\]/.test(l)).length;
+  const r=E.map(e=>{const m=tm.match(e.re);let st=m?'ok':'no',pts=m?e.w:0;
+    if(m&&e.k=='ctx'&&words<12){st='half';pts=Math.round(e.w/2)}sc+=pts;return{e,st,pts,m:m?m[0].trim():''}});
+  if(words&&words<6)sc=Math.min(sc,30);
+  $('wc').textContent=words?words+' كلمة':'';$('num').textContent=sc;$('ring').style.setProperty('--p',sc);
+  $('ring').style.setProperty('--c',sc>=80?'#35c47c':sc>=50?'#f0a73a':'#ff4f97');
+  const miss=r.filter(x=>x.st!='ok').length;
+  $('verdict').textContent=!words?'ابدأ اكتب…':sc>=85?'برومبت ممتاز':sc>=60?'كويس، فاضل شوية':sc>=35?'محتاج تفاصيل أكتر':'ضعيف، الرد حيطلع عام';
+  $('hint').textContent=pend>0&&t?`فيه ${pend} سطر لسه فيهو أقواس [ ]. املاها عشان تتحسب.`:!words?'الدرجة من 100 على ستة عناصر.':miss?`ناقصك ${miss} من 6 عناصر. شوف الاقتراحات تحت.`:'كل العناصر موجودة. جرّبو هسي في أي مساعد ذكاء اصطناعي.';
+  $('els').innerHTML=r.map(({e,st,pts,m})=>`<div class="el ${st}"><span class="ic">${st=='ok'?'✓':st=='half'?'!':'✗'}</span><h3>${e.n}</h3><span class="pt">${pts}/${e.w}</span><p>${st=='ok'?`لقينا: <q>${m.replace(/[<>&]/g,'')}</q>`:st=='half'?'موجود بس قصير، زِد تفاصيل عن نفسك أو الجمهور.':`${e.tip} مثلاً: <q>${e.eg}</q>`}</p></div>`).join('');
+  try{localStorage.setItem('pg-draft',ta.value)}catch(_){}
+  return r}
+ta.oninput=grade;
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ta.value=SM[b.dataset.s];grade()});
+$('fill').onclick=()=>{const r=grade(),add=r.filter(x=>x.st=='no').map(x=>x.e.tpl);
+  if(add.length){ta.value=(ta.value.trim()?ta.value.trim()+'\n':'')+add.join('\n');grade();ta.focus()}};
+$('clr').onclick=()=>{ta.value='';grade();ta.focus()};
+try{ta.value=localStorage.getItem('pg-draft')||''}catch(_){}
+grade();
+/* guide */
+let dc=0;
+$('doms').innerHTML=D.map((d,i)=>`<button data-i="${i}" aria-pressed="false"><b>${d.n}</b><span>${d.s}</span></button>`).join('');
+function dom(i){dc=i;const d=D[i];
+  for(const b of $('doms').children)b.setAttribute('aria-pressed',b.dataset.i==i);
+  $('dt').textContent='أدوات '+d.n;$('dn').textContent=d.need;
+  $("tlist").innerHTML=d.t.map(([n,w,f,u])=>`<article class="tool"><h3>${n}<small class="${f.startsWith('مجاني')?'f':''}">${f}</small></h3><p>${w}</p><a href="${u}" target="_blank" rel="noopener">${u.replace(/^https:\/\/(www\.)?/,'')}</a></article>`).join('');
+  $('pr').textContent=d.p;$('tip').innerHTML=d.tip;$('copy').textContent='نسخ';
+  try{localStorage.setItem('tg-dom',i)}catch(_){}}
+$('doms').onclick=e=>{const b=e.target.closest('button');if(b)dom(+b.dataset.i)};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(D[dc].p);$('copy').textContent='اتنسخ ✓'}
+  catch(_){const r=document.createRange();r.selectNodeContents($('pr'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copy').textContent='حدد وانسخ يدوي'}};
+let st=0;try{st=+localStorage.getItem('tg-dom')||0}catch(_){}
+dom(st<D.length?st:0);
+route();
+}
+</script>
+</body>
+</html>
