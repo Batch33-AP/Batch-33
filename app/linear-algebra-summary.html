@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://jpkroxvpeqkxbxzfapgy.supabase.co https://batch33-ap.github.io; base-uri 'none'; form-action 'none'">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-18QPC22JLC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-18QPC22JLC",(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())?{page_location:"https://app.batch33/"+(location.pathname.split("/").pop()||"index.html")+location.hash}:{});</script>
+<meta name="theme-color" content="#0f191e">
+<title>الجبر الخطي · الملخص · Batch 33</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--bg:#0f191e;--card:#16242b;--ink:#dce7eb;--mute:#93a8b0;--line:#2a3e47;--main:#4fc1cb;--on-main:#062528;--soft:#1c3a42;
+--def:#4fc1cb;--rule:#8fb3ff;--ex:#63d394;--warn:#f2c14e;--tip:#c59bff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;font-size:16.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+main{max-width:760px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--main)}
+bdi.l{unicode-bidi:isolate;direction:ltr}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(15,25,30,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 16px}
+.top a.back{text-decoration:none;font-weight:700;font-size:.9rem;white-space:nowrap}
+.top .tt{flex:1;min-width:0;font-weight:700;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.top .pg{font-family:var(--mono);font-size:.8rem;color:var(--mute);white-space:nowrap}
+.prog{height:3px;background:linear-gradient(90deg,var(--main),#37f2a0);width:0;transition:width .2s}
+/* cover */
+.cover{margin:18px 0 8px;padding:22px 18px;border-radius:20px;border:1px solid #2e5b62;background:radial-gradient(120% 140% at 100% 0,#16404a 0,#10262c 45%,#121c22 100%);position:relative;overflow:hidden}
+.cover small{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;color:#7fd6e0;direction:ltr;text-align:right}
+.cover h1{margin:6px 0 2px;font-size:1.75rem;line-height:1.4}
+.cover .en{direction:ltr;text-align:right;font-family:var(--mono);color:#8fb3c2;font-size:.95rem}
+.cover p{margin:10px 0 0;color:var(--mute);font-size:.95rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.meta span{font-size:.8rem;padding:3px 10px;border-radius:999px;background:#0c1a1f;border:1px solid var(--line);color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:14px 0 4px;font-size:.82rem;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:middle}
+/* toc */
+.toc{margin:16px 0;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.toc h2{margin:0 0 8px;font-size:1.05rem}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.toc a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;text-decoration:none;color:var(--ink);background:#111d23;border:1px solid transparent}
+.toc a:hover{border-color:var(--line)}
+.toc .n{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;background:var(--soft);color:var(--main)}
+.toc .t{flex:1;min-width:0}
+.toc .d{flex:none;font-size:.75rem;color:var(--mute)}
+.toc a.done .n{background:#14301f;color:#63d394}
+.toc a.done .d{color:#63d394}
+/* lecture */
+.lec{margin:26px 0 0;padding-top:6px}
+.lec-h{display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#123039,#152229);border:1px solid #2e5b62}
+.lec-h .n{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:var(--mono);font-weight:800;font-size:1.15rem;background:var(--main);color:var(--on-main)}
+.lec-h h2{margin:0;font-size:1.22rem;line-height:1.5}
+.lec-h p{margin:2px 0 0;color:var(--mute);font-size:.9rem}
+h3{font-size:1.05rem;margin:22px 0 6px;color:#e8f6fb;display:flex;align-items:center;gap:8px}
+h3::before{content:"";width:4px;height:1.1em;border-radius:2px;background:var(--main)}
+p{margin:8px 0}
+ul.pl{margin:6px 0;padding-inline-start:22px}
+ul.pl li{margin:3px 0}
+/* boxes */
+.bx{position:relative;margin:12px 0;padding:12px 14px 12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--c);overflow-wrap:anywhere;break-inside:avoid}
+.bx .lb{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:800;color:var(--c);margin-bottom:2px}
+.bx .hd{font-weight:800;font-size:1.02rem;margin:0 0 2px}
+.bx .hd .en{font-family:var(--mono);font-weight:500;font-size:.85rem;color:var(--mute);margin:0 8px;display:inline-block}
+.bx p{margin:4px 0}
+.bx.def{--c:var(--def)}
+.bx.rule{--c:var(--rule)}
+.bx.ex{--c:var(--ex)}
+.bx.warn{--c:var(--warn);background:#221f12;border-color:#4a4120}
+.bx.tip{--c:var(--tip)}
+.steps{margin:6px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding-inline-start:30px;margin:6px 0;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.25em;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:800;background:#14301f;color:var(--ex);font-family:var(--mono)}
+.ans{margin-top:8px;padding:6px 10px;border-radius:10px;background:#14301f;color:#bff0d2;font-weight:700;display:inline-block}
+/* math */
+.m{font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Noto Serif","Times New Roman",serif;font-size:1.08em;unicode-bidi:isolate;direction:ltr;padding:0 1px}
+.mblock .m{white-space:nowrap}
+.m sub,.m sup{font-size:.7em;line-height:0}
+.mblock{background:#0a1216;border:1px solid #22343c;border-radius:12px;padding:8px 14px;margin:8px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mblock div{margin:5px 0;white-space:nowrap;text-align:center}
+.mblock div.ar{white-space:normal;font-weight:700}
+.mat{display:inline-flex;vertical-align:middle;position:relative;margin:3px 4px;padding:1px 7px}
+.mat .mg{display:inline-grid;gap:2px 12px;text-align:center;line-height:1.4}
+.mat::before,.mat::after{content:"";position:absolute;top:0;bottom:0;width:5px;border:1.6px solid currentColor}
+.mat.brk::before{left:0;border-right:0}.mat.brk::after{right:0;border-left:0}
+.mat.det::before{left:1px;width:0;border-width:0 0 0 1.6px}.mat.det::after{right:1px;width:0;border-width:0 1.6px 0 0}
+/* code */
+.code{direction:ltr;text-align:left;font-family:var(--mono);font-size:.88rem;line-height:1.6;background:#0a1216;border:1px solid #22343c;border-radius:12px;padding:10px 12px;margin:8px 0;overflow-x:auto;white-space:pre;font-variant-ligatures:none;-webkit-overflow-scrolling:touch}
+.out{direction:ltr;text-align:left;font-family:var(--mono);font-size:.86rem;background:#0d1a12;border:1px dashed #2f5a3c;color:#bff0d2;border-radius:10px;padding:6px 12px;margin:4px 0 8px;white-space:pre;overflow-x:auto;font-variant-ligatures:none}
+.out::before{content:"Output ▸ ";color:#63d394;font-weight:700}
+/* table */
+.tw{overflow-x:auto;margin:10px 0;border-radius:12px;border:1px solid var(--line);-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:100%}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+th{background:#12242b;color:#cfeff3;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child,th:first-child{text-align:start}
+/* keys + check */
+.keys{margin:16px 0 0;padding:14px;border-radius:16px;background:linear-gradient(135deg,#1d2a14,#16242b);border:1px solid #3b5a2a}
+.keys h4{margin:0 0 6px;color:#a6e37a;font-size:1rem}
+.keys ol{margin:0;padding-inline-start:22px}
+.keys li{margin:4px 0}
+.lec-f{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.lec-f button,.lec-f a{flex:1 1 200px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 14px;border-radius:12px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.lec-f button{border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.lec-f button[aria-pressed="true"]{background:#14301f;border-color:#2f6b44;color:#8ff0b5}
+.lec-f a{border:1px solid var(--main);background:transparent;color:var(--main)}
+.end{margin:30px 0 0;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:center}
+.end .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.end .row a{flex:1 1 180px;min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid var(--main);text-decoration:none;font-weight:700}
+.end .row a.pri{background:var(--main);color:var(--on-main)}
+footer{margin:26px 0 0;text-align:center;color:var(--mute);font-size:.8rem;line-height:1.9}
+.totop{position:fixed;bottom:16px;left:16px;z-index:15;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(22,36,43,.95);color:var(--main);font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.on{opacity:1;pointer-events:auto}
+:focus-visible{outline:3px solid #e09b16;outline-offset:2px}
+@media (max-width:420px){body{font-size:16px}.cover h1{font-size:1.5rem}.lec-h h2{font-size:1.1rem}}
+/* print */
+@media print{
+ :root{--bg:#fff;--card:#fff;--ink:#111;--mute:#555;--line:#c9d3d6;--main:#0f5c66;--def:#0f7c88;--rule:#2f5bd3;--ex:#1d8a4a;--warn:#a87400;--tip:#7a3fc9}
+ @page{size:A4;margin:14mm 13mm 16mm}
+ :root{color-scheme:light}
+ html{background:#fff}
+ body{background:#fff;color:#111;font-size:11.5pt;line-height:1.75}
+ main{max-width:none;padding:0}
+ .top,.totop,.lec-f,.end .row,.toc .d,.noprint{display:none!important}
+ .cover{background:#eef7f8;border-color:#9cc7cc;break-after:avoid}
+ .cover small,.cover .en{color:#2b6670}.cover p,.meta span{color:#333}
+ .meta span{background:#fff}
+ .toc{break-after:page;background:#fff}.toc a{background:#f4f8f9;color:#111}.toc .n{background:#d9eef0;color:#0f5c66}
+ .lec{break-before:page;margin-top:0}
+ .lec-h{background:#e7f3f5;border-color:#9cc7cc}.lec-h .n{background:#0f5c66;color:#fff}.lec-h p{color:#444}
+ h3{color:#0b3d44;break-after:avoid}
+ .bx{background:#fff}.bx.warn{background:#fff8e6;border-color:#e6cf8c}
+ .mblock,.code{background:#f5f7f8;border-color:#d5dde0;color:#111;white-space:pre-wrap;overflow:visible}
+ .mblock div{white-space:normal}
+ .out{background:#eef8f1;border-color:#9bcfae;color:#0f4d26}
+ .ans{background:#e5f4ea;color:#0f4d26}
+ .steps li::before{background:#e5f4ea}
+ .tw{overflow:visible;border-color:#c9d3d6}th{background:#e7f3f5;color:#0b3d44}
+ .keys{background:#f3f9ee;border-color:#b9d9a3;break-inside:avoid}.keys h4{color:#2f6b14}
+ table{min-width:0!important}
+ table,tr,.bx,.keys,.mblock,.code{break-inside:avoid}
+ a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<script type="application/json" id="data">{"slug": "linear-algebra", "title": "الجبر الخطي", "en": "Linear Algebra", "intro": "ثمانية فصول من حل الأنظمة الخطية لحد القيم الذاتية وتطبيقات المتجهات، بالتعريفات والنظريات وأمثلة الكراسة محلولة خطوة بخطوة. صحّحنا الأخطاء الحسابية الموجودة في الكراسة، ونبّهنا عليها في مربعات «انتبه».", "meta": ["أمثلة الكراسة محلولة ومراجَعة"], "lectures": [{"n": 1, "title": "حل الأنظمة الخطية", "goal": "نكتب النظام بالصيغة العامة والمصفوفية، ونحله بالحذف والتعويض وقاعدة كرامر.", "blocks": [{"t": "h", "text": "الصيغة العامة والشكل المصفوفي"}, {"t": "def", "title": "النظام الخطي", "text": "نظام من $n$ معادلة، كل معادلة مجموع حدود من الدرجة الأولى في المتغيرات:", "math": "a_{11}x_1 + a_{12}x_2 + … + a_{1n}x_n = b_1\n⋮\na_{n1}x_1 + a_{n2}x_2 + … + a_{nn}x_n = b_n", "after": "في الرمز $a_{ij}$: الدليل الأول $i$ **رقم المعادلة** (الصف)، والتاني $j$ **رقم المتغير** (العمود). مثلاً $a_{23}$ معامل $x_3$ في المعادلة الثانية."}, {"t": "rule", "title": "الصيغة المصفوفية", "math": "AX = B", "table": [["الرمز", "اسمه في المقرر", "مثال لنظام 3 معادلات"], ["$A$", "مصفوفة **المعاملات**", "$M[a₁₁,a₁₂,a₁₃;a₂₁,a₂₂,a₂₃;a₃₁,a₃₂,a₃₃]$"], ["$X$", "مصفوفة **المتغيرات**", "$M[x₁;x₂;x₃]$"], ["$B$", "مصفوفة **الحد المطلق**", "$M[b₁;b₂;b₃]$"]]}, {"t": "ex", "title": "مصفوفة المعاملات للنظام $3x + 2y = 4$ و$−2x + 5y = −6$", "steps": ["كل صف = معاملات معادلة واحدة بالترتيب $x$ ثم $y$.", "الصف الأول $(3, 2)$، والتاني $(−2, 5)$."], "ans": "$A = M[3,2;-2,5]$"}, {"t": "warn", "text": "الكراسة كتبت المعادلة التانية $5y − 2x + 6 = 0$. رتّب المتغيرات أولاً ($−2x + 5y = −6$) قبل ما تكتب المصفوفة، وإلا حتختار $M[3,2;5,-2]$ الغلط. وما تخلط $B$ (الحد المطلق) مع $A$."}, {"t": "h", "text": "طريقتا الحذف والتعويض"}, {"t": "ex", "title": "طريقة الحذف: $3x + 2y = 4$ و$5y − 2x = −6$", "steps": ["نضرب الأولى في **2** والتانية في **3**: $6x + 4y = 8$ و$15y − 6x = −18$.", "بالجمع يُحذف $x$: $19y = −10$ ⇐ $y = −10/19$.", "نعوّض في الأولى: $3x = 4 − 2y = 4 + 20/19 = 96/19$ ⇐ $x = 32/19$."], "ans": "$x = 32/19$ و$y = −10/19$"}, {"t": "ex", "title": "طريقة التعويض للنظام نفسه", "steps": ["الخطوة الأولى: نعزل $x$ من المعادلة الأولى: $x = (4 − 2y)/3$.", "نعوّض في التانية ونضرب في 3: $15y − 2(4 − 2y) = −18$ ⇐ $15y − 8 + 4y = −18$.", "$19y = −10$ ⇐ $y = −10/19$، ثم $x = 32/19$."], "ans": "نفس الحل"}, {"t": "tip", "text": "اختيار المضاعفات في الحذف: نخلي معامل المتغير المحذوف متساوياً ومتعاكس الإشارة. هنا $3 × 2 = 6$ و$−2 × 3 = −6$. ومثال سريع: $x + y = 7$ و$x − y = 1$ ⇐ بالجمع $2x = 8$ ⇐ الحل $(4, 3)$."}, {"t": "h", "text": "المحددات وقاعدة كرامر"}, {"t": "rule", "title": "محدد $2 × 2$", "math": "D[a,b;c,d] = ad − bc", "after": "مثال: $D[3,2;-2,5] = 15 − (−4) = 19$."}, {"t": "rule", "title": "محدد $3 × 3$ بالفك على الصف الأول", "math": "Δ = a₁₁·D[a₂₂,a₂₃;a₃₂,a₃₃] − a₁₂·D[a₂₁,a₂₃;a₃₁,a₃₃] + a₁₃·D[a₂₁,a₂₂;a₃₁,a₃₂]", "after": "كل عنصر يُضرب في المحدد الصغير الناتج من **حذف صفه وعموده**، والإشارات بالتناوب $+ − +$."}, {"t": "ex", "title": "$D[1,2,0;3,1,4;2,0,1]$", "steps": ["$1·(1·1 − 4·0) = 1$.", "$−2·(3·1 − 4·2) = −2·(−5) = 10$.", "$+0·(…) = 0$."], "ans": "$11$"}, {"t": "rule", "title": "قاعدة كرامر", "en": "Cramer's rule", "math": "x_j = Δ_j / Δ          Δ = |A|", "after": "$Δ$ محدد مصفوفة المعاملات، و$Δ_j$ محددها بعد وضع **عمود الحد المطلق** مكان **العمود** $j$ (عمود المتغير المطلوب). يعني $x_1 = Δ_1/Δ$ و$x_2 = Δ_2/Δ$ و$x_3 = Δ_3/Δ$."}, {"t": "ex", "title": "كرامر للنظام $2x + y = 5$ و$x + 3y = 10$", "steps": ["$Δ = D[2,1;1,3] = 6 − 1 = 5$.", "$Δ_x = D[5,1;10,3] = 15 − 10 = 5$ ⇐ $x = 5/5 = 1$.", "$Δ_y = D[2,5;1,10] = 20 − 5 = 15$ ⇐ $y = 15/5 = 3$."], "ans": "$(1, 3)$"}, {"t": "ex", "title": "كرامر لثلاث معادلات: $x + y + z = 6$ و$2x − y + z = 3$ و$x + 2y − z = 2$", "steps": ["$Δ = D[1,1,1;2,-1,1;1,2,-1] = 1(1 − 2) − 1(−2 − 1) + 1(4 + 1) = 7$.", "$Δ_1 = D[6,1,1;3,-1,1;2,2,-1] = 7$ ⇐ $x = 1$.", "$Δ_2 = D[1,6,1;2,3,1;1,2,-1] = 14$ ⇐ $y = 2$.", "$Δ_3 = D[1,1,6;2,-1,3;1,2,2] = 21$ ⇐ $z = 3$."], "ans": "$(1, 2, 3)$"}, {"t": "warn", "text": "في كرامر نستبدل **عموداً** وليس صفاً. و$x_j = Δ_j/Δ$ وليس $Δ/Δ_j$. وفي فك المحدد، الحد الأوسط إشارته **سالبة**: $−a₁₂·D[a₂₁,a₂₃;a₃₁,a₃₃]$."}], "keys": ["$AX = B$: $A$ المعاملات، $X$ المتغيرات، $B$ الحد المطلق. و$a_{ij}$: $i$ المعادلة و$j$ المتغير.", "مثال الكراسة: نضرب في 2 و3 ⇐ $19y = −10$ ⇐ $y = −10/19$ و$x = 32/19$.", "التعويض يبدأ بـ $x = (4 − 2y)/3$.", "$D[a,b;c,d] = ad − bc$، وفك $3 × 3$ بالإشارات $+ − +$.", "كرامر: $x_j = Δ_j/Δ$ بعد وضع عمود الثوابت مكان العمود $j$."]}, {"n": 2, "title": "الفضاء الإقليدي النوني $R^n$", "goal": "تعريف $R^n$ وتساوي المتجهات، والعمليات القياسية وخواصها، والضرب الداخلي الإقليدي، والطول والمسافة.", "blocks": [{"t": "def", "title": "الفضاء النوني", "en": "Euclidean n-space", "text": "لو $n$ عدد صحيح موجب، فالقوس النوني المرتب متتالية من $n$ عدد حقيقي $(a_1, a_2, …, a_n)$. وفئة **كل** الأقواس النونية المرتبة تسمى الفضاء النوني $R^n$.", "items": ["$n = 2$: **زوج مرتب** $(a_1, a_2)$.", "$n = 3$: **ثلاثي مرتب** $(a_1, a_2, a_3)$.", "نعتبر القوس نقطة أو متجهاً، ويمكن كتابته أفقياً أو **رأسياً** (عموداً) بنفس المعنى."]}, {"t": "def", "title": "تساوي متجهين", "text": "$U = V$ في $R^n$ إذا تساوت المركبات المتناظرة كلها: $u_1 = v_1$ و$u_2 = v_2$ … و$u_n = v_n$.", "after": "مثال: $(a + 1, 4) = (3, b − 2)$ ⇐ $a = 2$ و$b = 6$، إذن $a + b = 8$."}, {"t": "warn", "text": "تساوي **الطول** ما بيكفي للتساوي: $(3, 4)$ و$(4, 3)$ طول كل منهما 5 لكنهما مختلفان. التساوي مركبة بمركبة."}, {"t": "h", "text": "العمليات القياسية"}, {"t": "table", "head": ["العملية", "التعريف", "مثال: $U = (1, −2, 3)$ و$V = (4, 0, −1)$"], "rows": [["الجمع", "$U + V = (u_1 + v_1, …, u_n + v_n)$", "$U + V = (5, −2, 2)$"], ["الضرب القياسي ($k$ عدد حقيقي)", "$kU = (ku_1, …, ku_n)$", "$−3(2, −1, 0, 5) = (−6, 3, 0, −15)$"], ["المتجه الصفري", "$0 = (0, 0, …, 0)$", ""], ["سالب $U$ (معكوسه بالنسبة للجمع)", "$−U = (−u_1, …, −u_n)$", "$U + (−U) = 0$"], ["الطرح", "$V − U = V + (−U)$", "$V − U = (3, 2, −4)$"]]}, {"t": "p", "text": "الجمع والضرب في عدد قياسي يسميان معاً **العمليات القياسية** على $R^n$."}, {"t": "rule", "title": "نظرية: خواص العمليات ($U, V, W ∈ R^n$ و$k, l$ أعداد)", "items": ["$U + V = V + U$ (الإبدال).", "$U + (V + W) = (U + V) + W$ (التجميع).", "$U + 0 = 0 + U = U$.", "$U + (−U) = 0$، يعني $U − U = 0$.", "$k(U + V) = kU + kV$.", "$k(lU) = (kl)U$.", "$(k + l)U = kU + lU$.", "$1U = U$."]}, {"t": "warn", "text": "الكراسة كتبت الخاصية السادسة $k(lU) = kl + U$، وده خطأ نسخ. الصحيح $k(lU) = (kl)U$. وخيارات زي $(k + l)U = kU · lU$ أو $k(U + V) = kU + V$ كلها غلط."}, {"t": "h", "text": "الضرب الداخلي الإقليدي"}, {"t": "def", "title": "الضرب الداخلي الإقليدي", "en": "Euclidean inner product", "math": "U · V = u_1v_1 + u_2v_2 + … + u_nv_n", "after": "الناتج **عدد** (مش متجه): مجموع حواصل ضرب المركبات المتناظرة. لما $n = 2$ أو $3$ يبقى هو الضرب القياسي (dot product) المعروف."}, {"t": "ex", "title": "$U = (−1, 3, 5, 7)$ و$V = (5, 4, 7, 6)$", "steps": ["$U · V = (−1)(5) + (3)(4) + (5)(7) + (7)(6)$", "$= −5 + 12 + 35 + 42$"], "ans": "$84$"}, {"t": "warn", "text": "الكراسة كتبت ناتج المثال **18**، والصحيح **84**. ومثال تاني: $(2, −1, 3) · (1, 4, 2) = 2 − 4 + 6 = 4$ (عدد، مش $(2, −4, 6)$)."}, {"t": "rule", "title": "نظرية: خواص الضرب الداخلي", "items": ["$U · V = V · U$ (إبدالي، وليس $−(V · U)$).", "$(U + V) · W = U · W + V · W$.", "$(kU) · V = k(U · V)$.", "$V · V ≥ 0$، و$V · V = 0$ إذا وفقط إذا $V = 0$."]}, {"t": "ex", "title": "فك $(3U + 2V) · (4U + V)$", "steps": ["$= 12(U · U) + 3(U · V) + 8(V · U) + 2(V · V)$", "وبما أن $V · U = U · V$ نجمع الحدين الأوسطين: $3 + 8 = 11$."], "ans": "$12(U · U) + 11(U · V) + 2(V · V)$"}, {"t": "h", "text": "المقياس والمسافة الإقليدية"}, {"t": "rule", "title": "المقياس (الطول) والمسافة", "math": "‖U‖ = (U · U)^{1/2} = √(u_1^2 + u_2^2 + … + u_n^2)\nd(U, V) = ‖U − V‖ = √((u_1 − v_1)^2 + … + (u_n − v_n)^2)"}, {"t": "ex", "title": "$U = (1, 3, −2, 7)$ و$V = (0, 7, 2, 2)$", "steps": ["$‖U‖ = √(1 + 9 + 4 + 49) = √63 = 3√7$.", "$U − V = (1, −4, −4, 5)$.", "$d(U, V) = √(1 + 16 + 16 + 25) = √58$."], "ans": "$‖U‖ = 3√7$ و$d = √58$"}, {"t": "tip", "text": "أمثلة سريعة: $‖(3, −4)‖ = √25 = 5$. والمسافة بين $(2, −1, 4)$ و$(5, 3, 4)$: $√(9 + 16 + 0) = 5$. ما تنسَ الجذر: الخيار $58$ بدل $√58$ فخ."}], "keys": ["$R^n$ = فئة كل الأقواس النونية المرتبة. $n = 2$ زوج مرتب، و$n = 3$ ثلاثي مرتب.", "التساوي مركبة بمركبة، وتساوي الطول ما بيكفي.", "$U · V = Σ u_iv_i$ عدد، ومثال الكراسة $84$ (مش 18).", "خواص: $U · V = V · U$، $k(lU) = (kl)U$، $V · V = 0 ⇔ V = 0$.", "$‖U‖ = (U · U)^{1/2}$ و$d(U, V) = ‖U − V‖$: $3√7$ و$√58$ في مثال الكراسة."]}, {"n": 3, "title": "الفضاء الخطي العام والتركيب الخطي", "goal": "بديهيات الفضاء الخطي، ونظرية خواصه، والفضاءات الجزئية، والتركيب الخطي وتمارينه.", "blocks": [{"t": "def", "title": "الفضاء الخطي", "en": "Vector space", "text": "$V$ فئة اختيارية معرّف عليها عمليتان: **الجمع** (لكل $U, V$ عنصر $U + V$) و**الضرب في عدد قياسي** (لكل $k$ و$U$ عنصر $kU$ يسمى المضاعف القياسي). لو تحققت البديهيات التالية لكل $U, V, W$ ولكل $k, l$، تسمى $V$ فضاءً خطياً وعناصرها **متجهات**."}, {"t": "table", "head": ["#", "البديهية", "اسمها"], "rows": [["1", "$U + V ∈ V$", "الانغلاق تحت الجمع"], ["2", "$U + V = V + U$", "الإبدال"], ["3", "$U + (V + W) = (U + V) + W$", "التجميع"], ["4", "يوجد $0$ في $V$ بحيث $0 + U = U + 0 = U$", "العنصر الصفري"], ["5", "لكل $U$ يوجد $−U$ بحيث $U + (−U) = 0$", "السالب (المعكوس الجمعي)"], ["6", "$kU ∈ V$", "الانغلاق تحت الضرب"], ["7", "$k(U + V) = kU + kV$", "التوزيع على جمع المتجهات"], ["8", "$(k + l)U = kU + lU$", "التوزيع على جمع الأعداد"], ["9", "$k(lU) = (kl)U$", "تجميع الضرب"], ["10", "$1U = U$", "الواحد"]]}, {"t": "warn", "text": "ما تخلط بين بديهية **الصفر** (وجود $0$) وبديهية **السالب** (وجود $−U$). والصيغ المغلوطة الشائعة في الخيارات: $(k + l)U = kU · lU$ و$k(U + V) = kU + V$ و$kU = U + k$."}, {"t": "rule", "title": "نظرية: خواص أي فضاء خطي ($U ∈ V$ و$k$ عدد)", "items": ["$0U = 0$ (الصفر العددي × متجه = المتجه الصفري).", "$k0 = 0$.", "$(−1)U = −U$.", "إذا $kU = 0$ فإن $k = 0$ **أو** $U = 0$."]}, {"t": "ex", "title": "برهان $0U = 0$ و$(−1)U = −U$", "steps": ["نبدأ بـ $0U = (0 + 0)U = 0U + 0U$.", "نضيف $−0U$ للطرفين ⇐ $0U = 0$.", "$U + (−1)U = 1U + (−1)U = (1 + (−1))U = 0U = 0$ ⇐ إذن $(−1)U$ هو سالب $U$."]}, {"t": "warn", "text": "من $kU = 0$ نستنتج $k = 0$ **أو** $U = 0$، وليس الاتنين معاً."}, {"t": "h", "text": "الفضاءات الجزئية"}, {"t": "def", "title": "الفضاء الجزئي", "en": "Subspace", "text": "فئة جزئية $W$ من فضاء خطي $V$ تكون هي نفسها فضاءً خطياً بنفس العمليتين."}, {"t": "rule", "title": "نظرية الفضاء الجزئي", "text": "لو $W$ فيها متجه أو أكثر من $V$، فهي فضاء جزئي **إذا وفقط إذا**:", "items": ["$U, V ∈ W$ ⇐ $U + V ∈ W$ (مغلقة تحت الجمع).", "$U ∈ W$ و$k$ أي عدد ⇐ $kU ∈ W$ (مغلقة تحت الضرب)."], "after": "نتيجة: **المتجه الصفري** لازم يكون في كل فضاء جزئي، لأن $0U = 0$."}, {"t": "table", "head": ["الفئة في $R^2$", "فضاء جزئي؟", "السبب"], "rows": [["$(x, 2x)$", "نعم", "$(a, 2a) + (b, 2b) = (a + b, 2(a + b))$ و$k(a, 2a) = (ka, 2ka)$"], ["$(x, x + 1)$", "لا", "ما فيها الصفر"], ["$x ≥ 0$ (المركبة الأولى غير سالبة)", "لا", "$(−1)(1, 0) = (−1, 0)$ يطلع بره: غير مغلقة تحت الضرب في **سالب**"], ["المتجهات اللي طولها 1", "لا", "ما فيها الصفر، وغير مغلقة"]]}, {"t": "h", "text": "التركيب الخطي"}, {"t": "def", "title": "التركيبة الخطية", "en": "Linear combination", "math": "W = k_1v_1 + k_2v_2 + … + k_rv_r", "after": "$W$ تركيبة خطية من $v_1, …, v_r$ إذا أمكن كتابته بالشكل ده لأعداد $k_i$: **جمع وضرب في أعداد فقط**. مثلاً $2U − 5V$ تركيب خطي، أما $U^2 + 3V$ و$1/U + 4V$ و$U · V$ (عدد) فلا."}, {"t": "ex", "title": "$U = (1, 2, −1)$ و$V = (6, 4, 2)$: اكتب $W = (9, 2, 7)$ تركيبة خطية", "steps": ["$k_1U + k_2V = W$ ⇐ $k_1 + 6k_2 = 9$ و$2k_1 + 4k_2 = 2$ و$−k_1 + 2k_2 = 7$.", "من أول معادلتين: $k_1 = −3$ و$k_2 = 2$.", "نتحقق في التالتة: $3 + 4 = 7$ ✓."], "ans": "$W = −3U + 2V$"}, {"t": "ex", "title": "هل $W' = (4, −1, 8)$ تركيبة خطية من $U$ و$V$؟ (الكراسة تركته تمريناً)", "steps": ["$k_1 + 6k_2 = 4$ و$2k_1 + 4k_2 = −1$ ⇐ $k_2 = 9/8$ و$k_1 = −11/4$.", "المركبة التالتة: $−k_1 + 2k_2 = 11/4 + 9/4 = 5 ≠ 8$."], "ans": "ليست تركيبة خطية"}, {"t": "ex", "title": "تمارين الكراسة", "steps": ["قيمة $k$ اللي تخلي $(3, 1, k)$ تركيباً من $(1, 0, 2)$ و$(1, 1, 1)$: المركبة التانية ⇐ $c_2 = 1$، والأولى ⇐ $c_1 = 2$، إذن $k = 2·2 + 1 = 5$.", "$c_1(2, 1) + c_2(−1, 3) = (5, −4)$: $2c_1 − c_2 = 5$ و$c_1 + 3c_2 = −4$ ⇐ $c_2 = 2c_1 − 5$ ⇐ $7c_1 = 11$ ⇐ $c_1 = 11/7$ و$c_2 = −13/7$.", "$v_1 = (1, 2)$ و$v_2 = (0, 1)$: $3v_1 − 2v_2 = (3, 6) − (0, 2) = (3, 4)$."]}, {"t": "ex", "title": "تركيب خطي من مصفوفات: $A = M[0,1;1,2]$ و$B = M[0,1;-1,2]$", "steps": ["$3A = M[0,3;3,6]$ و$2B = M[0,2;-2,4]$.", "نجمع عنصراً بعنصر."], "ans": "$3A + 2B = M[0,5;1,10]$"}, {"t": "warn", "text": "الكراسة ظلّلت $(3, 8)$ كناتج لـ $3v_1 − 2v_2$، والصحيح $(3, 4)$ مع $v_2 = (0, 1)$. و$(3, 8)$ يطلع بس لو $v_2 = (0, −1)$."}], "keys": ["الفضاء الخطي = فئة بعمليتين تحقق البديهيات العشر (الانغلاق، الإبدال، التجميع، الصفر، السالب، …، $1U = U$).", "$0U = 0$ و$(−1)U = −U$، و$kU = 0$ ⇐ $k = 0$ أو $U = 0$.", "الفضاء الجزئي: مغلق تحت الجمع والضرب، ويحوي الصفر دائماً.", "التركيب الخطي $k_1v_1 + … + k_rv_r$، ومثال الكراسة $W = −3U + 2V$، و$W'$ ليس تركيباً.", "$k = 5$، و$c_1 = 11/7$ و$c_2 = −13/7$، و$3A + 2B = M[0,5;1,10]$."]}, {"n": 4, "title": "الاستقلال الخطي والأساس", "goal": "متى تكون فئة متجهات مستقلة خطياً، وكيف نختبر ذلك، وما شرطا الأساس.", "blocks": [{"t": "def", "title": "الاستقلال الخطي", "en": "Linear independence", "text": "لفئة $S = {v_1, …, v_n}$، المعادلة $k_1v_1 + … + k_nv_n = 0$ ليها دائماً **الحل التافه** $k_1 = … = k_n = 0$.", "items": ["لو الحل التافه هو **الحل الوحيد** ⇐ $S$ **مستقلة خطياً**.", "لو في حلول تانية (غير صفرية) ⇐ $S$ **غير مستقلة** (مرتبطة خطياً)."]}, {"t": "rule", "title": "حالات جاهزة", "items": ["فئة فيها **المتجه الصفري** ⇐ غير مستقلة دائماً ($1·0 + 0·v_2 + … = 0$ حل غير تافه).", "لو متجه في الفئة **تركيب خطي** من الباقيين ($W = aU + bV$) ⇐ الفئة مرتبطة، لأن $aU + bV − W = 0$.", "متجهان أحدهما مضاعف للآخر مرتبطان: $(2, 4) = 2(1, 2)$ ⇐ $2(1, 2) − (2, 4) = 0$.", "متجه واحد غير صفري مستقل، ومتجهان غير متوازيين في $R^2$ مستقلان."]}, {"t": "h", "text": "اختبار الاستقلال: أمثلة الكراسة"}, {"t": "ex", "title": "$v_1 = (2, −1, 0, 3)$ و$v_2 = (1, 2, 5, −1)$ و$v_3 = (7, −1, 5, 8)$", "steps": ["$3v_1 = (6, −3, 0, 9)$، و$3v_1 + v_2 = (7, −1, 5, 8) = v_3$.", "إذن $3v_1 + v_2 − v_3 = 0$ بمعاملات غير صفرية."], "ans": "غير مستقلة"}, {"t": "ex", "title": "كثيرات حدود في $P_2$: $p_1 = 1 − x$ و$p_2 = 5 + 3x − 2x^2$ و$p_3 = 1 + 3x − x^2$", "steps": ["$3p_1 − p_2 + 2p_3$: الثوابت $3 − 5 + 2 = 0$.", "معاملات $x$: $−3 − 3 + 6 = 0$، ومعاملات $x^2$: $2 − 2 = 0$."], "ans": "$3p_1 − p_2 + 2p_3 = 0$ ⇐ غير مستقلة", "after": "الكراسة كتبت $p_3 = 1 + 3x − x$ بدون أس، والصحيح $−x^2$ (وإلا ما بتطلع العلاقة صفر)."}, {"t": "ex", "title": "هل $v_1 = (1, −2, 3)$ و$v_2 = (5, 6, −1)$ و$v_3 = (3, 2, 1)$ مستقلة؟", "steps": ["$k_1v_1 + k_2v_2 + k_3v_3 = 0$ بالمركبات:", "$k_1 + 5k_2 + 3k_3 = 0$ و$−2k_1 + 6k_2 + 2k_3 = 0$ و$3k_1 − k_2 + k_3 = 0$.", "بالحل: $k_3 = t$ و$k_1 = k_2 = −t/2$ (تحقق: $−t/2 − 5t/2 + 3t = 0$).", "في حلول غير تافهة (مثلاً $t = 2$: $−v_1 − v_2 + 2v_3 = 0$)."], "ans": "غير مستقلة"}, {"t": "tip", "text": "لو عدد المتجهات = عدد المركبات، اختصار: محدد المصفوفة اللي أعمدتها المتجهات. محدد $≠ 0$ ⇐ مستقلة، ومحدد $= 0$ ⇐ مرتبطة. مثلاً $D[1,0;1,1] = 1$ ⇐ $(1, 1)$ و$(0, 1)$ مستقلان، ومحدد المثال السابق $= 0$."}, {"t": "h", "text": "الأساس"}, {"t": "def", "title": "الأساس (أو البعد)", "en": "Basis", "text": "الفئة المنتهية $S = {v_1, …, v_r}$ في $V$ تسمى أساساً لـ $V$ إذا تحقق الشرطان **معاً**:", "items": ["$S$ **مستقلة خطياً**.", "$S$ **تولّد** (تنشئ) $V$: كل متجه في $V$ يُكتب تركيبة خطية من متجهات $S$."]}, {"t": "table", "head": ["الفئة", "أساس لـ $R^2$؟", "السبب"], "rows": [["${(1, 0), (0, 1)}$", "نعم", "مستقلان، و$(a, b) = a(1, 0) + b(0, 1)$"], ["${(1, 2), (2, 4)}$", "لا", "مرتبطان"], ["${(0, 0), (1, 0)}$", "لا", "فيها الصفر"], ["${(1, 0)}$", "لا", "متجه واحد ما بيولّد $R^2$"]]}, {"t": "warn", "text": "شرط واحد ما بيكفي: مستقلة **فقط** أو تولّد **فقط** ما تبقى أساساً. و«تولّد» معناها التركيبات الخطية تغطي الفضاء، مش إن المتجهات متعامدة أو طولها 1."}], "keys": ["الحل التافه موجود دائماً. مستقلة = هو الحل الوحيد.", "فئة فيها الصفر، أو فيها متجه تركيب خطي من الباقين ⇐ مرتبطة.", "$3v_1 + v_2 − v_3 = 0$، و$3p_1 − p_2 + 2p_3 = 0$.", "مثال $(1, −2, 3), (5, 6, −1), (3, 2, 1)$: $k_1 = k_2 = −t/2$ و$k_3 = t$ ⇐ غير مستقلة.", "الأساس = مستقلة خطياً + تولّد الفضاء، مثل ${(1, 0), (0, 1)}$ لـ $R^2$."]}, {"n": 5, "title": "الطول والزاوية في فضاءات الضرب الداخلي", "goal": "المعيار والمسافة بضرب داخلي عام، وخواصهما، ومتباينتا كوشي والمثلث، والزاوية بين متجهين.", "blocks": [{"t": "p", "text": "نستخدم **متباينة كوشي** (كوشي-شوارتز) عشان نعمّم الطول والمسافة والزاوية لأي فضاء فيه ضرب داخلي $⟨U, V⟩$."}, {"t": "def", "title": "المعيار والمسافة", "en": "Norm & distance", "math": "‖U‖ = ⟨U, U⟩^{1/2}\nd(U, V) = ‖U − V‖ = ⟨U − V, U − V⟩^{1/2}", "after": "مع الضرب الداخلي الإقليدي نرجع لـ $‖U‖ = √(u_1^2 + … + u_n^2)$. (الكراسة كتبت $⟨U, V⟩^{1/2}$ في مكان واحد، والصحيح $⟨U, U⟩^{1/2}$.)"}, {"t": "ex", "title": "ضرب داخلي موزون في $R^2$: $⟨U, V⟩ = 3u_1v_1 + 2u_2v_2$، مع $U = (1, 0)$ و$V = (0, 1)$", "steps": ["$‖U‖ = (3·1·1 + 2·0·0)^{1/2} = √3$.", "$U − V = (1, −1)$ ⇐ $d(U, V) = (3·1·1 + 2·(−1)(−1))^{1/2} = √5$.", "وللمتجه $W = (1, 1)$: $⟨W, W⟩ = 3 + 2 = 5$ ⇐ $‖W‖ = √5$."], "ans": "$‖U‖ = √3$ و$d(U, V) = √5$"}, {"t": "warn", "text": "مع الضرب الموزون الطول **مختلف** عن الإقليدي: $‖(1, 0)‖ = √3$ مش 1، و$d = √5$ مش $√2$. استخدم الأوزان 3 و2 دائماً."}, {"t": "h", "text": "خواص الطول والمسافة"}, {"t": "table", "head": ["خواص الطول", "خواص المسافة"], "rows": [["$‖U‖ ≥ 0$", "$d(U, V) ≥ 0$"], ["$‖U‖ = 0$ إذا وفقط إذا $U = 0$", "$d(U, V) = 0$ إذا وفقط إذا $U = V$"], ["$‖kU‖ = |k| ‖U‖$", "$d(U, V) = d(V, U)$ (التماثل)"], ["$‖U + V‖ ≤ ‖U‖ + ‖V‖$ (متباينة المثلث)", "$d(U, V) ≤ d(U, W) + d(W, V)$ (متباينة المثلث)"]]}, {"t": "ex", "title": "إذا $‖U‖ = 4$، فما $‖−3U‖$؟", "steps": ["$‖−3U‖ = |−3| · ‖U‖ = 3 × 4$"], "ans": "$12$ (مش $−12$)"}, {"t": "warn", "text": "الكراسة كتبت خاصية المثلث للمسافة $d(U, V) = d(U, W) + d(W, V) = 0$، وده خطأ. الصحيح **متباينة**: $d(U, V) ≤ d(U, W) + d(W, V)$. وخيار $d(U, V) = −d(V, U)$ غلط: المسافة متماثلة."}, {"t": "h", "text": "متباينتا كوشي والمثلث"}, {"t": "rule", "title": "متباينة كوشي", "en": "Cauchy–Schwarz", "math": "⟨U, V⟩^2 ≤ ⟨U, U⟩⟨V, V⟩\n⟨U, V⟩^2 ≤ ‖U‖^2 ‖V‖^2\n|⟨U, V⟩| ≤ ‖U‖ ‖V‖", "after": "السطر التاني لأن $‖U‖^2 = ⟨U, U⟩$، والتالت **بأخذ الجذر التربيعي**."}, {"t": "ex", "title": "برهان متباينة المثلث $‖U + V‖ ≤ ‖U‖ + ‖V‖$", "steps": ["$‖U + V‖^2 = ⟨U + V, U + V⟩ = ⟨U, U⟩ + 2⟨U, V⟩ + ⟨V, V⟩$.", "$≤ ⟨U, U⟩ + 2|⟨U, V⟩| + ⟨V, V⟩$.", "$≤ ‖U‖^2 + 2‖U‖ ‖V‖ + ‖V‖^2$ ← **هنا استخدمنا كوشي** ($|⟨U, V⟩| ≤ ‖U‖ ‖V‖$).", "$= (‖U‖ + ‖V‖)^2$، ونأخذ الجذر."]}, {"t": "h", "text": "الزاوية بين متجهين"}, {"t": "rule", "title": "الزاوية", "math": "−1 ≤ ⟨U, V⟩ / (‖U‖ ‖V‖) ≤ 1\ncos θ = ⟨U, V⟩ / (‖U‖ ‖V‖)          0 ≤ θ ≤ π", "after": "من كوشي النسبة بين −1 و1، فتوجد زاوية **وحيدة** $θ$ بين $0$ و$π$. ولو $⟨U, V⟩ = 0$ ⇐ $θ = π/2$ (متعامدان)."}, {"t": "ex", "title": "$cos θ$ بين $U = (4, 3, 1, −2)$ و$V = (−2, 1, 2, 3)$ في $R^4$", "steps": ["$⟨U, V⟩ = −8 + 3 + 2 − 6 = −9$.", "$‖U‖ = √(16 + 9 + 1 + 4) = √30$.", "$‖V‖ = √(4 + 1 + 4 + 9) = √18 = 3√2$.", "$cos θ = −9/(√30 · √18) = −9/(6√15) = −√15/10 ≈ −0.387$."], "ans": "$cos θ = −√15/10$"}, {"t": "warn", "text": "الكراسة كتبت $‖V‖ = √10$، والصحيح $√18 = 3√2$، فالناتج $−√15/10$. وانتبه: الزاوية بين $0$ و$π$ (مش $2π$)، والمقام **حاصل ضرب** الطولين مش مجموعهما، والدالة $cos$ مش $sin$."}], "keys": ["$‖U‖ = ⟨U, U⟩^{1/2}$ و$d(U, V) = ‖U − V‖$.", "مع $⟨U, V⟩ = 3u_1v_1 + 2u_2v_2$: $‖(1, 0)‖ = √3$ و$d = √5$.", "$‖kU‖ = |k| ‖U‖$، والمسافة متماثلة، والمثلث متباينة $≤$.", "كوشي: $⟨U, V⟩^2 ≤ ⟨U, U⟩⟨V, V⟩$، وبالجذر $|⟨U, V⟩| ≤ ‖U‖ ‖V‖$.", "$cos θ = ⟨U, V⟩/(‖U‖ ‖V‖)$ و$0 ≤ θ ≤ π$، ومثال الكراسة $−√15/10$."]}, {"n": 6, "title": "التحويلات الخطية", "goal": "تعريف التحويل الخطي، والتحويلان الصفري والمحايد، وخواص التحويل، ومصفوفته.", "blocks": [{"t": "def", "title": "الدالة بين فضاءين", "text": "لو $F$ تلازم **كل** متجه من $V$ متجهاً **وحيداً** من $W$، نقول إن $F$ ترسم (تطبق) $V$ إلى $W$ ونكتب $F: V → W$. ولو $W = F(V)$ نقول إن $W$ **صورة** $V$ بتأثير $F$."}, {"t": "ex", "title": "$F(x, y) = (x, x + y, x − y)$", "steps": ["المدخل زوج مرتب والمخرج ثلاثي مرتب ⇐ $F: R^2 → R^3$.", "$F(2, 3) = (2, 2 + 3, 2 − 3)$."], "ans": "$(2, 5, −1)$"}, {"t": "def", "title": "التحويل الخطي", "en": "Linear transformation", "text": "$F: V → W$ تحويل خطي إذا تحقق لكل $U, V$ ولكل عدد $k$:", "math": "F(U + V) = F(U) + F(V)\nF(kU) = kF(U)", "after": "يعني يحفظ **الجمع** ويحفظ **الضرب في عدد**."}, {"t": "table", "head": ["التحويل", "التعريف", "ملاحظة"], "rows": [["الصفري", "$T: V → W$ و$T(V) = 0$ لكل $V$", "$T(U + V) = 0 = T(U) + T(V)$ و$T(kU) = 0 = kT(U)$"], ["المحايد", "$T: V → V$ و$T(V) = V$", "يرجّع كل متجه لنفسه"]]}, {"t": "rule", "title": "خواص أي تحويل خطي $T: V → W$", "items": ["$T(0) = 0$، لأن $T(0) = T(0V) = 0·T(V) = 0$.", "$T(−V) = −T(V)$، لأن $T((−1)V) = (−1)T(V)$.", "$T(V − W) = T(V) − T(W)$."], "after": "مثال: $T(V) = (2, −5)$ ⇐ $T(−V) = (−2, 5)$."}, {"t": "tip", "text": "أسرع اختبار لعدم الخطية: احسب $F(0)$. لو $≠ 0$ فهي **ليست** خطية. مثلاً $F(x, y) = (x + 1, y)$ تعطي $F(0, 0) = (1, 0)$. أما $(2x, 3y)$ و$(x + y, x − y)$ و$(y, x)$ فخطية."}, {"t": "h", "text": "مصفوفة التحويل الخطي"}, {"t": "rule", "title": "طريقة إيجاد المصفوفة", "text": "أي تحويل خطي على فضاء منتهي البعد ممكن نعامله كضرب في مصفوفة:", "items": ["نطبّق $T$ على متجهات الأساس القياسي $e_1 = (1, 0, …)$ و$e_2 = (0, 1, …)$ …", "نضع الصور $T(e_1), T(e_2), …$ **أعمدةً** للمصفوفة.", "للتحويل $T: R^n → R^m$ المصفوفة حجمها $m × n$ (صفوف بعدد مركبات الصورة، وأعمدة بعدد أساس المجال)."]}, {"t": "ex", "title": "$T: R^3 → R^4$ و$T(x_1, x_2, x_3) = (x_1 + x_2, x_1 − x_2, x_3, x_1)$", "steps": ["$T(e_1) = T(1, 0, 0) = (1, 1, 0, 1)$.", "$T(e_2) = T(0, 1, 0) = (1, −1, 0, 0)$.", "$T(e_3) = T(0, 0, 1) = (0, 0, 1, 0)$.", "نضعها أعمدة ⇐ مصفوفة $4 × 3$."], "ans": "$A = M[1,1,0;1,-1,0;0,0,1;1,0,0]$", "after": "الكراسة كتبت $R^2 → R^4$ و$x_2 − x_1$ في مكان، والصحيح كما فوق ($R^3$ و$x_1 − x_2$). تحقق: $A · M[1;2;3] = M[3;-1;3;1] = T(1, 2, 3)$."}, {"t": "ex", "title": "$T(x, y) = (2x + y, x − 3y)$", "steps": ["$T(e_1) = (2, 1)$ و$T(e_2) = (1, −3)$، ونضعهما عمودين."], "ans": "$M[2,1;1,-3]$"}, {"t": "warn", "text": "الصور توضع **أعمدة** مش صفوف: الخيار $M[1,1,0,1;1,-1,0,0;0,0,1,0]$ ($3 × 4$) غلط. وطريقة سريعة: صف المصفوفة $i$ = معاملات المركبة $i$ من الصورة."}], "keys": ["$F: V → W$ تلازم كل متجه في $V$ متجهاً وحيداً في $W$، و$F(x, y) = (x, x + y, x − y)$ من $R^2$ إلى $R^3$.", "التحويل الخطي: $F(U + V) = F(U) + F(V)$ و$F(kU) = kF(U)$.", "الصفري $T(V) = 0$، والمحايد $T(V) = V$.", "$T(0) = 0$ و$T(−V) = −T(V)$، فلو $F(0) ≠ 0$ فهي غير خطية.", "المصفوفة: $T(e_j)$ أعمدة، وحجمها $m × n$ لـ $R^n → R^m$ ($4 × 3$ في مثال الكراسة)."]}, {"n": 7, "title": "القيم والمتجهات الذاتية", "goal": "المعادلة المميزة لإيجاد القيم الذاتية، ثم حل $(A − λI)V = 0$ لإيجاد المتجهات الذاتية.", "blocks": [{"t": "rule", "title": "الخطوات", "en": "Eigenvalues & eigenvectors", "math": "det(A − λI) = 0\n(A − λI)V = 0", "after": "السطر الأول **المعادلة المميزة**: نطرح $λ$ من عناصر **القطر** ونساوي المحدد بالصفر، فنطلع القيم الذاتية. السطر التاني: لكل $λ$ نحل النظام المتجانس فنطلع المتجه الذاتي (غير صفري)."}, {"t": "ex", "title": "$A = M[4,1;2,3]$: القيم الذاتية", "steps": ["$det(A − λI) = D[4-λ,1;2,3-λ] = (4 − λ)(3 − λ) − (1)(2)$.", "$= λ^2 − 7λ + 10 = 0$.", "$(λ − 5)(λ − 2) = 0$."], "ans": "$λ_1 = 5$ و$λ_2 = 2$"}, {"t": "ex", "title": "$A = M[4,1;2,3]$: المتجهات الذاتية", "steps": ["$λ = 5$: $A − 5I = M[-1,1;2,-2]$ ⇐ $−x + y = 0$ ⇐ $x = 1$, $y = 1$ ⇐ $V_1 = (1, 1)$.", "$λ = 2$: $A − 2I = M[2,1;2,1]$ ⇐ $2x + y = 0$ ⇐ $x = 1$, $y = −2$ ⇐ $V_2 = (1, −2)$."], "ans": "$V_1 = (1, 1)$ و$V_2 = (1, −2)$"}, {"t": "ex", "title": "$B = M[2,0,0;1,3,0;-2,4,5]$ (مثلثية سفلية)", "steps": ["$det(B − λI) = (2 − λ)(3 − λ)(5 − λ)$ ⇐ $λ = 2, 3, 5$.", "$λ = 2$: $x + y = 0$ و$−2x + 4y + 3z = 0$ ⇐ $y = −x$ و$z = 2x$ ⇐ $V_1 = (1, −1, 2)$.", "$λ = 3$: $B − 3I = M[-1,0,0;1,0,0;-2,4,2]$ ⇐ $x = 0$ و$4y + 2z = 0$ ⇐ $V_2 = (0, 1, −2)$.", "$λ = 5$: $B − 5I = M[-3,0,0;1,-2,0;-2,4,0]$ ⇐ $x = 0$, $y = 0$ و$z$ حرة ⇐ $V_3 = (0, 0, 1)$."], "ans": "$(1, −1, 2)$ و$(0, 1, −2)$ و$(0, 0, 1)$"}, {"t": "tip", "title": "اختصارات بتوفر وقت", "items": ["المصفوفة **المثلثية** (أو القطرية): القيم الذاتية = عناصر القطر. مثلاً $M[3,0;8,-1]$ ⇐ $3$ و$−1$.", "مجموع القيم الذاتية = مجموع عناصر القطر (الأثر): $5 + 2 = 4 + 3 = 7$.", "حاصل ضرب القيم الذاتية = المحدد: $5 × 2 = 10 = 12 − 2$.", "للمصفوفة $2 × 2$: المعادلة المميزة $λ^2 − tλ + d = 0$، حيث $t$ الأثر و$d$ المحدد."]}, {"t": "warn", "text": "أي مضاعف غير صفري للمتجه الذاتي متجه ذاتي برضو: $(2, 2)$ يصلح مكان $(1, 1)$. وانتبه للإشارة: $det(A − λI)$ مش $det(A + λI)$، و$λ^2 − 7λ + 10$ مش $λ^2 + 7λ + 10$. وفي المثلثية القيم من **القطر** مش من العناصر تحته (8 في $M[3,0;8,-1]$ مش قيمة ذاتية)."}, {"t": "tip", "text": "تحقق سريع: $AV = λV$. مثلاً $M[4,1;2,3] · M[1;-2] = M[2;-4] = 2 · M[1;-2]$ ✓."}], "keys": ["القيم الذاتية من $det(A − λI) = 0$، والمتجهات من $(A − λI)V = 0$.", "$A = M[4,1;2,3]$: $λ^2 − 7λ + 10 = 0$ ⇐ $λ = 5, 2$.", "متجهاتها: $λ = 5$ ⇐ $(1, 1)$، و$λ = 2$ ⇐ $(1, −2)$.", "$B$ المثلثية: $λ = 2, 3, 5$ بمتجهات $(1, −1, 2)$ و$(0, 1, −2)$ و$(0, 0, 1)$.", "مثلثية ⇐ القيم = القطر. مجموع القيم = الأثر، وضربها = المحدد."]}, {"n": 8, "title": "تطبيقات المتجهات", "goal": "الشغل بالضرب الداخلي، والعزم بالضرب الاتجاهي، ومساحة متوازي الأضلاع.", "blocks": [{"t": "rule", "title": "الشغل المبذول", "en": "Work", "math": "W = F · d", "after": "الشغل كمية **قياسية** (عدد)، فيُحسب بالضرب **الداخلي** بين القوة $F$ والإزاحة $d$."}, {"t": "ex", "title": "صندوق يُسحب بإزاحة $d = (6, 4, 0)$ بقوة ثابتة $F = (15, 10, 3)$", "steps": ["$W = 15·6 + 10·4 + 3·0$", "$= 90 + 40 + 0$"], "ans": "$130$ جول"}, {"t": "ex", "title": "$F = (2, 3, 1)$ و$d = (4, −1, 5)$", "steps": ["$W = 8 − 3 + 5$"], "ans": "$10$"}, {"t": "h", "text": "الضرب الاتجاهي والعزم"}, {"t": "rule", "title": "الضرب الاتجاهي", "en": "Cross product", "math": "U × V = D[i,j,k;u₁,u₂,u₃;v₁,v₂,v₃]\nU × V = (u₂v₃ − u₃v₂, u₃v₁ − u₁v₃, u₁v₂ − u₂v₁)", "after": "الناتج **متجه** عمودي على الاتنين، بعكس الضرب الداخلي اللي ناتجه عدد. والترتيب مهم: $V × U = −(U × V)$."}, {"t": "ex", "title": "متجه العزم: الموضع $m = (2, 0, 1)$ والقوة $W = (1, 3, −2)$", "steps": ["$Z = m × W = D[i,j,k;2,0,1;1,3,-2]$.", "$= i(0·(−2) − 1·3) − j(2·(−2) − 1·1) + k(2·3 − 0·1)$.", "$= −3i + 5j + 6k = (−3, 5, 6)$.", "مقداره: $‖Z‖ = √(9 + 25 + 36) = √70$."], "ans": "$Z = (−3, 5, 6)$ و$‖Z‖ = √70 ≈ 8.37$ نيوتن·متر"}, {"t": "warn", "text": "الكراسة كتبت $‖Z‖ ≈ 3.37$، والصحيح $√70 ≈ 8.37$. وفي الفك، الحد الأوسط ($j$) إشارته **سالبة**."}, {"t": "h", "text": "مساحة متوازي الأضلاع"}, {"t": "rule", "title": "المساحة", "math": "‖V_1 × V_2‖", "after": "طول الضرب الاتجاهي = مساحة متوازي الأضلاع المنشأ على المتجهين. (ونصفها مساحة المثلث.)"}, {"t": "ex", "title": "ضلعاه $V_1 = (1, 4, −2)$ و$V_2 = (2, −1, 3)$", "steps": ["$V_1 × V_2 = (4·3 − (−2)(−1), (−2)·2 − 1·3, 1·(−1) − 4·2) = (10, −7, −9)$.", "$‖V_1 × V_2‖ = √(100 + 49 + 81) = √230$."], "ans": "$√230 ≈ 15.17$", "after": "الكراسة حلّت بترتيب معكوس فطلع $(−10, 7, 9) = V_2 × V_1$. الطول واحد، فالمساحة نفس الشي."}, {"t": "table", "head": ["", "الضرب الداخلي $U · V$", "الضرب الاتجاهي $U × V$"], "rows": [["الناتج", "عدد", "متجه"], ["الحساب", "$Σ u_iv_i$", "محدد $3 × 3$ بـ $i, j, k$"], ["التطبيق", "الشغل $F · d$", "العزم $m × F$، والمساحة $‖V_1 × V_2‖$"], ["الترتيب", "إبدالي", "يعكس الإشارة"]]}, {"t": "warn", "text": "الشغل بالضرب **الداخلي** مش الاتجاهي، والمساحة **طول** الضرب الاتجاهي مش $V_1 · V_2$. والكراسة فيها «ضرب ثلاثي» غير قياسي (مجموع حواصل ضرب مركبات ثلاثة متجهات)؛ ما تعتمد عليه."}], "keys": ["الشغل $W = F · d$ (داخلي)، ومثال الكراسة $130$ جول.", "العزم $Z = m × W = (−3, 5, 6)$ و$‖Z‖ = √70 ≈ 8.37$.", "$U × V$ متجه بمحدد $i, j, k$، و$U · V$ عدد.", "مساحة متوازي الأضلاع $= ‖V_1 × V_2‖ = √230 ≈ 15.17$.", "$V_1 × V_2 = (10, −7, −9)$ و$V_2 × V_1 = (−10, 7, 9)$: نفس الطول."]}]}</script>
+<div class="top"><div class="top-in">
+  <a class="back" href="index.html#courses">→ المواد</a>
+  <span class="tt" id="tt"></span>
+  <span class="pg" id="pg"></span>
+</div><div class="prog" id="prog"></div></div>
+<main id="app"></main>
+<button class="totop" id="totop" type="button" aria-label="إلى الأعلى">↑</button>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const KEY = "b33-sum-" + D.slug;
+const store = (() => { try { const k = "__t"; localStorage.setItem(k, "1"); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+const doneSet = new Set(JSON.parse((store && store.getItem(KEY)) || "[]"));
+const save = () => store && store.setItem(KEY, JSON.stringify([...doneSet]));
+function el(tag, props, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat(4)) if (k != null && k !== false) n.append(k);
+  return n;
+}
+/* math: text between $...$ ; M[a,b;c,d] matrix, D[..] determinant, x_1 / x_{ij}, x^2 / x^{n-1} */
+function matEl(kind, body) {
+  const rows = body.split(";").map(r => r.split(","));
+  const cols = Math.max(...rows.map(r => r.length));
+  return el("span", {class: "mat " + (kind === "D" ? "det" : "brk")},
+    el("span", {class: "mg", style: `grid-template-columns:repeat(${cols},auto)`}, rows.flat().map(c => el("span", null, mathNodes(c.trim())))));
+}
+function mathNodes(s) {
+  const out = [], re = /([MD])\[([^\]]*)\]|_\{([^}]*)\}|_([A-Za-z0-9])|\^\{([^}]*)\}|\^([A-Za-z0-9])/g;
+  const txt = t => t.replace(/(^|[^A-Za-z])-/g, "$1−");
+  let last = 0, m;
+  while ((m = re.exec(s))) {
+    if (m.index > last) out.push(txt(s.slice(last, m.index)));
+    if (m[1]) out.push(matEl(m[1], m[2]));
+    else if (m[3] != null || m[4] != null) out.push(el("sub", null, mathNodes(m[3] ?? m[4])));
+    else out.push(el("sup", null, mathNodes(m[5] ?? m[6])));
+    last = re.lastIndex;
+  }
+  if (last < s.length) out.push(txt(s.slice(last)));
+  return out;
+}
+/* inline: $math$, `code`, **bold** ; Latin runs are isolated so they read correctly inside Arabic */
+function latin(text) {
+  return String(text).split(/([A-Za-z_#\[{('"<>*.0-9][\x20-\x7E]*[A-Za-z0-9_)\]}'">+*%]|[A-Za-z_])/).map((p, i) => i % 2 ? el("bdi", {class: "l"}, p) : p);
+}
+function rich(text) {
+  return String(text).split(/(\$[^$]+\$|`[^`]+`|\*\*[^*]+\*\*)/).map(part => {
+    if (!part) return null;
+    if (part[0] === "$") return el("span", {class: "m"}, mathNodes(part.slice(1, -1)));
+    if (part[0] === "`") return el("code", {class: "m", style: "font-family:var(--mono);font-size:.9em"}, part.slice(1, -1));
+    if (part.startsWith("**")) return el("strong", null, rich(part.slice(2, -2)));
+    return latin(part);
+  });
+}
+const AR = /[\u0600-\u06FF]/;
+const mblock = src => el("div", {class: "mblock"}, String(src).split("\n").map(l => AR.test(l)
+  ? el("div", {dir: "rtl", class: "ar"}, rich(l))
+  : el("div", null, el("span", {class: "m"}, mathNodes(l)))));
+const LABEL = {def: "📘 تعريف", rule: "📐 قانون", ex: "✏️ مثال محلول", warn: "⚠️ انتبه · فخ شائع في الـMCQ", tip: "💡 فكرة تساعدك"};
+function block(b) {
+  switch (b.t) {
+    case "h": return el("h3", null, rich(b.text));
+    case "p": return el("p", null, rich(b.text));
+    case "list": return el("ul", {class: "pl"}, b.items.map(i => el("li", null, rich(i))));
+    case "math": return mblock(b.text);
+    case "code": return [el("pre", {class: "code"}, b.code), b.out != null && el("pre", {class: "out"}, b.out)];
+    case "table": return el("div", {class: "tw"}, el("table", {style: `min-width:max(100%,${b.head.length * (b.head.length > 6 ? 46 : 112)}px)`},
+      el("thead", null, el("tr", null, b.head.map(h => el("th", null, rich(h))))),
+      el("tbody", null, b.rows.map(r => el("tr", null, r.map(c => el("td", null, rich(c))))))));
+    default: {
+      const kids = [el("div", {class: "lb"}, LABEL[b.t])];
+      if (b.title) kids.push(el("div", {class: "hd"}, rich(b.title), b.en && el("bdi", {class: "en"}, b.en)));
+      if (b.text) kids.push(el("p", null, rich(b.text)));
+      if (b.math) kids.push(mblock(b.math));
+      if (b.items) kids.push(el("ul", {class: "pl"}, b.items.map(i => el("li", null, rich(i)))));
+      if (b.steps) kids.push(el("ol", {class: "steps"}, b.steps.map(s => el("li", null, rich(s)))));
+      if (b.table) kids.push(block({t: "table", head: b.table[0], rows: b.table.slice(1)}));
+      if (b.code) kids.push(el("pre", {class: "code"}, b.code), b.out != null && el("pre", {class: "out"}, b.out));
+      if (b.after) kids.push(el("p", null, rich(b.after)));
+      if (b.ans) kids.push(el("div", {class: "ans"}, "الناتج: ", rich(b.ans)));
+      return el("div", {class: "bx " + b.t}, kids);
+    }
+  }
+}
+function tocItem(L) {
+  return el("li", null, el("a", {href: "#l" + L.n, class: doneSet.has(L.n) ? "done" : null, "data-n": L.n},
+    el("span", {class: "n"}, String(L.n)), el("span", {class: "t"}, rich(L.title)), el("span", {class: "d"}, doneSet.has(L.n) ? "✓ تمت" : "")));
+}
+function lecture(L) {
+  const mark = el("button", {type: "button", "aria-pressed": String(doneSet.has(L.n)), onclick: () => {
+    doneSet.has(L.n) ? doneSet.delete(L.n) : doneSet.add(L.n); save();
+    mark.setAttribute("aria-pressed", String(doneSet.has(L.n))); mark.textContent = doneSet.has(L.n) ? "✓ خلّصت المحاضرة دي" : "علّمها كمكتملة";
+    document.querySelector(".toc ol").replaceWith(el("ol", null, D.lectures.map(tocItem)));
+  }}, doneSet.has(L.n) ? "✓ خلّصت المحاضرة دي" : "علّمها كمكتملة");
+  return el("section", {class: "lec", id: "l" + L.n, "data-title": L.title},
+    el("div", {class: "lec-h"}, el("span", {class: "n"}, String(L.n)), el("div", null, el("h2", null, rich(L.title)), L.goal && el("p", null, rich(L.goal)))),
+    L.blocks.map(block),
+    L.keys && el("div", {class: "keys"}, el("h4", null, "🎯 أهم ما يُسأل عنه في هذه المحاضرة"), el("ol", null, L.keys.map(k => el("li", null, rich(k))))),
+    el("div", {class: "lec-f"}, mark, el("a", {href: D.slug + "-trainer.html"}, "اختبر نفسك في المدرب ←")));
+}
+const app = document.getElementById("app");
+const nBlocks = D.lectures.reduce((a, L) => a + L.blocks.length, 0);
+app.append(...[
+  el("section", {class: "cover"},
+    el("small", null, "BATCH 33 · SUMMARY"),
+    el("h1", null, "ملخص " + D.title),
+    el("div", {class: "en"}, D.en),
+    el("p", null, rich(D.intro)),
+    el("div", {class: "meta"}, el("span", null, D.lectures.length + " محاضرات"), el("span", null, "مطابق لبنك الأسئلة"), D.meta && D.meta.map(m => el("span", null, m))),
+    el("div", {class: "legend"}, [["def", "تعريف"], ["rule", "قانون"], ["ex", "مثال محلول"], ["warn", "فخ شائع"], ["tip", "فكرة"]].map(([k, t]) => el("span", null, el("i", {style: `background:var(--${k})`}), t)))),
+  el("nav", {class: "toc", "aria-label": "الفهرس"}, el("h2", null, "الفهرس"), el("ol", null, D.lectures.map(tocItem))),
+  D.lectures.map(lecture),
+  el("section", {class: "end"}, el("b", null, "خلصت الملخص؟ ممتاز 👏"), el("p", {style: "color:var(--mute);margin:4px 0 0"}, "ثبّت المعلومة بالتدريب على الأسئلة"),
+    el("div", {class: "row"}, el("a", {class: "pri", href: D.slug + "-trainer.html"}, "مدرب الامتحان"), el("a", {href: D.slug + "-bank.html"}, "بنك الأسئلة"), el("a", {href: D.slug + "-summary.pdf", download: ""}, "تنزيل الملخص PDF"))),
+  el("footer", null, el("p", null, "ملخص مراجعة للمساعدة في الاستعداد، ولا يغني عن المرجع الأصلي."), el("p", null, el("b", null, "جميع الحقوق محفوظة لإدارة البرنامج الأكاديمي ولـ "), el("bdi", {class: "l"}, el("b", null, "Batch 33"))))].flat());
+/* top bar: current lecture + reading progress */
+const tt = document.getElementById("tt"), pg = document.getElementById("pg"), prog = document.getElementById("prog"), totop = document.getElementById("totop");
+tt.textContent = "ملخص " + D.title;
+const secs = [...document.querySelectorAll(".lec")];
+let raf = 0;
+function onScroll() {
+  raf = 0;
+  const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+  prog.style.width = (max > 0 ? Math.min(100, 100 * h.scrollTop / max) : 0) + "%";
+  let cur = null; for (const s of secs) if (s.getBoundingClientRect().top < 90) cur = s;
+  tt.textContent = cur ? cur.dataset.title : "ملخص " + D.title;
+  pg.textContent = cur ? `${secs.indexOf(cur) + 1}/${secs.length}` : "";
+  totop.classList.toggle("on", h.scrollTop > 600);
+}
+addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(onScroll); }, {passive: true});
+totop.addEventListener("click", () => scrollTo({top: 0}));
+onScroll();
+</script>
+<!-- b33-feedback -->
+<style>
+.b33fb-fab{position:fixed;left:12px;bottom:14px;z-index:40;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid #2e5b62;background:rgba(14,29,36,.92);color:#cfe9ec;font:700 .82rem Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.35);cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.b33fb-fab:hover{border-color:#4fc1cb;color:#fff}
+.b33fb-ov{position:fixed;inset:0;z-index:60;background:rgba(3,8,11,.72);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+@media(min-width:640px){.b33fb-ov{align-items:center}}
+.b33fb{width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:18px;border:1px solid #2e5b62;background:linear-gradient(160deg,#0e1d24,#132a31);color:#dce7eb;font-family:Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;direction:rtl;text-align:right;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.b33fb-bar{display:flex;align-items:center;gap:6px;padding:9px 14px;border-bottom:1px solid #22414a;background:#0a161c;font:600 .74rem ui-monospace,Consolas,monospace;color:#93a8b0;direction:ltr}
+.b33fb-bar i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.b33fb-bar span{margin-left:auto}
+.b33fb-in{padding:14px 16px 16px}
+.b33fb h3{margin:0 0 4px;font-size:1.08rem;color:#fff}
+.b33fb p.s{margin:0 0 12px;color:#93a8b0;font-size:.86rem;line-height:1.7}
+.b33fb-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.b33fb-k button{min-height:62px;border-radius:12px;border:1px solid #2a3e47;background:#16242b;color:#dce7eb;font:700 .82rem Cairo,"Noto Sans Arabic",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px}
+.b33fb-k button b{font-size:1.2rem;line-height:1}
+.b33fb-k button[aria-pressed="true"]{border-color:#4fc1cb;background:#123238;color:#fff;box-shadow:0 0 0 1px #4fc1cb inset}
+.b33fb-q{margin:0 0 10px;padding:10px 12px;border-radius:10px;border:1px dashed #3a5a63;background:#0b171c;font-size:.84rem;color:#b8cdd3;max-height:110px;overflow:auto;white-space:pre-wrap}
+.b33fb-q small{display:block;color:#4fc1cb;font-weight:700;margin-bottom:2px}
+.b33fb label{display:block;margin:8px 0 4px;font-size:.84rem;font-weight:700;color:#cfe0e5}
+.b33fb textarea,.b33fb input{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid #2a3e47;background:#0b171c;color:#eef6f8;font:500 .95rem Cairo,"Noto Sans Arabic",sans-serif;padding:10px 12px}
+.b33fb textarea{min-height:110px;resize:vertical;line-height:1.7}
+.b33fb textarea:focus,.b33fb input:focus{outline:none;border-color:#4fc1cb}
+.b33fb-row{display:flex;gap:8px;margin-top:14px}
+.b33fb-row button{flex:1;min-height:46px;border-radius:12px;font:800 .95rem Cairo,"Noto Sans Arabic",sans-serif;cursor:pointer;border:1px solid #2a3e47;background:#16242b;color:#dce7eb}
+.b33fb-row .go{background:linear-gradient(135deg,#4fc1cb,#37b39d);color:#062528;border:0}
+.b33fb-row .go:disabled{opacity:.55;cursor:wait}
+.b33fb-msg{margin:10px 0 0;font-size:.86rem;min-height:1.2em}
+.b33fb-msg.err{color:#ff9a8a}.b33fb-msg.ok{color:#37f2a0}
+.b33fb-done{text-align:center;padding:18px 6px 6px}
+.b33fb-done b{display:block;font-size:2.2rem}
+body::after{content:"";display:block;height:64px}
+</style>
+<script>
+(function () {
+  if (window.B33FB) return;
+  var URL_ = "https://jpkroxvpeqkxbxzfapgy.supabase.co/rest/v1/platform_feedback";
+  var KEY = "sb_publishable_TdLtIoE4jhvBqiktAIqSrQ_ip27qLLA";
+  var KINDS = [["error", "⚠️", "خطأ في سؤال"], ["suggestion", "💡", "اقتراح"], ["comment", "💬", "تعليق"]];
+  function h(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    for (var k in attrs || {}) { if (k === "text") e.textContent = attrs[k]; else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); }
+    (kids || []).forEach(function (c) { if (c) e.append(c); });
+    return e;
+  }
+  function currentQuestion() {
+    var o = document.querySelector(".opt, .tf-yes");
+    if (!o) return "";
+    var card = o.closest(".card") || o.parentElement && o.parentElement.parentElement;
+    if (!card) return "";
+    var parts = [];
+    var meta = card.querySelector(".qhead .mute, p.mute"); if (meta) parts.push(meta.innerText.trim());
+    var q = card.querySelector("h2, h3, .stmt"); if (q) parts.push(q.innerText.trim());
+    card.querySelectorAll("pre, .code").forEach(function (c) { if (parts.join("").length < 1200) parts.push(c.innerText.trim()); });
+    return parts.join("\n").slice(0, 1400);
+  }
+  function source() { try { return window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() ? "app" : "web"; } catch (e) { return "web"; } }
+  function pageName() { var p = location.pathname.split("/").pop() || "index.html"; return (p + (location.hash || "")).slice(0, 120); }
+  function open(opts) {
+    opts = opts || {};
+    if (document.querySelector(".b33fb-ov")) return;
+    var q = opts.noQuestion ? "" : currentQuestion();
+    var kind = opts.kind || (q ? "error" : "suggestion");
+    var ov, ta, contact, msg, send;
+    var kbtns = KINDS.map(function (k) {
+      return h("button", {type: "button", "data-k": k[0], "aria-pressed": String(k[0] === kind), onclick: function () { kind = k[0]; kbtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.k === kind)); }); ta.placeholder = ph(); }}, [h("b", {text: k[1]}), h("span", {text: k[2]})]);
+    });
+    function ph() { return kind === "error" ? "وضّح الخطأ: الإجابة الصحيحة في رأيك، أو المشكلة في صياغة السؤال..." : kind === "suggestion" ? "اكتب اقتراحك لتحسين المنصة أو التطبيق..." : "اكتب تعليقك أو رأيك..."; }
+    function close() { ov.remove(); document.removeEventListener("keydown", esc); }
+    function esc(e) { if (e.key === "Escape") close(); }
+    ta = h("textarea", {maxlength: "2000", placeholder: ph(), id: "b33fb-text"});
+    contact = h("input", {maxlength: "120", placeholder: "اختياري: اسمك أو رقمك لو حابب نرد عليك", id: "b33fb-contact"});
+    msg = h("p", {class: "b33fb-msg", role: "status"});
+    send = h("button", {type: "button", class: "go", id: "b33fb-send", onclick: submit, text: "إرسال"});
+    var body = h("div", {class: "b33fb-in"}, [
+      h("h3", {text: "راسل إدارة البرنامج الأكاديمي"}),
+      h("p", {class: "s", text: "بلّغ عن خطأ، أو أرسل اقتراحاً أو تعليقاً. رسالتك بتوصل للإدارة مباشرة."}),
+      h("div", {class: "b33fb-k", role: "group", "aria-label": "نوع الرسالة"}, kbtns),
+      q ? h("div", {class: "b33fb-q"}, [h("small", {text: "السؤال المعروض الآن (بيتم إرساله مع رسالتك)"}), document.createTextNode(q)]) : null,
+      h("label", {for: "b33fb-text", text: "رسالتك"}), ta,
+      h("label", {for: "b33fb-contact", text: "للتواصل (اختياري)"}), contact,
+      msg,
+      h("div", {class: "b33fb-row"}, [send, h("button", {type: "button", onclick: close, text: "إلغاء"})])]);
+    var box = h("div", {class: "b33fb", role: "dialog", "aria-modal": "true", "aria-label": "راسل الإدارة"}, [
+      h("div", {class: "b33fb-bar"}, [h("i", {style: "background:#ff5f57"}), h("i", {style: "background:#febc2e"}), h("i", {style: "background:#28c840"}), h("span", {text: "feedback.sh"})]), body]);
+    ov = h("div", {class: "b33fb-ov", onclick: function (e) { if (e.target === ov) close(); }}, [box]);
+    document.body.append(ov); document.addEventListener("keydown", esc);
+    setTimeout(function () { ta.focus(); }, 50);
+    function submit() {
+      var text = ta.value.trim();
+      if (text.length < 2) { msg.className = "b33fb-msg err"; msg.textContent = "اكتب رسالتك أولاً."; ta.focus(); return; }
+      var last = +(localStorage.getItem("b33-fb-last") || 0);
+      if (Date.now() - last < 20000) { msg.className = "b33fb-msg err"; msg.textContent = "انتظر ثواني قليلة قبل إرسال رسالة جديدة."; return; }
+      if (!navigator.onLine) { msg.className = "b33fb-msg err"; msg.textContent = "ما في اتصال بالإنترنت. أعد المحاولة لما يرجع النت."; return; }
+      send.disabled = true; send.textContent = "جاري الإرسال..."; msg.textContent = "";
+      fetch(URL_, {method: "POST", headers: {"apikey": KEY, "Content-Type": "application/json", "Prefer": "return=minimal"},
+        body: JSON.stringify({kind: kind, page: pageName(), question: q || null, message: text, contact: contact.value.trim() || null, source: source()})})
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          try { localStorage.setItem("b33-fb-last", String(Date.now())); } catch (e) {}
+          try { window.gtag && gtag("event", "feedback_sent", {kind: kind}); } catch (e) {}
+          body.replaceChildren(h("div", {class: "b33fb-done"}, [h("b", {text: "🤍"}), h("h3", {text: "وصلت رسالتك، شكراً ليك"}), h("p", {class: "s", text: "الإدارة بتراجعها في أقرب وقت."})]),
+            h("div", {class: "b33fb-row"}, [h("button", {type: "button", class: "go", onclick: close, text: "تمام"})]));
+        })
+        .catch(function () { send.disabled = false; send.textContent = "إرسال"; msg.className = "b33fb-msg err"; msg.textContent = "ما قدرنا نرسل الرسالة. تأكد من النت وجرّب تاني."; });
+    }
+  }
+  window.B33FB = {open: open};
+  function fab() {
+    if (document.body.dataset.b33fb === "inline") return;
+    var b = h("button", {type: "button", class: "b33fb-fab", "aria-label": "بلّغ عن خطأ أو أرسل اقتراحاً", onclick: function () { open(); }}, [document.createTextNode("⚑ بلّغ / اقترح")]);
+    document.body.append(b);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fab); else fab();
+})();
+</script>
+
+<script>
+/* Android hardware back button (app only): step back inside the app instead of closing it */
+(function () {
+  var C = window.Capacitor;
+  if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;
+  var P = C.Plugins && C.Plugins.App;
+  var listen = P && P.addListener ? function (fn) { return P.addListener("backButton", fn); }
+             : C.addListener ? function (fn) { return C.addListener("App", "backButton", fn); } : null;
+  var exitApp = function () { if (P && P.exitApp) P.exitApp(); else if (C.nativeCallback) C.nativeCallback("App", "exitApp", {}); };
+  if (!listen) return;
+  var App = {addListener: function (_e, fn) { return listen(fn); }, exitApp: exitApp};
+  var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  var screen = null, arcadeHome = false;
+  if (typeof window.render === "function" && !/^index\.html$|arcade\.html$/.test(page)) {
+    var r = window.render;
+    window.render = function (name) { screen = name; return r.apply(this, arguments); };
+  }
+  if (page === "arcade.html" && typeof window.home === "function" && typeof window.show === "function") {
+    var h = window.home, s = window.show;
+    window.show = function () { arcadeHome = false; return s.apply(this, arguments); };
+    window.home = function () { var v = h.apply(this, arguments); arcadeHome = true; return v; };
+    arcadeHome = true;
+  }
+  var lastPress = 0;
+  function toast(msg) {
+    var t = document.getElementById("b33-back-toast");
+    if (!t) {
+      t = document.createElement("div"); t.id = "b33-back-toast";
+      t.style.cssText = "position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9999;padding:10px 18px;border-radius:999px;background:rgba(10,20,26,.94);border:1px solid #2e5b62;color:#dce7eb;font:600 14px Cairo,'Noto Sans Arabic',Tahoma,sans-serif;direction:rtl;transition:opacity .25s;pointer-events:none";
+      document.body.appendChild(t);
+    }
+    t.textContent = msg; t.style.opacity = "1";
+    clearTimeout(t._h); t._h = setTimeout(function () { t.style.opacity = "0"; }, 1800);
+  }
+  function closeOverlay() {
+    var o = document.querySelector(".b33fb-ov, .soon-ov, .ov, [role=dialog][aria-modal=true]");
+    if (!o) return false;
+    var no = o.querySelector("#ask-no"); if (no) no.click(); else o.remove();
+    return true;
+  }
+  function toHub(hash) { location.href = "index.html#" + hash; }
+  App.addListener("backButton", function () {
+    if (closeOverlay()) return;
+    if (page === "index.html" || page === "") {
+      var enter = document.getElementById("enter");
+      var route = location.hash.replace("#", "").split("/")[0];
+      if (!(enter && enter.offsetParent) && route && route !== "home" && typeof window.go === "function") { window.go("home"); return; }
+      var now = Date.now();
+      if (now - lastPress < 2000) { App.exitApp(); return; }
+      lastPress = now; toast("اضغط رجوع مرة تانية للخروج من التطبيق"); return;
+    }
+    if (page === "arcade.html") {
+      if (!arcadeHome && typeof window.home === "function") { window.home(); scrollTo(0, 0); return; }
+      toHub("home"); return;
+    }
+    if (/-summary\.html$/.test(page)) { toHub("courses"); return; }
+    if (/-(trainer|bank)\.html$/.test(page)) {
+      if (!screen || screen === "home" || screen === "welcome") { toHub("courses"); return; }
+      var home = window.showHome;
+      if (typeof home !== "function") { toHub("courses"); return; }
+      if (/^(exam|quiz|practice)$/.test(screen) && typeof window.ask === "function") {
+        window.ask(screen === "practice" ? "ترجع للرئيسية وتوقف التدريب؟" : "ترجع للرئيسية؟ إجاباتك في الامتحان محفوظة وتقدر تكمّله بعدين.", "نعم، ارجع", function () { home(); scrollTo(0, 0); });
+        return;
+      }
+      home(); scrollTo(0, 0); return;
+    }
+    toHub("home");
+  });
+})();
+</script>
+<script>
+/* App only: confirm the bundle loaded, count app visits, and pull updates from the platform when online */
+(function () {
+  var C = window.Capacitor;
+  if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;
+  var REMOTE = "https://batch33-ap.github.io/Batch-33/app/";
+  function U(m, o) {
+    var P = C.Plugins && C.Plugins.CapacitorUpdater;
+    if (P && typeof P[m] === "function") return P[m](o || {});
+    if (C.nativePromise) return C.nativePromise("CapacitorUpdater", m, o || {});
+    return Promise.reject(new Error("no updater"));
+  }
+  U("notifyAppReady").catch(function () {});
+  try { if (!sessionStorage.getItem("b33-open")) { sessionStorage.setItem("b33-open", "1"); window.gtag && gtag("event", "app_open"); } } catch (e) {}
+  var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  if (page !== "index.html") return;
+  function parts(v) { return String(v || "0").split(".").map(function (x) { return parseInt(x, 10) || 0; }); }
+  function newer(a, b) { var x = parts(a), y = parts(b); for (var i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; }
+  function toast(id) {
+    if (document.getElementById("b33-upd")) return;
+    var t = document.createElement("div"); t.id = "b33-upd"; t.setAttribute("role", "status");
+    t.style.cssText = "position:fixed;left:12px;right:12px;bottom:84px;z-index:9998;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(10,24,30,.96);border:1px solid #37f2a0;color:#dce7eb;font:600 14px Cairo,'Noto Sans Arabic',Tahoma,sans-serif;direction:rtl;box-shadow:0 10px 30px rgba(0,0,0,.45)";
+    var m = document.createElement("span"); m.style.flex = "1"; m.textContent = "✓ نزل تحديث جديد للتطبيق. بيتطبق تلقائياً المرة الجاية، أو طبّقه الآن.";
+    var b = document.createElement("button"); b.type = "button"; b.textContent = "تطبيق الآن";
+    b.style.cssText = "flex:0 0 auto;min-height:38px;padding:0 14px;border-radius:10px;border:0;background:linear-gradient(135deg,#37f2a0,#4fc1cb);color:#062528;font:800 14px Cairo,'Noto Sans Arabic',sans-serif";
+    b.onclick = function () { b.disabled = true; b.textContent = "..."; U("set", {id: id}).catch(function () { t.remove(); }); };
+    var x = document.createElement("button"); x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", "إخفاء");
+    x.style.cssText = "flex:0 0 auto;width:34px;height:34px;border:0;background:transparent;color:#93a8b0;font-size:20px";
+    x.onclick = function () { t.remove(); };
+    t.append(m, b, x); document.body.appendChild(t);
+  }
+  function check() {
+    if (!navigator.onLine) return;
+    var local;
+    fetch("bundle-version.json", {cache: "no-store"}).then(function (r) { return r.json(); }).then(function (l) {
+      local = l;
+      return fetch(REMOTE + "app-version.json?t=" + Date.now(), {cache: "no-store"}).then(function (r) { return r.ok ? r.json() : null; });
+    }).then(function (remote) {
+      if (!remote || !remote.version || !Array.isArray(remote.manifest) || !newer(remote.version, local.version)) return;
+      var tried = ""; try { tried = sessionStorage.getItem("b33-upd-try") || ""; } catch (e) {}
+      if (tried === remote.version) return;
+      try { sessionStorage.setItem("b33-upd-try", remote.version); } catch (e) {}
+      var cur = null;
+      return U("current").then(function (c) { cur = c && c.bundle; return U("download", {url: REMOTE, version: remote.version, manifest: remote.manifest}); })
+        .then(function (b) {
+          return U("next", {id: b.id}).then(function () {
+            try { window.gtag && gtag("event", "app_update", {version: remote.version}); } catch (e) {}
+            U("list").then(function (l) { (l && l.bundles || []).forEach(function (x) { if (x.id !== b.id && (!cur || x.id !== cur.id) && x.id !== "builtin") U("delete", {id: x.id}).catch(function () {}); }); }).catch(function () {});
+            toast(b.id);
+          });
+        });
+    }).catch(function () {});
+  }
+  if (document.readyState === "complete") setTimeout(check, 1500); else addEventListener("load", function () { setTimeout(check, 1500); });
+  addEventListener("online", function () { setTimeout(check, 1500); });
+})();
+</script>
+</body>
+</html>

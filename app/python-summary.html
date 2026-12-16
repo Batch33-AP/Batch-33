@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://jpkroxvpeqkxbxzfapgy.supabase.co https://batch33-ap.github.io; base-uri 'none'; form-action 'none'">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-18QPC22JLC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-18QPC22JLC",(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())?{page_location:"https://app.batch33/"+(location.pathname.split("/").pop()||"index.html")+location.hash}:{});</script>
+<meta name="theme-color" content="#0f191e">
+<title>البرمجة بلغة بايثون · الملخص · Batch 33</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--bg:#0f191e;--card:#16242b;--ink:#dce7eb;--mute:#93a8b0;--line:#2a3e47;--main:#4fc1cb;--on-main:#062528;--soft:#1c3a42;
+--def:#4fc1cb;--rule:#8fb3ff;--ex:#63d394;--warn:#f2c14e;--tip:#c59bff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;font-size:16.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+main{max-width:760px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--main)}
+bdi.l{unicode-bidi:isolate;direction:ltr}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(15,25,30,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 16px}
+.top a.back{text-decoration:none;font-weight:700;font-size:.9rem;white-space:nowrap}
+.top .tt{flex:1;min-width:0;font-weight:700;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.top .pg{font-family:var(--mono);font-size:.8rem;color:var(--mute);white-space:nowrap}
+.prog{height:3px;background:linear-gradient(90deg,var(--main),#37f2a0);width:0;transition:width .2s}
+/* cover */
+.cover{margin:18px 0 8px;padding:22px 18px;border-radius:20px;border:1px solid #2e5b62;background:radial-gradient(120% 140% at 100% 0,#16404a 0,#10262c 45%,#121c22 100%);position:relative;overflow:hidden}
+.cover small{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;color:#7fd6e0;direction:ltr;text-align:right}
+.cover h1{margin:6px 0 2px;font-size:1.75rem;line-height:1.4}
+.cover .en{direction:ltr;text-align:right;font-family:var(--mono);color:#8fb3c2;font-size:.95rem}
+.cover p{margin:10px 0 0;color:var(--mute);font-size:.95rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.meta span{font-size:.8rem;padding:3px 10px;border-radius:999px;background:#0c1a1f;border:1px solid var(--line);color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:14px 0 4px;font-size:.82rem;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:middle}
+/* toc */
+.toc{margin:16px 0;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.toc h2{margin:0 0 8px;font-size:1.05rem}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.toc a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;text-decoration:none;color:var(--ink);background:#111d23;border:1px solid transparent}
+.toc a:hover{border-color:var(--line)}
+.toc .n{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;background:var(--soft);color:var(--main)}
+.toc .t{flex:1;min-width:0}
+.toc .d{flex:none;font-size:.75rem;color:var(--mute)}
+.toc a.done .n{background:#14301f;color:#63d394}
+.toc a.done .d{color:#63d394}
+/* lecture */
+.lec{margin:26px 0 0;padding-top:6px}
+.lec-h{display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#123039,#152229);border:1px solid #2e5b62}
+.lec-h .n{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:var(--mono);font-weight:800;font-size:1.15rem;background:var(--main);color:var(--on-main)}
+.lec-h h2{margin:0;font-size:1.22rem;line-height:1.5}
+.lec-h p{margin:2px 0 0;color:var(--mute);font-size:.9rem}
+h3{font-size:1.05rem;margin:22px 0 6px;color:#e8f6fb;display:flex;align-items:center;gap:8px}
+h3::before{content:"";width:4px;height:1.1em;border-radius:2px;background:var(--main)}
+p{margin:8px 0}
+ul.pl{margin:6px 0;padding-inline-start:22px}
+ul.pl li{margin:3px 0}
+/* boxes */
+.bx{position:relative;margin:12px 0;padding:12px 14px 12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--c);overflow-wrap:anywhere;break-inside:avoid}
+.bx .lb{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:800;color:var(--c);margin-bottom:2px}
+.bx .hd{font-weight:800;font-size:1.02rem;margin:0 0 2px}
+.bx .hd .en{font-family:var(--mono);font-weight:500;font-size:.85rem;color:var(--mute);margin:0 8px;display:inline-block}
+.bx p{margin:4px 0}
+.bx.def{--c:var(--def)}
+.bx.rule{--c:var(--rule)}
+.bx.ex{--c:var(--ex)}
+.bx.warn{--c:var(--warn);background:#221f12;border-color:#4a4120}
+.bx.tip{--c:var(--tip)}
+.steps{margin:6px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding-inline-start:30px;margin:6px 0;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.25em;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:800;background:#14301f;color:var(--ex);font-family:var(--mono)}
+.ans{margin-top:8px;padding:6px 10px;border-radius:10px;background:#14301f;color:#bff0d2;font-weight:700;display:inline-block}
+/* math */
+.m{font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Noto Serif","Times New Roman",serif;font-size:1.08em;unicode-bidi:isolate;direction:ltr;padding:0 1px}
+.mblock .m{white-space:nowrap}
+.m sub,.m sup{font-size:.7em;line-height:0}
+.mblock{background:#0a1216;border:1px solid #22343c;border-radius:12px;padding:8px 14px;margin:8px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mblock div{margin:5px 0;white-space:nowrap;text-align:center}
+.mblock div.ar{white-space:normal;font-weight:700}
+.mat{display:inline-flex;vertical-align:middle;position:relative;margin:3px 4px;padding:1px 7px}
+.mat .mg{display:inline-grid;gap:2px 12px;text-align:center;line-height:1.4}
+.mat::before,.mat::after{content:"";position:absolute;top:0;bottom:0;width:5px;border:1.6px solid currentColor}
+.mat.brk::before{left:0;border-right:0}.mat.brk::after{right:0;border-left:0}
+.mat.det::before{left:1px;width:0;border-width:0 0 0 1.6px}.mat.det::after{right:1px;width:0;border-width:0 1.6px 0 0}
+/* code */
+.code{direction:ltr;text-align:left;font-family:var(--mono);font-size:.88rem;line-height:1.6;background:#0a1216;border:1px solid #22343c;border-radius:12px;padding:10px 12px;margin:8px 0;overflow-x:auto;white-space:pre;font-variant-ligatures:none;-webkit-overflow-scrolling:touch}
+.out{direction:ltr;text-align:left;font-family:var(--mono);font-size:.86rem;background:#0d1a12;border:1px dashed #2f5a3c;color:#bff0d2;border-radius:10px;padding:6px 12px;margin:4px 0 8px;white-space:pre;overflow-x:auto;font-variant-ligatures:none}
+.out::before{content:"Output ▸ ";color:#63d394;font-weight:700}
+/* table */
+.tw{overflow-x:auto;margin:10px 0;border-radius:12px;border:1px solid var(--line);-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:100%}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+th{background:#12242b;color:#cfeff3;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child,th:first-child{text-align:start}
+/* keys + check */
+.keys{margin:16px 0 0;padding:14px;border-radius:16px;background:linear-gradient(135deg,#1d2a14,#16242b);border:1px solid #3b5a2a}
+.keys h4{margin:0 0 6px;color:#a6e37a;font-size:1rem}
+.keys ol{margin:0;padding-inline-start:22px}
+.keys li{margin:4px 0}
+.lec-f{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.lec-f button,.lec-f a{flex:1 1 200px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 14px;border-radius:12px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.lec-f button{border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.lec-f button[aria-pressed="true"]{background:#14301f;border-color:#2f6b44;color:#8ff0b5}
+.lec-f a{border:1px solid var(--main);background:transparent;color:var(--main)}
+.end{margin:30px 0 0;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:center}
+.end .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.end .row a{flex:1 1 180px;min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid var(--main);text-decoration:none;font-weight:700}
+.end .row a.pri{background:var(--main);color:var(--on-main)}
+footer{margin:26px 0 0;text-align:center;color:var(--mute);font-size:.8rem;line-height:1.9}
+.totop{position:fixed;bottom:16px;left:16px;z-index:15;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(22,36,43,.95);color:var(--main);font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.on{opacity:1;pointer-events:auto}
+:focus-visible{outline:3px solid #e09b16;outline-offset:2px}
+@media (max-width:420px){body{font-size:16px}.cover h1{font-size:1.5rem}.lec-h h2{font-size:1.1rem}}
+/* print */
+@media print{
+ :root{--bg:#fff;--card:#fff;--ink:#111;--mute:#555;--line:#c9d3d6;--main:#0f5c66;--def:#0f7c88;--rule:#2f5bd3;--ex:#1d8a4a;--warn:#a87400;--tip:#7a3fc9}
+ @page{size:A4;margin:14mm 13mm 16mm}
+ :root{color-scheme:light}
+ html{background:#fff}
+ body{background:#fff;color:#111;font-size:11.5pt;line-height:1.75}
+ main{max-width:none;padding:0}
+ .top,.totop,.lec-f,.end .row,.toc .d,.noprint{display:none!important}
+ .cover{background:#eef7f8;border-color:#9cc7cc;break-after:avoid}
+ .cover small,.cover .en{color:#2b6670}.cover p,.meta span{color:#333}
+ .meta span{background:#fff}
+ .toc{break-after:page;background:#fff}.toc a{background:#f4f8f9;color:#111}.toc .n{background:#d9eef0;color:#0f5c66}
+ .lec{break-before:page;margin-top:0}
+ .lec-h{background:#e7f3f5;border-color:#9cc7cc}.lec-h .n{background:#0f5c66;color:#fff}.lec-h p{color:#444}
+ h3{color:#0b3d44;break-after:avoid}
+ .bx{background:#fff}.bx.warn{background:#fff8e6;border-color:#e6cf8c}
+ .mblock,.code{background:#f5f7f8;border-color:#d5dde0;color:#111;white-space:pre-wrap;overflow:visible}
+ .mblock div{white-space:normal}
+ .out{background:#eef8f1;border-color:#9bcfae;color:#0f4d26}
+ .ans{background:#e5f4ea;color:#0f4d26}
+ .steps li::before{background:#e5f4ea}
+ .tw{overflow:visible;border-color:#c9d3d6}th{background:#e7f3f5;color:#0b3d44}
+ .keys{background:#f3f9ee;border-color:#b9d9a3;break-inside:avoid}.keys h4{color:#2f6b14}
+ table{min-width:0!important}
+ table,tr,.bx,.keys,.mblock,.code{break-inside:avoid}
+ a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<script type="application/json" id="data">{"slug": "python", "title": "البرمجة بلغة بايثون", "en": "Python Programming", "intro": "ملخص فصول كتاب «الميسر في بايثون» الستة: المفاهيم والجداول والأكواد مع ناتج تشغيلها الحقيقي، ومربعات «انتبه» للفخاخ اللي بتجي في خيارات الـMCQ. وحيث يختلف الكتاب عن سلوك بايثون الفعلي، اتبعنا بايثون ونبّهنا على الكتاب.", "meta": ["كل الأكواد مجرّبة وناتجها حقيقي"], "lectures": [{"n": 1, "title": "مقدمة وأساسيات لغة بايثون", "goal": "مميزات بايثون، والكلمات المحجوزة والتعليقات، والمتغيرات وأنواعها والتحويل بينها، والمعاملات، والإدخال والإخراج.", "blocks": [{"t": "h", "text": "لغات البرمجة ومكان بايثون منها"}, {"t": "def", "title": "البرنامج ولغة البرمجة", "en": "Program · Programming Language", "items": ["**البرنامج**: مجموعة شفرات مرتبة تُكتب لتوجيه الحاسوب لأداء مهام محددة.", "**لغة البرمجة**: وسيلة التخاطب بين الإنسان والحاسوب، تعليمات تُكتب وفق قواعد محددة.", "الحاسوب لا يفهم إلا لغة $0$ و$1$، لذلك نحتاج لغات البرمجة وسيطاً."]}, {"t": "table", "head": ["", "لغات منخفضة المستوى", "لغات عالية المستوى"], "rows": [["أمثلة الكتاب", "لغة الآلة (0 و1) ولغة التجميع (Assembly)", "++C وJava، و**بايثون**"], ["الخصائص", "تعمل على **نوع واحد** من الأجهزة، ولنقلها لجهاز آخر نعيد كتابتها", "قريبة من لغة البشر، سهلة القراءة، **قابلة للنقل** بين الحواسيب بلا تعديل"]]}, {"t": "def", "title": "بايثون لغة متعددة النماذج", "en": "Multi-paradigm", "text": "تسمح بالبرمجة **الإجرائية** (Procedural) و**الكائنية** (OOP) و**الوظيفية** (Functional) أو بمزيج منها، ولا تجبرك على نمط واحد."}, {"t": "rule", "title": "مميزات بايثون كما عدّها الكتاب", "items": ["سهولة التعلم ووضوح كتابة الشفرات.", "**محمولية** (Portability) عالية: نفس الشفرة تعمل على Windows وLinux وMac وUnix بدون تغيير.", "مرونة عالية في المتغيرات، ودعم أنواع بيانات وعمليات عالية المستوى.", "**مصدر مفتوح** قابل للتوسع، ودعم كامل لغالبية قواعد البيانات.", "العمليات الحسابية بدون استدعاء مكتبات رياضية.", "**الإسناد المتعدد** مثل `a=b=c=23`."]}, {"t": "p", "text": "**مجالات بايثون** في الكتاب: الإنترنت، وواجهات المستخدم الرسومية (GUI)، والبرمجة الموزعة، وقواعد البيانات، والويب، والشبكات، والوسائط المتعددة، وتطوير الألعاب. وهي متأخرة نوعاً ما في المجالات اللي تحتاج **سرعة تنفيذ** عالية."}, {"t": "warn", "text": "«متعددة النماذج» = تعدد **أساليب البرمجة**، مش تعدد أنظمة التشغيل (دي **المحمولية**) ولا تعدد أنواع البيانات. وتصميم الدوائر الإلكترونية **ليس** من مجالاتها في الكتاب."}, {"t": "h", "text": "الامتدادات والكلمات المحجوزة والتعليقات"}, {"t": "list", "items": ["امتداد ملف الشفرة المصدري **`.py`**، ويذكر الكتاب أيضاً `.pyc` و`.pyo` (ملفات مترجمة تنتجها بايثون).", "عند التنصيب على Windows نختار خيار `Add python.exe to PATH`، ونكتب الشفرات في بيئة IDLE."]}, {"t": "def", "title": "الكلمات المحجوزة", "en": "Keywords", "text": "كلمات خاصة بلغة بايثون **لا يجوز** استخدامها أسماءً للمتغيرات (مثل `class` و`if` و`def`). نعرضها هكذا:", "code": "import keyword\nprint(len(keyword.kwlist))\nprint(keyword.kwlist[:6])", "out": "35\n['False', 'None', 'True', 'and', 'as', 'assert']", "after": "العدد 35 في بايثون 3.13. أما `match` و`case` فكلمات محجوزة «مرنة» (soft) وليست ضمن `kwlist`."}, {"t": "rule", "title": "التعليق", "en": "Comment", "text": "العلامة **`#`**: بايثون تتجاهل كل ما بعدها في السطر. ويكثر كتابته في نهاية السطر: `a = 10  # تعريف a`.", "after": "انتبه: `//` في بايثون **ليست** تعليقاً، بل معامل القسمة الصحيحة."}, {"t": "h", "text": "المتغيرات وأنواع البيانات"}, {"t": "def", "title": "المتغير", "en": "Variable", "text": "موقع في الذاكرة أو حاوية لتخزين قيمة باسم معيّن. لا يوجد في بايثون إعلان مسبق: **مجرد إسناد قيمة يعرّف المتغير**، ونوعه يتحدد من القيمة."}, {"t": "rule", "title": "شروط تسمية المتغيرات", "items": ["يتكوّن من حروف وأرقام، و**يبدأ بحرف** (أو الشرطة السفلية `_`)، فلا يجوز `2name`.", "**بلا فراغات**: نستبدل الفراغ بـ `_` مثل `student_no`.", "لا يكون كلمة محجوزة مثل `class`.", "**حساس لحالة الأحرف**: `A` غير `a`."]}, {"t": "code", "code": "a = 5\nA = 10\nprint(a, A)", "out": "5 10"}, {"t": "tip", "title": "هل بايثون تخزّن القيمة في المتغير فعلاً؟", "text": "لا. بايثون تنشئ **كائناً** (Object) في الذاكرة يحمل القيمة، لأن كل قيمة عندها كائن، والمتغير مجرد **مرجع** (Reference) يشير إلى مكان الكائن."}, {"t": "table", "head": ["النوع", "مثال", "النوع", "مثال"], "rows": [["`str` نص", "`\"ali\"`", "`list` قائمة", "`[\"apple\", \"banana\"]`"], ["`int` صحيح", "`10`", "`tuple` مصفوفة", "`(\"apple\", \"banana\")`"], ["`float` عشري", "`4.2`", "`dict` قاموس", "`{\"name\": \"ali\", \"age\": 40}`"], ["`bool` منطقي", "`True` / `False`", "`set` مجموعة", "`{\"apple\", \"banana\"}`"], ["`range` مدى", "`range(12)`", "", ""]]}, {"t": "warn", "text": "لا يوجد في بايثون نوع اسمه `double`: العدد `4.7` نوعه `float`. والقيمة المنطقية تُكتب `True` بحرف كبير (الكتاب كتب `true` في الجدول، وده خطأ في بايثون)."}, {"t": "rule", "title": "معرفة النوع وتحويله", "text": "`type()` تعيد النوع، و`int()` و`float()` و`str()` تحوّل بين الأنواع.", "code": "c = 4.7\nprint(type(c))\nprint(int(3.5), int(\"4\"), float(1), float(\"4\"), str(1))", "out": "<class 'float'>\n3 4 1.0 4.0 1"}, {"t": "warn", "text": "`int(3.5)` تعطي **3** و`int(3.9)` تعطي **3** أيضاً: `int()` **تحذف** الجزء العشري ولا تقرّب. و`float(\"4\")` تعطي `4.0` مش `4`."}, {"t": "rule", "title": "الإسناد المتعدد وتفريغ القيم", "en": "Unpacking", "code": "a, b, c = 10, \"Ali\", 4.7      # عدة قيم لعدة متغيرات\nx = y = z = 10                # قيمة واحدة لعدة متغيرات\ncolor = (\"green\", \"black\", \"red\")\na, b, c = color               # تفريغ مصفوفة في متغيرات\nprint(a, b, c)", "out": "green black red", "after": "يجب أن يتطابق عدد المتغيرات مع عدد القيم."}, {"t": "h", "text": "المعاملات"}, {"t": "table", "head": ["المعامل", "معناه", "مثال", "الناتج"], "rows": [["`+  -  *`", "جمع وطرح وضرب", "`7 * 5`", "`35`"], ["`/`", "قسمة عادية (الناتج **float** دائماً)", "`17 / 5` و`8 / 4`", "`3.4` و`2.0`"], ["`//`", "**قسمة صحيحة** (يُهمل الكسر)", "`17 // 5`", "`3`"], ["`%`", "**باقي** القسمة", "`17 % 5`", "`2`"], ["`**`", "**الأس**", "`2 ** 3`", "`8`"]]}, {"t": "rule", "title": "معاملات الإسناد المركّبة", "text": "`x += 5` تعني `x = x + 5`، وبالمثل `-=` و`*=` و`/=` و`//=` و`%=` و`**=`.", "code": "x = 17\nx //= 5\nprint(x)\ny = 17\ny %= 5\nprint(y)\nz = 2\nz **= 3\nprint(z)", "out": "3\n2\n8", "after": "الأولوية: الأقواس ثم الأسس ثم الضرب والقسمة ثم الجمع والطرح، والمتساوية تُنفَّذ من اليسار لليمين."}, {"t": "table", "head": ["النوع", "المعاملات", "الناتج"], "rows": [["المقارنة", "`==` `!=` `>` `<` `>=` `<=`", "`True` أو `False`"], ["المنطقية", "`and` (الكل صحيح) · `or` (يكفي واحد) · `not` (تعكس)", "`True` أو `False`"], ["الهوية", "`is` · `is not`", "هل يشيران للكائن **نفسه**؟"], ["البحث (العضوية)", "`in` · `not in`", "هل القيمة موجودة داخل هيكل بيانات؟"]]}, {"t": "code", "code": "y = [1, 3, 5]\nprint(3 in y, 3 not in y)\nx, y = 3, 10\nprint(x < 4 and y > 11, x < 4 or y > 11)", "out": "True False\nFalse True"}, {"t": "h", "text": "الإدخال والإخراج"}, {"t": "list", "items": ["`input(\"رسالة\")` تأخذ قيمة من لوحة المفاتيح وتعيدها **نصاً (str) دائماً**، فنحوّلها بـ `int()` لو عايزين رقم.", "`print()` تطبع، وتفصل بين القيم بمسافة. ونص بين علامتي `' '` أو `\" \"` تعتبره بايثون نصاً.", "يمكن كتابة أكثر من تعليمة في سطر واحد بالفصل بينها بـ **فاصلة منقوطة** `;`، مثل `x = \"kaita\"; print(x)` ⇐ `kaita`."]}, {"t": "warn", "title": "دمج نص مع رقم بـ +", "text": "الكتاب نبّه إنه ما ممكن دمج رقم مع نص بالعلامة `+`:", "code": "age = 20\nprint(\"Age: \" + age)", "out": "TypeError: can only concatenate str (not \"int\") to str", "after": "الحل: `print(\"Age: \" + str(age))` أو الفصل بفاصلة `print(\"Age:\", age)`."}], "keys": ["بايثون عالية المستوى، متعددة النماذج (إجرائية وكائنية ووظيفية)، محمولة، ومفتوحة المصدر. لغة الآلة والتجميع منخفضة المستوى.", "التعليق بـ `#`، والامتداد `.py`، والكلمات المحجوزة في `keyword.kwlist`.", "اسم المتغير يبدأ بحرف أو `_`، بلا فراغات، وحساس لحالة الأحرف. والمتغير مرجع لكائن.", "`int(3.5) = 3` (حذف لا تقريب)، و`float(\"4\") = 4.0`، و`type(4.7)` هو `float`.", "`17 // 5 = 3` و`17 % 5 = 2` و`2 ** 3 = 8`، و`input()` تعيد نصاً، ونص + رقم = `TypeError`."]}, {"n": 2, "title": "الشروط المنطقية والحلقات التكرارية", "goal": "اتخاذ القرار بـ if وelif وelse وmatch، والتكرار بـ while وfor مع range، والتحكم بـ break وcontinue وpass.", "blocks": [{"t": "h", "text": "الجمل الشرطية"}, {"t": "rule", "title": "if … elif … else", "items": ["تُختبر الشروط **بالترتيب**، ويُنفَّذ **أول فرع صحيح فقط** ويُتجاهل الباقي.", "`elif` تُختبر فقط إذا كان ما قبلها خطأ.", "`else` تُنفَّذ عندما تكون **كل** الشروط قبلها خطأ.", "بعد كل شرط نقطتان `:` والجسم بإزاحة."]}, {"t": "ex", "title": "مثال الكتاب", "code": "x = y = 15\nif x != y:\n    print(\"not well\")\nelif x == y:\n    print(\"x equal to y\")\nelse:\n    print(\"I am doubtful\")", "out": "x equal to y", "after": "الشرط الأول خطأ (القيمتان متساويتان)، فتنتقل إلى `elif` وهو صحيح."}, {"t": "ex", "title": "دالة العمليات الأربع (math1)", "code": "x, y = 8, 4\ndef math1(n):\n    if n == \"+\":\n        print(x + y)\n    elif n == \"-\":\n        print(x - y)\n    elif n == \"/\":\n        print(x / y)\n    elif n == \"*\":\n        print(x * y)\n    else:\n        print(\"not confirm\")\nmath1(\"*\")\nmath1(\"/\")", "out": "32\n2.0", "after": "لاحظ إن القسمة `/` تعطي `2.0` مش `2`."}, {"t": "rule", "title": "الشرط في سطر واحد (التعبير الشرطي)", "code": "x, y = 10, 20\nprint(\"yes\") if x < y else print(\"no\")\nif x != y: print(\"different\")", "out": "yes\ndifferent", "after": "الصيغة: `قيمة1 if شرط else قيمة2`: الأولى لو الشرط صحيح، والتانية لو خطأ."}, {"t": "ex", "title": "عدّ الحروف الكبيرة والصغيرة (if داخل for)", "code": "word = \"PyYon\"\nupper = lower = 0\nfor i in word:\n    if i.isupper():\n        upper += 1\n    if i.islower():\n        lower += 1\nprint(upper, lower)", "out": "2 3"}, {"t": "h", "text": "المعاملات المنطقية مع الشروط"}, {"t": "table", "head": ["المعامل", "يعطي True عندما…", "مع x=10, y=5, z=20"], "rows": [["`and`", "**كل** الشروط صحيحة", "`x > y and z > x and y > z` ⇐ `False` (لأن `5 > 20` خطأ)"], ["`or`", "شرط **واحد على الأقل** صحيح", "`x > y or y > z or x > z` ⇐ `True`"], ["`not`", "الشرط **خطأ** (تعكسه)", "`not (x < y)` ⇐ `True`"]]}, {"t": "warn", "title": "`==` أم `is`؟", "text": "`==` تقارن **القيم**، و`is` تتحقق إن المتغيرين يشيران إلى **الكائن نفسه** في الذاكرة. الكتاب وصف `is` بأنها «إذا كان المتغيران متساويين»، والأدق إنها تطابق **هوية**. لمقارنة القيم استخدم `==` دائماً."}, {"t": "h", "text": "الحلقة while"}, {"t": "def", "title": "while", "text": "تكرر التعليمات **ما دام الشرط صحيحاً**، وتُستخدم عندما **لا نعرف عدد مرات التكرار** مسبقاً (يعتمد على المدخلات). شروطها: شرط أولي يسمح بالدخول، و**نهاية متوقعة** للتنفيذ."}, {"t": "code", "code": "i = 1\nwhile i < 9:\n    print(i, end=\" \")\n    i = i + 1\nprint()\nn = 5\nwhile n > 0:\n    print(n, end=\" \")\n    n = n - 1", "out": "1 2 3 4 5 6 7 8 \n5 4 3 2 1 "}, {"t": "p", "text": "الأولى تطبع **8** أرقام (من 1 إلى 8، لأن 9 ليست أقل من 9). والتانية تتوقف عند 0 ولا تطبعه."}, {"t": "rule", "title": "الطباعة أولاً أم الزيادة أولاً؟", "code": "a = 0\nwhile a < 3:\n    a = a + 1      # الزيادة أولاً\n    print(a, end=\" \")\nprint()\na = 0\nwhile a < 3:\n    print(a, end=\" \")   # الطباعة أولاً\n    a = a + 1", "out": "1 2 3 \n0 1 2 ", "after": "ترتيب السطرين داخل الحلقة يغيّر الناتج كله."}, {"t": "warn", "title": "الحلقة اللانهائية", "text": "حلقة **ما حُدّد لها نهاية متوقعة**: مثلاً `n = 5` ثم `while n > 0: print(\"ali\")` بدون إنقاص `n`، فيبقى الشرط صحيحاً للأبد."}, {"t": "tip", "text": "لعبة التخمين في الكتاب تستخدم `random.randrange(1, 9)` و`while n != guess`، لأن **عدد المحاولات غير معروف**. هنا while أنسب من for."}, {"t": "h", "text": "الحلقة for مع range()"}, {"t": "def", "title": "for", "text": "تكرر التعليمات **لعدد معروف** من المرات، وتمر على عناصر أي تسلسل: نص أو قائمة أو مصفوفة أو `range`.", "code": "for x in \"Python\":\n    print(x, end=\" \")", "out": "P y t h o n "}, {"t": "table", "head": ["الشكل", "معناه", "مثال", "الناتج"], "rows": [["`range(end)`", "من 0 حتى **قبل** end", "`range(4)`", "`0 1 2 3`"], ["`range(start, end)`", "من start حتى قبل end", "`range(1, 4)`", "`1 2 3`"], ["`range(start, end, step)`", "بخطوة step", "`range(1, 9, 2)`", "`1 3 5 7`"], ["خطوة سالبة", "عد تنازلي", "`range(6, 0, -1)`", "`6 5 4 3 2 1`"], ["", "", "`range(2, 10, 2)`", "`2 4 6 8`"]]}, {"t": "warn", "text": "**النهاية غير مشمولة أبداً**: `range(1, 9, 2)` ما فيها 9، و`range(6, 0, -1)` ما فيها 0. ولو مرّرت قيمة واحدة تبدأ من **0**."}, {"t": "ex", "title": "مضروب 5 (print داخل الحلقة)", "code": "fact = 1\nfor i in range(1, 6):\n    fact = fact * i\n    print(fact, end=\" \")", "out": "1 2 6 24 120 ", "ans": "آخر قيمة 120"}, {"t": "ex", "title": "يقبل القسمة على 5 وليس على 3", "code": "for i in range(1, 30):\n    if i % 5 == 0 and i % 3 != 0:\n        print(i, end=\" \")", "out": "5 10 20 25 ", "after": "15 استُبعد لأنه يقبل القسمة على 3."}, {"t": "ex", "title": "مثلث النجوم (حلقة داخل حلقة)", "code": "for i in range(3):\n    for j in range(i + 1):\n        print(\"*\", end=\"\")\n    print()", "out": "*\n**\n***", "after": "`print()` الفارغة تنقل لسطر جديد، و`end=\"\"` تمنع النزول بعد كل نجمة."}, {"t": "h", "text": "break وcontinue وpass"}, {"t": "table", "head": ["العبارة", "وظيفتها", "مع `for c in \"Python\"` وشرط `c == \"h\"`"], "rows": [["`break`", "**تنهي الحلقة كلها** وينتقل التنفيذ لما بعدها", "`P y t`"], ["`continue`", "تتخطى **الدورة الحالية فقط** وتكمل", "`P y t o n`"], ["`pass`", "لا تفعل شيئاً (null operation)، مكانها حيث البنية **تتطلب تعليمة**", "`P y t h o n`"]]}, {"t": "code", "code": "for alpha in \"Python\":\n    if alpha == \"h\":\n        break\n    print(alpha, end=\" \")\nprint()\nfor i in range(4):\n    if i == 2:\n        pass\n    else:\n        print(i, end=\" \")", "out": "P y t \n0 1 3 "}, {"t": "warn", "text": "الكتاب كتب في موضع إن `break` تنهي الحلقة «والعودة إلى بداية الحلقة»، وده غلط: `break` **تخرج** من الحلقة لما بعدها (زي أمثلة الكتاب نفسها). اللي بيرجع لبداية الحلقة هو `continue`."}, {"t": "h", "text": "الاختيارات المتعددة match"}, {"t": "def", "title": "match / case", "en": "Pattern matching", "text": "تختبر قيمة متغير مقابل عدة حالات، وتنفّذ أول حالة مطابقة (بديل `switch` في لغات أخرى). **`case _`** تطابق أي قيمة، فتكون الحالة الافتراضية مثل `else`، و**`|`** داخل case تعني «أو»."}, {"t": "code", "code": "def match_value(x):\n    match x:\n        case 1:\n            return \"first\"\n        case 2:\n            return \"second\"\n        case _:\n            return \"unknown\"\nprint(match_value(2), match_value(9))\n\ndef city_name(city):\n    match city:\n        case \"Sawakin\" | \"Port Sudan\":\n            print(\"Red Sea\")\n        case \"Khartoum\" | \"Bahry\":\n            print(\"Khartoum State\")\n        case _:\n            print(\"Unknown City\")\ncity_name(\"Port Sudan\")", "out": "second unknown\nRed Sea"}, {"t": "warn", "text": "الكتاب كتب في تعليق المثال إن `match_value(2)` ناتجها `'Two'`، والصحيح **`'second'`**. و`match` محتاجة بايثون 3.10 أو أحدث."}], "keys": ["يُنفَّذ أول فرع صحيح فقط، و`else` لما كل الشروط خطأ.", "`and` الكل صحيح، `or` يكفي واحد، `not` تعكس. و`==` للقيم و`is` للهوية.", "`while` لعدد غير معروف (لعبة التخمين)، و`for` لعدد معروف. وبدون تغيير المتغير تصير الحلقة لانهائية.", "`range` لا تشمل النهاية: `range(4)` ⇐ 0 1 2 3، و`range(1,9,2)` ⇐ 1 3 5 7.", "`break` تنهي الحلقة، `continue` تتخطى الدورة، `pass` لا تفعل شيئاً، و`case _` الحالة الافتراضية."]}, {"n": 3, "title": "هياكل البيانات", "goal": "الأنواع الأربعة المدمجة: المجموعة set والقائمة list والمصفوفة tuple والقاموس dict، مع الفهرسة والتقطيع.", "blocks": [{"t": "table", "head": ["الهيكل", "الإنشاء", "مرتب؟", "قابل للتعديل؟", "يقبل التكرار؟", "الوصول"], "rows": [["`list` قائمة", "`[1, 2]` أو `list()`", "نعم", "**نعم**", "نعم", "بالفهرس `[0]`"], ["`tuple` مصفوفة", "`(1, 2)` أو `tuple()`", "نعم", "**لا** (ثابتة)", "نعم", "بالفهرس `[0]`"], ["`set` مجموعة", "`{1, 2}` أو `set()`", "**لا**", "نضيف ونحذف، لكن ما نعدّل عنصراً", "**لا**", "بلا فهارس"], ["`dict` قاموس", "`{\"k\": 1}` أو `dict()`", "يحفظ ترتيب الإدراج", "**نعم**", "المفاتيح **لا**", "بالمفتاح `[\"k\"]`"]]}, {"t": "warn", "text": "جدول الفصل الأول في الكتاب يصف القاموس بأنه «غير قابل للتغيير»، وده يناقض شرحه في الفصل الثالث: القاموس **قابل للتغيير** (إضافة وحذف وتعديل)."}, {"t": "h", "text": "المجموعة set"}, {"t": "def", "title": "المجموعة", "en": "set", "text": "عناصر **غير مرقمة** (بلا فهارس)، و**غير متكررة**، و**غير مرتبة** (قد تظهر بترتيب مختلف). ما نعدّل عنصراً فيها، لكن نضيف ونحذف. وعناصرها ممكن تكون من أنواع مختلفة."}, {"t": "warn", "title": "المجموعة الفارغة", "text": "الكتاب ذكر إن `{}` و`\" \"` تنشئان مجموعة فارغة، وده غلط:", "code": "print(type({}), type(\" \"), type(set()))", "out": "<class 'dict'> <class 'str'> <class 'set'>", "after": "`{}` قاموس فارغ، و`\" \"` نص. **الطريقة الوحيدة** للمجموعة الفارغة هي `set()`."}, {"t": "code", "code": "s = {\"manno\", \"doola\", \"chara\", \"doola\"}\nprint(len(s))            # التكرار يُحذف\nprint(\"doola\" in s)\nprint(sorted(set(\"abcadbkl\")))\nprint(set(range(2, 8)))", "out": "3\nTrue\n['a', 'b', 'c', 'd', 'k', 'l']\n{2, 3, 4, 5, 6, 7}"}, {"t": "table", "head": ["العملية", "الدالة", "المعامل", "`{1,2,3,4,5}` مع `{5,6,7}`"], "rows": [["الاتحاد (الدمج بلا تكرار)", "`union()`", "`|`", "`{1, 2, 3, 4, 5, 6, 7}`"], ["التقاطع (المشترك)", "`intersection()`", "`&`", "`{5}`"], ["الفرق المتماثل (الكل عدا المشترك)", "`symmetric_difference()`", "`^`", "`{1, 2, 3, 4, 6, 7}`"], ["الفرق (في الأولى فقط)", "`difference()`", "`-`", "`{1, 2, 3, 4}`"], ["دمج **في الأصل** نفسه", "`update()`", "`|=`", "تتغير المجموعة الأولى"]]}, {"t": "code", "code": "a = {1, 2, 3}\nb = {3, 4, 5}\nprint(sorted(a | b), sorted(a & b))\nr = a.intersection(b)\nprint(r, a)          # a لم تتغير\na.update(b)\nprint(a)             # update تعدّل الأصل", "out": "[1, 2, 3, 4, 5] [3]\n{3} {1, 2, 3}\n{1, 2, 3, 4, 5}"}, {"t": "warn", "text": "الكتاب ذكر إن `intersection()` «تعدّل المجموعة الأصلية» وطبع `set1` بعدها، وده غلط: `intersection()` و`symmetric_difference()` و`union()` **تعيد مجموعة جديدة** وتترك الأصل. اللي تعدّل الأصل: `update()` و`intersection_update()`."}, {"t": "table", "head": ["الحذف والإضافة", "ماذا تفعل"], "rows": [["`add(x)`", "تضيف عنصراً (ما في `append` للمجموعات)"], ["`remove(x)`", "تحذف x، و**تُظهر خطأ** `KeyError` إذا لم يوجد"], ["`discard(x)`", "تحذف x، و**لا تُظهر خطأ** إذا لم يوجد"], ["`pop()`", "تحذف عنصراً **غير محدد** وتعيده"], ["`clear()`", "تفرغها فتصبح `set()`، وتعيد `None`"], ["`del s`", "تحذف المجموعة نفسها، فاستدعاؤها بعدها يعطي `NameError`"]]}, {"t": "warn", "text": "الكتاب قال إن `pop()` تحذف «العنصر الأخير»، والصحيح إن المجموعة **غير مرتبة** فما فيها أول ولا آخر: تحذف عنصراً غير محدد. وتعديل عنصر بالموقع مثل `set1[1] = \"africa\"` يعطي `TypeError: 'set' object does not support item assignment`."}, {"t": "h", "text": "الفهرسة والتقطيع (للنصوص والقوائم والمصفوفات)"}, {"t": "rule", "title": "التقطيع", "en": "Slicing", "math": "x[start : end : step]", "items": ["الفهرس يبدأ من **0**، و`-1` للعنصر الأخير، و`-2` لما قبله.", "`start` مشمول و`end` **غير مشمول**.", "ترك `start` يعني من البداية، وترك `end` يعني حتى النهاية.", "إذا تساوى الموقعان `[2:2]` تكون النتيجة **فارغة**."]}, {"t": "code", "code": "title = \"bofanabofana\"\nprint(title[3], title[:3], title[-1])\nprint(title[:-1])\nprint(repr(title[2:2]))\nx = [1, 2, 3, 4, 5, 6, 7, 8, 9]\nprint(x[1:8:2])\nlist2 = [\"a\", \"b\", \"c\", \"d\", \"e\", \"f\"]\nprint(list2[1:4], list2[-4:-1])\nprint([9, 4, 7][::-1])", "out": "a bof a\nbofanabofan\n''\n[2, 4, 6, 8]\n['b', 'c', 'd'] ['c', 'd', 'e']\n[7, 4, 9]"}, {"t": "warn", "text": "`[::-1]` **تعكس ترتيب المواقع**، مش ترتيب تنازلي للقيم: `[9, 4, 7][::-1]` ⇐ `[7, 4, 9]`. الترتيب التنازلي بـ `sort(reverse=True)`."}, {"t": "tip", "text": "النص لا يُعدَّل مباشرة، لكن نبني نصاً جديداً: `\"k\" + \"bofana\"[2:]` ⇐ `kfana`."}, {"t": "h", "text": "القائمة list"}, {"t": "def", "title": "القائمة", "en": "list", "text": "مجموعة **مرتبة** من العناصر، **قابلة للتعديل**، تقبل **التكرار**، وعناصرها **غير متجانسة** (أنواع مختلفة). تُنشأ بـ `[ ]` أو `list(( ))`، وتكبر وتصغر حسب البرنامج."}, {"t": "table", "head": ["الدالة", "وظيفتها", "مثال ⇐ الناتج"], "rows": [["`append(x)`", "تضيف **عنصراً واحداً** للنهاية", "`[\"a\",\"b\"].append([1,2])` ⇐ `['a', 'b', [1, 2]]`"], ["`extend(L)`", "تضيف عناصر L **واحداً واحداً**", "`[\"a\",\"b\"].extend([1,2])` ⇐ `['a', 'b', 1, 2]`"], ["`insert(i, x)`", "تضع x في الموقع i", "`insert(2, \"Ayman\")` ⇐ يصبح العنصر الثالث"], ["`remove(x)`", "تحذف القيمة x", "`car.remove(\"Suzuki\")`"], ["`pop(i)`", "تحذف العنصر في الموقع i **وتعيده**", "`car.pop(1)` ⇐ `'Nissan'`"], ["`del L[i]` / `del L[a:b]`", "حذف بالموقع أو بالنطاق", "`del car[:3]` يحذف أول 3"], ["`clear()`", "تفريغ القائمة", "`[]`"], ["`sort()` / `sort(reverse=True)`", "ترتيب تصاعدي / تنازلي (تعدّل القائمة نفسها)", "`[9, 6, 3, 2]`"], ["`index(x)` · `len(L)` · `count(x)`", "موقع x · عدد العناصر · مرات تكرار x", "`fruitlist.index(\"carrot\")` ⇐ `2`"]]}, {"t": "code", "code": "students = [\"Ahmed\", \"Tahir\", \"Gina\"]\nstudents.insert(2, \"Ayman\")\nprint(students)\ncar = [\"Toyota\", \"Nissan\", \"Suzuki\"]\nx = car.pop(1)\nprint(x, car)\ncar = [\"Toyota\", \"Nissan\", \"Suzuki\", \"Kawazaki\", \"Yamaha\"]\ndel car[:3]\nprint(car)\nlst = [9, 2, 3, 6]\nlst.sort(reverse=True)\nprint(lst)", "out": "['Ahmed', 'Tahir', 'Ayman', 'Gina']\nNissan ['Toyota', 'Suzuki']\n['Kawazaki', 'Yamaha']\n[9, 6, 3, 2]"}, {"t": "rule", "title": "الدمج والتكرار والاستبدال", "code": "print([\"a\", \"b\"] + [\"c\"])\nprint([1, 2] * 2)\nL = [\"a\", \"b\", \"c\", \"d\"]\nL[2] = \"k\"\nL[1:3] = [\"p\", \"j\"]\nprint(L)", "out": "['a', 'b', 'c']\n[1, 2, 1, 2]\n['a', 'p', 'j', 'd']", "after": "الضرب في عدد **يكرر العناصر** ولا يضرب القيم."}, {"t": "rule", "title": "إنشاء قائمة في سطر واحد", "en": "List comprehension", "code": "print([x for x in range(5)])\nprint([x * 2 for x in range(5)])\nnames = [\"ali\", \"mussa\", \"yousuf\", \"yasir\"]\nprint([x for x in names if \"y\" not in x])", "out": "[0, 1, 2, 3, 4]\n[0, 2, 4, 6, 8]\n['ali', 'mussa']"}, {"t": "warn", "title": "النسخ: `list2 = list1` ليست نسخاً", "text": "الكتاب عرض `=` طريقةً للنسخ، لكنها تجعل الاسمين يشيران **للقائمة نفسها**:", "code": "list1 = [\"red\"]\nlist2 = list1\nlist2.append(\"blue\")\nprint(list1)\na = [1, 2]\nb = a.copy()\nb.append(3)\nprint(a)", "out": "['red', 'blue']\n[1, 2]", "after": "النسخ الحقيقي المستقل: `copy()` أو `list(list1)` أو التقطيع `list1[:]`. ونفس الكلام للقواميس: `dic2 = dic1` ليست نسخة، والنسخ بـ `copy()` أو `dict()`."}, {"t": "tip", "text": "من أمثلة الكتاب: المتوسط `sum(list1)/len(list1)`، فللقائمة `[12, 16, 20, 20, 12, 30, 25, 23, 24, 20]` المتوسط $202/10 = 20.2$ والمنوال $20$ (تكرر 3 مرات)."}, {"t": "h", "text": "المصفوفة tuple"}, {"t": "def", "title": "المصفوفة", "en": "tuple", "text": "حاوية **مرتبة** تقبل التكرار وأنواعاً مختلفة، لكنها **ثابتة: لا تُعدَّل بعد الإنشاء**. وده الفرق الأساسي بينها وبين القائمة. تُنشأ بالأقواس `( )` أو `tuple(( ))`."}, {"t": "warn", "title": "مصفوفة بعنصر واحد", "text": "لازم **فاصلة** بعد العنصر: `(\"habib\",)`. بدونها `(\"habib\")` مجرد نص بين قوسين.", "code": "print(type((\"habib\",)), type((\"habib\")))", "out": "<class 'tuple'> <class 'str'>"}, {"t": "code", "code": "names = (\"ali\", \"dula\", \"habani\", \"ali\")\nprint(names.count(\"ali\"), names.index(\"dula\"), len(names), names[-1])\nprint((\"a\", \"b\") + (1, 2), (1, 2) * 2)\nt = (\"hamid\", \"dula\", \"hasoon\", \"ali\", \"shihab\")\n(b, *c, d) = t\nprint(b, c, d)", "out": "2 1 4 ali\n('a', 'b', 1, 2) (1, 2, 1, 2)\nhamid ['dula', 'hasoon', 'ali'] shihab"}, {"t": "p", "text": "في التفريغ يجب أن يتساوى عدد المتغيرات مع عدد القيم، وإلا نستخدم **النجمة** `*` لتجمع الباقي في **قائمة**."}, {"t": "h", "text": "القاموس dict"}, {"t": "def", "title": "القاموس", "en": "dictionary", "text": "بيانات **قابلة للتغيير** على شكل أزواج **(مفتاح: قيمة)**، والمفتاح **فريد** ويُستخدم للوصول للقيمة. يُنشأ بـ `{\"ali\": \"123\"}` أو `dict(name=\"ali\", age=25)`."}, {"t": "code", "code": "d = {\"ali\": \"123\", \"manno\": \"habani\", \"ali\": \"124\"}\nprint(d, len(d))      # المفتاح المكرر: تبقى آخر قيمة\ndic2 = dict(name=\"ali\", country=\"africa\", age=25)\nprint(dic2.get(\"age\"), dic2[\"age\"])\nprint(dic2.keys())\nprint(dic2.values())\nprint(dic2.items())", "out": "{'ali': '124', 'manno': 'habani'} 2\n25 25\ndict_keys(['name', 'country', 'age'])\ndict_values(['ali', 'africa', 25])\ndict_items([('name', 'ali'), ('country', 'africa'), ('age', 25)])"}, {"t": "table", "head": ["العملية", "الشفرة", "الأثر"], "rows": [["إضافة أو تعديل", "`d[\"key\"] = value` أو `update({...})`", "مفتاح موجود ⇐ تُعدَّل قيمته، ومفتاح جديد ⇐ يُضاف زوج"], ["حذف بمفتاح", "`pop(\"ali\")`", "تحذف المفتاح وقيمته **وتعيد القيمة**"], ["حذف آخر زوج", "`popitem()`", "تحذف **آخر زوج أُضيف** وتعيده (بايثون 3.7+)"], ["حذف بـ del", "`del d[\"country\"]` / `del d`", "حذف مفتاح / حذف القاموس كله"], ["تفريغ", "`clear()`", "`{}`"], ["بحث عن مفتاح", "`\"name\" in d`", "يبحث في **المفاتيح**"]]}, {"t": "code", "code": "d = {\"ali\": \"123\", \"manno\": \"habani\"}\nprint(d.pop(\"ali\"), d)\nd = {\"a\": 1, \"b\": 2, \"c\": 3}\nprint(d.popitem())\nd = dict(name=\"ali\", age=25)\nd[\"age\"] = 40\nd[\"city\"] = \"khartoum\"\nprint(len(d))\nfor x, y in dict(name=\"ali\", age=25).items():\n    print(x, y, end=\". \")", "out": "123 {'manno': 'habani'}\n('c', 3)\n3\nname ali. age 25. "}, {"t": "warn", "text": "الكتاب قال إن `popitem()` تحذف عنصراً «عشوائياً» وإن القواميس «غير مرتبة»، والصحيح منذ بايثون **3.7** إن القاموس يحفظ ترتيب الإدراج و`popitem()` تحذف **آخر** زوج. والحلقة `for i in d` تمر على **المفاتيح**."}, {"t": "tip", "text": "القواميس ممكن تتداخل: قيمة المفتاح تكون قاموساً آخر، مثل `{\"fruit1\": {\"name\": \"banana\", \"color\": \"yellow\"}}`."}], "keys": ["`set()` هي المجموعة الفارغة، و`{}` قاموس فارغ. المجموعة بلا تكرار ولا فهارس.", "`|` اتحاد، `&` تقاطع، `^` الكل عدا المشترك. و`intersection()` لا تعدّل الأصل. `remove` تخطئ لو العنصر غير موجود و`discard` لا.", "التقطيع `[start:end:step]` لا يشمل end، و`-1` للأخير، و`[::-1]` تعكس المواقع.", "`append` عنصر واحد (ولو قائمة)، و`extend` عنصراً عنصراً، و`pop(i)` تحذف وتعيد. و`list2 = list1` ليست نسخاً، و`copy()` نسخ مستقل.", "tuple ثابتة وبعنصر واحد تحتاج فاصلة، والقاموس مفاتيحه فريدة (تبقى آخر قيمة)، و`popitem()` تحذف آخر زوج."]}, {"n": 4, "title": "الدوال", "goal": "تعريف الدالة واستدعاؤها، والوسائط بأنواعها، وreturn، والمتغير العام والمحلي، والاستدعاء الذاتي والدوال المتداخلة، والدوال الرياضية.", "blocks": [{"t": "def", "title": "الدالة", "en": "Function", "text": "حزمة تعليمات منظمة تعمل **ككتلة واحدة**، تُنفَّذ عند استدعائها ويمكن استدعاؤها مراراً. وظيفتها الأساسية **تجزئة البرنامج المعقد** إلى وحدات صغيرة واضحة."}, {"t": "table", "head": ["النوع", "تعريفه", "أمثلة"], "rows": [["دوال المبرمج (user defined)", "يكتبها المبرمج لوظيفة محددة", "`def chara(): ...`"], ["الدوال المدمجة (built-in)", "معرفة مسبقاً داخل اللغة", "`print()` `len()` `range()` `sorted()`"]]}, {"t": "rule", "title": "خطوات إنشاء الدالة", "items": ["الكلمة **`def`** (اختصار define).", "اسم يناسب الغرض.", "قوسان `()` فارغان أو فيهما متغيرات بينها فواصل.", "نقطتان **`:`** نهاية رأس الدالة.", "الجسم **بإزاحة** (عادة 4 مسافات). الإزاحة تحدد بداية الجسم ونهايته، ولا توجد أقواس معقوفة، وتركها يسبب خطأ."]}, {"t": "code", "code": "def dagum(n):\n    print(n)\n    print(n * 3)\ndagum(8)\ndagum(\"ali\")", "out": "8\n24\nali\nalialiali", "after": "نفس الدالة تعمل مع أي نوع: ضرب النص في 3 يكرره."}, {"t": "h", "text": "الوسائط والقيم الافتراضية"}, {"t": "def", "title": "متغيرات الدالة وقيمها", "en": "Parameters · Arguments", "text": "عند أغلب المبرمجين: المكتوبة داخل الأقواس عند **التعريف** اسمها **متغيرات (معاملات) الدالة**، والقيم المرسلة عند **الاستدعاء** اسمها **قيم الدالة**. في `def mao(name, country):` المتغيران هما `name` و`country`."}, {"t": "warn", "text": "لازم تمرر **نفس عدد** المتغيرات: الدالة `mao(name, country)` لو استُدعيت بقيمة واحدة `mao(\"Kamara\")` يظهر `TypeError: mao() missing 1 required positional argument: 'country'`."}, {"t": "table", "head": ["الأسلوب", "التعريف", "الاستدعاء", "يستقبل القيم في"], "rows": [["عادي (بالموقع)", "`def f(a, b)`", "`f(1, 2)`", "متغيرات بالترتيب"], ["بالاسم key=value", "`def f(a, b)`", "`f(b=2, a=1)`", "**الترتيب ما بيهم**"], ["قيمة افتراضية", "`def f(country=\"sudan\")`", "`f()`", "تُستخدم لو ما مرّرنا قيمة"], ["`*args` (نجمة)", "`def f(*name)`", "`f(\"a\", \"b\", \"c\")`", "**tuple** (عدد غير محدد)"], ["`**kwargs` (نجمتان)", "`def f(**car)`", "`f(ford=\"america\")`", "**قاموس dict**"]]}, {"t": "code", "code": "def mao(*name):\n    print(\"my name is \" + name[2])\nmao(\"mussa\", \"yaseen\", \"ali\", \"omar\")\n\ndef dagoum(**car):\n    print(car[\"ford\"])\ndagoum(toyota=\"Japan\", fiat=\"italia\", ford=\"america\")\n\ndef where(country=\"sudan\"):\n    print(\"i am from\", country)\nwhere()\n\ndef who(name3, name2, name1):\n    print(\"my name is \" + name3)\nwho(name1=\"yasseen\", name2=\"omar\", name3=\"ali\")", "out": "my name is ali\namerica\ni am from sudan\nmy name is ali"}, {"t": "h", "text": "التعليمة return"}, {"t": "rule", "title": "return", "text": "تعيد قيمة إلى **مكان الاستدعاء**، فنقدر نستخدمها في عملية تانية. أما `print` فتطبع فقط.", "code": "def value(x):\n    return 4 * x\nprint(value(3) + 1)\n\ndef f():\n    print(\"hi\")\nr = f()\nprint(r)", "out": "13\nhi\nNone"}, {"t": "warn", "text": "الدالة اللي **ما فيها return** تعيد **`None`** تلقائياً، حتى لو طبعت شيئاً. فـ `r` هنا قيمتها `None`، و`hi` اتطبعت أثناء الاستدعاء."}, {"t": "ex", "title": "عدّ الحروف بقاموس ثم return", "code": "def count_letter(s):\n    d = {}\n    for i in s:\n        if i in d.keys():\n            d[i] += 1\n        else:\n            d[i] = 1\n    return d\nprint(count_letter(\"aba\"))", "out": "{'a': 2, 'b': 1}"}, {"t": "h", "text": "المتغير العام والمحلي"}, {"t": "table", "head": ["", "المحلي (local)", "العام (global)"], "rows": [["مكان التعريف", "**داخل** جسم الدالة", "**خارج** الدوال (المستوى الأساسي)"], ["مداه", "داخل الدالة فقط، **وينتهي** بعد تنفيذها", "أي مكان في البرنامج حتى نهايته"], ["داخل دالة", "-", "**القراءة** مسموحة مباشرة، و**التعديل** يحتاج `global`"]]}, {"t": "code", "code": "var = 5\ndef num():\n    print(\"my number is\", var)   # قراءة فقط\nnum()\n\np = 15\ndef mano():\n    p = 20          # محلي مستقل عن p العام\n    print(p)\nmano()\nprint(p)", "out": "my number is 5\n20\n15"}, {"t": "ex", "title": "تعديل المتغير العام بـ global", "code": "var = 15\ndef moso():\n    global var\n    var += var\n    print(var)\nmoso()\nmoso()", "out": "30\n60", "after": "`var += var` تعني $15 + 15 = 30$ ثم $30 + 30 = 60$."}, {"t": "warn", "text": "الكتاب كتب ناتج هذا المثال **16 ثم 17**، وده غلط: الصحيح **30 ثم 60**. وبدون `global` تعديل `var` داخل الدالة يعطي خطأ `UnboundLocalError`."}, {"t": "h", "text": "الاستدعاء الذاتي والدوال المتداخلة"}, {"t": "def", "title": "الاستدعاء الذاتي", "en": "Recursion", "text": "دالة **تستدعي نفسها** من داخلها. فائدته تكرار التعليمات بدل إعادة كتابتها. ولازم يكون فيه **شرط توقف** (حالة أساسية)، وإلا تستمر الاستدعاءات حتى خطأ `RecursionError`.", "code": "def fac(n):\n    if n == 0 or n == 1:      # شرط التوقف\n        return 1\n    else:\n        return n * fac(n - 1)\nprint(fac(4), fac(5))", "out": "24 120"}, {"t": "def", "title": "الدوال المتداخلة", "en": "Nested functions", "text": "دوال تُعرَّف **داخل** دالة أخرى، لبناء دوال أكثر تعقيداً.", "code": "def cul_area(r):\n    def c_area(r):\n        return 3.14 * r * r\n    return c_area(r)\nprint(cul_area(5))", "out": "78.5"}, {"t": "warn", "text": "الكتاب كتب الثابت **3.4** بدل 3.14 فطلع عنده **85.0**، وده خطأ مطبعي: المساحة الصحيحة $3.14 × 5 × 5 = 78.5$. وما تخلط: المتداخلة = دالة **داخل** دالة، والذاتية = دالة **تستدعي نفسها**."}, {"t": "h", "text": "الدوال الرياضية"}, {"t": "table", "head": ["مدمجة (بدون import)", "مثال", "من مكتبة math (تحتاج `import math`)", "مثال"], "rows": [["`abs()` القيمة المطلقة", "`abs(-12)` ⇐ `12`", "`math.sqrt()` الجذر", "`math.sqrt(9)` ⇐ `3.0`"], ["`pow(x, y)` الأس", "`pow(5, 2)` ⇐ `25`", "`math.ceil()` للأعلى", "`math.ceil(4.1)` ⇐ `5`"], ["`round()` لأقرب صحيح", "`round(5.78)` ⇐ `6`", "`math.floor()` للأسفل", "`math.floor(5.9)` ⇐ `5`"], ["`max()` · `min()`", "`max(7, 3)` ⇐ `7`", "`math.sin()` · `math.cos()`", "بالراديان"], ["`sum()` مجموع عناصر", "`sum([1,2,3,4])` ⇐ `10`", "`math.radians()`", "تحويل الدرجات لراديان"]]}, {"t": "code", "code": "import math\nprint(math.ceil(4.0), math.ceil(4.1), math.ceil(-4.9))\nprint(math.floor(5.9), math.floor(-3.8))\nprint(round(5.78), math.floor(5.78), math.ceil(5.1))\nprint(math.sin(math.radians(30)))\nprint(round(math.cos(math.radians(60)), 3))", "out": "4 5 -4\n5 -4\n6 5 6\n0.49999999999999994\n0.5"}, {"t": "warn", "text": "مع الأعداد السالبة: `ceil` = أصغر صحيح **أكبر من أو يساوي** العدد، فـ `ceil(-4.9) = -4`. و`floor` = أكبر صحيح **أصغر من أو يساوي** العدد، فـ `floor(-3.8) = -4`. و`sin` و`cos` تتوقعان **الراديان**، لذلك نحوّل بـ `math.radians()` أولاً."}], "keys": ["`def` + اسم + `()` + `:` + جسم بإزاحة. وعدد القيم الممررة لازم يطابق، وإلا `TypeError`.", "`*args` ⇐ tuple، و`**kwargs` ⇐ قاموس، وkey=value لا يهم ترتيبها، والقيمة الافتراضية لما ما نمرر شيئاً.", "`return` تعيد القيمة لمكان الاستدعاء، والدالة بدونها تعيد `None`.", "المحلي داخل الدالة فقط، والعام يُقرأ مباشرة ويُعدَّل بـ `global` (مثال الكتاب: 30 ثم 60).", "الذاتية تحتاج شرط توقف (`fac(4) = 24`). `ceil(-4.9) = -4` و`floor(-3.8) = -4`. و`abs` و`pow` و`round` مدمجة."]}, {"n": 5, "title": "الأصناف والوراثة والملفات", "goal": "الصنف والكائن وself، والدالتان __init__ و__str__، وأنواع الوراثة، والتعامل مع الملفات.", "blocks": [{"t": "h", "text": "الصنف والكائن"}, {"t": "def", "title": "الصنف والكائن", "en": "Class · Object", "items": ["**الصنف** قالب (حاوية برمجية) يحدد الخصائص والسلوك المشترك، ويحتوي متغيرات ودوال وقوائم وقواميس.", "**الكائن** نسخة من الصنف تحمل خصائصه، ونقدر ننشئ عدداً غير محدد من الكائنات.", "مثال الكتاب: الحيوان **صنف**، والأسد والثعلب **كائنات**، واللون والحجم **خصائص**."]}, {"t": "code", "code": "class student():\n    name = \"Ali\"\n    age = 20\nstu = student()\nprint(stu.name, stu.age)\n\nclass Calculate:\n    def sum(self):\n        print(7 + 5)\n    def multiple(self):\n        print(7 * 5)\nx = Calculate()\nx.sum()\nx.multiple()", "out": "Ali 20\n12\n35", "after": "نصل للمتغيرات والدوال من الكائن بـ **النقطة**: `stu.name` و`x.sum()`."}, {"t": "def", "title": "self", "text": "مرجع إلى **الكائن الحالي**، يُستخدم للوصول لمتغيراته ودواله، ويجب أن يكون **المعامل الأول** في دوال الصنف. واسمه **ليس إلزامياً**: الكتاب استخدم أسماء مثل `rush_obj` و`ali_obj`.", "code": "class rush:\n    def __init__(me, name):\n        me.name = name\n    def chara(me):\n        print(\"Hi \" + me.name)\nobj = rush(\"taha\")\nobj.chara()", "out": "Hi taha"}, {"t": "tip", "text": "لا يجوز أن يكون جسم الصنف فارغاً، فنكتب **`pass`** لتجنب الخطأ: `class rush: pass`. ويمكن تعريف متغير بلا قيمة `name = None` ثم نعطيه قيمة من الكائن `p.name = \"ali\"`."}, {"t": "h", "text": "الدالتان __init__ و__str__ وخصائص الكائن"}, {"t": "def", "title": "__init__()", "text": "دالة خاصة تُنفَّذ **تلقائياً عند إنشاء كل كائن جديد**، وتُستخدم لتعيين القيم الأولية لخصائصه."}, {"t": "def", "title": "__str__()", "text": "تتحكم فيما يظهر عند **طباعة الكائن** بـ `print(obj)`. بدونها يُطبع وصف افتراضي للكائن (مثل `<__main__.P object at 0x…>`)."}, {"t": "code", "code": "class rush_Class1:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n    def __str__(self):\n        return f\"{self.name}({self.age})\"\nobj = rush_Class1(\"ali\", 22)\nprint(obj)\nobj.age = 38          # تعديل خاصية\nprint(obj.age)\ndel obj.age           # حذف خاصية\nprint(obj.age)", "out": "ali(22)\n38\nAttributeError: 'rush_Class1' object has no attribute 'age'"}, {"t": "rule", "title": "التعامل مع خصائص الكائن", "items": ["تعديل: `obj.age = 38`.", "حذف خاصية: `del obj.age`، وطباعتها بعدها ⇐ `AttributeError`.", "حذف الكائن كله: `del obj`."]}, {"t": "h", "text": "الوراثة"}, {"t": "def", "title": "الوراثة", "en": "Inheritance", "text": "أن يرث صنف (**ابن** / مشتق) دوال وخصائص صنف آخر (**أب** / أصلي). فائدتها: تقليل تكرار الشفرات، وسهولة التعديل، وتنظيم البرامج الكبيرة، وبناء علاقة منطقية بين الكائنات اسمها **Is-a**. الصيغة: `class B(A):`."}, {"t": "table", "head": ["النوع", "الوصف", "الشكل"], "rows": [["**فردية** (Single)", "ابن واحد يرث من أب واحد", "`class B(A)`"], ["**متعددة** (Multiple)", "ابن واحد يرث من **أكثر من أب**", "`class C(A, B)`"], ["**متعددة المستويات** (Multilevel)", "سلسلة: ابن من أب من جد", "`B(A)` ثم `C(B)`"], ["**هرمية** (Hierarchical)", "أب واحد يورّث **عدة أبناء**", "`B(A)` و`C(A)`"]]}, {"t": "code", "code": "class A:\n    x = 10\nclass B(A):\n    y = 20\nb = B()\nprint(b.x, b.y)", "out": "10 20"}, {"t": "rule", "title": "معرفة العلاقة", "items": ["`issubclass(ابن, أب)` بين **صنفين**: `True` لو الأول يرث من التاني (ولو بشكل غير مباشر).", "`isinstance(كائن, صنف)` بين **كائن وصنف**: `True` لو الكائن من الصنف أو من صنف يرث منه."], "code": "class A: pass\nclass B(A): pass\nclass C(B): pass\nprint(issubclass(C, A), issubclass(A, B))\n\nclass X: pass\nobj = C()\nprint(isinstance(obj, B), isinstance(obj, X))", "out": "True False\nTrue False"}, {"t": "warn", "text": "`issubclass(C, A)` صحيحة لأن C ترث من B اللي ترث من A (غير مباشر)، لكن العكس `issubclass(A, B)` خطأ: **الأب ليس ابناً لابنه**. وما تخلط بين **المتعددة** (أبوين لابن واحد) و**الهرمية** (أب واحد لعدة أبناء) و**متعددة المستويات** (سلسلة)."}, {"t": "h", "text": "التعامل مع الملفات"}, {"t": "table", "head": ["الوضع", "معناه", "لو الملف غير موجود", "لو الملف موجود"], "rows": [["`\"r\"` (افتراضي)", "قراءة فقط", "**خطأ**", "يقرأ"], ["`\"w\"`", "كتابة", "ينشئه", "**يستبدل** كل المحتوى"], ["`\"a\"`", "إضافة", "ينشئه", "يضيف إلى **النهاية** بلا حذف"], ["`\"x\"`", "إنشاء فقط", "ينشئه", "**خطأ**"], ["`\"t\"` / `\"b\"`", "نصي (افتراضي) / ثنائي مثل الصور", "", ""]]}, {"t": "rule", "title": "الدوال", "items": ["`open(\"اسم\", \"وضع\")` يفتح الملف، و`close()` تغلقه.", "`read()` كل المحتوى، و`read(12)` **أول 12 حرفاً**، و`readline()` **سطر واحد**، و`for line in f` تمر على الأسطر.", "`write(\"نص\")` تكتب وتعيد **عدد الأحرف** المكتوبة.", "**`with open(...) as f:`** أفضل طريقة: **تغلق الملف تلقائياً** بعد انتهاء الكتلة، حتى لو حدث خطأ."]}, {"t": "code", "code": "with open(\"data_file.txt\", \"w\") as f:\n    print(f.write(\"satisfy your soul not the society.\\n\"))\nwith open(\"data_file.txt\", \"a\") as f:\n    f.write(\"whatever you do, do it well.\")\nwith open(\"data_file.txt\") as f:\n    print(f.read(12))\n    print(f.readline())\n    print(f.readline())", "out": "35\nsatisfy your\n soul not the society.\n\nwhatever you do, do it well."}, {"t": "p", "text": "بعد `read(12)` يبدأ `readline()` من حيث وقفت القراءة. والسطر المقروء ينتهي بـ `\\n` فتظهر بعده مسافة سطر فارغ مع `print`."}, {"t": "rule", "title": "حذف الملفات والمجلدات (وحدة os)", "code": "import os\nopen(\"data_file3.txt\", \"w\").close()   # ملف جديد فارغ\nif os.path.exists(\"data_file3.txt\"):\n    os.remove(\"data_file3.txt\")\nelse:\n    print(\"not exist\")\nprint(os.path.exists(\"data_file3.txt\"))", "out": "False", "after": "`os.remove()` تحذف ملفاً، و`os.path.exists()` تتحقق من وجوده أولاً، و`os.rmdir()` تحذف **مجلداً فارغاً**."}], "keys": ["الصنف قالب والكائن نسخة منه، و`self` الكائن الحالي ومعامل أول، واسمه غير إلزامي.", "`__init__` تلقائياً عند إنشاء الكائن، و`__str__` عند `print(obj)`. وبعد `del obj.age` تظهر `AttributeError`. و`pass` للصنف الفارغ.", "فردية `B(A)`، متعددة `C(A, B)`، متعددة المستويات سلسلة، هرمية أب لعدة أبناء.", "`issubclass` بين صنفين و`isinstance` بين كائن وصنف، والوراثة غير المباشرة تُحسب.", "`r` قراءة، `w` استبدال، `a` إضافة للنهاية، `x` إنشاء ويخطئ لو موجود. و`read(12)` أول 12 حرفاً، و`with` تغلق تلقائياً، و`os.remove` للحذف."]}, {"n": 6, "title": "معالجة الأخطاء والرسم وقواعد البيانات", "goal": "try وexcept وelse وfinally وraise، والرسم بـ turtle، وربط بايثون بقاعدة SQLite3، ومكتبات بايثون في الذكاء الاصطناعي.", "blocks": [{"t": "h", "text": "معالجة الأخطاء (الاستثناءات)"}, {"t": "p", "text": "عند حدوث خطأ (استثناء) يتوقف البرنامج برسالة خطأ. معالجة الأخطاء تخلّي البرنامج يكمل بدل ما يتعطل."}, {"t": "table", "head": ["الكتلة", "متى تُنفَّذ"], "rows": [["`try`", "تحتوي الشفرة اللي **نختبرها** بحثاً عن خطأ"], ["`except`", "عند **حدوث** خطأ (ويمكن تحديد نوعه: `except NameError:`)"], ["`else`", "عند **عدم** حدوث أي خطأ في try"], ["`finally`", "**في كل الأحوال**، خطأ أو لا (مفيدة لإغلاق الكائنات والملفات)"]]}, {"t": "code", "code": "try:\n    print(x)\nexcept NameError:\n    print(\"Variable x is not defined\")\n\ntry:\n    print(\"ok\")\nexcept:\n    print(\"there is a mistake\")\nelse:\n    print(\"no mistake\")\n\ntry:\n    print(x)\nexcept:\n    print(\"error\")\nfinally:\n    print(\"done\")", "out": "Variable x is not defined\nok\nno mistake\nerror\ndone"}, {"t": "def", "title": "raise", "text": "**إصدار استثناء عمداً** عند تحقق شرط معيّن، مع تحديد نوع الخطأ والرسالة. إذا لم يُعالَج يتوقف البرنامج.", "code": "y = \"have a good Friday\"\nif not type(y) is int:\n    raise TypeError(\"Only integers are permitted\")", "out": "TypeError: Only integers are permitted", "after": "ومثال الكتاب التاني: `if x < 0: raise Exception(\"So sorry, no numbers below zero\")`."}, {"t": "table", "head": ["الخطأ", "سببه في أمثلة الكتاب"], "rows": [["`NameError`", "متغير غير معرَّف، أو استخدام مجموعة بعد `del`"], ["`TypeError`", "نص + رقم، تعديل عنصر في set، نقص الوسائط، أو `raise TypeError`"], ["`KeyError`", "`remove()` لعنصر غير موجود في المجموعة"], ["`AttributeError`", "خاصية محذوفة بـ `del obj.age`"], ["`RecursionError`", "استدعاء ذاتي بدون شرط توقف"]]}, {"t": "h", "text": "الرسم الهندسي بـ turtle"}, {"t": "p", "text": "مكتبة **turtle** (السلحفاة) ترسم خطوطاً وأشكالاً هندسية: `from turtle import *` ثم `x = Turtle()`، وفي النهاية `done()` لتثبيت الشاشة."}, {"t": "table", "head": ["الدالة", "وظيفتها", "الدالة", "وظيفتها"], "rows": [["`fd(d)` / `forward(d)`", "تقدّم للأمام مسافة d **وترسم**", "`lt(a)` / `left(a)`", "دوران يساراً بزاوية a"], ["`bk(d)` / `backward(d)`", "رجوع للخلف", "`rt(a)` / `right(a)`", "دوران يميناً"], ["`up()` / `down()`", "رفع القلم بلا رسم / إنزاله للرسم", "`width()`", "سمك الخط"], ["`color(\"blue\",\"blue\")`", "لون الخط والتعبئة", "`begin_fill()` · `end_fill()`", "تعبئة الشكل المغلق"], ["`speed()`", "سرعة الرسم", "`done()`", "تثبيت الشاشة"]]}, {"t": "code", "code": "from turtle import *\nx = Turtle()\nfor i in range(4):     # مربع\n    x.fd(100)\n    x.lt(90)\ndone()"}, {"t": "rule", "title": "زاوية الدوران لأي مضلع منتظم", "math": "الزاوية = 360 ÷ عدد الأضلاع", "table": [["الشكل", "مثلث", "مربع", "خماسي", "سداسي", "ثماني", "دائرة"], ["التكرار", "3", "4", "5", "6", "8", "360 مرة"], ["الزاوية", "120", "90", "72", "60", "45", "1 (مع `fd(1)`)"]], "after": "والدالة العامة في الكتاب: `polygne(tur, n, lenth)` تكرر `n` مرة: `tur.fd(lenth)` ثم `tur.lt(360/n)`."}, {"t": "h", "text": "قواعد البيانات SQLite3"}, {"t": "def", "title": "SQLite3", "text": "قاعدة بيانات **مفتوحة المصدر** ضمن مكتبات بايثون الأساسية (منذ الإصدار 2.5)، بسيطة وسريعة وقليلة استهلاك الذاكرة، تحفظ البيانات في **ملف واحد**، و**لا تعتمد على سيرفر**."}, {"t": "table", "head": ["", "تعتمد على سيرفر", "لا تعتمد على سيرفر"], "rows": [["أمثلة", "MySQL وSybase وOracle", "Access وSQLite3"], ["الاستخدام", "الأنظمة الكبيرة", "الأنظمة الصغيرة والمتوسطة"]]}, {"t": "rule", "title": "خطوات العمل بالترتيب", "items": ["`import sqlite3`", "`conn = sqlite3.connect(\"iua_db.db\")`: الاتصال (وتُنشأ القاعدة لو مش موجودة).", "`curs = conn.cursor()`: **المؤشر** لتنفيذ أوامر SQL.", "`curs.execute(\"...SQL...\")`: إنشاء جدول، إدخال، استرجاع، تعديل، حذف.", "`conn.commit()`: **تأكيد وحفظ** التعديلات، ومن دونها قد تضيع.", "`conn.close()`: إغلاق الاتصال."]}, {"t": "code", "code": "import sqlite3\nconn = sqlite3.connect(\":memory:\")\ncurs = conn.cursor()\ncurs.execute(\"CREATE TABLE city (city_id INTEGER PRIMARY KEY AUTOINCREMENT, city_name TEXT)\")\ncurs.execute(\"INSERT INTO city(city_name) VALUES ('sudan')\")\ncurs.execute(\"INSERT INTO city(city_name) VALUES ('chad')\")\nconn.commit()\ncurs.execute(\"SELECT * FROM city\")\nprint(curs.fetchall())\ncurs.execute(\"SELECT * FROM city WHERE city_id = 2\")\nprint(curs.fetchone())\nconn.close()", "out": "[(1, 'sudan'), (2, 'chad')]\n(2, 'chad')"}, {"t": "list", "items": ["`fetchall()` تعيد **كل** السجلات في **قائمة**، وكل سجل **tuple**. و`fetchone()` تعيد **سجلاً واحداً**.", "**CRUD** = Create وRetrieve وUpdate وDelete (إنشاء واسترجاع وتعديل وحذف): العمليات الأساسية على البيانات (INSERT وSELECT وUPDATE وDELETE).", "الربط بين الجداول بالمفاتيح: `PRIMARY KEY` في جدول الأب و`FOREIGN KEY ... REFERENCES` في جدول الابن، و**ندخل بيانات الأب أولاً** ثم الابن."]}, {"t": "h", "text": "مكتبات بايثون في الذكاء الاصطناعي"}, {"t": "p", "text": "المكتبة مجموعة دوال وفئات جاهزة نستوردها بدل كتابة التعليمات من جديد. ممكن تكون **قياسية** تأتي مع بايثون، أو **خارجية** تُثبَّت بأداة **pip**. وبايثون نفسها ما فيها دوال خاصة بالذكاء الاصطناعي، بل مكتبات خارجية."}, {"t": "table", "head": ["المكتبة", "تخصصها"], "rows": [["**Pandas**", "تحليل البيانات وتنظيمها (البيانات الكبيرة)"], ["**NumPy**", "المصفوفات الرقمية متعددة الأبعاد والجبر الخطي"], ["**TensorFlow** و**PyTorch**", "التعلم العميق والشبكات العصبية"], ["**Scikit-learn**", "خوارزميات تعلم الآلة الأساسية"], ["**Matplotlib** و**Seaborn**", "الرسوم البيانية (Seaborn مبنية على Matplotlib)"], ["**Requests** و**urllib**", "الشبكات والوصول للإنترنت عبر HTTP"], ["**BeautifulSoup** و**Scrapy**", "قراءة صفحات الويب واستخراج البيانات منها"], ["**Kivy** و**BeeWare**", "واجهات المستخدم لمنصات متعددة منها الهواتف"], ["**OpenCV**", "**الرؤية الحاسوبية**: معالجة الصور والفيديو والكاميرات"], ["**SciPy**", "الحوسبة العلمية والرياضيات المتقدمة"]]}, {"t": "table", "head": ["الدالة", "المكتبة", "وظيفتها"], "rows": [["`fit()`", "model", "تدريب النموذج على البيانات"], ["`predict()`", "model", "التوقع وإعطاء النتائج"], ["`read_csv()`", "**Pandas**", "قراءة البيانات من الجداول والملفات"], ["`train_test_split()`", "**Scikit-learn**", "تقسيم البيانات إلى تدريب واختبار"], ["`Sequential()`", "**TensorFlow**", "بناء الشبكات العصبية"]]}], "keys": ["`try` للاختبار، `except` عند الخطأ، `else` عند عدمه، `finally` دائماً. و`raise` لإصدار خطأ عمداً.", "turtle: `fd` للأمام و`lt` يساراً، وزاوية المضلع = 360 ÷ عدد الأضلاع (مربع 90، خماسي 72، مثلث 120، سداسي 60).", "SQLite3: `import` ثم `connect` ثم `cursor` ثم `execute` ثم `commit` ثم `close`، ولا تعتمد على سيرفر.", "`fetchall()` قائمة من tuples، و`fetchone()` سجل واحد. و CRUD = Create وRetrieve وUpdate وDelete.", "OpenCV للرؤية الحاسوبية، Pandas لتحليل البيانات و`read_csv`، Scikit-learn لـ `train_test_split`، TensorFlow لـ `Sequential`."]}]}</script>
+<div class="top"><div class="top-in">
+  <a class="back" href="index.html#courses">→ المواد</a>
+  <span class="tt" id="tt"></span>
+  <span class="pg" id="pg"></span>
+</div><div class="prog" id="prog"></div></div>
+<main id="app"></main>
+<button class="totop" id="totop" type="button" aria-label="إلى الأعلى">↑</button>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const KEY = "b33-sum-" + D.slug;
+const store = (() => { try { const k = "__t"; localStorage.setItem(k, "1"); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+const doneSet = new Set(JSON.parse((store && store.getItem(KEY)) || "[]"));
+const save = () => store && store.setItem(KEY, JSON.stringify([...doneSet]));
+function el(tag, props, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat(4)) if (k != null && k !== false) n.append(k);
+  return n;
+}
+/* math: text between $...$ ; M[a,b;c,d] matrix, D[..] determinant, x_1 / x_{ij}, x^2 / x^{n-1} */
+function matEl(kind, body) {
+  const rows = body.split(";").map(r => r.split(","));
+  const cols = Math.max(...rows.map(r => r.length));
+  return el("span", {class: "mat " + (kind === "D" ? "det" : "brk")},
+    el("span", {class: "mg", style: `grid-template-columns:repeat(${cols},auto)`}, rows.flat().map(c => el("span", null, mathNodes(c.trim())))));
+}
+function mathNodes(s) {
+  const out = [], re = /([MD])\[([^\]]*)\]|_\{([^}]*)\}|_([A-Za-z0-9])|\^\{([^}]*)\}|\^([A-Za-z0-9])/g;
+  const txt = t => t.replace(/(^|[^A-Za-z])-/g, "$1−");
+  let last = 0, m;
+  while ((m = re.exec(s))) {
+    if (m.index > last) out.push(txt(s.slice(last, m.index)));
+    if (m[1]) out.push(matEl(m[1], m[2]));
+    else if (m[3] != null || m[4] != null) out.push(el("sub", null, mathNodes(m[3] ?? m[4])));
+    else out.push(el("sup", null, mathNodes(m[5] ?? m[6])));
+    last = re.lastIndex;
+  }
+  if (last < s.length) out.push(txt(s.slice(last)));
+  return out;
+}
+/* inline: $math$, `code`, **bold** ; Latin runs are isolated so they read correctly inside Arabic */
+function latin(text) {
+  return String(text).split(/([A-Za-z_#\[{('"<>*.0-9][\x20-\x7E]*[A-Za-z0-9_)\]}'">+*%]|[A-Za-z_])/).map((p, i) => i % 2 ? el("bdi", {class: "l"}, p) : p);
+}
+function rich(text) {
+  return String(text).split(/(\$[^$]+\$|`[^`]+`|\*\*[^*]+\*\*)/).map(part => {
+    if (!part) return null;
+    if (part[0] === "$") return el("span", {class: "m"}, mathNodes(part.slice(1, -1)));
+    if (part[0] === "`") return el("code", {class: "m", style: "font-family:var(--mono);font-size:.9em"}, part.slice(1, -1));
+    if (part.startsWith("**")) return el("strong", null, rich(part.slice(2, -2)));
+    return latin(part);
+  });
+}
+const AR = /[\u0600-\u06FF]/;
+const mblock = src => el("div", {class: "mblock"}, String(src).split("\n").map(l => AR.test(l)
+  ? el("div", {dir: "rtl", class: "ar"}, rich(l))
+  : el("div", null, el("span", {class: "m"}, mathNodes(l)))));
+const LABEL = {def: "📘 تعريف", rule: "📐 قانون", ex: "✏️ مثال محلول", warn: "⚠️ انتبه · فخ شائع في الـMCQ", tip: "💡 فكرة تساعدك"};
+function block(b) {
+  switch (b.t) {
+    case "h": return el("h3", null, rich(b.text));
+    case "p": return el("p", null, rich(b.text));
+    case "list": return el("ul", {class: "pl"}, b.items.map(i => el("li", null, rich(i))));
+    case "math": return mblock(b.text);
+    case "code": return [el("pre", {class: "code"}, b.code), b.out != null && el("pre", {class: "out"}, b.out)];
+    case "table": return el("div", {class: "tw"}, el("table", {style: `min-width:max(100%,${b.head.length * (b.head.length > 6 ? 46 : 112)}px)`},
+      el("thead", null, el("tr", null, b.head.map(h => el("th", null, rich(h))))),
+      el("tbody", null, b.rows.map(r => el("tr", null, r.map(c => el("td", null, rich(c))))))));
+    default: {
+      const kids = [el("div", {class: "lb"}, LABEL[b.t])];
+      if (b.title) kids.push(el("div", {class: "hd"}, rich(b.title), b.en && el("bdi", {class: "en"}, b.en)));
+      if (b.text) kids.push(el("p", null, rich(b.text)));
+      if (b.math) kids.push(mblock(b.math));
+      if (b.items) kids.push(el("ul", {class: "pl"}, b.items.map(i => el("li", null, rich(i)))));
+      if (b.steps) kids.push(el("ol", {class: "steps"}, b.steps.map(s => el("li", null, rich(s)))));
+      if (b.table) kids.push(block({t: "table", head: b.table[0], rows: b.table.slice(1)}));
+      if (b.code) kids.push(el("pre", {class: "code"}, b.code), b.out != null && el("pre", {class: "out"}, b.out));
+      if (b.after) kids.push(el("p", null, rich(b.after)));
+      if (b.ans) kids.push(el("div", {class: "ans"}, "الناتج: ", rich(b.ans)));
+      return el("div", {class: "bx " + b.t}, kids);
+    }
+  }
+}
+function tocItem(L) {
+  return el("li", null, el("a", {href: "#l" + L.n, class: doneSet.has(L.n) ? "done" : null, "data-n": L.n},
+    el("span", {class: "n"}, String(L.n)), el("span", {class: "t"}, rich(L.title)), el("span", {class: "d"}, doneSet.has(L.n) ? "✓ تمت" : "")));
+}
+function lecture(L) {
+  const mark = el("button", {type: "button", "aria-pressed": String(doneSet.has(L.n)), onclick: () => {
+    doneSet.has(L.n) ? doneSet.delete(L.n) : doneSet.add(L.n); save();
+    mark.setAttribute("aria-pressed", String(doneSet.has(L.n))); mark.textContent = doneSet.has(L.n) ? "✓ خلّصت المحاضرة دي" : "علّمها كمكتملة";
+    document.querySelector(".toc ol").replaceWith(el("ol", null, D.lectures.map(tocItem)));
+  }}, doneSet.has(L.n) ? "✓ خلّصت المحاضرة دي" : "علّمها كمكتملة");
+  return el("section", {class: "lec", id: "l" + L.n, "data-title": L.title},
+    el("div", {class: "lec-h"}, el("span", {class: "n"}, String(L.n)), el("div", null, el("h2", null, rich(L.title)), L.goal && el("p", null, rich(L.goal)))),
+    L.blocks.map(block),
+    L.keys && el("div", {class: "keys"}, el("h4", null, "🎯 أهم ما يُسأل عنه في هذه المحاضرة"), el("ol", null, L.keys.map(k => el("li", null, rich(k))))),
+    el("div", {class: "lec-f"}, mark, el("a", {href: D.slug + "-trainer.html"}, "اختبر نفسك في المدرب ←")));
+}
+const app = document.getElementById("app");
+const nBlocks = D.lectures.reduce((a, L) => a + L.blocks.length, 0);
+app.append(...[
+  el("section", {class: "cover"},
+    el("small", null, "BATCH 33 · SUMMARY"),
+    el("h1", null, "ملخص " + D.title),
+    el("div", {class: "en"}, D.en),
+    el("p", null, rich(D.intro)),
+    el("div", {class: "meta"}, el("span", null, D.lectures.length + " محاضرات"), el("span", null, "مطابق لبنك الأسئلة"), D.meta && D.meta.map(m => el("span", null, m))),
+    el("div", {class: "legend"}, [["def", "تعريف"], ["rule", "قانون"], ["ex", "مثال محلول"], ["warn", "فخ شائع"], ["tip", "فكرة"]].map(([k, t]) => el("span", null, el("i", {style: `background:var(--${k})`}), t)))),
+  el("nav", {class: "toc", "aria-label": "الفهرس"}, el("h2", null, "الفهرس"), el("ol", null, D.lectures.map(tocItem))),
+  D.lectures.map(lecture),
+  el("section", {class: "end"}, el("b", null, "خلصت الملخص؟ ممتاز 👏"), el("p", {style: "color:var(--mute);margin:4px 0 0"}, "ثبّت المعلومة بالتدريب على الأسئلة"),
+    el("div", {class: "row"}, el("a", {class: "pri", href: D.slug + "-trainer.html"}, "مدرب الامتحان"), el("a", {href: D.slug + "-bank.html"}, "بنك الأسئلة"), el("a", {href: D.slug + "-summary.pdf", download: ""}, "تنزيل الملخص PDF"))),
+  el("footer", null, el("p", null, "ملخص مراجعة للمساعدة في الاستعداد، ولا يغني عن المرجع الأصلي."), el("p", null, el("b", null, "جميع الحقوق محفوظة لإدارة البرنامج الأكاديمي ولـ "), el("bdi", {class: "l"}, el("b", null, "Batch 33"))))].flat());
+/* top bar: current lecture + reading progress */
+const tt = document.getElementById("tt"), pg = document.getElementById("pg"), prog = document.getElementById("prog"), totop = document.getElementById("totop");
+tt.textContent = "ملخص " + D.title;
+const secs = [...document.querySelectorAll(".lec")];
+let raf = 0;
+function onScroll() {
+  raf = 0;
+  const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+  prog.style.width = (max > 0 ? Math.min(100, 100 * h.scrollTop / max) : 0) + "%";
+  let cur = null; for (const s of secs) if (s.getBoundingClientRect().top < 90) cur = s;
+  tt.textContent = cur ? cur.dataset.title : "ملخص " + D.title;
+  pg.textContent = cur ? `${secs.indexOf(cur) + 1}/${secs.length}` : "";
+  totop.classList.toggle("on", h.scrollTop > 600);
+}
+addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(onScroll); }, {passive: true});
+totop.addEventListener("click", () => scrollTo({top: 0}));
+onScroll();
+</script>
+<!-- b33-feedback -->
+<style>
+.b33fb-fab{position:fixed;left:12px;bottom:14px;z-index:40;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid #2e5b62;background:rgba(14,29,36,.92);color:#cfe9ec;font:700 .82rem Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.35);cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.b33fb-fab:hover{border-color:#4fc1cb;color:#fff}
+.b33fb-ov{position:fixed;inset:0;z-index:60;background:rgba(3,8,11,.72);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+@media(min-width:640px){.b33fb-ov{align-items:center}}
+.b33fb{width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:18px;border:1px solid #2e5b62;background:linear-gradient(160deg,#0e1d24,#132a31);color:#dce7eb;font-family:Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;direction:rtl;text-align:right;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.b33fb-bar{display:flex;align-items:center;gap:6px;padding:9px 14px;border-bottom:1px solid #22414a;background:#0a161c;font:600 .74rem ui-monospace,Consolas,monospace;color:#93a8b0;direction:ltr}
+.b33fb-bar i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.b33fb-bar span{margin-left:auto}
+.b33fb-in{padding:14px 16px 16px}
+.b33fb h3{margin:0 0 4px;font-size:1.08rem;color:#fff}
+.b33fb p.s{margin:0 0 12px;color:#93a8b0;font-size:.86rem;line-height:1.7}
+.b33fb-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.b33fb-k button{min-height:62px;border-radius:12px;border:1px solid #2a3e47;background:#16242b;color:#dce7eb;font:700 .82rem Cairo,"Noto Sans Arabic",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px}
+.b33fb-k button b{font-size:1.2rem;line-height:1}
+.b33fb-k button[aria-pressed="true"]{border-color:#4fc1cb;background:#123238;color:#fff;box-shadow:0 0 0 1px #4fc1cb inset}
+.b33fb-q{margin:0 0 10px;padding:10px 12px;border-radius:10px;border:1px dashed #3a5a63;background:#0b171c;font-size:.84rem;color:#b8cdd3;max-height:110px;overflow:auto;white-space:pre-wrap}
+.b33fb-q small{display:block;color:#4fc1cb;font-weight:700;margin-bottom:2px}
+.b33fb label{display:block;margin:8px 0 4px;font-size:.84rem;font-weight:700;color:#cfe0e5}
+.b33fb textarea,.b33fb input{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid #2a3e47;background:#0b171c;color:#eef6f8;font:500 .95rem Cairo,"Noto Sans Arabic",sans-serif;padding:10px 12px}
+.b33fb textarea{min-height:110px;resize:vertical;line-height:1.7}
+.b33fb textarea:focus,.b33fb input:focus{outline:none;border-color:#4fc1cb}
+.b33fb-row{display:flex;gap:8px;margin-top:14px}
+.b33fb-row button{flex:1;min-height:46px;border-radius:12px;font:800 .95rem Cairo,"Noto Sans Arabic",sans-serif;cursor:pointer;border:1px solid #2a3e47;background:#16242b;color:#dce7eb}
+.b33fb-row .go{background:linear-gradient(135deg,#4fc1cb,#37b39d);color:#062528;border:0}
+.b33fb-row .go:disabled{opacity:.55;cursor:wait}
+.b33fb-msg{margin:10px 0 0;font-size:.86rem;min-height:1.2em}
+.b33fb-msg.err{color:#ff9a8a}.b33fb-msg.ok{color:#37f2a0}
+.b33fb-done{text-align:center;padding:18px 6px 6px}
+.b33fb-done b{display:block;font-size:2.2rem}
+body::after{content:"";display:block;height:64px}
+</style>
+<script>
+(function () {
+  if (window.B33FB) return;
+  var URL_ = "https://jpkroxvpeqkxbxzfapgy.supabase.co/rest/v1/platform_feedback";
+  var KEY = "sb_publishable_TdLtIoE4jhvBqiktAIqSrQ_ip27qLLA";
+  var KINDS = [["error", "⚠️", "خطأ في سؤال"], ["suggestion", "💡", "اقتراح"], ["comment", "💬", "تعليق"]];
+  function h(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    for (var k in attrs || {}) { if (k === "text") e.textContent = attrs[k]; else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); }
+    (kids || []).forEach(function (c) { if (c) e.append(c); });
+    return e;
+  }
+  function currentQuestion() {
+    var o = document.querySelector(".opt, .tf-yes");
+    if (!o) return "";
+    var card = o.closest(".card") || o.parentElement && o.parentElement.parentElement;
+    if (!card) return "";
+    var parts = [];
+    var meta = card.querySelector(".qhead .mute, p.mute"); if (meta) parts.push(meta.innerText.trim());
+    var q = card.querySelector("h2, h3, .stmt"); if (q) parts.push(q.innerText.trim());
+    card.querySelectorAll("pre, .code").forEach(function (c) { if (parts.join("").length < 1200) parts.push(c.innerText.trim()); });
+    return parts.join("\n").slice(0, 1400);
+  }
+  function source() { try { return window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() ? "app" : "web"; } catch (e) { return "web"; } }
+  function pageName() { var p = location.pathname.split("/").pop() || "index.html"; return (p + (location.hash || "")).slice(0, 120); }
+  function open(opts) {
+    opts = opts || {};
+    if (document.querySelector(".b33fb-ov")) return;
+    var q = opts.noQuestion ? "" : currentQuestion();
+    var kind = opts.kind || (q ? "error" : "suggestion");
+    var ov, ta, contact, msg, send;
+    var kbtns = KINDS.map(function (k) {
+      return h("button", {type: "button", "data-k": k[0], "aria-pressed": String(k[0] === kind), onclick: function () { kind = k[0]; kbtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.k === kind)); }); ta.placeholder = ph(); }}, [h("b", {text: k[1]}), h("span", {text: k[2]})]);
+    });
+    function ph() { return kind === "error" ? "وضّح الخطأ: الإجابة الصحيحة في رأيك، أو المشكلة في صياغة السؤال..." : kind === "suggestion" ? "اكتب اقتراحك لتحسين المنصة أو التطبيق..." : "اكتب تعليقك أو رأيك..."; }
+    function close() { ov.remove(); document.removeEventListener("keydown", esc); }
+    function esc(e) { if (e.key === "Escape") close(); }
+    ta = h("textarea", {maxlength: "2000", placeholder: ph(), id: "b33fb-text"});
+    contact = h("input", {maxlength: "120", placeholder: "اختياري: اسمك أو رقمك لو حابب نرد عليك", id: "b33fb-contact"});
+    msg = h("p", {class: "b33fb-msg", role: "status"});
+    send = h("button", {type: "button", class: "go", id: "b33fb-send", onclick: submit, text: "إرسال"});
+    var body = h("div", {class: "b33fb-in"}, [
+      h("h3", {text: "راسل إدارة البرنامج الأكاديمي"}),
+      h("p", {class: "s", text: "بلّغ عن خطأ، أو أرسل اقتراحاً أو تعليقاً. رسالتك بتوصل للإدارة مباشرة."}),
+      h("div", {class: "b33fb-k", role: "group", "aria-label": "نوع الرسالة"}, kbtns),
+      q ? h("div", {class: "b33fb-q"}, [h("small", {text: "السؤال المعروض الآن (بيتم إرساله مع رسالتك)"}), document.createTextNode(q)]) : null,
+      h("label", {for: "b33fb-text", text: "رسالتك"}), ta,
+      h("label", {for: "b33fb-contact", text: "للتواصل (اختياري)"}), contact,
+      msg,
+      h("div", {class: "b33fb-row"}, [send, h("button", {type: "button", onclick: close, text: "إلغاء"})])]);
+    var box = h("div", {class: "b33fb", role: "dialog", "aria-modal": "true", "aria-label": "راسل الإدارة"}, [
+      h("div", {class: "b33fb-bar"}, [h("i", {style: "background:#ff5f57"}), h("i", {style: "background:#febc2e"}), h("i", {style: "background:#28c840"}), h("span", {text: "feedback.sh"})]), body]);
+    ov = h("div", {class: "b33fb-ov", onclick: function (e) { if (e.target === ov) close(); }}, [box]);
+    document.body.append(ov); document.addEventListener("keydown", esc);
+    setTimeout(function () { ta.focus(); }, 50);
+    function submit() {
+      var text = ta.value.trim();
+      if (text.length < 2) { msg.className = "b33fb-msg err"; msg.textContent = "اكتب رسالتك أولاً."; ta.focus(); return; }
+      var last = +(localStorage.getItem("b33-fb-last") || 0);
+      if (Date.now() - last < 20000) { msg.className = "b33fb-msg err"; msg.textContent = "انتظر ثواني قليلة قبل إرسال رسالة جديدة."; return; }
+      if (!navigator.onLine) { msg.className = "b33fb-msg err"; msg.textContent = "ما في اتصال بالإنترنت. أعد المحاولة لما يرجع النت."; return; }
+      send.disabled = true; send.textContent = "جاري الإرسال..."; msg.textContent = "";
+      fetch(URL_, {method: "POST", headers: {"apikey": KEY, "Content-Type": "application/json", "Prefer": "return=minimal"},
+        body: JSON.stringify({kind: kind, page: pageName(), question: q || null, message: text, contact: contact.value.trim() || null, source: source()})})
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          try { localStorage.setItem("b33-fb-last", String(Date.now())); } catch (e) {}
+          try { window.gtag && gtag("event", "feedback_sent", {kind: kind}); } catch (e) {}
+          body.replaceChildren(h("div", {class: "b33fb-done"}, [h("b", {text: "🤍"}), h("h3", {text: "وصلت رسالتك، شكراً ليك"}), h("p", {class: "s", text: "الإدارة بتراجعها في أقرب وقت."})]),
+            h("div", {class: "b33fb-row"}, [h("button", {type: "button", class: "go", onclick: close, text: "تمام"})]));
+        })
+        .catch(function () { send.disabled = false; send.textContent = "إرسال"; msg.className = "b33fb-msg err"; msg.textContent = "ما قدرنا نرسل الرسالة. تأكد من النت وجرّب تاني."; });
+    }
+  }
+  window.B33FB = {open: open};
+  function fab() {
+    if (document.body.dataset.b33fb === "inline") return;
+    var b = h("button", {type: "button", class: "b33fb-fab", "aria-label": "بلّغ عن خطأ أو أرسل اقتراحاً", onclick: function () { open(); }}, [document.createTextNode("⚑ بلّغ / اقترح")]);
+    document.body.append(b);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fab); else fab();
+})();
+</script>
+
+<script>
+/* Android hardware back button (app only): step back inside the app instead of closing it */
+(function () {
+  var C = window.Capacitor;
+  if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;
+  var P = C.Plugins && C.Plugins.App;
+  var listen = P && P.addListener ? function (fn) { return P.addListener("backButton", fn); }
+             : C.addListener ? function (fn) { return C.addListener("App", "backButton", fn); } : null;
+  var exitApp = function () { if (P && P.exitApp) P.exitApp(); else if (C.nativeCallback) C.nativeCallback("App", "exitApp", {}); };
+  if (!listen) return;
+  var App = {addListener: function (_e, fn) { return listen(fn); }, exitApp: exitApp};
+  var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  var screen = null, arcadeHome = false;
+  if (typeof window.render === "function" && !/^index\.html$|arcade\.html$/.test(page)) {
+    var r = window.render;
+    window.render = function (name) { screen = name; return r.apply(this, arguments); };
+  }
+  if (page === "arcade.html" && typeof window.home === "function" && typeof window.show === "function") {
+    var h = window.home, s = window.show;
+    window.show = function () { arcadeHome = false; return s.apply(this, arguments); };
+    window.home = function () { var v = h.apply(this, arguments); arcadeHome = true; return v; };
+    arcadeHome = true;
+  }
+  var lastPress = 0;
+  function toast(msg) {
+    var t = document.getElementById("b33-back-toast");
+    if (!t) {
+      t = document.createElement("div"); t.id = "b33-back-toast";
+      t.style.cssText = "position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9999;padding:10px 18px;border-radius:999px;background:rgba(10,20,26,.94);border:1px solid #2e5b62;color:#dce7eb;font:600 14px Cairo,'Noto Sans Arabic',Tahoma,sans-serif;direction:rtl;transition:opacity .25s;pointer-events:none";
+      document.body.appendChild(t);
+    }
+    t.textContent = msg; t.style.opacity = "1";
+    clearTimeout(t._h); t._h = setTimeout(function () { t.style.opacity = "0"; }, 1800);
+  }
+  function closeOverlay() {
+    var o = document.querySelector(".b33fb-ov, .soon-ov, .ov, [role=dialog][aria-modal=true]");
+    if (!o) return false;
+    var no = o.querySelector("#ask-no"); if (no) no.click(); else o.remove();
+    return true;
+  }
+  function toHub(hash) { location.href = "index.html#" + hash; }
+  App.addListener("backButton", function () {
+    if (closeOverlay()) return;
+    if (page === "index.html" || page === "") {
+      var enter = document.getElementById("enter");
+      var route = location.hash.replace("#", "").split("/")[0];
+      if (!(enter && enter.offsetParent) && route && route !== "home" && typeof window.go === "function") { window.go("home"); return; }
+      var now = Date.now();
+      if (now - lastPress < 2000) { App.exitApp(); return; }
+      lastPress = now; toast("اضغط رجوع مرة تانية للخروج من التطبيق"); return;
+    }
+    if (page === "arcade.html") {
+      if (!arcadeHome && typeof window.home === "function") { window.home(); scrollTo(0, 0); return; }
+      toHub("home"); return;
+    }
+    if (/-summary\.html$/.test(page)) { toHub("courses"); return; }
+    if (/-(trainer|bank)\.html$/.test(page)) {
+      if (!screen || screen === "home" || screen === "welcome") { toHub("courses"); return; }
+      var home = window.showHome;
+      if (typeof home !== "function") { toHub("courses"); return; }
+      if (/^(exam|quiz|practice)$/.test(screen) && typeof window.ask === "function") {
+        window.ask(screen === "practice" ? "ترجع للرئيسية وتوقف التدريب؟" : "ترجع للرئيسية؟ إجاباتك في الامتحان محفوظة وتقدر تكمّله بعدين.", "نعم، ارجع", function () { home(); scrollTo(0, 0); });
+        return;
+      }
+      home(); scrollTo(0, 0); return;
+    }
+    toHub("home");
+  });
+})();
+</script>
+<script>
+/* App only: confirm the bundle loaded, count app visits, and pull updates from the platform when online */
+(function () {
+  var C = window.Capacitor;
+  if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;
+  var REMOTE = "https://batch33-ap.github.io/Batch-33/app/";
+  function U(m, o) {
+    var P = C.Plugins && C.Plugins.CapacitorUpdater;
+    if (P && typeof P[m] === "function") return P[m](o || {});
+    if (C.nativePromise) return C.nativePromise("CapacitorUpdater", m, o || {});
+    return Promise.reject(new Error("no updater"));
+  }
+  U("notifyAppReady").catch(function () {});
+  try { if (!sessionStorage.getItem("b33-open")) { sessionStorage.setItem("b33-open", "1"); window.gtag && gtag("event", "app_open"); } } catch (e) {}
+  var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  if (page !== "index.html") return;
+  function parts(v) { return String(v || "0").split(".").map(function (x) { return parseInt(x, 10) || 0; }); }
+  function newer(a, b) { var x = parts(a), y = parts(b); for (var i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; }
+  function toast(id) {
+    if (document.getElementById("b33-upd")) return;
+    var t = document.createElement("div"); t.id = "b33-upd"; t.setAttribute("role", "status");
+    t.style.cssText = "position:fixed;left:12px;right:12px;bottom:84px;z-index:9998;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(10,24,30,.96);border:1px solid #37f2a0;color:#dce7eb;font:600 14px Cairo,'Noto Sans Arabic',Tahoma,sans-serif;direction:rtl;box-shadow:0 10px 30px rgba(0,0,0,.45)";
+    var m = document.createElement("span"); m.style.flex = "1"; m.textContent = "✓ نزل تحديث جديد للتطبيق. بيتطبق تلقائياً المرة الجاية، أو طبّقه الآن.";
+    var b = document.createElement("button"); b.type = "button"; b.textContent = "تطبيق الآن";
+    b.style.cssText = "flex:0 0 auto;min-height:38px;padding:0 14px;border-radius:10px;border:0;background:linear-gradient(135deg,#37f2a0,#4fc1cb);color:#062528;font:800 14px Cairo,'Noto Sans Arabic',sans-serif";
+    b.onclick = function () { b.disabled = true; b.textContent = "..."; U("set", {id: id}).catch(function () { t.remove(); }); };
+    var x = document.createElement("button"); x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", "إخفاء");
+    x.style.cssText = "flex:0 0 auto;width:34px;height:34px;border:0;background:transparent;color:#93a8b0;font-size:20px";
+    x.onclick = function () { t.remove(); };
+    t.append(m, b, x); document.body.appendChild(t);
+  }
+  function check() {
+    if (!navigator.onLine) return;
+    var local;
+    fetch("bundle-version.json", {cache: "no-store"}).then(function (r) { return r.json(); }).then(function (l) {
+      local = l;
+      return fetch(REMOTE + "app-version.json?t=" + Date.now(), {cache: "no-store"}).then(function (r) { return r.ok ? r.json() : null; });
+    }).then(function (remote) {
+      if (!remote || !remote.version || !Array.isArray(remote.manifest) || !newer(remote.version, local.version)) return;
+      var tried = ""; try { tried = sessionStorage.getItem("b33-upd-try") || ""; } catch (e) {}
+      if (tried === remote.version) return;
+      try { sessionStorage.setItem("b33-upd-try", remote.version); } catch (e) {}
+      var cur = null;
+      return U("current").then(function (c) { cur = c && c.bundle; return U("download", {url: REMOTE, version: remote.version, manifest: remote.manifest}); })
+        .then(function (b) {
+          return U("next", {id: b.id}).then(function () {
+            try { window.gtag && gtag("event", "app_update", {version: remote.version}); } catch (e) {}
+            U("list").then(function (l) { (l && l.bundles || []).forEach(function (x) { if (x.id !== b.id && (!cur || x.id !== cur.id) && x.id !== "builtin") U("delete", {id: x.id}).catch(function () {}); }); }).catch(function () {});
+            toast(b.id);
+          });
+        });
+    }).catch(function () {});
+  }
+  if (document.readyState === "complete") setTimeout(check, 1500); else addEventListener("load", function () { setTimeout(check, 1500); });
+  addEventListener("online", function () { setTimeout(check, 1500); });
+})();
+</script>
+</body>
+</html>

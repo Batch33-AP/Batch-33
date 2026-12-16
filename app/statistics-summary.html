@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://jpkroxvpeqkxbxzfapgy.supabase.co https://batch33-ap.github.io; base-uri 'none'; form-action 'none'">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-18QPC22JLC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-18QPC22JLC",(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())?{page_location:"https://app.batch33/"+(location.pathname.split("/").pop()||"index.html")+location.hash}:{});</script>
+<meta name="theme-color" content="#0f191e">
+<title>الإحصاء · الملخص · Batch 33</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--bg:#0f191e;--card:#16242b;--ink:#dce7eb;--mute:#93a8b0;--line:#2a3e47;--main:#4fc1cb;--on-main:#062528;--soft:#1c3a42;
+--def:#4fc1cb;--rule:#8fb3ff;--ex:#63d394;--warn:#f2c14e;--tip:#c59bff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;font-size:16.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+main{max-width:760px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--main)}
+bdi.l{unicode-bidi:isolate;direction:ltr}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(15,25,30,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 16px}
+.top a.back{text-decoration:none;font-weight:700;font-size:.9rem;white-space:nowrap}
+.top .tt{flex:1;min-width:0;font-weight:700;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.top .pg{font-family:var(--mono);font-size:.8rem;color:var(--mute);white-space:nowrap}
+.prog{height:3px;background:linear-gradient(90deg,var(--main),#37f2a0);width:0;transition:width .2s}
+/* cover */
+.cover{margin:18px 0 8px;padding:22px 18px;border-radius:20px;border:1px solid #2e5b62;background:radial-gradient(120% 140% at 100% 0,#16404a 0,#10262c 45%,#121c22 100%);position:relative;overflow:hidden}
+.cover small{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;color:#7fd6e0;direction:ltr;text-align:right}
+.cover h1{margin:6px 0 2px;font-size:1.75rem;line-height:1.4}
+.cover .en{direction:ltr;text-align:right;font-family:var(--mono);color:#8fb3c2;font-size:.95rem}
+.cover p{margin:10px 0 0;color:var(--mute);font-size:.95rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.meta span{font-size:.8rem;padding:3px 10px;border-radius:999px;background:#0c1a1f;border:1px solid var(--line);color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:14px 0 4px;font-size:.82rem;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:middle}
+/* toc */
+.toc{margin:16px 0;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.toc h2{margin:0 0 8px;font-size:1.05rem}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.toc a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;text-decoration:none;color:var(--ink);background:#111d23;border:1px solid transparent}
+.toc a:hover{border-color:var(--line)}
+.toc .n{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;background:var(--soft);color:var(--main)}
+.toc .t{flex:1;min-width:0}
+.toc .d{flex:none;font-size:.75rem;color:var(--mute)}
+.toc a.done .n{background:#14301f;color:#63d394}
+.toc a.done .d{color:#63d394}
+/* lecture */
+.lec{margin:26px 0 0;padding-top:6px}
+.lec-h{display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#123039,#152229);border:1px solid #2e5b62}
+.lec-h .n{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:var(--mono);font-weight:800;font-size:1.15rem;background:var(--main);color:var(--on-main)}
+.lec-h h2{margin:0;font-size:1.22rem;line-height:1.5}
+.lec-h p{margin:2px 0 0;color:var(--mute);font-size:.9rem}
+h3{font-size:1.05rem;margin:22px 0 6px;color:#e8f6fb;display:flex;align-items:center;gap:8px}
+h3::before{content:"";width:4px;height:1.1em;border-radius:2px;background:var(--main)}
+p{margin:8px 0}
+ul.pl{margin:6px 0;padding-inline-start:22px}
+ul.pl li{margin:3px 0}
+/* boxes */
+.bx{position:relative;margin:12px 0;padding:12px 14px 12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--c);overflow-wrap:anywhere;break-inside:avoid}
+.bx .lb{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:800;color:var(--c);margin-bottom:2px}
+.bx .hd{font-weight:800;font-size:1.02rem;margin:0 0 2px}
+.bx .hd .en{font-family:var(--mono);font-weight:500;font-size:.85rem;color:var(--mute);margin:0 8px;display:inline-block}
+.bx p{margin:4px 0}
+.bx.def{--c:var(--def)}
+.bx.rule{--c:var(--rule)}
+.bx.ex{--c:var(--ex)}
+.bx.warn{--c:var(--warn);background:#221f12;border-color:#4a4120}
+.bx.tip{--c:var(--tip)}
+.steps{margin:6px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding-inline-start:30px;margin:6px 0;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.25em;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:800;background:#14301f;color:var(--ex);font-family:var(--mono)}
+.ans{margin-top:8px;padding:6px 10px;border-radius:10px;background:#14301f;color:#bff0d2;font-weight:700;display:inline-block}
+/* math */
+.m{font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Noto Serif","Times New Roman",serif;font-size:1.08em;unicode-bidi:isolate;direction:ltr;padding:0 1px}
+.mblock .m{white-space:nowrap}
+.m sub,.m sup{font-size:.7em;line-height:0}
+.mblock{background:#0a1216;border:1px solid #22343c;border-radius:12px;padding:8px 14px;margin:8px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mblock div{margin:5px 0;white-space:nowrap;text-align:center}
+.mblock div.ar{white-space:normal;font-weight:700}
+.mat{display:inline-flex;vertical-align:middle;position:relative;margin:3px 4px;padding:1px 7px}
+.mat .mg{display:inline-grid;gap:2px 12px;text-align:center;line-height:1.4}
+.mat::before,.mat::after{content:"";position:absolute;top:0;bottom:0;width:5px;border:1.6px solid currentColor}
+.mat.brk::before{left:0;border-right:0}.mat.brk::after{right:0;border-left:0}
+.mat.det::before{left:1px;width:0;border-width:0 0 0 1.6px}.mat.det::after{right:1px;width:0;border-width:0 1.6px 0 0}
+/* code */
+.code{direction:ltr;text-align:left;font-family:var(--mono);font-size:.88rem;line-height:1.6;background:#0a1216;border:1px solid #22343c;border-radius:12px;padding:10px 12px;margin:8px 0;overflow-x:auto;white-space:pre;font-variant-ligatures:none;-webkit-overflow-scrolling:touch}
+.out{direction:ltr;text-align:left;font-family:var(--mono);font-size:.86rem;background:#0d1a12;border:1px dashed #2f5a3c;color:#bff0d2;border-radius:10px;padding:6px 12px;margin:4px 0 8px;white-space:pre;overflow-x:auto;font-variant-ligatures:none}
+.out::before{content:"Output ▸ ";color:#63d394;font-weight:700}
+/* table */
+.tw{overflow-x:auto;margin:10px 0;border-radius:12px;border:1px solid var(--line);-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:100%}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+th{background:#12242b;color:#cfeff3;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child,th:first-child{text-align:start}
+/* keys + check */
+.keys{margin:16px 0 0;padding:14px;border-radius:16px;background:linear-gradient(135deg,#1d2a14,#16242b);border:1px solid #3b5a2a}
+.keys h4{margin:0 0 6px;color:#a6e37a;font-size:1rem}
+.keys ol{margin:0;padding-inline-start:22px}
+.keys li{margin:4px 0}
+.lec-f{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.lec-f button,.lec-f a{flex:1 1 200px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 14px;border-radius:12px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.lec-f button{border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.lec-f button[aria-pressed="true"]{background:#14301f;border-color:#2f6b44;color:#8ff0b5}
+.lec-f a{border:1px solid var(--main);background:transparent;color:var(--main)}
+.end{margin:30px 0 0;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:center}
+.end .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.end .row a{flex:1 1 180px;min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid var(--main);text-decoration:none;font-weight:700}
+.end .row a.pri{background:var(--main);color:var(--on-main)}
+footer{margin:26px 0 0;text-align:center;color:var(--mute);font-size:.8rem;line-height:1.9}
+.totop{position:fixed;bottom:16px;left:16px;z-index:15;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(22,36,43,.95);color:var(--main);font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.on{opacity:1;pointer-events:auto}
+:focus-visible{outline:3px solid #e09b16;outline-offset:2px}
+@media (max-width:420px){body{font-size:16px}.cover h1{font-size:1.5rem}.lec-h h2{font-size:1.1rem}}
+/* print */
+@media print{
+ :root{--bg:#fff;--card:#fff;--ink:#111;--mute:#555;--line:#c9d3d6;--main:#0f5c66;--def:#0f7c88;--rule:#2f5bd3;--ex:#1d8a4a;--warn:#a87400;--tip:#7a3fc9}
+ @page{size:A4;margin:14mm 13mm 16mm}
+ :root{color-scheme:light}
+ html{background:#fff}
+ body{background:#fff;color:#111;font-size:11.5pt;line-height:1.75}
+ main{max-width:none;padding:0}
+ .top,.totop,.lec-f,.end .row,.toc .d,.noprint{display:none!important}
+ .cover{background:#eef7f8;border-color:#9cc7cc;break-after:avoid}
+ .cover small,.cover .en{color:#2b6670}.cover p,.meta span{color:#333}
+ .meta span{background:#fff}
+ .toc{break-after:page;background:#fff}.toc a{background:#f4f8f9;color:#111}.toc .n{background:#d9eef0;color:#0f5c66}
+ .lec{break-before:page;margin-top:0}
+ .lec-h{background:#e7f3f5;border-color:#9cc7cc}.lec-h .n{background:#0f5c66;color:#fff}.lec-h p{color:#444}
+ h3{color:#0b3d44;break-after:avoid}
+ .bx{background:#fff}.bx.warn{background:#fff8e6;border-color:#e6cf8c}
+ .mblock,.code{background:#f5f7f8;border-color:#d5dde0;color:#111;white-space:pre-wrap;overflow:visible}
+ .mblock div{white-space:normal}
+ .out{background:#eef8f1;border-color:#9bcfae;color:#0f4d26}
+ .ans{background:#e5f4ea;color:#0f4d26}
+ .steps li::before{background:#e5f4ea}
+ .tw{overflow:visible;border-color:#c9d3d6}th{background:#e7f3f5;color:#0b3d44}
+ .keys{background:#f3f9ee;border-color:#b9d9a3;break-inside:avoid}.keys h4{color:#2f6b14}
+ table{min-width:0!important}
+ table,tr,.bx,.keys,.mblock,.code{break-inside:avoid}
+ a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<script type="application/json" id="data">{"slug": "statistics", "title": "الإحصاء", "en": "Statistics", "intro": "كل محاضرة فيها التعريفات والقوانين وأمثلة الكراسة محلولة خطوة بخطوة، ومربعات «انتبه» للفخاخ اللي بتجي في خيارات الـMCQ. صحّحنا فيه الأخطاء الحسابية الموجودة في الكراسة.", "meta": ["أمثلة محلولة خطوة بخطوة"], "lectures": [{"n": 1, "title": "الجداول التكرارية والتمثيل البياني", "goal": "تنظيم البيانات في جدول تكراري، ثم رسمها بالمدرج والمضلع والمنحنى المتجمع.", "blocks": [{"t": "h", "text": "مثال الكراسة: درجات 100 طالب"}, {"t": "table", "head": ["الفئة", "التكرار $f$", "التكرار النسبي", "مركز الفئة", "المتجمع الصاعد"], "rows": [["40 – 49", "6", "6%", "45", "6"], ["50 – 59", "17", "17%", "55", "23"], ["60 – 69", "38", "38%", "65", "61"], ["70 – 79", "21", "21%", "75", "82"], ["80 – 89", "13", "13%", "85", "95"], ["90 – 99", "5", "5%", "95", "100"], ["**المجموع**", "**100**", "**100%**", "", ""]]}, {"t": "def", "title": "التكرار النسبي (النسبة المئوية)", "math": "النسبة = (التكرار ÷ المجموع) × 100%", "after": "مثلاً: نسبة من حصلوا على 90 فأكثر: $5/100 × 100 = 5%$."}, {"t": "ex", "title": "كم نسبة الطلاب اللي درجاتهم 50 فأكثر؟", "steps": ["اللي أقل من 50 هم الفئة الأولى فقط: 6 طلاب.", "الباقي $100 − 6 = 94$ طالباً."], "ans": "$94%$"}, {"t": "def", "title": "الفئة المنوالية", "text": "الفئة اللي عندها **أكبر تكرار**. في الجدول: أكبر تكرار 38، إذن الفئة المنوالية $60 – 69$."}, {"t": "def", "title": "مركز الفئة", "en": "Class midpoint", "math": "مركز الفئة = (الحد الأدنى + الحد الأعلى) ÷ 2", "after": "هو القيمة اللي تمثّل الفئة كلها في الحسابات والرسم."}, {"t": "h", "text": "التمثيل البياني"}, {"t": "table", "head": ["الرسم", "المحور الأفقي", "المحور الرأسي", "ملاحظة"], "rows": [["المدرج التكراري (Histogram)", "الفئات", "التكرارات", "أعمدة متلاصقة، **ارتفاع العمود = التكرار**"], ["المضلع التكراري (Polygon)", "مراكز الفئات", "التكرارات", "نقاط (المركز، التكرار) موصولة بخط، ونبدأ وننتهي بصفر"], ["المنحنى المتجمع الصاعد", "الحدود العليا", "التكرار المتجمع", "يوضح عدد القيم **الأقل من** حد معيّن"], ["المنحنى المتجمع النازل", "الحدود الدنيا", "التكرار المتجمع النازل", "يوضح عدد القيم **الأكبر من** حد معيّن"]]}, {"t": "rule", "title": "تقاطع المنحنيين الصاعد والنازل", "text": "نقطة تقاطعهما تحدد **الوسيط**، لأن عندها عدد القيم الأقل يساوي عدد القيم الأكبر."}, {"t": "warn", "text": "آخر قيمة في المتجمع الصاعد تساوي **مجموع التكرارات** (هنا 100). والمتجمع حتى الفئة $70 – 79$ هو $6 + 17 + 38 + 21 = 82$ (الكراسة كتبت 83 وده خطأ)."}, {"t": "warn", "text": "في المدرج التكراري، **ارتفاع** العمود هو التكرار وليس مركز الفئة. ومركز الفئة يُستخدم في **المضلع**."}], "keys": ["التكرار النسبي = التكرار ÷ المجموع × 100%.", "مركز الفئة = (الأدنى + الأعلى) ÷ 2.", "الفئة المنوالية = الفئة ذات أكبر تكرار.", "المدرج: ارتفاع العمود = التكرار. المضلع: نقاط عند مراكز الفئات.", "تقاطع الصاعد والنازل = الوسيط، وآخر قيمة في الصاعد = المجموع."]}, {"n": 2, "title": "مقاييس النزعة المركزية", "goal": "الوسط الحسابي وطرقه المختصرة، والوسيط والمنوال والربيعيات، والوسطان الهندسي والتوافقي.", "blocks": [{"t": "def", "title": "الوسط الحسابي", "en": "Arithmetic mean", "text": "أشهر مقاييس النزعة المركزية: القيمة اللي لو حلّت مكان كل القيم، يبقى مجموعها كما هو.", "math": "x̄ = Σx_i / n"}, {"t": "table", "head": ["الرمز", "معناه"], "rows": [["$x̄$", "الوسط الحسابي"], ["$x_i$", "أي قيمة من القيم"], ["$n$", "عدد القيم"], ["$Σ$", "مجموع"], ["$f$", "التكرار"]]}, {"t": "ex", "title": "الوسط الحسابي للقيم $2, 4, 6, 8, 10$", "steps": ["المجموع $= 30$، والعدد $n = 5$.", "$x̄ = 30 / 5$"], "ans": "$6$"}, {"t": "rule", "title": "الوسط الحسابي لجدول تكراري", "math": "x̄ = Σf·x / Σf", "after": "في الجدول المبوّب نستخدم **مركز الفئة** مكان $x$."}, {"t": "ex", "title": "جدول القيم $2, 4, 6, 8, 10$ بتكرارات $1, 2, 3, 2, 1$", "steps": ["$f·x$: $2, 8, 18, 16, 10$، ومجموعها $Σfx = 54$.", "$Σf = 9$، إذن $x̄ = 54 / 9$."], "ans": "$6$"}, {"t": "ex", "title": "جدول درجات الـ100 طالب (المبوّب)", "steps": ["المراكز $45, 55, 65, 75, 85, 95$ والتكرارات $6, 17, 38, 21, 13, 5$.", "$Σfx = 270 + 935 + 2470 + 1575 + 1105 + 475 = 6830$.", "$x̄ = 6830 / 100$"], "ans": "$68.3$"}, {"t": "rule", "title": "خاصية مهمة", "math": "Σ(x_i − x̄) = 0", "after": "مجموع انحرافات القيم عن وسطها الحسابي يساوي صفراً دائماً، لأن الوسط هو «نقطة الاتزان»: الانحرافات الموجبة تلغي السالبة."}, {"t": "h", "text": "الطرق المختصرة للوسط الحسابي"}, {"t": "rule", "title": "طريقة الوسط الفرضي", "text": "نختار قيمة مناسبة $A$ (غالباً في النص)، ونحسب الانحرافات $d = x − A$. مفيدة مع الأرقام الكبيرة.", "math": "x̄ = A + Σd/n\nx̄ = A + Σfd/Σf", "after": "السطر الأول للقيم المفردة، والتاني للجدول التكراري."}, {"t": "ex", "title": "القيم $2, 4, 6, 8, 10$ مع $A = 5$", "steps": ["$d = x − 5$: $−3, −1, 1, 3, 5$.", "$Σd = 5$، و$Σd/n = 5/5 = 1$.", "$x̄ = 5 + 1$"], "ans": "$6$"}, {"t": "ex", "title": "جدول الدرجات مع $A = 65$", "steps": ["نطرح 65 من كل مركز: $d = −20, −10, 0, 10, 20, 30$.", "$Σfd = −120 − 170 + 0 + 210 + 260 + 150 = 330$.", "$x̄ = 65 + 330/100$"], "ans": "$68.3$"}, {"t": "rule", "title": "طريقة الترميز (الانحرافات المختصرة)", "text": "لما تكون المسافات بين القيم متساوية: نقسم الانحراف على طول الفئة أو المسافة $c$.", "math": "u = (x − A)/c\nx̄ = A + c · Σfu/Σf"}, {"t": "ex", "title": "القيم $98, 100, 102, 104, 106$ مع $A = 100$ و$c = 2$", "steps": ["$u$: $−1, 0, 1, 2, 3$، و$Σu = 5$.", "$x̄ = 100 + 2 × (5/5)$"], "ans": "$102$"}, {"t": "warn", "text": "الإشارة في القانون **موجبة**: $x̄ = A + Σd/n$، والخيار $A − Σd/n$ غلط. وفي الترميز ما تنسَ تضرب في $c$."}, {"t": "h", "text": "الوسيط والمنوال والربيعيات"}, {"t": "def", "title": "الوسيط", "en": "Median", "text": "القيمة اللي في **النص** بعد ترتيب البيانات تصاعدياً أو تنازلياً.", "items": ["$n$ فردي: رتبة الوسيط $(n + 1)/2$.", "$n$ زوجي: متوسط القيمتين في الرتبتين $n/2$ و$n/2 + 1$."], "after": "مثال: $n = 100$ ⇐ الرتبتان 50 و51، والقيمتان 67 و67، إذن الوسيط $67$."}, {"t": "def", "title": "المنوال", "en": "Mode", "text": "القيمة **الأكثر تكراراً**. لو في قيمتين بنفس أعلى تكرار (زي 65 و60)، تبقى البيانات **ثنائية المنوال**."}, {"t": "def", "title": "الربيعيات", "en": "Quartiles", "items": ["$Q_1$: القيمة اللي أقل منها حوالي 25% من البيانات.", "$Q_2$: الوسيط (50%).", "$Q_3$: القيمة اللي أقل منها حوالي 75%.", "المدى الربيعي $= Q_3 − Q_1$، ويقيس تشتت الـ50% الوسطى."]}, {"t": "h", "text": "الوسطان الهندسي والتوافقي"}, {"t": "rule", "title": "الوسط الهندسي", "en": "Geometric mean", "math": "G = ⁿ√(x_1 · x_2 · … · x_n)", "after": "الجذر رتبته = **عدد القيم**. مثال: $2, 4, 8$ ⇐ حاصل الضرب $64$، و$n = 3$، إذن $G = ∛64 = 4$."}, {"t": "warn", "text": "الكراسة كتبت $G = √64 = 8$، وده خطأ: عدد القيم 3، فالجذر **تكعيبي** والناتج $4$."}, {"t": "rule", "title": "الوسط التوافقي", "en": "Harmonic mean", "math": "H = n / (1/x_1 + 1/x_2 + … + 1/x_n)", "after": "مثال: $2, 4$ ⇐ $H = 2/(1/2 + 1/4) = 2/(3/4) = 8/3 ≈ 2.67$."}, {"t": "rule", "title": "العلاقة بين الأوساط الثلاثة (لقيم موجبة)", "math": "H ≤ G ≤ x̄", "after": "للقيمتين $2, 4$: $H ≈ 2.67$، $G = √8 ≈ 2.83$، $x̄ = 3$. وتتساوى الثلاثة فقط لما كل القيم متساوية."}], "keys": ["$x̄ = Σx/n$، وللجدول $x̄ = Σfx/Σf$ بمراكز الفئات.", "الوسط الفرضي: $x̄ = A + Σd/n$. الترميز: $x̄ = A + c·Σfu/Σf$.", "$Σ(x − x̄) = 0$ دائماً.", "الوسيط: رتبة $(n+1)/2$ للفردي، ومتوسط $n/2$ و$n/2+1$ للزوجي. $Q_2$ = الوسيط.", "$G$ بجذر رتبته $n$، و$H = n / Σ(1/x)$، و$H ≤ G ≤ x̄$."]}, {"n": 3, "title": "مقاييس التشتت", "goal": "ليه الوسط وحده ما بيكفي، وكيف نحسب التباين والانحراف المعياري ونقارن بين المجموعات.", "blocks": [{"t": "p", "text": "المجموعتان $4, 5, 6$ و$1, 5, 9$ لهما **نفس الوسط** $5$، لكن الأولى قيمها قريبة من 5 والتانية بعيدة. عشان كده محتاجين مقياس للتشتت."}, {"t": "def", "title": "الانحراف المعياري", "en": "Standard deviation", "text": "يقيس مدى انتشار القيم حول وسطها الحسابي: كل ما كبر، كانت القيم أبعد عن الوسط.", "math": "S = √( Σ(x − x̄)² / n )"}, {"t": "def", "title": "التباين", "en": "Variance", "text": "متوسط مربعات الانحرافات عن الوسط، وهو **مربع** الانحراف المعياري.", "math": "S² = Σ(x − x̄)² / n"}, {"t": "rule", "title": "مجتمع أم عينة؟", "table": [["", "القسمة على", "الرمز"], ["المجتمع", "$N$", "$σ$ و$μ$"], ["العينة", "$n − 1$", "$S$ و$x̄$"]], "after": "مثال الكراسة: $Σ(x − x̄)² = 15392.44$ لـ100 طالب ⇐ للمجتمع $√(15392.44/100) ≈ 12.41$، وللعينة نقسم على 99."}, {"t": "ex", "title": "خطوات حساب الانحراف المعياري للمجموعة $1, 5, 9$", "steps": ["الوسط: $μ = 15/3 = 5$.", "الانحرافات عن الوسط: $−4, 0, 4$.", "نربّعها حتى لا يلغي السالب الموجب: $16, 0, 16$، ومجموعها $32$.", "التباين: $σ² = 32/3 ≈ 10.67$.", "الانحراف المعياري: $σ = √(32/3)$."], "ans": "$≈ 3.27$"}, {"t": "ex", "title": "المجموعة $4, 5, 6$", "steps": ["الانحرافات: $−1, 0, 1$، ومربعاتها $1, 0, 1$.", "التباين $= 2/3 ≈ 0.667$ (الكراسة كتبت 1.5 وده خطأ).", "$σ = √(2/3)$"], "ans": "$≈ 0.816$"}, {"t": "ex", "title": "القيم $2, 4, 6, 8, 10$ (الوسط 6)", "steps": ["مربعات الانحرافات: $16, 4, 0, 4, 16$، ومجموعها $40$.", "$S = √(40/5) = √8$"], "ans": "$≈ 2.83$"}, {"t": "rule", "title": "المقارنة بين مجموعتين", "items": ["الانحراف المعياري **الأكبر** ⇐ البيانات **أكثر تشتتاً**.", "الانحراف المعياري الصغير ⇐ القيم متقاربة من وسطها.", "الانحراف المعياري **صفر** ⇐ كل القيم متساوية."], "after": "إذن $1, 5, 9$ ($σ ≈ 3.27$) أكثر تشتتاً من $4, 5, 6$ ($σ ≈ 0.82$)."}, {"t": "tip", "text": "في طريقة الترميز لحساب الانحراف المعياري، نضيف للجدول عمودين: $u^2$ و$fu^2$."}, {"t": "warn", "text": "التباين = **مربع** الانحراف المعياري، وليس جذره. وتربيع الانحرافات سببه إن مجموعها بدون تربيع يساوي صفراً."}], "keys": ["$S = √(Σ(x − x̄)²/n)$، والتباين $S²$.", "المجتمع نقسم على $N$، والعينة على $n − 1$.", "خطوات $σ$: الوسط ← الانحرافات ← التربيع ← القسمة ← الجذر.", "الانحراف الأكبر = تشتت أكبر، والصفر = القيم متساوية.", "الوسط وحده ما بيكفي: مجموعات مختلفة التشتت ممكن يكون ليها نفس الوسط."]}, {"n": 4, "title": "مبادئ الاحتمالات", "goal": "التجربة العشوائية وفضاء العينة، وقواعد الاحتمال، والاتحاد والتقاطع.", "blocks": [{"t": "def", "title": "الاحتمال", "text": "فرع من الإحصاء يقيس **إمكانية حدوث** حدث معيّن."}, {"t": "def", "title": "التجربة العشوائية", "text": "تجربة نعرف كل نتائجها الممكنة، لكن ما بنعرف أي نتيجة حتحصل."}, {"t": "def", "title": "فضاء العينة $S$", "text": "مجموعة **كل** النتائج الممكنة، و$n(S)$ عددها. العملة: $S = {H, T}$ و$n(S) = 2$. حجر النرد: $S = {1, …, 6}$ و$n(S) = 6$."}, {"t": "def", "title": "الحدث $A$", "text": "نتيجة أو مجموعة نتائج من فضاء العينة نهتم بيها."}, {"t": "rule", "title": "الاحتمال (لنتائج متساوية الفرص)", "math": "P(A) = n(A) / n(S)", "after": "عدد النتائج المطلوبة ÷ عدد كل النتائج."}, {"t": "ex", "title": "حجر نرد", "steps": ["$P(4) = 1/6$.", "زوجي $= {2, 4, 6}$ ⇐ $P = 3/6 = 1/2$ (50%).", "أكبر من 4 $= {5, 6}$ ⇐ $P = 2/6 = 1/3$."]}, {"t": "rule", "title": "قواعد الاحتمال", "items": ["$0 ≤ P(A) ≤ 1$: الصفر حدث مستحيل، والواحد حدث مؤكد.", "$P(S) = 1$.", "$P(∅) = 0$.", "الحدث المتمم: $P(Ā) = 1 − P(A)$. مثلاً نجاح $0.7$ ⇐ فشل $0.3$."]}, {"t": "h", "text": "الاتحاد والتقاطع"}, {"t": "def", "title": "الاتحاد $A ∪ B$", "text": "يحدث $A$ **أو** $B$ أو الاتنين. نجمع العناصر بدون تكرار."}, {"t": "def", "title": "التقاطع $A ∩ B$", "text": "العناصر **المشتركة**: يحدث $A$ **و** $B$ معاً."}, {"t": "ex", "title": "$A = {1, 2, 3}$ و$B = {3, 4, 5}$", "steps": ["$A ∪ B = {1, 2, 3, 4, 5}$", "$A ∩ B = {3}$"]}, {"t": "rule", "title": "قانون الجمع", "math": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)", "after": "نطرح التقاطع لأنه اتحسب مرتين. مثال: $0.5 + 0.4 − 0.2 = 0.7$."}, {"t": "rule", "title": "الحوادث المتنافية", "text": "حدثان ما ممكن يحصلوا مع بعض، يعني $A ∩ B = ∅$:", "math": "P(A ∪ B) = P(A) + P(B)", "after": "مثال: صورة وكتابة في رمية واحدة: $P(H ∩ T) = 0$ و$P(H ∪ T) = 1$."}, {"t": "warn", "text": "ما تخلط بين **المتنافية** ($P(A ∩ B) = 0$) و**المستقلة** ($P(A ∩ B) = P(A)·P(B)$). دي في المحاضرة الجاية."}], "keys": ["$P(A) = n(A)/n(S)$، وقيمته بين 0 و1.", "$P(S) = 1$ و$P(∅) = 0$ و$P(Ā) = 1 − P(A)$.", "$P(A ∪ B) = P(A) + P(B) − P(A ∩ B)$.", "المتنافية: التقاطع فاضي، فالاحتمال يُجمع مباشرة.", "الاتحاد = «أو»، والتقاطع = «و»."]}, {"n": 5, "title": "الاحتمال الشرطي والحوادث المستقلة", "goal": "السحب بدون إرجاع، وقانونا دي مورغان، والاحتمال الشرطي والاستقلال.", "blocks": [{"t": "h", "text": "السحب بدون إرجاع وقاعدة الضرب"}, {"t": "ex", "title": "صندوق فيه 3 كرات سوداء K و5 بيضاء W و4 زرقاء B (المجموع 12)", "steps": ["$P(K) = 3/12 = 1/4$.", "$P(W ∪ B)$ (بيضاء **أو** زرقاء) $= (5 + 4)/12 = 3/4$.", "سوداء **ثم** بيضاء بدون إرجاع: $3/12 × 5/11 = 15/132 = 5/44$ (بعد السحب الأول بقيت 11 كرة).", "سوداء ثم بيضاء ثم زرقاء: $3/12 × 5/11 × 4/10 = 60/1320 = 1/22$."]}, {"t": "rule", "title": "قاعدة الضرب", "math": "P(K ∩ W ∩ B) = P(K) · P(W|K) · P(B|K ∩ W)", "after": "لسحب $K$ ثم $W$ ثم $B$ بالترتيب. و$P(W|K)$ تُقرأ «احتمال $W$ بشرط $K$»."}, {"t": "warn", "text": "في السحب **بدون إرجاع** المقام بينقص بواحد كل مرة ($12$ ثم $11$ ثم $10$). و«أو» بين ألوان مختلفة في سحبة واحدة = **جمع**، و«ثم» = **ضرب**."}, {"t": "h", "text": "قانونا دي مورغان"}, {"t": "rule", "title": "دي مورغان", "math": "(A ∪ B)' = A' ∩ B'\n(A ∩ B)' = A' ∪ B'", "after": "عملياً: $P((A ∪ B)') = 1 − P(A ∪ B)$ وهو احتمال «لا $A$ ولا $B$»، و$P((A ∩ B)') = 1 − P(A ∩ B)$."}, {"t": "ex", "title": "$P(A) = 1/2$ و$P(B̄) = 5/8$ و$P(A ∪ B) = 3/4$", "steps": ["$P(Ā) = 1 − 1/2 = 1/2$.", "$P(B) = 1 − 5/8 = 3/8$.", "$P(A ∩ B) = 1/2 + 3/8 − 3/4 = 1/8$.", "$P((A ∪ B)') = 1 − 3/4 = 1/4$.", "$P((A ∩ B)') = 1 − 1/8 = 7/8$."]}, {"t": "h", "text": "الاحتمال الشرطي والاستقلال"}, {"t": "rule", "title": "الاحتمال الشرطي", "math": "P(A|E) = P(A ∩ E) / P(E)\nP(A ∩ E) = P(E) · P(A|E)", "after": "مثال: $P(A ∩ E) = 0.12$ و$P(E) = 0.4$ ⇐ $P(A|E) = 0.3$."}, {"t": "rule", "title": "الحوادث المستقلة", "text": "حدوث واحد ما بيأثر على احتمال التاني:", "math": "P(A ∩ B) = P(A) · P(B)\nP(B|A) = P(B)"}, {"t": "ex", "title": "حسن يصيب الهدف بـ$1/4$ وطارق بـ$2/7$، باستقلال", "steps": ["الاتنين يصيبوا: $1/4 × 2/7 = 1/14$.", "الاتنين يخطئوا: $3/4 × 5/7 = 15/28$.", "الهدف يُصاب (واحد على الأقل): $1/4 + 2/7 − 1/14 = 13/28$، أو $1 − 15/28$."], "ans": "$13/28$"}, {"t": "ex", "title": "نضيف كمال باحتمال $1/3$: احتمال إصابة الهدف", "steps": ["الأسهل بالمتمم: احتمال إن الثلاثة يخطئوا $= 3/4 × 5/7 × 2/3 = 5/14$.", "$P = 1 − 5/14$"], "ans": "$9/14$"}, {"t": "tip", "text": "«على الأقل واحد» = $1 −$ «ولا واحد». أسرع طريقة، خصوصاً مع 3 أشخاص أو أكثر."}], "keys": ["بدون إرجاع: المقام ينقص كل سحبة، و«ثم» = ضرب.", "$(A ∪ B)' = A' ∩ B'$ و$(A ∩ B)' = A' ∪ B'$.", "$P(A|E) = P(A ∩ E)/P(E)$.", "المستقلة: $P(A ∩ B) = P(A)P(B)$ و$P(B|A) = P(B)$.", "على الأقل واحد = $1 −$ احتمال إن الكل يخطئ."]}, {"n": 6, "title": "التوزيع الاحتمالي وتوزيع المعاينة", "goal": "توزيع مجموع حجري نرد، والعدد المتوقع، وتوزيع المعاينة للمتوسطات.", "blocks": [{"t": "def", "title": "رمي حجري نرد", "text": "$n(S) = 6 × 6 = 36$، والنتائج **مرتبة**: $(1, 2) ≠ (2, 1)$. المجموع $X = x_1 + x_2$ من $2$ إلى $12$."}, {"t": "table", "head": ["المجموع $X$", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"], "rows": [["عدد الطرق", "1", "2", "3", "4", "5", "6", "5", "4", "3", "2", "1"], ["$P(X)$", "1/36", "2/36", "3/36", "4/36", "5/36", "6/36", "5/36", "4/36", "3/36", "2/36", "1/36"]]}, {"t": "ex", "title": "احتمال إن المجموع 5", "steps": ["الطرق: $(1,4), (2,3), (3,2), (4,1)$ = 4 طرق.", "$P(X = 5) = 4/36$"], "ans": "$4/36 = 1/9$"}, {"t": "tip", "text": "المجموع **7** هو الأكثر احتمالاً ($6/36$)، والجدول متماثل حوله: $P(6) = P(8)$ و$P(2) = P(12)$."}, {"t": "rule", "title": "العدد المتوقع", "math": "العدد المتوقع = الاحتمال × عدد المحاولات", "after": "مثال: كم مرة نتوقع المجموع 5 في 3600 رمية؟ $4/36 × 3600 = 400$."}, {"t": "h", "text": "توزيع المعاينة للمتوسطات"}, {"t": "p", "text": "المجتمع $2, 4, 6, 8, 10$، نسحب عينات حجمها $n = 2$ **بدون إرجاع** ⇐ عدد العينات $C(5, 2) = 10$."}, {"t": "table", "head": ["العينة", "$(2,4)$", "$(2,6)$", "$(2,8)$", "$(2,10)$", "$(4,6)$", "$(4,8)$", "$(4,10)$", "$(6,8)$", "$(6,10)$", "$(8,10)$"], "rows": [["المتوسط $x̄$", "3", "4", "5", "6", "5", "6", "7", "7", "8", "9"]]}, {"t": "rule", "title": "متوسط توزيع المعاينة", "math": "μ_{x̄} = Σx̄ / 10 = 60/10 = 6", "after": "نقسم على عدد العينات (10)، والناتج **يساوي متوسط المجتمع** $μ = 30/5 = 6$."}, {"t": "ex", "title": "الانحراف المعياري لتوزيع المعاينة $σ_{x̄}$", "steps": ["نطرح 6 من كل متوسط: $−3, −2, −1, 0, −1, 0, 1, 1, 2, 3$.", "نربّع ونجمع: $9+4+1+0+1+0+1+1+4+9 = 30$.", "نقسم على عدد العينات: $30/10 = 3$ (ده التباين).", "$σ_{x̄} = √3$"], "ans": "$≈ 1.732$"}, {"t": "warn", "text": "$μ_{x̄} = μ$ دائماً. والقسمة في $σ_{x̄}$ هنا على **عدد العينات** (10)، مش على حجم العينة."}], "keys": ["رمي حجرين: $n(S) = 36$ والنتائج مرتبة.", "طرق المجموع: 1,2,3,4,5,6,5,4,3,2,1، و7 هو الأكثر احتمالاً.", "العدد المتوقع = الاحتمال × عدد المحاولات.", "عدد العينات بدون إرجاع $C(N, n)$، مثلاً $C(5,2) = 10$.", "$μ_{x̄} = μ$، و$σ_{x̄} = √3 ≈ 1.732$ في مثال الكراسة."]}, {"n": 7, "title": "الاحتمال الكلي ونظرية بايز وذو الحدين", "goal": "نحسب احتمال حدث يجي من أكثر من مصدر، ونعكس الشرط ببايز، ونحسب احتمال عدد معيّن من النجاحات.", "blocks": [{"t": "rule", "title": "قانون الاحتمال الكلي", "math": "P(B) = P(A_1)·P(B|A_1) + P(A_2)·P(B|A_2) + …", "after": "نستخدمه لما الحدث $B$ ممكن يجي من أكثر من «صندوق» أو مصدر."}, {"t": "ex", "title": "صندوقان: $A_1$ فيه 5 حمراء و7 زرقاء و3 بيضاء (15)، و$A_2$ فيه 2 حمراء و4 زرقاء و6 بيضاء (12)", "steps": ["نختار صندوقاً عشوائياً: $P(A_1) = P(A_2) = 1/2$.", "$P(B|A_1) = 7/15$ و$P(B|A_2) = 4/12$.", "$P(B) = 1/2 × 7/15 + 1/2 × 4/12 = 7/30 + 1/6 = 12/30$."], "ans": "$2/5$"}, {"t": "rule", "title": "نظرية بايز", "math": "P(A_1|B) = P(A_1)·P(B|A_1) / P(B)", "after": "المقام هو الاحتمال الكلي. السؤال بيكون بالشكل: «طلعت الكرة زرقاء، ما احتمال إنها من الصندوق الأول؟»"}, {"t": "ex", "title": "في المثال السابق: الكرة زرقاء، ما احتمال إنها من $A_1$؟", "steps": ["البسط: $1/2 × 7/15 = 7/30$.", "المقام: $P(B) = 2/5 = 12/30$.", "$P(A_1|B) = (7/30)/(12/30)$"], "ans": "$7/12$"}, {"t": "ex", "title": "نضيف صندوقاً ثالثاً $A_3$: حمراء 1 وزرقاء 8 وبيضاء 9 (18)، وكل صندوق احتماله $1/3$", "steps": ["$P(B) = 1/3(7/15 + 4/12 + 8/18) = 56/135$.", "$P(A_1|B) = (1/3 × 7/15)/(56/135)$"], "ans": "$3/8$"}, {"t": "h", "text": "توزيع ذي الحدين"}, {"t": "rule", "title": "توزيع ذي الحدين", "en": "Binomial", "math": "P(x) = C(n, x) · p^x · q^{n−x}          q = 1 − p", "after": "$n$ عدد المحاولات، و$x$ عدد النجاحات المطلوب، و$p$ احتمال النجاح في المحاولة الواحدة."}, {"t": "ex", "title": "عملة رُميت 3 مرات", "steps": ["فضاء العينة $2^3 = 8$ عناصر.", "صورتين بالضبط: $C(3, 2)(1/2)^2(1/2) = 3/8$.", "3 صور: $1/8$.", "صورة واحدة على الأقل: $1 − 1/8 = 7/8$."]}, {"t": "ex", "title": "عملة رُميت 4 مرات: صورتين بالضبط", "steps": ["$C(4, 2) = 6$، و$(1/2)^4 = 1/16$."], "ans": "$6/16 = 3/8$"}, {"t": "rule", "title": "«بالضبط» و«على الأقل» و«على الأكثر» (30 رمية)", "items": ["20 صورة بالضبط: $C(30, 20) · p^{20} · q^{10}$.", "على الأقل 20: نجمع من $x = 20$ إلى $30$.", "على الأكثر 20: نجمع من $x = 0$ إلى $20$."]}, {"t": "warn", "text": "«على الأقل 20» تشمل الـ20 نفسها (من 20 إلى 30)، و«على الأكثر 20» برضو تشمل الـ20 (من 0 إلى 20). وأُس $q$ هو $n − x$ مش $x$."}], "keys": ["الاحتمال الكلي: $P(B) = Σ P(A_i)P(B|A_i)$.", "بايز: $P(A_1|B) = P(A_1)P(B|A_1)/P(B)$، والمقام هو الاحتمال الكلي.", "أمثلة الكراسة: $P(B) = 2/5$، و$P(A_1|B) = 7/12$، ومع 3 صناديق $3/8$.", "ذو الحدين: $C(n,x) p^x q^{n−x}$ و$q = 1 − p$.", "عملة 3 مرات: $n(S) = 8$، وصورتين بالضبط $3/8$."]}]}</script>
+<div class="top"><div class="top-in">
+  <a class="back" href="index.html#courses">→ المواد</a>
+  <span class="tt" id="tt"></span>
+  <span class="pg" id="pg"></span>
+</div><div class="prog" id="prog"></div></div>
+<main id="app"></main>
+<button class="totop" id="totop" type="button" aria-label="إلى الأعلى">↑</button>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const KEY = "b33-sum-" + D.slug;
+const store = (() => { try { const k = "__t"; localStorage.setItem(k, "1"); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+const doneSet = new Set(JSON.parse((store && store.getItem(KEY)) || "[]"));
+const save = () => store && store.setItem(KEY, JSON.stringify([...doneSet]));
+function el(tag, props, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat(4)) if (k != null && k !== false) n.append(k);
+  return n;
+}
+/* math: text between $...$ ; M[a,b;c,d] matrix, D[..] determinant, x_1 / x_{ij}, x^2 / x^{n-1} */
+function matEl(kind, body) {
+  const rows = body.split(";").map(r => r.split(","));
+  const cols = Math.max(...rows.map(r => r.length));
+  return el("span", {class: "mat " + (kind === "D" ? "det" : "brk")},
+    el("span", {class: "mg", style: `grid-template-columns:repeat(${cols},auto)`}, rows.flat().map(c => el("span", null, mathNodes(c.trim())))));
+}
+function mathNodes(s) {
+  const out = [], re = /([MD])\[([^\]]*)\]|_\{([^}]*)\}|_([A-Za-z0-9])|\^\{([^}]*)\}|\^([A-Za-z0-9])/g;
+  const txt = t => t.replace(/(^|[^A-Za-z])-/g, "$1−");
+  let last = 0, m;
+  while ((m = re.exec(s))) {
+    if (m.index > last) out.push(txt(s.slice(last, m.index)));
+    if (m[1]) out.push(matEl(m[1], m[2]));
+    else if (m[3] != null || m[4] != null) out.push(el("sub", null, mathNodes(m[3] ?? m[4])));
+    else out.push(el("sup", null, mathNodes(m[5] ?? m[6])));
+    last = re.lastIndex;
+  }
+  if (last < s.length) out.push(txt(s.slice(last)));
+  return out;
+}
+/* inline: $math$, `code`, **bold** ; Latin runs are isolated so they read correctly inside Arabic */
+function latin(text) {
+  return String(text).split(/([A-Za-z_#\[{('"<>*.0-9][\x20-\x7E]*[A-Za-z0-9_)\]}'">+*%]|[A-Za-z_])/).map((p, i) => i % 2 ? el("bdi", {class: "l"}, p) : p);
+}
+function rich(text) {
+  return String(text).split(/(\$[^$]+\$|`[^`]+`|\*\*[^*]+\*\*)/).map(part => {
+    if (!part) return null;
+    if (part[0] === "$") return el("span", {class: "m"}, mathNodes(part.slice(1, -1)));
+    if (part[0] === "`") return el("code", {class: "m", style: "font-family:var(--mono);font-size:.9em"}, part.slice(1, -1));
+    if (part.startsWith("**")) return el("strong", null, rich(part.slice(2, -2)));
+    return latin(part);
+  });
+}
+const AR = /[\u0600-\u06FF]/;
+const mblock = src => el("div", {class: "mblock"}, String(src).split("\n").map(l => AR.test(l)
+  ? el("div", {dir: "rtl", class: "ar"}, rich(l))
+  : el("div", null, el("span", {class: "m"}, mathNodes(l)))));
+const LABEL = {def: "📘 تعريف", rule: "📐 قانون", ex: "✏️ مثال محلول", warn: "⚠️ انتبه · فخ شائع في الـMCQ", tip: "💡 فكرة تساعدك"};
+function block(b) {
+  switch (b.t) {
+    case "h": return el("h3", null, rich(b.text));
+    case "p": return el("p", null, rich(b.text));
+    case "list": return el("ul", {class: "pl"}, b.items.map(i => el("li", null, rich(i))));
+    case "math": return mblock(b.text);
+    case "code": return [el("pre", {class: "code"}, b.code), b.out != null && el("pre", {class: "out"}, b.out)];
+    case "table": return el("div", {class: "tw"}, el("table", {style: `min-width:max(100%,${b.head.length * (b.head.length > 6 ? 46 : 112)}px)`},
+      el("thead", null, el("tr", null, b.head.map(h => el("th", null, rich(h))))),
+      el("tbody", null, b.rows.map(r => el("tr", null, r.map(c => el("td", null, rich(c))))))));
+    default: {
+      const kids = [el("div", {class: "lb"}, LABEL[b.t])];
+      if (b.title) kids.push(el("div", {class: "hd"}, rich(b.title), b.en && el("bdi", {class: "en"}, b.en)));
+      if (b.text) kids.push(el("p", null, rich(b.text)));
+      if (b.math) kids.push(mblock(b.math));
+      if (b.items) kids.push(el("ul", {class: "pl"}, b.items.map(i => el("li", null, rich(i)))));
+      if (b.steps) kids.push(el("ol", {class: "steps"}, b.steps.map(s => el("li", null, rich(s)))));
+      if (b.table) kids.push(block({t: "table", head: b.table[0], rows: b.table.slice(1)}));
+      if (b.code) kids.push(el("pre", {class: "code"}, b.code), b.out != null && el("pre", {class: "out"}, b.out));
+      if (b.after) kids.push(el("p", null, rich(b.after)));
+      if (b.ans) kids.push(el("div", {class: "ans"}, "الناتج: ", rich(b.ans)));
+      return el("div", {class: "bx " + b.t}, kids);
+    }
+  }
+}
+function tocItem(L) {
+  return el("li", null, el("a", {href: "#l" + L.n, class: doneSet.has(L.n) ? "done" : null, "data-n": L.n},
+    el("span", {class: "n"}, String(L.n)), el("span", {class: "t"}, rich(L.title)), el("span", {class: "d"}, doneSet.has(L.n) ? "✓ تمت" : "")));
+}
+function lecture(L) {
+  const mark = el("button", {type: "button", "aria-pressed": String(doneSet.has(L.n)), onclick: () => {
+    doneSet.has(L.n) ? doneSet.delete(L.n) : doneSet.add(L.n); save();
+    mark.setAttribute("aria-pressed", String(doneSet.has(L.n))); mark.textContent = doneSet.has(L.n) ? "✓ خلّصت المحاضرة دي" : "علّمها كمكتملة";
+    document.querySelector(".toc ol").replaceWith(el("ol", null, D.lectures.map(tocItem)));
+  }}, doneSet.has(L.n) ? "✓ خلّصت المحاضرة دي" : "علّمها كمكتملة");
+  return el("section", {class: "lec", id: "l" + L.n, "data-title": L.title},
+    el("div", {class: "lec-h"}, el("span", {class: "n"}, String(L.n)), el("div", null, el("h2", null, rich(L.title)), L.goal && el("p", null, rich(L.goal)))),
+    L.blocks.map(block),
+    L.keys && el("div", {class: "keys"}, el("h4", null, "🎯 أهم ما يُسأل عنه في هذه المحاضرة"), el("ol", null, L.keys.map(k => el("li", null, rich(k))))),
+    el("div", {class: "lec-f"}, mark, el("a", {href: D.slug + "-trainer.html"}, "اختبر نفسك في المدرب ←")));
+}
+const app = document.getElementById("app");
+const nBlocks = D.lectures.reduce((a, L) => a + L.blocks.length, 0);
+app.append(...[
+  el("section", {class: "cover"},
+    el("small", null, "BATCH 33 · SUMMARY"),
+    el("h1", null, "ملخص " + D.title),
+    el("div", {class: "en"}, D.en),
+    el("p", null, rich(D.intro)),
+    el("div", {class: "meta"}, el("span", null, D.lectures.length + " محاضرات"), el("span", null, "مطابق لبنك الأسئلة"), D.meta && D.meta.map(m => el("span", null, m))),
+    el("div", {class: "legend"}, [["def", "تعريف"], ["rule", "قانون"], ["ex", "مثال محلول"], ["warn", "فخ شائع"], ["tip", "فكرة"]].map(([k, t]) => el("span", null, el("i", {style: `background:var(--${k})`}), t)))),
+  el("nav", {class: "toc", "aria-label": "الفهرس"}, el("h2", null, "الفهرس"), el("ol", null, D.lectures.map(tocItem))),
+  D.lectures.map(lecture),
+  el("section", {class: "end"}, el("b", null, "خلصت الملخص؟ ممتاز 👏"), el("p", {style: "color:var(--mute);margin:4px 0 0"}, "ثبّت المعلومة بالتدريب على الأسئلة"),
+    el("div", {class: "row"}, el("a", {class: "pri", href: D.slug + "-trainer.html"}, "مدرب الامتحان"), el("a", {href: D.slug + "-bank.html"}, "بنك الأسئلة"), el("a", {href: D.slug + "-summary.pdf", download: ""}, "تنزيل الملخص PDF"))),
+  el("footer", null, el("p", null, "ملخص مراجعة للمساعدة في الاستعداد، ولا يغني عن المرجع الأصلي."), el("p", null, el("b", null, "جميع الحقوق محفوظة لإدارة البرنامج الأكاديمي ولـ "), el("bdi", {class: "l"}, el("b", null, "Batch 33"))))].flat());
+/* top bar: current lecture + reading progress */
+const tt = document.getElementById("tt"), pg = document.getElementById("pg"), prog = document.getElementById("prog"), totop = document.getElementById("totop");
+tt.textContent = "ملخص " + D.title;
+const secs = [...document.querySelectorAll(".lec")];
+let raf = 0;
+function onScroll() {
+  raf = 0;
+  const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+  prog.style.width = (max > 0 ? Math.min(100, 100 * h.scrollTop / max) : 0) + "%";
+  let cur = null; for (const s of secs) if (s.getBoundingClientRect().top < 90) cur = s;
+  tt.textContent = cur ? cur.dataset.title : "ملخص " + D.title;
+  pg.textContent = cur ? `${secs.indexOf(cur) + 1}/${secs.length}` : "";
+  totop.classList.toggle("on", h.scrollTop > 600);
+}
+addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(onScroll); }, {passive: true});
+totop.addEventListener("click", () => scrollTo({top: 0}));
+onScroll();
+</script>
+<!-- b33-feedback -->
+<style>
+.b33fb-fab{position:fixed;left:12px;bottom:14px;z-index:40;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid #2e5b62;background:rgba(14,29,36,.92);color:#cfe9ec;font:700 .82rem Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.35);cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.b33fb-fab:hover{border-color:#4fc1cb;color:#fff}
+.b33fb-ov{position:fixed;inset:0;z-index:60;background:rgba(3,8,11,.72);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+@media(min-width:640px){.b33fb-ov{align-items:center}}
+.b33fb{width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:18px;border:1px solid #2e5b62;background:linear-gradient(160deg,#0e1d24,#132a31);color:#dce7eb;font-family:Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;direction:rtl;text-align:right;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.b33fb-bar{display:flex;align-items:center;gap:6px;padding:9px 14px;border-bottom:1px solid #22414a;background:#0a161c;font:600 .74rem ui-monospace,Consolas,monospace;color:#93a8b0;direction:ltr}
+.b33fb-bar i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.b33fb-bar span{margin-left:auto}
+.b33fb-in{padding:14px 16px 16px}
+.b33fb h3{margin:0 0 4px;font-size:1.08rem;color:#fff}
+.b33fb p.s{margin:0 0 12px;color:#93a8b0;font-size:.86rem;line-height:1.7}
+.b33fb-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.b33fb-k button{min-height:62px;border-radius:12px;border:1px solid #2a3e47;background:#16242b;color:#dce7eb;font:700 .82rem Cairo,"Noto Sans Arabic",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px}
+.b33fb-k button b{font-size:1.2rem;line-height:1}
+.b33fb-k button[aria-pressed="true"]{border-color:#4fc1cb;background:#123238;color:#fff;box-shadow:0 0 0 1px #4fc1cb inset}
+.b33fb-q{margin:0 0 10px;padding:10px 12px;border-radius:10px;border:1px dashed #3a5a63;background:#0b171c;font-size:.84rem;color:#b8cdd3;max-height:110px;overflow:auto;white-space:pre-wrap}
+.b33fb-q small{display:block;color:#4fc1cb;font-weight:700;margin-bottom:2px}
+.b33fb label{display:block;margin:8px 0 4px;font-size:.84rem;font-weight:700;color:#cfe0e5}
+.b33fb textarea,.b33fb input{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid #2a3e47;background:#0b171c;color:#eef6f8;font:500 .95rem Cairo,"Noto Sans Arabic",sans-serif;padding:10px 12px}
+.b33fb textarea{min-height:110px;resize:vertical;line-height:1.7}
+.b33fb textarea:focus,.b33fb input:focus{outline:none;border-color:#4fc1cb}
+.b33fb-row{display:flex;gap:8px;margin-top:14px}
+.b33fb-row button{flex:1;min-height:46px;border-radius:12px;font:800 .95rem Cairo,"Noto Sans Arabic",sans-serif;cursor:pointer;border:1px solid #2a3e47;background:#16242b;color:#dce7eb}
+.b33fb-row .go{background:linear-gradient(135deg,#4fc1cb,#37b39d);color:#062528;border:0}
+.b33fb-row .go:disabled{opacity:.55;cursor:wait}
+.b33fb-msg{margin:10px 0 0;font-size:.86rem;min-height:1.2em}
+.b33fb-msg.err{color:#ff9a8a}.b33fb-msg.ok{color:#37f2a0}
+.b33fb-done{text-align:center;padding:18px 6px 6px}
+.b33fb-done b{display:block;font-size:2.2rem}
+body::after{content:"";display:block;height:64px}
+</style>
+<script>
+(function () {
+  if (window.B33FB) return;
+  var URL_ = "https://jpkroxvpeqkxbxzfapgy.supabase.co/rest/v1/platform_feedback";
+  var KEY = "sb_publishable_TdLtIoE4jhvBqiktAIqSrQ_ip27qLLA";
+  var KINDS = [["error", "⚠️", "خطأ في سؤال"], ["suggestion", "💡", "اقتراح"], ["comment", "💬", "تعليق"]];
+  function h(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    for (var k in attrs || {}) { if (k === "text") e.textContent = attrs[k]; else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); }
+    (kids || []).forEach(function (c) { if (c) e.append(c); });
+    return e;
+  }
+  function currentQuestion() {
+    var o = document.querySelector(".opt, .tf-yes");
+    if (!o) return "";
+    var card = o.closest(".card") || o.parentElement && o.parentElement.parentElement;
+    if (!card) return "";
+    var parts = [];
+    var meta = card.querySelector(".qhead .mute, p.mute"); if (meta) parts.push(meta.innerText.trim());
+    var q = card.querySelector("h2, h3, .stmt"); if (q) parts.push(q.innerText.trim());
+    card.querySelectorAll("pre, .code").forEach(function (c) { if (parts.join("").length < 1200) parts.push(c.innerText.trim()); });
+    return parts.join("\n").slice(0, 1400);
+  }
+  function source() { try { return window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() ? "app" : "web"; } catch (e) { return "web"; } }
+  function pageName() { var p = location.pathname.split("/").pop() || "index.html"; return (p + (location.hash || "")).slice(0, 120); }
+  function open(opts) {
+    opts = opts || {};
+    if (document.querySelector(".b33fb-ov")) return;
+    var q = opts.noQuestion ? "" : currentQuestion();
+    var kind = opts.kind || (q ? "error" : "suggestion");
+    var ov, ta, contact, msg, send;
+    var kbtns = KINDS.map(function (k) {
+      return h("button", {type: "button", "data-k": k[0], "aria-pressed": String(k[0] === kind), onclick: function () { kind = k[0]; kbtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.k === kind)); }); ta.placeholder = ph(); }}, [h("b", {text: k[1]}), h("span", {text: k[2]})]);
+    });
+    function ph() { return kind === "error" ? "وضّح الخطأ: الإجابة الصحيحة في رأيك، أو المشكلة في صياغة السؤال..." : kind === "suggestion" ? "اكتب اقتراحك لتحسين المنصة أو التطبيق..." : "اكتب تعليقك أو رأيك..."; }
+    function close() { ov.remove(); document.removeEventListener("keydown", esc); }
+    function esc(e) { if (e.key === "Escape") close(); }
+    ta = h("textarea", {maxlength: "2000", placeholder: ph(), id: "b33fb-text"});
+    contact = h("input", {maxlength: "120", placeholder: "اختياري: اسمك أو رقمك لو حابب نرد عليك", id: "b33fb-contact"});
+    msg = h("p", {class: "b33fb-msg", role: "status"});
+    send = h("button", {type: "button", class: "go", id: "b33fb-send", onclick: submit, text: "إرسال"});
+    var body = h("div", {class: "b33fb-in"}, [
+      h("h3", {text: "راسل إدارة البرنامج الأكاديمي"}),
+      h("p", {class: "s", text: "بلّغ عن خطأ، أو أرسل اقتراحاً أو تعليقاً. رسالتك بتوصل للإدارة مباشرة."}),
+      h("div", {class: "b33fb-k", role: "group", "aria-label": "نوع الرسالة"}, kbtns),
+      q ? h("div", {class: "b33fb-q"}, [h("small", {text: "السؤال المعروض الآن (بيتم إرساله مع رسالتك)"}), document.createTextNode(q)]) : null,
+      h("label", {for: "b33fb-text", text: "رسالتك"}), ta,
+      h("label", {for: "b33fb-contact", text: "للتواصل (اختياري)"}), contact,
+      msg,
+      h("div", {class: "b33fb-row"}, [send, h("button", {type: "button", onclick: close, text: "إلغاء"})])]);
+    var box = h("div", {class: "b33fb", role: "dialog", "aria-modal": "true", "aria-label": "راسل الإدارة"}, [
+      h("div", {class: "b33fb-bar"}, [h("i", {style: "background:#ff5f57"}), h("i", {style: "background:#febc2e"}), h("i", {style: "background:#28c840"}), h("span", {text: "feedback.sh"})]), body]);
+    ov = h("div", {class: "b33fb-ov", onclick: function (e) { if (e.target === ov) close(); }}, [box]);
+    document.body.append(ov); document.addEventListener("keydown", esc);
+    setTimeout(function () { ta.focus(); }, 50);
+    function submit() {
+      var text = ta.value.trim();
+      if (text.length < 2) { msg.className = "b33fb-msg err"; msg.textContent = "اكتب رسالتك أولاً."; ta.focus(); return; }
+      var last = +(localStorage.getItem("b33-fb-last") || 0);
+      if (Date.now() - last < 20000) { msg.className = "b33fb-msg err"; msg.textContent = "انتظر ثواني قليلة قبل إرسال رسالة جديدة."; return; }
+      if (!navigator.onLine) { msg.className = "b33fb-msg err"; msg.textContent = "ما في اتصال بالإنترنت. أعد المحاولة لما يرجع النت."; return; }
+      send.disabled = true; send.textContent = "جاري الإرسال..."; msg.textContent = "";
+      fetch(URL_, {method: "POST", headers: {"apikey": KEY, "Content-Type": "application/json", "Prefer": "return=minimal"},
+        body: JSON.stringify({kind: kind, page: pageName(), question: q || null, message: text, contact: contact.value.trim() || null, source: source()})})
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          try { localStorage.setItem("b33-fb-last", String(Date.now())); } catch (e) {}
+          try { window.gtag && gtag("event", "feedback_sent", {kind: kind}); } catch (e) {}
+          body.replaceChildren(h("div", {class: "b33fb-done"}, [h("b", {text: "🤍"}), h("h3", {text: "وصلت رسالتك، شكراً ليك"}), h("p", {class: "s", text: "الإدارة بتراجعها في أقرب وقت."})]),
+            h("div", {class: "b33fb-row"}, [h("button", {type: "button", class: "go", onclick: close, text: "تمام"})]));
+        })
+        .catch(function () { send.disabled = false; send.textContent = "إرسال"; msg.className = "b33fb-msg err"; msg.textContent = "ما قدرنا نرسل الرسالة. تأكد من النت وجرّب تاني."; });
+    }
+  }
+  window.B33FB = {open: open};
+  function fab() {
+    if (document.body.dataset.b33fb === "inline") return;
+    var b = h("button", {type: "button", class: "b33fb-fab", "aria-label": "بلّغ عن خطأ أو أرسل اقتراحاً", onclick: function () { open(); }}, [document.createTextNode("⚑ بلّغ / اقترح")]);
+    document.body.append(b);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fab); else fab();
+})();
+</script>
+
+<script>
+/* Android hardware back button (app only): step back inside the app instead of closing it */
+(function () {
+  var C = window.Capacitor;
+  if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;
+  var P = C.Plugins && C.Plugins.App;
+  var listen = P && P.addListener ? function (fn) { return P.addListener("backButton", fn); }
+             : C.addListener ? function (fn) { return C.addListener("App", "backButton", fn); } : null;
+  var exitApp = function () { if (P && P.exitApp) P.exitApp(); else if (C.nativeCallback) C.nativeCallback("App", "exitApp", {}); };
+  if (!listen) return;
+  var App = {addListener: function (_e, fn) { return listen(fn); }, exitApp: exitApp};
+  var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  var screen = null, arcadeHome = false;
+  if (typeof window.render === "function" && !/^index\.html$|arcade\.html$/.test(page)) {
+    var r = window.render;
+    window.render = function (name) { screen = name; return r.apply(this, arguments); };
+  }
+  if (page === "arcade.html" && typeof window.home === "function" && typeof window.show === "function") {
+    var h = window.home, s = window.show;
+    window.show = function () { arcadeHome = false; return s.apply(this, arguments); };
+    window.home = function () { var v = h.apply(this, arguments); arcadeHome = true; return v; };
+    arcadeHome = true;
+  }
+  var lastPress = 0;
+  function toast(msg) {
+    var t = document.getElementById("b33-back-toast");
+    if (!t) {
+      t = document.createElement("div"); t.id = "b33-back-toast";
+      t.style.cssText = "position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9999;padding:10px 18px;border-radius:999px;background:rgba(10,20,26,.94);border:1px solid #2e5b62;color:#dce7eb;font:600 14px Cairo,'Noto Sans Arabic',Tahoma,sans-serif;direction:rtl;transition:opacity .25s;pointer-events:none";
+      document.body.appendChild(t);
+    }
+    t.textContent = msg; t.style.opacity = "1";
+    clearTimeout(t._h); t._h = setTimeout(function () { t.style.opacity = "0"; }, 1800);
+  }
+  function closeOverlay() {
+    var o = document.querySelector(".b33fb-ov, .soon-ov, .ov, [role=dialog][aria-modal=true]");
+    if (!o) return false;
+    var no = o.querySelector("#ask-no"); if (no) no.click(); else o.remove();
+    return true;
+  }
+  function toHub(hash) { location.href = "index.html#" + hash; }
+  App.addListener("backButton", function () {
+    if (closeOverlay()) return;
+    if (page === "index.html" || page === "") {
+      var enter = document.getElementById("enter");
+      var route = location.hash.replace("#", "").split("/")[0];
+      if (!(enter && enter.offsetParent) && route && route !== "home" && typeof window.go === "function") { window.go("home"); return; }
+      var now = Date.now();
+      if (now - lastPress < 2000) { App.exitApp(); return; }
+      lastPress = now; toast("اضغط رجوع مرة تانية للخروج من التطبيق"); return;
+    }
+    if (page === "arcade.html") {
+      if (!arcadeHome && typeof window.home === "function") { window.home(); scrollTo(0, 0); return; }
+      toHub("home"); return;
+    }
+    if (/-summary\.html$/.test(page)) { toHub("courses"); return; }
+    if (/-(trainer|bank)\.html$/.test(page)) {
+      if (!screen || screen === "home" || screen === "welcome") { toHub("courses"); return; }
+      var home = window.showHome;
+      if (typeof home !== "function") { toHub("courses"); return; }
+      if (/^(exam|quiz|practice)$/.test(screen) && typeof window.ask === "function") {
+        window.ask(screen === "practice" ? "ترجع للرئيسية وتوقف التدريب؟" : "ترجع للرئيسية؟ إجاباتك في الامتحان محفوظة وتقدر تكمّله بعدين.", "نعم، ارجع", function () { home(); scrollTo(0, 0); });
+        return;
+      }
+      home(); scrollTo(0, 0); return;
+    }
+    toHub("home");
+  });
+})();
+</script>
+<script>
+/* App only: confirm the bundle loaded, count app visits, and pull updates from the platform when online */
+(function () {
+  var C = window.Capacitor;
+  if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;
+  var REMOTE = "https://batch33-ap.github.io/Batch-33/app/";
+  function U(m, o) {
+    var P = C.Plugins && C.Plugins.CapacitorUpdater;
+    if (P && typeof P[m] === "function") return P[m](o || {});
+    if (C.nativePromise) return C.nativePromise("CapacitorUpdater", m, o || {});
+    return Promise.reject(new Error("no updater"));
+  }
+  U("notifyAppReady").catch(function () {});
+  try { if (!sessionStorage.getItem("b33-open")) { sessionStorage.setItem("b33-open", "1"); window.gtag && gtag("event", "app_open"); } } catch (e) {}
+  var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  if (page !== "index.html") return;
+  function parts(v) { return String(v || "0").split(".").map(function (x) { return parseInt(x, 10) || 0; }); }
+  function newer(a, b) { var x = parts(a), y = parts(b); for (var i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; }
+  function toast(id) {
+    if (document.getElementById("b33-upd")) return;
+    var t = document.createElement("div"); t.id = "b33-upd"; t.setAttribute("role", "status");
+    t.style.cssText = "position:fixed;left:12px;right:12px;bottom:84px;z-index:9998;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(10,24,30,.96);border:1px solid #37f2a0;color:#dce7eb;font:600 14px Cairo,'Noto Sans Arabic',Tahoma,sans-serif;direction:rtl;box-shadow:0 10px 30px rgba(0,0,0,.45)";
+    var m = document.createElement("span"); m.style.flex = "1"; m.textContent = "✓ نزل تحديث جديد للتطبيق. بيتطبق تلقائياً المرة الجاية، أو طبّقه الآن.";
+    var b = document.createElement("button"); b.type = "button"; b.textContent = "تطبيق الآن";
+    b.style.cssText = "flex:0 0 auto;min-height:38px;padding:0 14px;border-radius:10px;border:0;background:linear-gradient(135deg,#37f2a0,#4fc1cb);color:#062528;font:800 14px Cairo,'Noto Sans Arabic',sans-serif";
+    b.onclick = function () { b.disabled = true; b.textContent = "..."; U("set", {id: id}).catch(function () { t.remove(); }); };
+    var x = document.createElement("button"); x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", "إخفاء");
+    x.style.cssText = "flex:0 0 auto;width:34px;height:34px;border:0;background:transparent;color:#93a8b0;font-size:20px";
+    x.onclick = function () { t.remove(); };
+    t.append(m, b, x); document.body.appendChild(t);
+  }
+  function check() {
+    if (!navigator.onLine) return;
+    var local;
+    fetch("bundle-version.json", {cache: "no-store"}).then(function (r) { return r.json(); }).then(function (l) {
+      local = l;
+      return fetch(REMOTE + "app-version.json?t=" + Date.now(), {cache: "no-store"}).then(function (r) { return r.ok ? r.json() : null; });
+    }).then(function (remote) {
+      if (!remote || !remote.version || !Array.isArray(remote.manifest) || !newer(remote.version, local.version)) return;
+      var tried = ""; try { tried = sessionStorage.getItem("b33-upd-try") || ""; } catch (e) {}
+      if (tried === remote.version) return;
+      try { sessionStorage.setItem("b33-upd-try", remote.version); } catch (e) {}
+      var cur = null;
+      return U("current").then(function (c) { cur = c && c.bundle; return U("download", {url: REMOTE, version: remote.version, manifest: remote.manifest}); })
+        .then(function (b) {
+          return U("next", {id: b.id}).then(function () {
+            try { window.gtag && gtag("event", "app_update", {version: remote.version}); } catch (e) {}
+            U("list").then(function (l) { (l && l.bundles || []).forEach(function (x) { if (x.id !== b.id && (!cur || x.id !== cur.id) && x.id !== "builtin") U("delete", {id: x.id}).catch(function () {}); }); }).catch(function () {});
+            toast(b.id);
+          });
+        });
+    }).catch(function () {});
+  }
+  if (document.readyState === "complete") setTimeout(check, 1500); else addEventListener("load", function () { setTimeout(check, 1500); });
+  addEventListener("online", function () { setTimeout(check, 1500); });
+})();
+</script>
+</body>
+</html>

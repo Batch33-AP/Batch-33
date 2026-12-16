@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://jpkroxvpeqkxbxzfapgy.supabase.co https://batch33-ap.github.io; base-uri 'none'; form-action 'none'">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-18QPC22JLC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-18QPC22JLC",(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())?{page_location:"https://app.batch33/"+(location.pathname.split("/").pop()||"index.html")+location.hash}:{});</script>
+<meta name="theme-color" content="#0f191e">
+<title>نظم المعلومات · الملخص · Batch 33</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--bg:#0f191e;--card:#16242b;--ink:#dce7eb;--mute:#93a8b0;--line:#2a3e47;--main:#4fc1cb;--on-main:#062528;--soft:#1c3a42;
+--def:#4fc1cb;--rule:#8fb3ff;--ex:#63d394;--warn:#f2c14e;--tip:#c59bff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;font-size:16.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+main{max-width:760px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--main)}
+bdi.l{unicode-bidi:isolate;direction:ltr}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(15,25,30,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 16px}
+.top a.back{text-decoration:none;font-weight:700;font-size:.9rem;white-space:nowrap}
+.top .tt{flex:1;min-width:0;font-weight:700;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.top .pg{font-family:var(--mono);font-size:.8rem;color:var(--mute);white-space:nowrap}
+.prog{height:3px;background:linear-gradient(90deg,var(--main),#37f2a0);width:0;transition:width .2s}
+/* cover */
+.cover{margin:18px 0 8px;padding:22px 18px;border-radius:20px;border:1px solid #2e5b62;background:radial-gradient(120% 140% at 100% 0,#16404a 0,#10262c 45%,#121c22 100%);position:relative;overflow:hidden}
+.cover small{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;color:#7fd6e0;direction:ltr;text-align:right}
+.cover h1{margin:6px 0 2px;font-size:1.75rem;line-height:1.4}
+.cover .en{direction:ltr;text-align:right;font-family:var(--mono);color:#8fb3c2;font-size:.95rem}
+.cover p{margin:10px 0 0;color:var(--mute);font-size:.95rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.meta span{font-size:.8rem;padding:3px 10px;border-radius:999px;background:#0c1a1f;border:1px solid var(--line);color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:14px 0 4px;font-size:.82rem;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:middle}
+/* toc */
+.toc{margin:16px 0;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.toc h2{margin:0 0 8px;font-size:1.05rem}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.toc a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;text-decoration:none;color:var(--ink);background:#111d23;border:1px solid transparent}
+.toc a:hover{border-color:var(--line)}
+.toc .n{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;background:var(--soft);color:var(--main)}
+.toc .t{flex:1;min-width:0}
+.toc .d{flex:none;font-size:.75rem;color:var(--mute)}
+.toc a.done .n{background:#14301f;color:#63d394}
+.toc a.done .d{color:#63d394}
+/* lecture */
+.lec{margin:26px 0 0;padding-top:6px}
+.lec-h{display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#123039,#152229);border:1px solid #2e5b62}
+.lec-h .n{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:var(--mono);font-weight:800;font-size:1.15rem;background:var(--main);color:var(--on-main)}
+.lec-h h2{margin:0;font-size:1.22rem;line-height:1.5}
+.lec-h p{margin:2px 0 0;color:var(--mute);font-size:.9rem}
+h3{font-size:1.05rem;margin:22px 0 6px;color:#e8f6fb;display:flex;align-items:center;gap:8px}
+h3::before{content:"";width:4px;height:1.1em;border-radius:2px;background:var(--main)}
+p{margin:8px 0}
+ul.pl{margin:6px 0;padding-inline-start:22px}
+ul.pl li{margin:3px 0}
+/* boxes */
+.bx{position:relative;margin:12px 0;padding:12px 14px 12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--c);overflow-wrap:anywhere;break-inside:avoid}
+.bx .lb{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:800;color:var(--c);margin-bottom:2px}
+.bx .hd{font-weight:800;font-size:1.02rem;margin:0 0 2px}
+.bx .hd .en{font-family:var(--mono);font-weight:500;font-size:.85rem;color:var(--mute);margin:0 8px;display:inline-block}
+.bx p{margin:4px 0}
+.bx.def{--c:var(--def)}
+.bx.rule{--c:var(--rule)}
+.bx.ex{--c:var(--ex)}
+.bx.warn{--c:var(--warn);background:#221f12;border-color:#4a4120}
+.bx.tip{--c:var(--tip)}
+.steps{margin:6px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding-inline-start:30px;margin:6px 0;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.25em;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:800;background:#14301f;color:var(--ex);font-family:var(--mono)}
+.ans{margin-top:8px;padding:6px 10px;border-radius:10px;background:#14301f;color:#bff0d2;font-weight:700;display:inline-block}
+/* math */
+.m{font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Noto Serif","Times New Roman",serif;font-size:1.08em;unicode-bidi:isolate;direction:ltr;padding:0 1px}
+.mblock .m{white-space:nowrap}
+.m sub,.m sup{font-size:.7em;line-height:0}
+.mblock{background:#0a1216;border:1px solid #22343c;border-radius:12px;padding:8px 14px;margin:8px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mblock div{margin:5px 0;white-space:nowrap;text-align:center}
+.mblock div.ar{white-space:normal;font-weight:700}
+.mat{display:inline-flex;vertical-align:middle;position:relative;margin:3px 4px;padding:1px 7px}
+.mat .mg{display:inline-grid;gap:2px 12px;text-align:center;line-height:1.4}
+.mat::before,.mat::after{content:"";position:absolute;top:0;bottom:0;width:5px;border:1.6px solid currentColor}
+.mat.brk::before{left:0;border-right:0}.mat.brk::after{right:0;border-left:0}
+.mat.det::before{left:1px;width:0;border-width:0 0 0 1.6px}.mat.det::after{right:1px;width:0;border-width:0 1.6px 0 0}
+/* code */
+.code{direction:ltr;text-align:left;font-family:var(--mono);font-size:.88rem;line-height:1.6;background:#0a1216;border:1px solid #22343c;border-radius:12px;padding:10px 12px;margin:8px 0;overflow-x:auto;white-space:pre;font-variant-ligatures:none;-webkit-overflow-scrolling:touch}
+.out{direction:ltr;text-align:left;font-family:var(--mono);font-size:.86rem;background:#0d1a12;border:1px dashed #2f5a3c;color:#bff0d2;border-radius:10px;padding:6px 12px;margin:4px 0 8px;white-space:pre;overflow-x:auto;font-variant-ligatures:none}
+.out::before{content:"Output ▸ ";color:#63d394;font-weight:700}
+/* table */
+.tw{overflow-x:auto;margin:10px 0;border-radius:12px;border:1px solid var(--line);-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:100%}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+th{background:#12242b;color:#cfeff3;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child,th:first-child{text-align:start}
+/* keys + check */
+.keys{margin:16px 0 0;padding:14px;border-radius:16px;background:linear-gradient(135deg,#1d2a14,#16242b);border:1px solid #3b5a2a}
+.keys h4{margin:0 0 6px;color:#a6e37a;font-size:1rem}
+.keys ol{margin:0;padding-inline-start:22px}
+.keys li{margin:4px 0}
+.lec-f{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.lec-f button,.lec-f a{flex:1 1 200px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 14px;border-radius:12px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.lec-f button{border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.lec-f button[aria-pressed="true"]{background:#14301f;border-color:#2f6b44;color:#8ff0b5}
+.lec-f a{border:1px solid var(--main);background:transparent;color:var(--main)}
+.end{margin:30px 0 0;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:center}
+.end .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.end .row a{flex:1 1 180px;min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid var(--main);text-decoration:none;font-weight:700}
+.end .row a.pri{background:var(--main);color:var(--on-main)}
+footer{margin:26px 0 0;text-align:center;color:var(--mute);font-size:.8rem;line-height:1.9}
+.totop{position:fixed;bottom:16px;left:16px;z-index:15;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(22,36,43,.95);color:var(--main);font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.on{opacity:1;pointer-events:auto}
+:focus-visible{outline:3px solid #e09b16;outline-offset:2px}
+@media (max-width:420px){body{font-size:16px}.cover h1{font-size:1.5rem}.lec-h h2{font-size:1.1rem}}
+/* print */
+@media print{
+ :root{--bg:#fff;--card:#fff;--ink:#111;--mute:#555;--line:#c9d3d6;--main:#0f5c66;--def:#0f7c88;--rule:#2f5bd3;--ex:#1d8a4a;--warn:#a87400;--tip:#7a3fc9}
+ @page{size:A4;margin:14mm 13mm 16mm}
+ :root{color-scheme:light}
+ html{background:#fff}
+ body{background:#fff;color:#111;font-size:11.5pt;line-height:1.75}
+ main{max-width:none;padding:0}
+ .top,.totop,.lec-f,.end .row,.toc .d,.noprint{display:none!important}
+ .cover{background:#eef7f8;border-color:#9cc7cc;break-after:avoid}
+ .cover small,.cover .en{color:#2b6670}.cover p,.meta span{color:#333}
+ .meta span{background:#fff}
+ .toc{break-after:page;background:#fff}.toc a{background:#f4f8f9;color:#111}.toc .n{background:#d9eef0;color:#0f5c66}
+ .lec{break-before:page;margin-top:0}
+ .lec-h{background:#e7f3f5;border-color:#9cc7cc}.lec-h .n{background:#0f5c66;color:#fff}.lec-h p{color:#444}
+ h3{color:#0b3d44;break-after:avoid}
+ .bx{background:#fff}.bx.warn{background:#fff8e6;border-color:#e6cf8c}
+ .mblock,.code{background:#f5f7f8;border-color:#d5dde0;color:#111;white-space:pre-wrap;overflow:visible}
+ .mblock div{white-space:normal}
+ .out{background:#eef8f1;border-color:#9bcfae;color:#0f4d26}
+ .ans{background:#e5f4ea;color:#0f4d26}
+ .steps li::before{background:#e5f4ea}
+ .tw{overflow:visible;border-color:#c9d3d6}th{background:#e7f3f5;color:#0b3d44}
+ .keys{background:#f3f9ee;border-color:#b9d9a3;break-inside:avoid}.keys h4{color:#2f6b14}
+ table{min-width:0!important}
+ table,tr,.bx,.keys,.mblock,.code{break-inside:avoid}
+ a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<script type="application/json" id="data">{"slug": "information-systems", "title": "نظم المعلومات", "en": "Information Systems", "intro": "عشر محاضرات بالترتيب نفسه لبنك الأسئلة: التعريفات بالإنجليزي كما ترد في الامتحان، مع شرح عربي قصير وجداول للمقارنات. مربعات «انتبه» تجمع الخلطات اللي بتجي في خيارات الـMCQ.", "meta": ["المصطلحات بالإنجليزي كما في الامتحان"], "lectures": [{"n": 1, "title": "البيانات والمعلومات والمعرفة (Fundamentals of IS)", "goal": "الفرق بين Data وInformation وKnowledge، وخصائص المعلومات القيّمة، ومكونات ونشاطات نظام المعلومات.", "blocks": [{"t": "h", "text": "من البيانات إلى المعرفة"}, {"t": "table", "head": ["المصطلح", "التعريف (كما في المحاضرة)", "مثال"], "rows": [["Data", "Raw facts that represent real-world things", "رقم الموظف، عدد ساعات العمل، رقم قطعة في المخزن"], ["Information", "A collection of data organized and processed so that it has additional value beyond the individual facts", "«متوسط الطالب 85» معلومة، أما الرقم 85 وحده فبيانات"], ["Knowledge", "Understanding and awareness gained through experience, education, or learning", "الماء يغلي عند 100 درجة (معلومة) + فهم السبب"], ["Process", "A set of logically related tasks performed to achieve a defined outcome", "مثّلت لها المحاضرة بسكة القطار"]]}, {"t": "rule", "title": "معادلة المعرفة", "math": "Knowledge = Information + Understanding + Experience"}, {"t": "rule", "title": "ترتيب تحويل البيانات إلى معلومات", "items": ["أولاً اختيار البيانات: **Select**.", "ثانياً تنظيمها: **Organize**.", "ثالثاً معالجتها: **Manipulate**."], "after": "سؤال الترتيب شائع: Select ثم Organize ثم Manipulate."}, {"t": "def", "title": "عمال المعرفة وإدارة المعرفة", "en": "KWs & KM", "items": ["**Knowledge workers (KWs)**: ناس ينشئون المعرفة ويستخدمونها وينشرونها (create, use, disseminate)، مثل المهندسين والعلماء.", "**Knowledge management (KM)**: استراتيجية تجمع بها المنظمة معارفها وخبراتها الجماعية وتنظمها وتخزنها وتحللها وتشاركها (gathers, organizes, stores, analyzes, shares)."]}, {"t": "warn", "text": "خيار «توظيف وتدريب المهنيين في العلوم والهندسة» يصف **knowledge workers** وليس knowledge management. وKM **استراتيجية**، مش برنامج تقارير."}, {"t": "h", "text": "خصائص المعلومات القيّمة"}, {"t": "table", "head": ["الخاصية", "معناها"], "rows": [["Accurate", "خالية من الأخطاء (error free)"], ["Complete", "فيها **كل الحقائق المهمة**"], ["Reliable", "المستخدمون **يثقون** بها"], ["Verifiable", "تقدر **تتحقق** من صحتها"], ["Flexible", "تُستخدم **لأغراض متعددة**"], ["Simple", "غير معقدة"], ["Timely", "تصل **عند الحاجة**"], ["Accessible", "المصرّح لهم يصلون إليها بسهولة"]]}, {"t": "warn", "text": "أكثر خلطة: **Reliable** (يمكن الوثوق بها) مقابل **Verifiable** (يمكن التحقق منها)، و**Accurate** (بلا أخطاء) مقابل **Complete** (كل الحقائق)."}, {"t": "rule", "title": "قيمة المعلومات", "en": "Value of information", "text": "مرتبطة مباشرة بمدى مساعدتها **صانعي القرار على تحقيق أهداف المنظمة**، وليس بحجمها أو بعدد مستخدميها أو بتكلفة العتاد."}, {"t": "h", "text": "نظام المعلومات (IS)"}, {"t": "def", "title": "نظام المعلومات", "en": "Information system", "text": "مجموعة مكونات مترابطة تجمع البيانات وتعالجها وتخزنها وتنشرها، وتوفّر **تغذية راجعة** لتحقيق هدف.", "table": [["النشاط", "المعنى"], ["Input", "جمع البيانات الخام من داخل النظام أو خارجه"], ["Processing", "تحويل البيانات الخام إلى مخرجات مفيدة"], ["Output", "إنتاج معلومات مفيدة، غالباً تقارير ومستندات"], ["Feedback", "معلومات من النظام تُستخدم **لتعديل المدخلات أو المعالجة**"]]}, {"t": "rule", "title": "عناصر نظام المعلومات الخمسة (المحاضرة 1)", "text": "Hardware, Software, Data, People, Procedures."}, {"t": "rule", "title": "العلاقة بين IT وIS", "text": "مكونات **IT** (hardware, software, databases, networks) هي الأدوات اللي **تُبنى بها** نظم المعلومات **IS** مثل Payroll وInventory وMarketing وCustomer service.", "after": "الاتجاه مهم: IT تبني IS، وليس العكس."}], "keys": ["Data = raw facts، Information = data organized and processed with additional value.", "Knowledge = Information + Understanding + Experience.", "تحويل البيانات: Select ← Organize ← Manipulate.", "Complete = كل الحقائق المهمة، Flexible = أغراض متعددة، Verifiable ≠ Reliable.", "نشاطات IS: Input, Processing, Output, Feedback، وعناصره: HW, SW, Data, People, Procedures."]}, {"n": 2, "title": "نظم المعلومات المعتمدة على الحاسوب (CBIS)", "goal": "مكونات CBIS، والشبكات والسحابة، وأنواع CBIS ودورها في المنظمات.", "blocks": [{"t": "def", "title": "CBIS", "en": "Computer-based information system", "text": "A single set of hardware, software, databases, telecommunications, people, and procedures configured to collect, manipulate, store, and process data into information.", "after": "وتسميه المحاضرة أيضاً **technology infrastructure**."}, {"t": "rule", "title": "IT مقابل CBIS", "table": [["", "المكونات"], ["IT", "Hardware, Software, Databases, Telecommunications"], ["CBIS", "IT + People + Procedures"]], "after": "سؤال «أيها ليس من IT؟» إجابته **People** (أو Procedures)."}, {"t": "h", "text": "مكونات CBIS"}, {"t": "table", "head": ["المكوّن", "المعنى"], "rows": [["Hardware", "المعدات المادية للحاسوب"], ["Software", "البرامج اللي تحكم تشغيل الحاسوب. نوعان: **System software** مثل Microsoft Windows، و**Application software** مثل Microsoft Excel"], ["Database", "An organized collection of facts, typically two or more related data files"], ["Telecommunications", "النقل الإلكتروني للإشارات للاتصال، عبر **wired, wireless, satellite**"], ["People", "**أهم عنصر** في CBIS. النظم الجيدة تمكّن أشخاصاً عاديين من نتائج غير عادية، ويدير قسم IS مسؤول اسمه **CIO**"], ["Procedures", "Strategies, policies, methods, and rules for using the CBIS"]]}, {"t": "h", "text": "الشبكات والسحابة"}, {"t": "table", "head": ["المصطلح", "المعنى"], "rows": [["Internet", "أكبر شبكة حواسيب في العالم: شبكة من الشبكات المترابطة، عامة للجميع"], ["World Wide Web", "شبكة روابط على الإنترنت لمستندات فيها نص وصور وفيديو وصوت"], ["Intranet", "شبكة **داخلية** مبنية على تقنيات الويب، لأفراد المنظمة يتواصلون ويعملون معاً على المشاريع"], ["Extranet", "تسمح لـ**أطراف خارجية مختارة** (شركاء، عملاء) بالوصول لموارد مصرّح بها من الإنترانت"], ["Cloud computing", "البرمجيات وتخزين البيانات تُقدَّم عبر الإنترنت وتعمل على **عتاد جهة أخرى**"]]}, {"t": "warn", "text": "Extranet **ليست** مفتوحة لأي أحد على الإنترنت: هي للمختارين المصرّح لهم. والاثنان (Intranet وExtranet) مبنيان على تقنيات الويب."}, {"t": "h", "text": "أنواع CBIS"}, {"t": "table", "head": ["النظام", "وظيفته"], "rows": [["TPS Transaction Processing Systems", "المعاملات الروتينية اليومية: payroll, billing"], ["MIS Management Information Systems", "تقارير ملخصة للإدارة **الوسطى**"], ["DSS Decision Support Systems", "دعم القرارات المعقدة بنماذج تحليلية وبيانات"], ["EIS Executive Information Systems", "معلومات استراتيجية للإدارة **العليا**"], ["OAS Office Automation Systems", "تسهيل الاتصال وإدارة البيانات: email, word processing"], ["KMS Knowledge Management Systems", "التقاط المعرفة وتخزينها ومشاركتها"]]}, {"t": "def", "title": "أدوار CBIS في المنظمات", "items": ["تمكين **أتمتة المهام المتكررة** وتحسين الكفاءة.", "دعم اتخاذ القرار على كل المستويات (دعم، لا استبدال).", "ميزة تنافسية عبر معلومات **دقيقة وفي وقتها**."]}, {"t": "table", "head": ["القطاع", "مثال CBIS"], "rows": [["Education", "Learning Management Systems (LMS)"], ["Healthcare", "Electronic Medical Records (EMR)"], ["Banking", "ATMs, online banking"], ["Retail", "Inventory management, point-of-sale"], ["Government", "e-Government portals"]]}, {"t": "warn", "text": "خيارات خاطئة متكررة: CBIS «تستبدل موظفي قسم IS» أو «تستبدل قرارات الإدارة» أو «تضمن ميزة تنافسية حتى مع معلومات متأخرة». كلها غلط. وLMS للتعليم وEMR للصحة، لا تعكسهم."}], "keys": ["CBIS = HW + SW + databases + telecom + people + procedures، ويسمى technology infrastructure.", "IT = HW, SW, databases, telecom فقط. People أهم عنصر ويديره CIO.", "Intranet داخلي، Extranet لمختارين من الخارج، Internet عام.", "Cloud = خدمات عبر الإنترنت على عتاد جهة أخرى.", "TPS معاملات يومية، MIS للإدارة الوسطى، EIS للعليا، OAS = email وword processing."]}, {"n": 3, "title": "نظم المعلومات في الأعمال وتطوير النظم", "goal": "التجارة الإلكترونية وERP، وTPS وMIS وDSS، وKMS وAI، ومراحل SDLC الثماني.", "blocks": [{"t": "h", "text": "التجارة والأعمال الإلكترونية"}, {"t": "table", "head": ["المصطلح", "المعنى"], "rows": [["B2B", "معاملة بين شركة وشركة"], ["B2C", "بين شركة و**مستهلك فرد**"], ["C2C", "بين مستهلك ومستهلك"], ["m-commerce", "استخدام **الأجهزة المحمولة اللاسلكية** لتقديم الطلبات وإجراء الأعمال"], ["e-procurement", "الحصول على المستلزمات **إلكترونياً**"], ["e-business", "أوسع من e-commerce وe-procurement: استخدام IS والإنترنت لأداء **كل** مهام الأعمال (accounting, finance, marketing, HR)"]]}, {"t": "tip", "text": "وتشمل e-commerce أيضاً المعاملات مع **القطاع العام** (public sector)."}, {"t": "def", "title": "ERP", "en": "Enterprise resource planning", "text": "A set of integrated programs that manages the vital business operations of an entire multisite, global organization.", "after": "من فوائده: تسهيل تبنّي عمليات عمل محسّنة، وزيادة الوصول إلى بيانات في وقتها لاتخاذ القرار."}, {"t": "h", "text": "TPS وMIS وDSS"}, {"t": "table", "head": ["", "TPS", "MIS", "DSS"], "rows": [["الوظيفة", "يسجّل المعاملات اليومية (payroll, billing)", "**تقارير قياسية** للمديرين", "يدعم قراراً **محدداً لمشكلة**"], ["البيانات", "من المعاملات نفسها", "من **TPS أو ERP**", "نماذج + بيانات"], ["الشعار", "أول تطبيق حاسوبي في أغلب المنظمات", "do things right", "do the right thing"]]}, {"t": "rule", "title": "الجملة اللي تحل أسئلة كثيرة", "text": "MIS helps an organization **«do things right»**، while DSS helps a manager **«do the right thing»**."}, {"t": "def", "title": "مكونات DSS", "items": ["**Model base**، يديرها برنامج **MMS**.", "**Database**، يديرها **DBMS**.", "User interface."]}, {"t": "warn", "text": "كثير من الخيارات تعكس الشعارين: MIS = do things right وDSS = do the right thing. وMIS لا يبني نماذج تحليلية، والـmodel base من مكونات DSS."}, {"t": "def", "title": "KMS وAI", "items": ["**KMS**: يخزّن المعرفة ويسترجعها ويحسّن التعاون (collaboration).", "**Artificial Intelligence**: مجال يكتسب فيه نظام الحاسوب خصائص الذكاء البشري."]}, {"t": "h", "text": "دورة حياة تطوير النظم (SDLC): 8 مراحل"}, {"t": "table", "head": ["#", "المرحلة", "ماذا يحدث فيها"], "rows": [["1", "Systems investigation", "فهم واضح لتفاصيل **المشكلة** المطلوب حلها أو **الفرصة**"], ["2", "Systems analysis", "دراسة النظام الحالي (نقاط قوته وضعفه) ومقابلة المستخدمين لتحديد **system requirements**"], ["3", "Systems design", "تصميم الحل اللي يحقق المتطلبات"], ["4", "Construction", "تحويل التصميم لنظام يعمل: شراء وتثبيت HW وSW، كتابة البرامج واختبارها، تحميل البيانات في قواعد البيانات"], ["5", "Integration and testing", "**ربط كل المكونات** وإثبات أن النظام ككل يلبي متطلبات المستخدمين والأعمال"], ["6", "Implementation", "تثبيت النظام في **بيئة الإنتاج الفعلية** وحل مشكلات مرحلة الاختبار"], ["7", "Operation and maintenance", "تشغيل النظام وإجراء التعديلات بسبب الأخطاء أو متطلبات جديدة"], ["8", "Disposition", "أنشطة **نهاية العمر النافع** للنظام"]]}, {"t": "warn", "text": "فرّق: **Integration and testing** = ربط المكونات واختبار النظام ككل، و**Implementation** = التثبيت في بيئة الإنتاج. و**Investigation** (فهم المشكلة) قبل **Analysis** (تحديد المتطلبات). وDisposition هي **الأخيرة**."}], "keys": ["B2C شركة لمستهلك، m-commerce بالأجهزة المحمولة، e-business لكل مهام الأعمال.", "ERP = integrated programs لمنظمة multisite global.", "MIS: تقارير قياسية من TPS/ERP، do things right. DSS: do the right thing.", "DSS = model base (MMS) + database (DBMS) + user interface. TPS أول تطبيق حاسوبي.", "SDLC: Investigation, Analysis, Design, Construction, Integration & testing, Implementation, Operation & maintenance, Disposition."]}, {"n": 4, "title": "نظم المعلومات في المنظمات", "goal": "أنواع النظم حسب نطاقها، والمكملات التنظيمية، وسلسلة القيمة وسلسلة التوريد، والتغيير والابتكار.", "blocks": [{"t": "h", "text": "أنواع النظم حسب النطاق"}, {"t": "table", "head": ["النوع", "الهدف", "أمثلة"], "rows": [["Personal IS", "يحسّن إنتاجية **الفرد** في مهام مستقلة (stand-alone)", "word processing, presentation, spreadsheet"], ["Group IS", "يحسّن الاتصال ويدعم **التعاون** بين أعضاء الفريق", "Web conferencing, wikis, electronic corporate directories"], ["Enterprise IS", "يخدم المنظمة كلها", "ERP مثلاً"]]}, {"t": "def", "title": "المكملات التنظيمية", "en": "Organizational complements", "text": "شروط لنجاح استخدام النظام:", "items": ["Well-trained workers.", "System support.", "Better teamwork.", "Redesigned processes for the new system.", "New decision rights."]}, {"t": "warn", "text": "المكملات **تنظيمية** (ناس وعمليات وصلاحيات)، فخيارات زي «إنترنت أسرع» أو «سيرفرات أكثر» أو «رخصة open-source» غلط."}, {"t": "def", "title": "المنظمة", "en": "Organization", "text": "مجموعة أفراد **مُهيكلة ومُدارة** لتحقيق رسالتها. و**structured** معناها: علاقات محددة بين الأعضاء وأنشطتهم، وإجراءات تحدد الأدوار والمسؤوليات والسلطة."}, {"t": "h", "text": "سلسلة القيمة وسلسلة التوريد"}, {"t": "def", "title": "سلسلة القيمة", "en": "Value chain", "text": "A series of activities an organization performs to transform inputs into outputs so that the value of the input is increased."}, {"t": "table", "head": ["Primary activities (5)", "Support activities (4)"], "rows": [["Inbound logistics", "Technology infrastructure"], ["Operations", "Human resource management"], ["Outbound logistics", "Accounting and finance"], ["Marketing and sales", "Procurement"], ["Service", ""]]}, {"t": "rule", "title": "ترتيب الأنشطة الرئيسية", "text": "Inbound logistics ← Operations ← Outbound logistics ← Marketing and sales ← Service. وهي مرتبطة مباشرة بإنشاء المنتج أو الخدمة وتسليمها."}, {"t": "warn", "text": "سؤال «أيها نشاط داعم؟» إجابته غالباً **Procurement** (المشتريات). Procurement ليس رئيسياً رغم ارتباطه بالمدخلات، وكذلك Accounting وHR وTechnology infrastructure."}, {"t": "def", "title": "إدارة سلسلة التوريد", "en": "SCM", "text": "إدارة كل الأنشطة لتوصيل **المنتج الصحيح في الوقت الصحيح**. وسلسلة التوريد مربوطة بنوعين من التدفقات:", "table": [["التدفق", "يشمل"], ["Physical flows", "تحويل المستلزمات والمواد الخام ونقلها وتخزينها"], ["Information flows", "تتيح للمشاركين **إبلاغ خططهم وتنسيق عملهم** وإدارة تدفق البضائع بكفاءة"]]}, {"t": "h", "text": "التغيير والابتكار"}, {"t": "table", "head": ["المفهوم", "المعنى"], "rows": [["Innovation", "تطبيق أفكار جديدة على منتجات المنظمة وعملياتها وأنشطتها بما **يزيد القيمة**"], ["BPR (process redesign)", "إعادة تصميم **جذرية** للعمليات والهياكل ونظم المعلومات والقيم لتحقيق **قفزة** (breakthrough) في النتائج"], ["Continuous improvement", "البحث **الدائم** عن طرق لتحسين العمليات وإضافة قيمة للمنتجات والخدمات، خطوة بخطوة"]]}, {"t": "rule", "title": "الجانب الناعم للتغيير", "en": "Soft side", "text": "عمل يساعد الموظفين على **تقبّل النظام الجديد**. التغيير ينجح فقط لما الناس **يقتنعون بالحاجة إليه** ويؤمنون أنه سيحسّن إنتاجيتهم ويخدم عملاءهم.", "after": "مش كفاية إن النظام ينجح تقنياً أو إن الإدارة تعلنه."}, {"t": "warn", "text": "الكلمة المفتاحية: **radical / breakthrough** = BPR، و**constantly / ongoing** = Continuous improvement، و**new ideas** = Innovation."}], "keys": ["Personal IS للفرد، Group IS للتعاون (wikis, Web conferencing).", "المكملات: trained workers, support, teamwork, redesigned processes, decision rights.", "Value chain = تحويل المدخلات لمخرجات مع زيادة القيمة.", "Primary 5: inbound, operations, outbound, marketing & sales, service. Support 4: tech infrastructure, HR, accounting & finance, procurement.", "BPR جذري، Continuous improvement مستمر تدريجي، Soft side = تقبّل الناس للتغيير."]}, {"n": 5, "title": "ذكاء الأعمال والتحليلات (BI & Analytics)", "goal": "تعريف Business analytics وBI، وفوائدهما بأمثلة الشركات، ومكوّنات النجاح وأدوات BI.", "blocks": [{"t": "def", "title": "تحليلات الأعمال", "en": "Business analytics", "text": "The extensive use of data and quantitative analysis to support fact-based decision making within organizations.", "items": ["فهم الأداء الحالي.", "تفسير **سبب** حدوث نتائج معينة.", "تحسين العمليات.", "التنبؤ بالنتائج المستقبلية."]}, {"t": "def", "title": "ذكاء الأعمال", "en": "Business intelligence", "text": "A wide range of applications, practices, and technologies for extracting, transforming, integrating, visualizing, analyzing, and presenting data to support improved decision making.", "after": "البيانات غالباً من مصادر داخلية وخارجية، والمنظمات تبني لها **data warehouses, data marts, data lakes**."}, {"t": "rule", "title": "هدف BI", "text": "استخلاص **أكبر قيمة** من المعلومات، وعرض نتائج التحليل **بطريقة سهلة الفهم** لغير المتخصص."}, {"t": "warn", "text": "BI لا يستبدل حكم صانع القرار، ولا يكتفي بتخزين أكبر كمية بيانات. والتحليلات لا «تضمن تنبؤات بلا أخطاء» ولا تلغي الحاجة لـdata governance."}, {"t": "h", "text": "الفوائد وأمثلة الشركات"}, {"t": "table", "head": ["الفائدة", "مثال المحاضرة"], "rows": [["Detect fraud", "كشف الاحتيال"], ["Improve forecasting", "**Kroger**: نظام مخزون قلّل نفاد الوصفات الطبية"], ["Increase sales", "**DaimlerChrysler**: نموذج **price-elasticity** أضاف نحو 500 مليون دولار مبيعات"], ["Reduce costs", "**Coca-Cola Enterprises**: **vehicle-routing optimization** وفّر نحو **45 مليون دولار سنوياً** (وقود وسائقين أقل)"]]}, {"t": "warn", "text": "الخيارات بتبدّل الشركات: price-elasticity لـ**DaimlerChrysler**، وvehicle routing (45 مليون دولار) لـ**Coca-Cola**، وforecasting لـ**Kroger**."}, {"t": "h", "text": "مكونات النجاح وعالم البيانات"}, {"t": "rule", "title": "مكونات BI والتحليلات الفعّالة (بالترتيب)", "items": ["أولاً وقبل كل شيء (first and foremost): برنامج متين لإدارة البيانات **data management program** يشمل **data governance**.", "ثانياً: علماء بيانات مبدعون (creative data scientists).", "ثالثاً: التزام قوي من الإدارة بالقرار المبني على البيانات."]}, {"t": "def", "title": "عالم البيانات", "en": "Data scientist", "text": "يجمع بين **business acumen** قوي، وفهم عميق للتحليلات، وإدراك **حدود** البيانات والأدوات والتقنيات. يسأل باستمرار، ويجري تحليلات «what-if»، ويتحدى الافتراضات."}, {"t": "def", "title": "أدوات BI والتحليلات", "items": ["Spreadsheets.", "Reporting and querying tools.", "Data visualization tools.", "OLAP (Online analytical processing).", "Data mining.", "Dashboards."]}, {"t": "warn", "text": "ERP وSaaS وthin clients وRAID وmiddleware **ليست** من أدوات BI في المحاضرة. القائمة الصحيحة: Spreadsheets, OLAP, data mining, dashboards…"}], "keys": ["Business analytics = extensive use of data and quantitative analysis for fact-based decisions.", "BI يستخدم data warehouses, data marts, data lakes، وهدفه أكبر قيمة وعرض سهل الفهم.", "Coca-Cola: vehicle routing بنحو 45 مليون دولار سنوياً، وDaimlerChrysler: price elasticity بنحو 500 مليون، وKroger: forecasting.", "أول مكوّن: data management program + data governance.", "الأدوات: spreadsheets, reporting & querying, visualization, OLAP, data mining, dashboards."]}, {"n": 6, "title": "الوظائف والمهن في نظم المعلومات", "goal": "أين يعمل متخصص IS، والمهارات المطلوبة، ووظائف قسم IS وأدواره، والشهادات المهنية.", "blocks": [{"t": "def", "title": "موقع متخصص IS", "text": "يعمل عند **تقاطع الأعمال والتقنية** (intersection of business and technology)، فيصمم ويبني الحلول اللي تمكّن المنظمة من الاستفادة من IT.", "after": "ولأن عنده مهارات تواصل، كثيراً ما يكون **«translator»** بين احتياجات الأعمال والحلول التقنية (مش ترجمة لغات أو برامج)."}, {"t": "table", "head": ["مهارات تقنية محددة", "مهارات غير تقنية"], "rows": [["Mobile applications، Program development", "Written and verbal communication"], ["Help desk / technical support، Project management", "فهم **كيف تعمل المنظمات**"], ["Networking، Business intelligence، Security", "القدرة على العمل مع الناس وفي **مجموعات**"], ["Web 2.0، Data centers، Telecommunications", ""]]}, {"t": "h", "text": "منظمة IS: ثلاث وظائف رئيسية"}, {"t": "table", "head": ["الوظيفة", "مسؤوليتها"], "rows": [["Operations", "تشغيل عتاد IS **يومياً** و**capacity planning** لتوسيع المعدات وتحديثها"], ["Development", "تطوير نظم المعلومات"], ["Support", "خدمة المستخدمين وحل مشاكلهم، ومنها **help desk**"]]}, {"t": "def", "title": "CIO", "en": "Chief information officer", "text": "دوره: توظيف معدات قسم IS وكوادره لمساعدة المنظمة على **بلوغ أهدافها**. يحتاج يفهم المال والمحاسبة والعائد على الاستثمار، ومهارات تقنية وتجارية وشخصية."}, {"t": "def", "title": "الشهادة المهنية", "en": "Certification", "text": "عملية **اختبار مهارات ومعارف** تنتهي ببيان من جهة مانحة يؤكد أن الفرد **قادر على أداء مهام معينة**. مثال: **CISSP**.", "after": "ليست شهادة جامعية، ولا اعتماداً لبرنامج من الأخطاء."}, {"t": "warn", "text": "تشغيل العتاد اليومي وتخطيط السعة = **Operations** (مش Support ولا CIO). وhelp desk = **Support**. والثلاث وظائف: Operations, Development, Support (مش input/processing/output)."}], "keys": ["متخصص IS عند تقاطع الأعمال والتقنية، و«translator» بين احتياجات الأعمال والتقنية.", "Help desk من المهارات التقنية ومن وظيفة Support.", "وظائف IS الثلاث: Operations, Development, Support.", "Operations = تشغيل يومي + capacity planning.", "Certification = اختبار يؤكد القدرة على مهام معينة (مثل CISSP)، وCIO يوجّه موارد IS لأهداف المنظمة."]}, {"n": 7, "title": "العتاد: المعالج والذاكرة (Hardware)", "goal": "مكونات CPU، والناقل، والتخزين الأولي، وسرعة الساعة ووحدات السعة، وRAM وROM، والمعالجة المتعددة.", "blocks": [{"t": "def", "title": "العتاد", "en": "Hardware", "text": "المكونات **المادية** للحاسوب اللي تنفذ أنشطة **الإدخال والمعالجة والتخزين والإخراج**. أما Software فهي البرامج اللي تحكم تشغيله."}, {"t": "h", "text": "وحدة المعالجة المركزية (CPU)"}, {"t": "table", "head": ["العنصر", "وظيفته"], "rows": [["ALU (Arithmetic/logic unit)", "العمليات **الحسابية** والمقارنات **المنطقية** على البيانات القادمة من primary storage"], ["Control unit", "يصل لتعليمات البرنامج **بالتسلسل** ويفك شفرتها، وينسّق تدفق البيانات من وإلى ALU وprimary storage والأجهزة"], ["Registers", "مناطق تخزين **فائقة السرعة** داخل CPU، تحفظ مؤقتاً تعليمات وبيانات صغيرة قبل التنفيذ وأثناءه وبعده"]]}, {"t": "warn", "text": "عناصر CPU الثلاثة: ALU + Control unit + Registers. وRAM وROM والـbus وcache **ليست** منها. والحسابات = ALU، أما فك التعليمات والتنسيق = Control unit."}, {"t": "def", "title": "الناقل", "en": "Bus", "text": "A set of physical connections (cables, printed circuits) shared by multiple hardware components."}, {"t": "def", "title": "التخزين الأولي", "en": "Primary storage", "text": "يسمى أيضاً **main memory** أو **memory**. يحفظ تعليمات البرامج والبيانات، وهو **وثيق الارتباط بالـCPU**."}, {"t": "h", "text": "السرعة والسعة"}, {"t": "def", "title": "سرعة الساعة", "en": "Clock speed", "text": "سلسلة نبضات إلكترونية بمعدل محدد مسبقاً تؤثر في **machine cycle time**. تُقاس بالـ**GHz** (مليارات الدورات في الثانية)."}, {"t": "rule", "title": "وحدة سعة التخزين", "text": "تُقاس غالباً بالـ**byte**، و**1 byte = حرف واحد** (one character) من البيانات. ثم kilobytes وmegabytes وgigabytes."}, {"t": "rule", "title": "RAM مقابل ROM", "table": [["", "RAM", "ROM"], ["الاسم", "Random access memory", "Read-only memory"], ["التخزين", "**مؤقت** للتعليمات والبيانات", "**دائم** لتعليمات وبيانات لا تتغير"], ["عند انقطاع الكهرباء", "**Volatile**: يضيع المحتوى", "**Nonvolatile**: لا يضيع"], ["المحتوى", "يتغير أثناء المعالجة", "ثابت (fixed)"]]}, {"t": "h", "text": "المعالجة المتعددة"}, {"t": "table", "head": ["المصطلح", "المعنى"], "rows": [["Multicore microprocessor", "معالجان مستقلان أو أكثر في **حاسوب واحد** يتقاسمون العبء"], ["Massively parallel processing", "ربط **مئات أو آلاف** المعالجات لتعمل على المشكلة نفسها في الوقت نفسه"], ["Grid computing", "مجموعة حواسيب، غالباً **يملكها أفراد أو منظمات متعددة**، تعمل بتنسيق لحل مشكلة مشتركة. أرخص أسلوب للمعالجة المتوازية"]]}, {"t": "warn", "text": "الكلمة المفتاحية في Grid: **owned by multiple individuals or organizations**. ولو قال «يملكها كلها جهة واحدة» أو «في حاسوب واحد» فليس Grid."}], "keys": ["CPU = ALU + Control unit + Registers.", "ALU حساب ومقارنة منطقية، Control unit يفك التعليمات وينسق، Registers تخزين فائق السرعة.", "Primary storage = main memory. Clock speed بالـGHz. 1 byte = حرف واحد.", "RAM volatile مؤقتة، ROM nonvolatile ثابتة.", "Multicore في حاسوب واحد، Grid = حواسيب لجهات متعددة وأرخص معالجة متوازية."]}, {"n": 8, "title": "التخزين الثانوي وأنواع الحواسيب", "goal": "الوصول التسلسلي والمباشر، ووسائط التخزين وRAID وSAN، وأنواع الحواسيب والخوادم.", "blocks": [{"t": "rule", "title": "طرق الوصول", "table": [["", "Sequential access", "Direct access"], ["المعنى", "البيانات تُقرأ **بترتيب تخزينها**", "استرجاع البيانات مباشرة **دون المرور** بغيرها"], ["مثال", "Magnetic tape", "**Hard disk drive**، SSD"]]}, {"t": "h", "text": "وسائط التخزين وتقنياته"}, {"t": "table", "head": ["الوسيط / التقنية", "المعلومة المهمة"], "rows": [["Magnetic tape", "تسلسلي، ويُستخدم اليوم أساساً لـ**النسخ الاحتياطية** للبيانات الحرجة تحسباً للكوارث"], ["Hard disk drive", "أقراص دوّارة مغطاة بمادة مغناطيسية، ووصول مباشر"], ["SSD Solid state storage", "يخزّن في **شرائح ذاكرة**، **طاقة أقل** ووصول **أسرع بكثير** من المغناطيسي"], ["RAID", "يولّد **بتات إضافية** من البيانات الموجودة (خريطة إعادة بناء) لاسترجاع البيانات لو **تعطّل قرص**"], ["SAN Storage area network", "شبكة خاصة **عالية السرعة** تدمج أجهزة تخزين مختلفة (HDD, tape, SSD) في **نظام تخزين واحد**"], ["Storage as a Service", "مزوّد **يؤجّر** مساحة تخزين يُوصَل إليها عبر الإنترنت"]]}, {"t": "warn", "text": "SAN **شبكة** تدمج أجهزة التخزين، أما **Storage as a Service** فتأجير مساحة عبر الإنترنت، و**RAID** لإعادة بناء البيانات. والليزر للأقراص الضوئية، مش SSD."}, {"t": "h", "text": "أنواع الحواسيب"}, {"t": "table", "head": ["النوع", "الوصف"], "rows": [["Smartphone", "يستخدم **System on a chip**: أنوية المعالج + RAM وROM + متحكمات الواجهات + منظمات الجهد على رقاقة واحدة"], ["Thin client", "حاسوب **منخفض التكلفة** يُدار **مركزياً**، **بلا** وحدات تخزين داخلية أو خارجية، ويناسب بيئة cloud"], ["Workstation", "حاسوب شخصي **أقوى** للحوسبة الرياضية وCAD والمعالجة المتقدمة، لكنه **يوضع على المكتب**"], ["Mainframe", "حاسوب ضخم قوي **يتشاركه عشرات أو مئات المستخدمين** في نفس الوقت عبر شبكة"], ["Supercomputer", "**الأقوى والأسرع** معالجةً وأداءً"]]}, {"t": "warn", "text": "لا تعكسهم: **Mainframe** = مستخدمون كثيرون في نفس الوقت، و**Supercomputer** = أعلى سرعة وأداء."}, {"t": "table", "head": ["المصطلح", "المعنى"], "rows": [["Virtual server", "تقسيم موارد **خادم مادي واحد** منطقياً إلى عدة خوادم منطقية، كل منها يعمل كآلة مستقلة"], ["Server farm", "منشأة تضم عدداً كبيراً من الخوادم في المكان نفسه"], ["Data center", "مبنى محكوم المناخ والدخول يضم عتاد المنظمة: خوادم وتخزين وشبكات"], ["Green computing", "تصميم منتجات IS واستخدامها والتخلص منها بكفاءة و**مسؤولية بيئية**"]]}], "keys": ["Sequential = tape، Direct = HDD وSSD.", "Tape اليوم للنسخ الاحتياطية، وSSD = شرائح ذاكرة، طاقة أقل وأسرع.", "RAID يعيد بناء البيانات عند تعطل قرص، وSAN شبكة تدمج أجهزة التخزين.", "Thin client بلا تخزين ويُدار مركزياً، وWorkstation حاسوب شخصي قوي على المكتب.", "Mainframe لمئات المستخدمين، Supercomputer الأسرع، Virtual server = تقسيم خادم مادي منطقياً."]}, {"n": 9, "title": "البرمجيات (Software)", "goal": "برمجيات النظم: نظام التشغيل والنواة والأدوات والـmiddleware. وبرمجيات التطبيقات بأنواعها وSaaS.", "blocks": [{"t": "rule", "title": "نوعا البرمجيات", "table": [["", "System software", "Application software"], ["الدور", "تنسّق أنشطة العتاد والبرامج الأخرى", "تساعد المستخدم على **حل مشكلات محددة** وأداء مهام معينة"], ["أمثلة", "Operating systems, utilities, middleware", "Word processor, spreadsheet، Microsoft Office"]]}, {"t": "h", "text": "برمجيات النظم"}, {"t": "table", "head": ["المصطلح", "التعريف"], "rows": [["Operating system", "مجموعة برامج **تتحكم في العتاد** وتعمل **كواجهة** لبرمجيات التطبيقات"], ["Kernel", "**قلب** نظام التشغيل، يتحكم في أهم عملياته"], ["Utility programs", "تساعد في الصيانة وتصحيح المشكلات، مثل فحص الفيروسات وتنظيف القرص"], ["Middleware", "يوفّر **خدمات مراسلة** تتيح لتطبيقات مختلفة التواصل وتبادل البيانات. استخدامه لربط النظم المتباينة تطور إلى **SOA**"]]}, {"t": "def", "title": "لغة البرمجة", "en": "Programming language", "text": "A set of keywords and rules for giving instructions to a computer."}, {"t": "h", "text": "برمجيات التطبيقات"}, {"t": "rule", "title": "Proprietary مقابل Off-the-shelf", "table": [["", "Proprietary", "Off-the-shelf"], ["المصدر", "فريدة (one-of-a-kind) لتطبيق محدد", "تنتجها شركات لاحتياجات **مشتركة** بين المنظمات"], ["الملكية", "**تملكها** الجهة المستخدمة", "تشتريها جاهزة، مثل Microsoft Office"], ["الميزة", "قد تعطي **ميزة تنافسية**", "تلبي احتياجات عامة لدى منظمات كثيرة"]]}, {"t": "table", "head": ["نطاق التطبيق", "يخدم"], "rows": [["Personal application software", "احتياجات **الأفراد**"], ["Workgroup application software", "**العمل الجماعي**، سواء الأعضاء في مكان واحد أو متفرقين حول العالم"], ["Enterprise application software", "**المنظمة كلها**، وتُطوَّر خصيصاً أو تُشترى جاهزة"]]}, {"t": "def", "title": "SaaS", "en": "Software as a Service", "text": "خدمة تتيح للأعمال **الاشتراك** في برمجيات تطبيقية تُقدَّم **عبر الويب**."}, {"t": "warn", "text": "SaaS = تطبيقات بالاشتراك عبر الويب، أما تأجير **مساحة التخزين** فهو Storage as a Service. وmiddleware تطور إلى **SOA** (مش SaaS ولا kernel)."}], "keys": ["System software = OS + utilities + middleware. Application = حل مشكلات المستخدم.", "OS يتحكم في العتاد وواجهة للتطبيقات، وKernel قلب نظام التشغيل.", "Middleware = messaging بين التطبيقات، وتطور إلى SOA.", "Proprietary فريدة ومملوكة للمستخدم، Off-the-shelf لاحتياجات مشتركة.", "Workgroup للفرق ولو متفرقة، Enterprise للمنظمة كلها، SaaS اشتراك عبر الويب."]}, {"n": 10, "title": "قضايا البرمجيات: الأخطاء والتراخيص", "goal": "عيوب البرمجيات وكيف تقلّل أثرها، والتراخيص، والمصدر المفتوح، والترقيات.", "blocks": [{"t": "def", "title": "عيب البرمجيات", "en": "Software bug", "text": "A defect in a computer program that keeps it from performing as its users expect.", "after": "معظم المصنّعين يرون أن الأخطاء **حتمية** ما دام البشر يصممون العتاد والبرمجيات. وهي ليست عطلاً في العتاد ولا برنامجاً خبيثاً."}, {"t": "rule", "title": "نصائح لتقليل أثر الأخطاء", "items": ["**سجّل** البرمجيات لتصلك تنبيهات الأخطاء والإصلاحات (patches).", "ثبّت **آخر التحديثات**.", "اقرأ ملفات المساعدة.", "تأكد أنك تقدر **تعيد إنتاج** الخطأ قبل الاتصال بالدعم الفني.", "**انتظر** بعض الوقت قبل شراء أحدث إصدار."]}, {"t": "warn", "text": "خيارات خاطئة: «اشترِ الإصدار الجديد فور صدوره» أو «ثبّت التحديثات بعد ما يتعطل البرنامج» أو «اتصل بالدعم قبل إعادة إنتاج الخطأ»."}, {"t": "def", "title": "الترخيص", "en": "Software license", "text": "لما تشتري برنامج تحصل على **ترخيص باستخدامه** على حاسوب، **لا ملكية** البرنامج. وده ترخيص المستخدم الواحد (**single-user license**): لا يسمح لزملائك بتثبيته، ولا بتعديله وبيعه."}, {"t": "def", "title": "البرمجيات مفتوحة المصدر", "en": "Open-source software", "text": "تُوزَّع **غالباً مجاناً** مع **الشيفرة المصدرية** ليدرسها المستخدمون ويعدّلوها ويحسّنوها."}, {"t": "rule", "title": "أكبر عقبة أمام المصدر المفتوح في الشركات", "text": "**Software support**: البرمجيات المرخّصة تأتي بضمانات وخدمات دعم، والمصدر المفتوح لا يوفّرها عادة.", "after": "العقبة ليست الشيفرة (فهي متاحة) ولا الرسوم (فهو غالباً مجاني)."}, {"t": "rule", "title": "ترقيات البرمجيات", "en": "Software upgrades", "text": "مصدر مهم **لزيادة إيرادات** الشركات المصنّعة، ولذلك قرار الترقية تحدٍّ للمؤسسات ويحتاج **استراتيجية ترقية**."}], "keys": ["Bug = defect يمنع البرنامج من العمل كما يتوقع المستخدم، وهو حتمي.", "قلّل الأثر: سجّل البرنامج وثبّت التحديثات وأعد إنتاج الخطأ وانتظر قبل الإصدار الجديد.", "الشراء يعطيك license للاستخدام لا ملكية (single-user license).", "Open-source: غالباً مجاني ومع source code.", "أكبر عقبة للمصدر المفتوح: support. والترقيات = زيادة إيرادات للمصنّع."]}]}</script>
+<div class="top"><div class="top-in">
+  <a class="back" href="index.html#courses">→ المواد</a>
+  <span class="tt" id="tt"></span>
+  <span class="pg" id="pg"></span>
+</div><div class="prog" id="prog"></div></div>
+<main id="app"></main>
+<button class="totop" id="totop" type="button" aria-label="إلى الأعلى">↑</button>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const KEY = "b33-sum-" + D.slug;
+const store = (() => { try { const k = "__t"; localStorage.setItem(k, "1"); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+const doneSet = new Set(JSON.parse((store && store.getItem(KEY)) || "[]"));
+const save = () => store && store.setItem(KEY, JSON.stringify([...doneSet]));
+function el(tag, props, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat(4)) if (k != null && k !== false) n.append(k);
+  return n;
+}
+/* math: text between $...$ ; M[a,b;c,d] matrix, D[..] determinant, x_1 / x_{ij}, x^2 / x^{n-1} */
+function matEl(kind, body) {
+  const rows = body.split(";").map(r => r.split(","));
+  const cols = Math.max(...rows.map(r => r.length));
+  return el("span", {class: "mat " + (kind === "D" ? "det" : "brk")},
+    el("span", {class: "mg", style: `grid-template-columns:repeat(${cols},auto)`}, rows.flat().map(c => el("span", null, mathNodes(c.trim())))));
+}
+function mathNodes(s) {
+  const out = [], re = /([MD])\[([^\]]*)\]|_\{([^}]*)\}|_([A-Za-z0-9])|\^\{([^}]*)\}|\^([A-Za-z0-9])/g;
+  const txt = t => t.replace(/(^|[^A-Za-z])-/g, "$1−");
+  let last = 0, m;
+  while ((m = re.exec(s))) {
+    if (m.index > last) out.push(txt(s.slice(last, m.index)));
+    if (m[1]) out.push(matEl(m[1], m[2]));
+    else if (m[3] != null || m[4] != null) out.push(el("sub", null, mathNodes(m[3] ?? m[4])));
+    else out.push(el("sup", null, mathNodes(m[5] ?? m[6])));
+    last = re.lastIndex;
+  }
+  if (last < s.length) out.push(txt(s.slice(last)));
+  return out;
+}
+/* inline: $math$, `code`, **bold** ; Latin runs are isolated so they read correctly inside Arabic */
+function latin(text) {
+  return String(text).split(/([A-Za-z_#\[{('"<>*.0-9][\x20-\x7E]*[A-Za-z0-9_)\]}'">+*%]|[A-Za-z_])/).map((p, i) => i % 2 ? el("bdi", {class: "l"}, p) : p);
+}
+function rich(text) {
+  return String(text).split(/(\$[^$]+\$|`[^`]+`|\*\*[^*]+\*\*)/).map(part => {
+    if (!part) return null;
+    if (part[0] === "$") return el("span", {class: "m"}, mathNodes(part.slice(1, -1)));
+    if (part[0] === "`") return el("code", {class: "m", style: "font-family:var(--mono);font-size:.9em"}, part.slice(1, -1));
+    if (part.startsWith("**")) return el("strong", null, rich(part.slice(2, -2)));
+    return latin(part);
+  });
+}
+const AR = /[\u0600-\u06FF]/;
+const mblock = src => el("div", {class: "mblock"}, String(src).split("\n").map(l => AR.test(l)
+  ? el("div", {dir: "rtl", class: "ar"}, rich(l))
+  : el("div", null, el("span", {class: "m"}, mathNodes(l)))));
+const LABEL = {def: "📘 تعريف", rule: "📐 قانون", ex: "✏️ مثال محلول", warn: "⚠️ انتبه · فخ شائع في الـMCQ", tip: "💡 فكرة تساعدك"};
+function block(b) {
+  switch (b.t) {
+    case "h": return el("h3", null, rich(b.text));
+    case "p": return el("p", null, rich(b.text));
+    case "list": return el("ul", {class: "pl"}, b.items.map(i => el("li", null, rich(i))));
+    case "math": return mblock(b.text);
+    case "code": return [el("pre", {class: "code"}, b.code), b.out != null && el("pre", {class: "out"}, b.out)];
+    case "table": return el("div", {class: "tw"}, el("table", {style: `min-width:max(100%,${b.head.length * (b.head.length > 6 ? 46 : 112)}px)`},
+      el("thead", null, el("tr", null, b.head.map(h => el("th", null, rich(h))))),
+      el("tbody", null, b.rows.map(r => el("tr", null, r.map(c => el("td", null, rich(c))))))));
+    default: {
+      const kids = [el("div", {class: "lb"}, LABEL[b.t])];
+      if (b.title) kids.push(el("div", {class: "hd"}, rich(b.title), b.en && el("bdi", {class: "en"}, b.en)));
+      if (b.text) kids.push(el("p", null, rich(b.text)));
+      if (b.math) kids.push(mblock(b.math));
+      if (b.items) kids.push(el("ul", {class: "pl"}, b.items.map(i => el("li", null, rich(i)))));
+      if (b.steps) kids.push(el("ol", {class: "steps"}, b.steps.map(s => el("li", null, rich(s)))));
+      if (b.table) kids.push(block({t: "table", head: b.table[0], rows: b.table.slice(1)}));
+      if (b.code) kids.push(el("pre", {class: "code"}, b.code), b.out != null && el("pre", {class: "out"}, b.out));
+      if (b.after) kids.push(el("p", null, rich(b.after)));
+      if (b.ans) kids.push(el("div", {class: "ans"}, "الناتج: ", rich(b.ans)));
+      return el("div", {class: "bx " + b.t}, kids);
+    }
+  }
+}
+function tocItem(L) {
+  return el("li", null, el("a", {href: "#l" + L.n, class: doneSet.has(L.n) ? "done" : null, "data-n": L.n},
+    el("span", {class: "n"}, String(L.n)), el("span", {class: "t"}, rich(L.title)), el("span", {class: "d"}, doneSet.has(L.n) ? "✓ تمت" : "")));
+}
+function lecture(L) {
+  const mark = el("button", {type: "button", "aria-pressed": String(doneSet.has(L.n)), onclick: () => {
+    doneSet.has(L.n) ? doneSet.delete(L.n) : doneSet.add(L.n); save();
+    mark.setAttribute("aria-pressed", String(doneSet.has(L.n))); mark.textContent = doneSet.has(L.n) ? "✓ خلّصت المحاضرة دي" : "علّمها كمكتملة";
+    document.querySelector(".toc ol").replaceWith(el("ol", null, D.lectures.map(tocItem)));
+  }}, doneSet.has(L.n) ? "✓ خلّصت المحاضرة دي" : "علّمها كمكتملة");
+  return el("section", {class: "lec", id: "l" + L.n, "data-title": L.title},
+    el("div", {class: "lec-h"}, el("span", {class: "n"}, String(L.n)), el("div", null, el("h2", null, rich(L.title)), L.goal && el("p", null, rich(L.goal)))),
+    L.blocks.map(block),
+    L.keys && el("div", {class: "keys"}, el("h4", null, "🎯 أهم ما يُسأل عنه في هذه المحاضرة"), el("ol", null, L.keys.map(k => el("li", null, rich(k))))),
+    el("div", {class: "lec-f"}, mark, el("a", {href: D.slug + "-trainer.html"}, "اختبر نفسك في المدرب ←")));
+}
+const app = document.getElementById("app");
+const nBlocks = D.lectures.reduce((a, L) => a + L.blocks.length, 0);
+app.append(...[
+  el("section", {class: "cover"},
+    el("small", null, "BATCH 33 · SUMMARY"),
+    el("h1", null, "ملخص " + D.title),
+    el("div", {class: "en"}, D.en),
+    el("p", null, rich(D.intro)),
+    el("div", {class: "meta"}, el("span", null, D.lectures.length + " محاضرات"), el("span", null, "مطابق لبنك الأسئلة"), D.meta && D.meta.map(m => el("span", null, m))),
+    el("div", {class: "legend"}, [["def", "تعريف"], ["rule", "قانون"], ["ex", "مثال محلول"], ["warn", "فخ شائع"], ["tip", "فكرة"]].map(([k, t]) => el("span", null, el("i", {style: `background:var(--${k})`}), t)))),
+  el("nav", {class: "toc", "aria-label": "الفهرس"}, el("h2", null, "الفهرس"), el("ol", null, D.lectures.map(tocItem))),
+  D.lectures.map(lecture),
+  el("section", {class: "end"}, el("b", null, "خلصت الملخص؟ ممتاز 👏"), el("p", {style: "color:var(--mute);margin:4px 0 0"}, "ثبّت المعلومة بالتدريب على الأسئلة"),
+    el("div", {class: "row"}, el("a", {class: "pri", href: D.slug + "-trainer.html"}, "مدرب الامتحان"), el("a", {href: D.slug + "-bank.html"}, "بنك الأسئلة"), el("a", {href: D.slug + "-summary.pdf", download: ""}, "تنزيل الملخص PDF"))),
+  el("footer", null, el("p", null, "ملخص مراجعة للمساعدة في الاستعداد، ولا يغني عن المرجع الأصلي."), el("p", null, el("b", null, "جميع الحقوق محفوظة لإدارة البرنامج الأكاديمي ولـ "), el("bdi", {class: "l"}, el("b", null, "Batch 33"))))].flat());
+/* top bar: current lecture + reading progress */
+const tt = document.getElementById("tt"), pg = document.getElementById("pg"), prog = document.getElementById("prog"), totop = document.getElementById("totop");
+tt.textContent = "ملخص " + D.title;
+const secs = [...document.querySelectorAll(".lec")];
+let raf = 0;
+function onScroll() {
+  raf = 0;
+  const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+  prog.style.width = (max > 0 ? Math.min(100, 100 * h.scrollTop / max) : 0) + "%";
+  let cur = null; for (const s of secs) if (s.getBoundingClientRect().top < 90) cur = s;
+  tt.textContent = cur ? cur.dataset.title : "ملخص " + D.title;
+  pg.textContent = cur ? `${secs.indexOf(cur) + 1}/${secs.length}` : "";
+  totop.classList.toggle("on", h.scrollTop > 600);
+}
+addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(onScroll); }, {passive: true});
+totop.addEventListener("click", () => scrollTo({top: 0}));
+onScroll();
+</script>
+<!-- b33-feedback -->
+<style>
+.b33fb-fab{position:fixed;left:12px;bottom:14px;z-index:40;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid #2e5b62;background:rgba(14,29,36,.92);color:#cfe9ec;font:700 .82rem Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.35);cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.b33fb-fab:hover{border-color:#4fc1cb;color:#fff}
+.b33fb-ov{position:fixed;inset:0;z-index:60;background:rgba(3,8,11,.72);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+@media(min-width:640px){.b33fb-ov{align-items:center}}
+.b33fb{width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:18px;border:1px solid #2e5b62;background:linear-gradient(160deg,#0e1d24,#132a31);color:#dce7eb;font-family:Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;direction:rtl;text-align:right;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.b33fb-bar{display:flex;align-items:center;gap:6px;padding:9px 14px;border-bottom:1px solid #22414a;background:#0a161c;font:600 .74rem ui-monospace,Consolas,monospace;color:#93a8b0;direction:ltr}
+.b33fb-bar i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.b33fb-bar span{margin-left:auto}
+.b33fb-in{padding:14px 16px 16px}
+.b33fb h3{margin:0 0 4px;font-size:1.08rem;color:#fff}
+.b33fb p.s{margin:0 0 12px;color:#93a8b0;font-size:.86rem;line-height:1.7}
+.b33fb-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.b33fb-k button{min-height:62px;border-radius:12px;border:1px solid #2a3e47;background:#16242b;color:#dce7eb;font:700 .82rem Cairo,"Noto Sans Arabic",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px}
+.b33fb-k button b{font-size:1.2rem;line-height:1}
+.b33fb-k button[aria-pressed="true"]{border-color:#4fc1cb;background:#123238;color:#fff;box-shadow:0 0 0 1px #4fc1cb inset}
+.b33fb-q{margin:0 0 10px;padding:10px 12px;border-radius:10px;border:1px dashed #3a5a63;background:#0b171c;font-size:.84rem;color:#b8cdd3;max-height:110px;overflow:auto;white-space:pre-wrap}
+.b33fb-q small{display:block;color:#4fc1cb;font-weight:700;margin-bottom:2px}
+.b33fb label{display:block;margin:8px 0 4px;font-size:.84rem;font-weight:700;color:#cfe0e5}
+.b33fb textarea,.b33fb input{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid #2a3e47;background:#0b171c;color:#eef6f8;font:500 .95rem Cairo,"Noto Sans Arabic",sans-serif;padding:10px 12px}
+.b33fb textarea{min-height:110px;resize:vertical;line-height:1.7}
+.b33fb textarea:focus,.b33fb input:focus{outline:none;border-color:#4fc1cb}
+.b33fb-row{display:flex;gap:8px;margin-top:14px}
+.b33fb-row button{flex:1;min-height:46px;border-radius:12px;font:800 .95rem Cairo,"Noto Sans Arabic",sans-serif;cursor:pointer;border:1px solid #2a3e47;background:#16242b;color:#dce7eb}
+.b33fb-row .go{background:linear-gradient(135deg,#4fc1cb,#37b39d);color:#062528;border:0}
+.b33fb-row .go:disabled{opacity:.55;cursor:wait}
+.b33fb-msg{margin:10px 0 0;font-size:.86rem;min-height:1.2em}
+.b33fb-msg.err{color:#ff9a8a}.b33fb-msg.ok{color:#37f2a0}
+.b33fb-done{text-align:center;padding:18px 6px 6px}
+.b33fb-done b{display:block;font-size:2.2rem}
+body::after{content:"";display:block;height:64px}
+</style>
+<script>
+(function () {
+  if (window.B33FB) return;
+  var URL_ = "https://jpkroxvpeqkxbxzfapgy.supabase.co/rest/v1/platform_feedback";
+  var KEY = "sb_publishable_TdLtIoE4jhvBqiktAIqSrQ_ip27qLLA";
+  var KINDS = [["error", "⚠️", "خطأ في سؤال"], ["suggestion", "💡", "اقتراح"], ["comment", "💬", "تعليق"]];
+  function h(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    for (var k in attrs || {}) { if (k === "text") e.textContent = attrs[k]; else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); }
+    (kids || []).forEach(function (c) { if (c) e.append(c); });
+    return e;
+  }
+  function currentQuestion() {
+    var o = document.querySelector(".opt, .tf-yes");
+    if (!o) return "";
+    var card = o.closest(".card") || o.parentElement && o.parentElement.parentElement;
+    if (!card) return "";
+    var parts = [];
+    var meta = card.querySelector(".qhead .mute, p.mute"); if (meta) parts.push(meta.innerText.trim());
+    var q = card.querySelector("h2, h3, .stmt"); if (q) parts.push(q.innerText.trim());
+    card.querySelectorAll("pre, .code").forEach(function (c) { if (parts.join("").length < 1200) parts.push(c.innerText.trim()); });
+    return parts.join("\n").slice(0, 1400);
+  }
+  function source() { try { return window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() ? "app" : "web"; } catch (e) { return "web"; } }
+  function pageName() { var p = location.pathname.split("/").pop() || "index.html"; return (p + (location.hash || "")).slice(0, 120); }
+  function open(opts) {
+    opts = opts || {};
+    if (document.querySelector(".b33fb-ov")) return;
+    var q = opts.noQuestion ? "" : currentQuestion();
+    var kind = opts.kind || (q ? "error" : "suggestion");
+    var ov, ta, contact, msg, send;
+    var kbtns = KINDS.map(function (k) {
+      return h("button", {type: "button", "data-k": k[0], "aria-pressed": String(k[0] === kind), onclick: function () { kind = k[0]; kbtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.k === kind)); }); ta.placeholder = ph(); }}, [h("b", {text: k[1]}), h("span", {text: k[2]})]);
+    });
+    function ph() { return kind === "error" ? "وضّح الخطأ: الإجابة الصحيحة في رأيك، أو المشكلة في صياغة السؤال..." : kind === "suggestion" ? "اكتب اقتراحك لتحسين المنصة أو التطبيق..." : "اكتب تعليقك أو رأيك..."; }
+    function close() { ov.remove(); document.removeEventListener("keydown", esc); }
+    function esc(e) { if (e.key === "Escape") close(); }
+    ta = h("textarea", {maxlength: "2000", placeholder: ph(), id: "b33fb-text"});
+    contact = h("input", {maxlength: "120", placeholder: "اختياري: اسمك أو رقمك لو حابب نرد عليك", id: "b33fb-contact"});
+    msg = h("p", {class: "b33fb-msg", role: "status"});
+    send = h("button", {type: "button", class: "go", id: "b33fb-send", onclick: submit, text: "إرسال"});
+    var body = h("div", {class: "b33fb-in"}, [
+      h("h3", {text: "راسل إدارة البرنامج الأكاديمي"}),
+      h("p", {class: "s", text: "بلّغ عن خطأ، أو أرسل اقتراحاً أو تعليقاً. رسالتك بتوصل للإدارة مباشرة."}),
+      h("div", {class: "b33fb-k", role: "group", "aria-label": "نوع الرسالة"}, kbtns),
+      q ? h("div", {class: "b33fb-q"}, [h("small", {text: "السؤال المعروض الآن (بيتم إرساله مع رسالتك)"}), document.createTextNode(q)]) : null,
+      h("label", {for: "b33fb-text", text: "رسالتك"}), ta,
+      h("label", {for: "b33fb-contact", text: "للتواصل (اختياري)"}), contact,
+      msg,
+      h("div", {class: "b33fb-row"}, [send, h("button", {type: "button", onclick: close, text: "إلغاء"})])]);
+    var box = h("div", {class: "b33fb", role: "dialog", "aria-modal": "true", "aria-label": "راسل الإدارة"}, [
+      h("div", {class: "b33fb-bar"}, [h("i", {style: "background:#ff5f57"}), h("i", {style: "background:#febc2e"}), h("i", {style: "background:#28c840"}), h("span", {text: "feedback.sh"})]), body]);
+    ov = h("div", {class: "b33fb-ov", onclick: function (e) { if (e.target === ov) close(); }}, [box]);
+    document.body.append(ov); document.addEventListener("keydown", esc);
+    setTimeout(function () { ta.focus(); }, 50);
+    function submit() {
+      var text = ta.value.trim();
+      if (text.length < 2) { msg.className = "b33fb-msg err"; msg.textContent = "اكتب رسالتك أولاً."; ta.focus(); return; }
+      var last = +(localStorage.getItem("b33-fb-last") || 0);
+      if (Date.now() - last < 20000) { msg.className = "b33fb-msg err"; msg.textContent = "انتظر ثواني قليلة قبل إرسال رسالة جديدة."; return; }
+      if (!navigator.onLine) { msg.className = "b33fb-msg err"; msg.textContent = "ما في اتصال بالإنترنت. أعد المحاولة لما يرجع النت."; return; }
+      send.disabled = true; send.textContent = "جاري الإرسال..."; msg.textContent = "";
+      fetch(URL_, {method: "POST", headers: {"apikey": KEY, "Content-Type": "application/json", "Prefer": "return=minimal"},
+        body: JSON.stringify({kind: kind, page: pageName(), question: q || null, message: text, contact: contact.value.trim() || null, source: source()})})
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          try { localStorage.setItem("b33-fb-last", String(Date.now())); } catch (e) {}
+          try { window.gtag && gtag("event", "feedback_sent", {kind: kind}); } catch (e) {}
+          body.replaceChildren(h("div", {class: "b33fb-done"}, [h("b", {text: "🤍"}), h("h3", {text: "وصلت رسالتك، شكراً ليك"}), h("p", {class: "s", text: "الإدارة بتراجعها في أقرب وقت."})]),
+            h("div", {class: "b33fb-row"}, [h("button", {type: "button", class: "go", onclick: close, text: "تمام"})]));
+        })
+        .catch(function () { send.disabled = false; send.textContent = "إرسال"; msg.className = "b33fb-msg err"; msg.textContent = "ما قدرنا نرسل الرسالة. تأكد من النت وجرّب تاني."; });
+    }
+  }
+  window.B33FB = {open: open};
+  function fab() {
+    if (document.body.dataset.b33fb === "inline") return;
+    var b = h("button", {type: "button", class: "b33fb-fab", "aria-label": "بلّغ عن خطأ أو أرسل اقتراحاً", onclick: function () { open(); }}, [document.createTextNode("⚑ بلّغ / اقترح")]);
+    document.body.append(b);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fab); else fab();
+})();
+</script>
+
+<script>
+/* Android hardware back button (app only): step back inside the app instead of closing it */
+(function () {
+  var C = window.Capacitor;
+  if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;
+  var P = C.Plugins && C.Plugins.App;
+  var listen = P && P.addListener ? function (fn) { return P.addListener("backButton", fn); }
+             : C.addListener ? function (fn) { return C.addListener("App", "backButton", fn); } : null;
+  var exitApp = function () { if (P && P.exitApp) P.exitApp(); else if (C.nativeCallback) C.nativeCallback("App", "exitApp", {}); };
+  if (!listen) return;
+  var App = {addListener: function (_e, fn) { return listen(fn); }, exitApp: exitApp};
+  var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  var screen = null, arcadeHome = false;
+  if (typeof window.render === "function" && !/^index\.html$|arcade\.html$/.test(page)) {
+    var r = window.render;
+    window.render = function (name) { screen = name; return r.apply(this, arguments); };
+  }
+  if (page === "arcade.html" && typeof window.home === "function" && typeof window.show === "function") {
+    var h = window.home, s = window.show;
+    window.show = function () { arcadeHome = false; return s.apply(this, arguments); };
+    window.home = function () { var v = h.apply(this, arguments); arcadeHome = true; return v; };
+    arcadeHome = true;
+  }
+  var lastPress = 0;
+  function toast(msg) {
+    var t = document.getElementById("b33-back-toast");
+    if (!t) {
+      t = document.createElement("div"); t.id = "b33-back-toast";
+      t.style.cssText = "position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9999;padding:10px 18px;border-radius:999px;background:rgba(10,20,26,.94);border:1px solid #2e5b62;color:#dce7eb;font:600 14px Cairo,'Noto Sans Arabic',Tahoma,sans-serif;direction:rtl;transition:opacity .25s;pointer-events:none";
+      document.body.appendChild(t);
+    }
+    t.textContent = msg; t.style.opacity = "1";
+    clearTimeout(t._h); t._h = setTimeout(function () { t.style.opacity = "0"; }, 1800);
+  }
+  function closeOverlay() {
+    var o = document.querySelector(".b33fb-ov, .soon-ov, .ov, [role=dialog][aria-modal=true]");
+    if (!o) return false;
+    var no = o.querySelector("#ask-no"); if (no) no.click(); else o.remove();
+    return true;
+  }
+  function toHub(hash) { location.href = "index.html#" + hash; }
+  App.addListener("backButton", function () {
+    if (closeOverlay()) return;
+    if (page === "index.html" || page === "") {
+      var enter = document.getElementById("enter");
+      var route = location.hash.replace("#", "").split("/")[0];
+      if (!(enter && enter.offsetParent) && route && route !== "home" && typeof window.go === "function") { window.go("home"); return; }
+      var now = Date.now();
+      if (now - lastPress < 2000) { App.exitApp(); return; }
+      lastPress = now; toast("اضغط رجوع مرة تانية للخروج من التطبيق"); return;
+    }
+    if (page === "arcade.html") {
+      if (!arcadeHome && typeof window.home === "function") { window.home(); scrollTo(0, 0); return; }
+      toHub("home"); return;
+    }
+    if (/-summary\.html$/.test(page)) { toHub("courses"); return; }
+    if (/-(trainer|bank)\.html$/.test(page)) {
+      if (!screen || screen === "home" || screen === "welcome") { toHub("courses"); return; }
+      var home = window.showHome;
+      if (typeof home !== "function") { toHub("courses"); return; }
+      if (/^(exam|quiz|practice)$/.test(screen) && typeof window.ask === "function") {
+        window.ask(screen === "practice" ? "ترجع للرئيسية وتوقف التدريب؟" : "ترجع للرئيسية؟ إجاباتك في الامتحان محفوظة وتقدر تكمّله بعدين.", "نعم، ارجع", function () { home(); scrollTo(0, 0); });
+        return;
+      }
+      home(); scrollTo(0, 0); return;
+    }
+    toHub("home");
+  });
+})();
+</script>
+<script>
+/* App only: confirm the bundle loaded, count app visits, and pull updates from the platform when online */
+(function () {
+  var C = window.Capacitor;
+  if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;
+  var REMOTE = "https://batch33-ap.github.io/Batch-33/app/";
+  function U(m, o) {
+    var P = C.Plugins && C.Plugins.CapacitorUpdater;
+    if (P && typeof P[m] === "function") return P[m](o || {});
+    if (C.nativePromise) return C.nativePromise("CapacitorUpdater", m, o || {});
+    return Promise.reject(new Error("no updater"));
+  }
+  U("notifyAppReady").catch(function () {});
+  try { if (!sessionStorage.getItem("b33-open")) { sessionStorage.setItem("b33-open", "1"); window.gtag && gtag("event", "app_open"); } } catch (e) {}
+  var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  if (page !== "index.html") return;
+  function parts(v) { return String(v || "0").split(".").map(function (x) { return parseInt(x, 10) || 0; }); }
+  function newer(a, b) { var x = parts(a), y = parts(b); for (var i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; }
+  function toast(id) {
+    if (document.getElementById("b33-upd")) return;
+    var t = document.createElement("div"); t.id = "b33-upd"; t.setAttribute("role", "status");
+    t.style.cssText = "position:fixed;left:12px;right:12px;bottom:84px;z-index:9998;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(10,24,30,.96);border:1px solid #37f2a0;color:#dce7eb;font:600 14px Cairo,'Noto Sans Arabic',Tahoma,sans-serif;direction:rtl;box-shadow:0 10px 30px rgba(0,0,0,.45)";
+    var m = document.createElement("span"); m.style.flex = "1"; m.textContent = "✓ نزل تحديث جديد للتطبيق. بيتطبق تلقائياً المرة الجاية، أو طبّقه الآن.";
+    var b = document.createElement("button"); b.type = "button"; b.textContent = "تطبيق الآن";
+    b.style.cssText = "flex:0 0 auto;min-height:38px;padding:0 14px;border-radius:10px;border:0;background:linear-gradient(135deg,#37f2a0,#4fc1cb);color:#062528;font:800 14px Cairo,'Noto Sans Arabic',sans-serif";
+    b.onclick = function () { b.disabled = true; b.textContent = "..."; U("set", {id: id}).catch(function () { t.remove(); }); };
+    var x = document.createElement("button"); x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", "إخفاء");
+    x.style.cssText = "flex:0 0 auto;width:34px;height:34px;border:0;background:transparent;color:#93a8b0;font-size:20px";
+    x.onclick = function () { t.remove(); };
+    t.append(m, b, x); document.body.appendChild(t);
+  }
+  function check() {
+    if (!navigator.onLine) return;
+    var local;
+    fetch("bundle-version.json", {cache: "no-store"}).then(function (r) { return r.json(); }).then(function (l) {
+      local = l;
+      return fetch(REMOTE + "app-version.json?t=" + Date.now(), {cache: "no-store"}).then(function (r) { return r.ok ? r.json() : null; });
+    }).then(function (remote) {
+      if (!remote || !remote.version || !Array.isArray(remote.manifest) || !newer(remote.version, local.version)) return;
+      var tried = ""; try { tried = sessionStorage.getItem("b33-upd-try") || ""; } catch (e) {}
+      if (tried === remote.version) return;
+      try { sessionStorage.setItem("b33-upd-try", remote.version); } catch (e) {}
+      var cur = null;
+      return U("current").then(function (c) { cur = c && c.bundle; return U("download", {url: REMOTE, version: remote.version, manifest: remote.manifest}); })
+        .then(function (b) {
+          return U("next", {id: b.id}).then(function () {
+            try { window.gtag && gtag("event", "app_update", {version: remote.version}); } catch (e) {}
+            U("list").then(function (l) { (l && l.bundles || []).forEach(function (x) { if (x.id !== b.id && (!cur || x.id !== cur.id) && x.id !== "builtin") U("delete", {id: x.id}).catch(function () {}); }); }).catch(function () {});
+            toast(b.id);
+          });
+        });
+    }).catch(function () {});
+  }
+  if (document.readyState === "complete") setTimeout(check, 1500); else addEventListener("load", function () { setTimeout(check, 1500); });
+  addEventListener("online", function () { setTimeout(check, 1500); });
+})();
+</script>
+</body>
+</html>

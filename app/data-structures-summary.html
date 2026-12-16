@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://jpkroxvpeqkxbxzfapgy.supabase.co https://batch33-ap.github.io; base-uri 'none'; form-action 'none'">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-18QPC22JLC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-18QPC22JLC",(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())?{page_location:"https://app.batch33/"+(location.pathname.split("/").pop()||"index.html")+location.hash}:{});</script>
+<meta name="theme-color" content="#0f191e">
+<title>بنية البيانات · الملخص · Batch 33</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--bg:#0f191e;--card:#16242b;--ink:#dce7eb;--mute:#93a8b0;--line:#2a3e47;--main:#4fc1cb;--on-main:#062528;--soft:#1c3a42;
+--def:#4fc1cb;--rule:#8fb3ff;--ex:#63d394;--warn:#f2c14e;--tip:#c59bff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;font-size:16.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+main{max-width:760px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--main)}
+bdi.l{unicode-bidi:isolate;direction:ltr}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(15,25,30,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 16px}
+.top a.back{text-decoration:none;font-weight:700;font-size:.9rem;white-space:nowrap}
+.top .tt{flex:1;min-width:0;font-weight:700;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.top .pg{font-family:var(--mono);font-size:.8rem;color:var(--mute);white-space:nowrap}
+.prog{height:3px;background:linear-gradient(90deg,var(--main),#37f2a0);width:0;transition:width .2s}
+/* cover */
+.cover{margin:18px 0 8px;padding:22px 18px;border-radius:20px;border:1px solid #2e5b62;background:radial-gradient(120% 140% at 100% 0,#16404a 0,#10262c 45%,#121c22 100%);position:relative;overflow:hidden}
+.cover small{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;color:#7fd6e0;direction:ltr;text-align:right}
+.cover h1{margin:6px 0 2px;font-size:1.75rem;line-height:1.4}
+.cover .en{direction:ltr;text-align:right;font-family:var(--mono);color:#8fb3c2;font-size:.95rem}
+.cover p{margin:10px 0 0;color:var(--mute);font-size:.95rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.meta span{font-size:.8rem;padding:3px 10px;border-radius:999px;background:#0c1a1f;border:1px solid var(--line);color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:14px 0 4px;font-size:.82rem;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:middle}
+/* toc */
+.toc{margin:16px 0;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.toc h2{margin:0 0 8px;font-size:1.05rem}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.toc a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;text-decoration:none;color:var(--ink);background:#111d23;border:1px solid transparent}
+.toc a:hover{border-color:var(--line)}
+.toc .n{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;background:var(--soft);color:var(--main)}
+.toc .t{flex:1;min-width:0}
+.toc .d{flex:none;font-size:.75rem;color:var(--mute)}
+.toc a.done .n{background:#14301f;color:#63d394}
+.toc a.done .d{color:#63d394}
+/* lecture */
+.lec{margin:26px 0 0;padding-top:6px}
+.lec-h{display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#123039,#152229);border:1px solid #2e5b62}
+.lec-h .n{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:var(--mono);font-weight:800;font-size:1.15rem;background:var(--main);color:var(--on-main)}
+.lec-h h2{margin:0;font-size:1.22rem;line-height:1.5}
+.lec-h p{margin:2px 0 0;color:var(--mute);font-size:.9rem}
+h3{font-size:1.05rem;margin:22px 0 6px;color:#e8f6fb;display:flex;align-items:center;gap:8px}
+h3::before{content:"";width:4px;height:1.1em;border-radius:2px;background:var(--main)}
+p{margin:8px 0}
+ul.pl{margin:6px 0;padding-inline-start:22px}
+ul.pl li{margin:3px 0}
+/* boxes */
+.bx{position:relative;margin:12px 0;padding:12px 14px 12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--c);overflow-wrap:anywhere;break-inside:avoid}
+.bx .lb{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:800;color:var(--c);margin-bottom:2px}
+.bx .hd{font-weight:800;font-size:1.02rem;margin:0 0 2px}
+.bx .hd .en{font-family:var(--mono);font-weight:500;font-size:.85rem;color:var(--mute);margin:0 8px;display:inline-block}
+.bx p{margin:4px 0}
+.bx.def{--c:var(--def)}
+.bx.rule{--c:var(--rule)}
+.bx.ex{--c:var(--ex)}
+.bx.warn{--c:var(--warn);background:#221f12;border-color:#4a4120}
+.bx.tip{--c:var(--tip)}
+.steps{margin:6px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding-inline-start:30px;margin:6px 0;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.25em;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:800;background:#14301f;color:var(--ex);font-family:var(--mono)}
+.ans{margin-top:8px;padding:6px 10px;border-radius:10px;background:#14301f;color:#bff0d2;font-weight:700;display:inline-block}
+/* math */
+.m{font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Noto Serif","Times New Roman",serif;font-size:1.08em;unicode-bidi:isolate;direction:ltr;padding:0 1px}
+.mblock .m{white-space:nowrap}
+.m sub,.m sup{font-size:.7em;line-height:0}
+.mblock{background:#0a1216;border:1px solid #22343c;border-radius:12px;padding:8px 14px;margin:8px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mblock div{margin:5px 0;white-space:nowrap;text-align:center}
+.mblock div.ar{white-space:normal;font-weight:700}
+.mat{display:inline-flex;vertical-align:middle;position:relative;margin:3px 4px;padding:1px 7px}
+.mat .mg{display:inline-grid;gap:2px 12px;text-align:center;line-height:1.4}
+.mat::before,.mat::after{content:"";position:absolute;top:0;bottom:0;width:5px;border:1.6px solid currentColor}
+.mat.brk::before{left:0;border-right:0}.mat.brk::after{right:0;border-left:0}
+.mat.det::before{left:1px;width:0;border-width:0 0 0 1.6px}.mat.det::after{right:1px;width:0;border-width:0 1.6px 0 0}
+/* code */
+.code{direction:ltr;text-align:left;font-family:var(--mono);font-size:.88rem;line-height:1.6;background:#0a1216;border:1px solid #22343c;border-radius:12px;padding:10px 12px;margin:8px 0;overflow-x:auto;white-space:pre;font-variant-ligatures:none;-webkit-overflow-scrolling:touch}
+.out{direction:ltr;text-align:left;font-family:var(--mono);font-size:.86rem;background:#0d1a12;border:1px dashed #2f5a3c;color:#bff0d2;border-radius:10px;padding:6px 12px;margin:4px 0 8px;white-space:pre;overflow-x:auto;font-variant-ligatures:none}
+.out::before{content:"Output ▸ ";color:#63d394;font-weight:700}
+/* table */
+.tw{overflow-x:auto;margin:10px 0;border-radius:12px;border:1px solid var(--line);-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:100%}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+th{background:#12242b;color:#cfeff3;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child,th:first-child{text-align:start}
+/* keys + check */
+.keys{margin:16px 0 0;padding:14px;border-radius:16px;background:linear-gradient(135deg,#1d2a14,#16242b);border:1px solid #3b5a2a}
+.keys h4{margin:0 0 6px;color:#a6e37a;font-size:1rem}
+.keys ol{margin:0;padding-inline-start:22px}
+.keys li{margin:4px 0}
+.lec-f{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.lec-f button,.lec-f a{flex:1 1 200px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 14px;border-radius:12px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.lec-f button{border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.lec-f button[aria-pressed="true"]{background:#14301f;border-color:#2f6b44;color:#8ff0b5}
+.lec-f a{border:1px solid var(--main);background:transparent;color:var(--main)}
+.end{margin:30px 0 0;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:center}
+.end .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.end .row a{flex:1 1 180px;min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid var(--main);text-decoration:none;font-weight:700}
+.end .row a.pri{background:var(--main);color:var(--on-main)}
+footer{margin:26px 0 0;text-align:center;color:var(--mute);font-size:.8rem;line-height:1.9}
+.totop{position:fixed;bottom:16px;left:16px;z-index:15;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(22,36,43,.95);color:var(--main);font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.on{opacity:1;pointer-events:auto}
+:focus-visible{outline:3px solid #e09b16;outline-offset:2px}
+@media (max-width:420px){body{font-size:16px}.cover h1{font-size:1.5rem}.lec-h h2{font-size:1.1rem}}
+/* print */
+@media print{
+ :root{--bg:#fff;--card:#fff;--ink:#111;--mute:#555;--line:#c9d3d6;--main:#0f5c66;--def:#0f7c88;--rule:#2f5bd3;--ex:#1d8a4a;--warn:#a87400;--tip:#7a3fc9}
+ @page{size:A4;margin:14mm 13mm 16mm}
+ :root{color-scheme:light}
+ html{background:#fff}
+ body{background:#fff;color:#111;font-size:11.5pt;line-height:1.75}
+ main{max-width:none;padding:0}
+ .top,.totop,.lec-f,.end .row,.toc .d,.noprint{display:none!important}
+ .cover{background:#eef7f8;border-color:#9cc7cc;break-after:avoid}
+ .cover small,.cover .en{color:#2b6670}.cover p,.meta span{color:#333}
+ .meta span{background:#fff}
+ .toc{break-after:page;background:#fff}.toc a{background:#f4f8f9;color:#111}.toc .n{background:#d9eef0;color:#0f5c66}
+ .lec{break-before:page;margin-top:0}
+ .lec-h{background:#e7f3f5;border-color:#9cc7cc}.lec-h .n{background:#0f5c66;color:#fff}.lec-h p{color:#444}
+ h3{color:#0b3d44;break-after:avoid}
+ .bx{background:#fff}.bx.warn{background:#fff8e6;border-color:#e6cf8c}
+ .mblock,.code{background:#f5f7f8;border-color:#d5dde0;color:#111;white-space:pre-wrap;overflow:visible}
+ .mblock div{white-space:normal}
+ .out{background:#eef8f1;border-color:#9bcfae;color:#0f4d26}
+ .ans{background:#e5f4ea;color:#0f4d26}
+ .steps li::before{background:#e5f4ea}
+ .tw{overflow:visible;border-color:#c9d3d6}th{background:#e7f3f5;color:#0b3d44}
+ .keys{background:#f3f9ee;border-color:#b9d9a3;break-inside:avoid}.keys h4{color:#2f6b14}
+ table{min-width:0!important}
+ table,tr,.bx,.keys,.mblock,.code{break-inside:avoid}
+ a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<script type="application/json" id="data">{"slug": "data-structures", "title": "بنية البيانات", "en": "Data Structures", "intro": "عشر محاضرات من المقدمة والمصفوفات والسجلات والملفات، لحد المكدسات والصفوف والمؤشرات واللوائح المنغلقة، بأكواد C++ من الشيت مجرَّبة ومخرجاتها الحقيقية. مربعات «انتبه» فيها الفخاخ اللي بتجي في خيارات الـMCQ، وصحّحنا أخطاء الشيت القليلة.", "meta": ["أكواد C++ مجرَّبة بمخرجاتها"], "lectures": [{"n": 1, "title": "مقدمة في هياكل البيانات", "goal": "الفرق بين البيانات والمعلومات، والتركيب الفيزيائي والمنطقي، والهياكل الثابتة والمتغيرة وتقسيماتها.", "blocks": [{"t": "h", "text": "البيانات والمعلومات"}, {"t": "table", "head": ["", "البيانات (Data)", "المعلومات (Information)"], "rows": [["التعريف", "حقائق وأفكار **لم تُعالج** بعد", "ناتج **معالجة** البيانات بطريقة معينة"], ["صفتها", "المادة **الخام** للمعلومات", "**مرتبة ومصنفة وملخصة** وذات فائدة معينة"]]}, {"t": "def", "title": "عمليات معالجة البيانات (8 عمليات)", "items": ["تجميع البيانات من مصادرها.", "التحقق من صحتها.", "ترميزها والتأكد من صحة الترميز.", "تخزينها على وسائط عالية السعة سريعة الاسترجاع.", "ترتيبها وتنظيمها في هياكل بيانات.", "العمليات الحسابية والمنطقية.", "**فرزها أو دمجها** معاً.", "كتابة التقارير."]}, {"t": "def", "title": "هيكل البيانات", "en": "Data Structure", "text": "**تشكيل منظم** لمجموعة بيانات تشترك بصفة أو أكثر لتؤدي غرضاً محدداً. مثال: دليل الهاتف (عمود أسماء مرتب أبجدياً وعمود أرقام) لتسهيل البحث. وفي المحاضرة الأولى: طريقة لتنظيم وتخزين البيانات في الذاكرة بحيث نصل إليها ونعالجها **بكفاءة**."}, {"t": "h", "text": "التركيب الفيزيائي والمنطقي"}, {"t": "ex", "title": "ملف طلاب على قرص، **معدل التكتل** 5 (5 سجلات في الكتلة)", "steps": ["الكتلة (block) = **وحدة فيزيائية**: شكل تخزين البيانات على وحدات التخزين الثانوية.", "السجل داخل الكتلة = **وحدة منطقية** (وحدة البيانات نفسها).", "بدل قراءة 5 سجلات منفصلة نقرأ كتلة واحدة ⇐ عمليات قراءة أقل وسرعة أعلى.", "الكتلة تُنقل للذاكرة الرئيسية وتُخزن في **منطقة التخزين المؤقت (buffer)**، ويمكن تنظيم طابور منها (queue buffer) لو الذاكرة سمحت."]}, {"t": "warn", "text": "الكتلة **فيزيائية** والسجل **منطقي**، والخيار المعكوس فخ متكرر. والـbuffer مكانه **الذاكرة الرئيسية** مش القرص."}, {"t": "h", "text": "الهياكل الثابتة والمتغيرة"}, {"t": "table", "head": ["", "الثابتة (Static)", "المتغيرة / الديناميكية (Dynamic)"], "rows": [["الحجم", "محدد مسبقاً **وقت الترجمة** (compile time)، لا يزيد بالإضافة ولا ينقص بالحذف", "يتغير **وقت التنفيذ** (run time)، ويعتمد فقط على الذاكرة المتوفرة"], ["التخزين", "مواقع **متجاورة** (Contiguous)", "مواقع غير متتابعة، تُربط **بالمؤشرات**"], ["أمثلة", "المصفوفات", "القوائم المترابطة، الأشجار، جداول التجزئة الديناميكية"], ["المميزات", "وصول عشوائي سريع (Random Access) لأن العنوان يُحسب مباشرة", "سرعة معالجة عالية، استغلال أفضل للذاكرة، مرونة في الإضافة والحذف"], ["العيوب", "لازم مواقع متتابعة كافية، عدد المواقع ثابت، **بطء الإضافة والحذف** (تحريك البيانات)، صعوبة تغيير الحجم وهدر الذاكرة", "وصول **تسلسلي** وأبطأ، و**ذاكرة إضافية** للمؤشرات"]]}, {"t": "warn", "text": "خيارات العيوب بتتبادل: «تحريك البيانات عند الإضافة والحذف» و«الحاجة لمواقع متتابعة» عيوب **الثابتة**. أما «الوصول التسلسلي» و«ذاكرة للمؤشرات» فعيوب **الديناميكية**."}, {"t": "h", "text": "تقسيمات هياكل البيانات"}, {"t": "table", "head": ["الهياكل الثابتة", "متغيرة خطية", "متغيرة غير خطية"], "rows": [["الأبجديات Alphabet", "الملفات Files", "الشجرة Tree"], ["المصفوفة Array", "المكدسة Stack", "المخطط Graph"], ["السجل Record", "الصف Queue", ""], ["الجدول Table", "", ""]]}], "keys": ["البيانات خام لم تُعالج، والمعلومات مرتبة ومصنفة وملخصة ومفيدة.", "هيكل البيانات: تشكيل منظم لبيانات تشترك بصفة أو أكثر لغرض محدد.", "الكتلة وحدة فيزيائية، والسجل وحدة منطقية، والكتلة تُخزن في الـbuffer.", "الثابتة: حجمها وقت الترجمة، وصول عشوائي، إضافة وحذف بطيئان. الديناميكية: وقت التنفيذ، مؤشرات، وصول تسلسلي.", "متغيرة خطية: ملفات ومكدسة وصف. غير خطية: شجرة ومخطط. ثابتة: أبجديات ومصفوفة وسجل وجدول."]}, {"n": 2, "title": "المصفوفة أحادية البعد", "goal": "خصائص المصفوفة وحساب العنوان، والإعلان والتهيئة، والوصول للعناصر وتجاوز الحدود، وأساليب كتابة البرنامج.", "blocks": [{"t": "def", "title": "المصفوفة", "en": "Array", "text": "هيكل بيانات يخزن عدداً محدوداً من العناصر **من النوع نفسه** في مواقع **متجاورة**، ونصل لكل عنصر باسم المصفوفة وفهرس (Index). بدلها نحتاج 10 متغيرات منفصلة لتخزين 10 درجات."}, {"t": "table", "head": ["الخاصية", "معناها"], "rows": [["التجانس (Homogeneous)", "كل العناصر من نوع واحد"], ["التجاور (Contiguous)", "خانات متتالية في الذاكرة"], ["الحجم الثابت", "يُحدد عند الإعلان ولا يتغير"], ["الفهرسة من الصفر", "أول عنصر 0، وآخر عنصر في مصفوفة حجمها $n$ فهرسه $n − 1$"], ["الوصول المباشر", "زمن ثابت $O(1)$ لأن العنوان يُحسب مباشرة"]]}, {"t": "rule", "title": "حساب العنوان", "math": "عنوان العنصر = العنوان الأساسي + (الفهرس × حجم العنصر)", "after": "مثال المحاضرة: مصفوفة `int` تبدأ من 1000 (`int` = 4 بايت) ⇐ `a[3]` عنوانه $1000 + 3 × 4 = 1012$."}, {"t": "ex", "title": "تمرين: `int a[8]` تبدأ من 5000", "steps": ["`a[0]` = 5000.", "`a[5]` = $5000 + 5 × 4 = 5020$.", "`a[7]` = $5000 + 7 × 4 = 5028$."], "after": "وعكسياً: العنوان 1012 في مصفوفة تبدأ من 1000 ⇐ $(1012 − 1000) / 4 = 3$ ⇐ الفهرس 3."}, {"t": "warn", "text": "الخيار 5024 لـ `a[5]` ناتج عن الغلط الشائع $(5 + 1) × 4$. الفهرس نفسه يُضرب في الحجم، مش الفهرس + 1."}, {"t": "h", "text": "الإعلان والتهيئة"}, {"t": "table", "head": ["التصريح", "النتيجة"], "rows": [["`int a[5] = {10, 20, 30, 40, 50};`", "تهيئة كاملة"], ["`int b[5] = {1, 2};`", "الباقي أصفار: `{1, 2, 0, 0, 0}`"], ["`int c[5] = {};`", "**كل** العناصر أصفار"], ["`int d[] = {7, 8, 9};`", "المترجم يحدد الحجم = 3"], ["`int a[5];` داخل main بدون تهيئة", "قيم **عشوائية** (garbage)"], ["`int b[3] = {1, 2, 3, 4};`", "**خطأ ترجمة**: too many initializers"], ["`int n = 5; int a[n];`", "حجم غير ثابت: **ليس C++ قياسياً** (g++ يقبله كامتداد)"]]}, {"t": "tip", "text": "الأسلوب المفضل للحجم: `const int SIZE = 10;` ثم `int a[SIZE];`، فلو تغير الحجم نغيّره في مكان واحد."}, {"t": "h", "text": "الوصول للعناصر وتجاوز الحدود"}, {"t": "code", "code": "int b[5] = {1, 2};\nfor (int i = 0; i < 5; i++) cout << b[i] << \" \";\n\nint a[5] = {2, 4, 6, 8, 10};\na[1] = a[3] + 1;      // 8 + 1\na[4] = a[0] * 3;      // 2 * 3\nfor (int i = 0; i < 5; i++) cout << a[i] << \" \";\n\nint s[4] = {1, 2, 3, 4}, sum = 0;\nfor (int i = 0; i < 4; i++) sum += s[i];\ncout << (double)sum / 4 << \" \" << sum / 4;\n\nint c[5] = {10, 20, 30, 40, 50};\nc[2] = 99;\ncout << c[2] + c[4];", "out": "1 2 0 0 0\n2 9 6 8 6\n2.5 2\n149"}, {"t": "warn", "text": "الوصول لـ `a[5]` أو `a[-1]` في مصفوفة حجمها 5 **مش خطأ ترجمة**: المترجم ما بيكتشفه والنتيجة **سلوك غير معرّف** (Undefined Behavior)، وممكن البرنامج ينهار. والحلقة `for (i = 0; i <= 5; i++)` غلط لأنها تصل `c[5]`؛ الصحيح `i < 5`."}, {"t": "h", "text": "أساليب كتابة البرنامج"}, {"t": "table", "head": ["الأسلوب", "تنظيم الكود", "البيانات"], "rows": [["بدون دوال", "كل شيء في `main`", "متغيرات في `main`"], ["بالدوال (`input`, `display`, `average`)", "مهام منفصلة قابلة لإعادة الاستخدام", "المصفوفة **تُمرر كوسيط**"], ["كائني (`class Array`)", "البيانات والدوال في كيان واحد", "خاصة `private` ⇐ **Encapsulation**"]]}, {"t": "rule", "title": "تمرير المصفوفة لدالة: `void input(int a[])`", "text": "بدون `&` لأن **اسم المصفوفة يمثل عنوان أول عنصر**، فتُمرر بالمرجع ضمنياً وأي تعديل داخل الدالة ينعكس على الأصل.", "after": "في `average`: `return (double)sum / SIZE;` التحويل لـ `double` يخلي القسمة حقيقية. وفي البرنامج الكائني **المُنشئ** `Array()` يصفّر العناصر `a[i] = 0` تلقائياً عند إنشاء الكائن."}], "keys": ["المصفوفة: متجانسة، متجاورة، حجم ثابت، فهرس من 0 لـ $n − 1$، وصول $O(1)$.", "العنوان = الأساسي + الفهرس × الحجم: `a[3]` = 1012، و`a[5]` = 5020 من 5000.", "`{1, 2}` الباقي أصفار، `{}` كله أصفار، `d[]` الحجم من القيم، وبدون تهيئة garbage، والقيم الزايدة خطأ ترجمة.", "تجاوز الحدود سلوك غير معرّف ولا يكتشفه المترجم.", "المصفوفة تُمرر بدون `&` لأن اسمها عنوان أول عنصر، والكائني = Encapsulation والمُنشئ يصفّر."]}, {"n": 3, "title": "المصفوفة ثنائية البعد", "goal": "تعريفها وتخزينها، والتهيئة والحلقات المتداخلة، والفرق بين الأسلوب الإجرائي والكائني.", "blocks": [{"t": "def", "title": "المصفوفة ثنائية البعد", "en": "2D Array", "text": "مصفوفة من **صفوف وأعمدة**، تُستخدم لتمثيل البيانات الجدولية (الجداول والمصفوفات الرياضية). تُخزن في الذاكرة بشكل متتالٍ **صفاً تلو صف** (Row-major).", "code": "datatype array_name[row size][column size];\nint A[3][4];          // 3 rows, 4 columns = 12 elements\nfloat B[2][2];\nint C[2][3] = { {1,2,3}, {4,5,6} };\nA[0][0] = 5;\ncout << A[1][2];"}, {"t": "warn", "text": "الرقم الأول **الصفوف** والتاني **الأعمدة**: `A[3][4]` فيها 3 صفوف و4 أعمدة = 12 عنصراً (مش 7). والشيت كتب عنوان البرنامج «مصفوفة 4×3» وده مقلوب: الصحيح $3 × 4$. والترقيم يبدأ من 0 للصف والعمود."}, {"t": "rule", "title": "الحلقات المتداخلة", "text": "الحلقة **الخارجية للصفوف** `i`، والداخلية **للأعمدة** `j`، فنقرأ ونطبع صفاً بعد صف."}, {"t": "code", "code": "int m[2][3] = {{1, 2, 3}, {4, 5, 6}};\ncout << m[1][0] << endl;          // row 1 = {4,5,6}\nfor (int i = 0; i < 2; i++)        // rows\n    for (int j = 0; j < 3; j++)    // columns\n        cout << m[i][j] << \" \";\ncout << endl;\nfor (int j = 0; j < 3; j++)        // swapped: column by column\n    for (int i = 0; i < 2; i++)\n        cout << m[i][j] << \" \";\ncout << endl;\nint d[3][3] = {{1,2,3},{4,5,6},{7,8,9}}, s = 0;\nfor (int i = 0; i < 3; i++) s += d[i][i];   // main diagonal\ncout << s;", "out": "4\n1 2 3 4 5 6\n1 4 2 5 3 6\n15"}, {"t": "ex", "title": "جمع مصفوفتين `c = a + b` (برنامج الشيت)", "code": "void sum(int a[3][4], int b[3][4], int c[3][4]) {\n    for (int i = 0; i < 3; i++)\n        for (int j = 0; j < 4; j++)\n            c[i][j] = a[i][j] + b[i][j];\n}", "after": "الدالة `void` وما بترجع شيء، ومع ذلك النتيجة تظهر في `c` داخل `main` لأن المصفوفة **تُمرر بعنوانها**. مثال $2 × 2$: `{{1,2},{3,4}} + {{5,6},{7,8}}` ⇐ يطبع `6 8 10 12`."}, {"t": "h", "text": "الأسلوب الإجرائي (الدوال) مقابل الكائني (OOP)"}, {"t": "table", "head": ["", "البرنامج 2 (دوال)", "البرنامج 3 (كائني)"], "rows": [["مكان البيانات", "`a, b, c` متغيرات **محلية في main**", "`a, b, c` **أعضاء خاصة** داخل الكائن"], ["تمرير البيانات", "لازم تُمرر **كوسائط** لكل دالة", "ما في تمرير: الدوال تصل للبيانات مباشرة"], ["عدد النسخ", "نسخة واحدة في main تُمرر بالعنوان", "نسخة واحدة هي الكائن `obj`"], ["التغليف", "غير موجود", "موجود: لا وصول إلا عبر دوال الكائن"]]}, {"t": "def", "title": "التغليف", "en": "Encapsulation", "text": "جمع البيانات والدوال في كيان واحد، وجعل البيانات `private` لا يُوصل إليها إلا عبر الدوال العامة. (مش الوراثة ولا تعدد الأشكال ولا التحميل الزائد.)"}], "keys": ["ثنائية البعد = صفوف وأعمدة لتمثيل الجداول، وتُخزن صفاً تلو صف (Row-major).", "`A[3][4]`: 3 صفوف × 4 أعمدة = 12 عنصراً.", "الحلقة الخارجية للصفوف والداخلية للأعمدة. `C[1][0]` = أول عنصر في الصف الثاني.", "الإجرائي: المصفوفات محلية في main وتُمرر كوسائط. الكائني: أعضاء خاصة بلا تمرير.", "التغليف (Encapsulation) = بيانات خاصة لا يُوصل إليها إلا عبر دوال الصنف."]}, {"n": 4, "title": "السجلات (struct)", "goal": "تعريف السجل والوصول لحقوله، وتمرير السجلات للدوال، والسجلات المتداخلة والتغليف.", "blocks": [{"t": "def", "title": "السجل", "en": "Record / struct", "text": "نوع بيانات يجمع عدة عناصر **مختلفة الأنواع** (حقول) تحت اسم واحد، مثل بيانات الموظف: الاسم والرقم والمرتب والعنوان. (المصفوفة بالعكس: عناصرها من نوع واحد.)", "code": "struct Employee {\n    char name[30];\n    int id;\n    float salary;\n    char address[30];\n};\nEmployee e1;          // one record\nEmployee emp[10];     // array of records\ne1.salary = 900;      // dot operator\nemp[2].id = 5;        // third employee (index 2)"}, {"t": "table", "head": ["المطلوب", "الصحيح", "خيارات غلط شائعة"], "rows": [["حقل المرتب للمتغير `e1`", "`e1.salary`", "`e1->salary` (للمؤشرات)، `Employee.salary`"], ["رقم الموظف الثالث", "`emp[2].id`", "`emp[3].id`، `emp.id[2]`"]]}, {"t": "warn", "text": "`cin >> e.name;` يقرأ **كلمة واحدة** ويتوقف عند أول مسافة: لو كتبنا `Ahmed Ali` يُخزن `Ahmed` فقط. لقراءة سطر كامل نستخدم `getline` (مع `cin.ignore()`)."}, {"t": "h", "text": "تمرير السجلات للدوال"}, {"t": "table", "head": ["الدالة", "طريقة التمرير", "السبب"], "rows": [["`void input(Employee &e)`", "بالمرجع `&`", "الدالة **تعدّل** الحقول، ولازم التعديل يظهر في الأصل"], ["`void display(Employee e)`", "بالقيمة (نسخة)", "تطبع فقط وما بتعدّل شيء"], ["`void input(Employee emp[], int n)`", "بدون `&`", "اسم المصفوفة عنوان أول عنصر (مرجع ضمني)، و`n` يخلي الدالة مرنة لأي عدد"]]}, {"t": "code", "code": "struct P { int x; };\nvoid f(P p)  { p.x = 10; }   // by value: a copy\nvoid g(P &p) { p.x = 20; }   // by reference: the original\nint main() {\n    P a = {1};\n    f(a);  cout << a.x << \" \";\n    g(a);  cout << a.x << endl;\n}", "out": "1 20"}, {"t": "tip", "text": "تمرين «أعلى مرتب»: نبدأ بـ `m = 0` ونقارن `if (e[i].sal > e[m].sal) m = i;`. مع المرتبات 900 و1500 و1200 يطلع الموظف الثاني (`id = 2`)."}, {"t": "h", "text": "السجلات المتداخلة والتغليف"}, {"t": "def", "title": "السجل المتداخل", "en": "Nested struct", "text": "سجل **يحتوي حقلاً من نوع سجل آخر** (سجل داخل سجل). نصل للحقل الداخلي **بنقطتين**: `stud[i].birthDate.day`.", "code": "struct Date { int day, month, year; };\nstruct Student { int id; Date birthDate; };\nint main() {\n    Student s = {7, {15, 3, 2004}};\n    cout << s.birthDate.month + s.id;\n}", "out": "10"}, {"t": "rule", "title": "السجل كصنف `class Employee`", "text": "الحقول تصبح `private`، والدوال `input()` و`display()` عامة `public`. لذلك `e.salary = 500;` داخل `main` **غير مسموح**: لا وصول للحقول إلا عبر الدوال. ده مبدأ **التغليف (Encapsulation)**، ونستدعي `emp[i].input();`."}, {"t": "warn", "text": "السجل المتداخل = حقل من نوع سجل آخر، مش «مصفوفة سجلات» ولا «سجل فيه مؤشر لنفس نوعه» (ده عقدة لائحة). والترتيب في النقاط: `stud[i].birthDate.day` مش `stud[i].day.birthDate`."}], "keys": ["السجل يجمع حقولاً مختلفة الأنواع تحت اسم واحد، ونصل للحقل بالنقطة: `e1.salary`.", "الموظف الثالث `emp[2].id`، و`cin >>` يقرأ كلمة واحدة فقط.", "`input(Employee &e)` بالمرجع لأنها تعدّل، و`display(Employee e)` بالقيمة.", "مصفوفة السجلات تُمرر بدون `&`، وأُضيف `n` للمرونة.", "المتداخل: `stud[i].birthDate.day` (نقطتان). وفي الصنف الحقول private = Encapsulation."]}, {"n": 5, "title": "الملفات (Files)", "goal": "تعريف الملف وأنواعه، ودوال المكتبة fstream وأوضاع الفتح، والقراءة والكتابة الثنائية.", "blocks": [{"t": "def", "title": "الملف", "en": "File", "text": "تجميعة من **السجلات المترابطة منطقياً**، يُخزن على **وسيط خارجي** (قرص صلب) **بشكل دائم** حتى بعد انتهاء البرنامج أو إغلاق الجهاز. كل سجل يتكون من حقول، ولكل ملف اسم ومسار."}, {"t": "table", "head": ["التقسيم حسب", "النوع", "الوصف"], "rows": [["طريقة **الوصول**", "تسلسلي (Sequential)", "يُقرأ ويُكتب بالترتيب من البداية للنهاية"], ["", "عشوائي (Random Access)", "نصل لأي سجل مباشرة دون المرور بما قبله"], ["طريقة **التخزين**", "نصي (Text)", "البيانات كأحرف مقروءة (ASCII)"], ["", "ثنائي (Binary)", "كما هي في الذاكرة: **أسرع وأصغر**، ويُستخدم مع الـstructs"]]}, {"t": "h", "text": "دوال fstream وأوضاع الفتح"}, {"t": "table", "head": ["الدالة", "الوظيفة"], "rows": [["`open()` / `close()`", "فتح الملف وربطه بالدفق / إغلاقه وتحرير الموارد"], ["`write()` / `read()`", "كتابة / قراءة بيانات **ثنائية**"], ["`is_open()`", "التأكد من نجاح الفتح"], ["`eof()`", "التأكد من الوصول لنهاية الملف (End Of File)"], ["`<<` و`>>`", "الكتابة والقراءة في الملفات **النصية**"], ["`seekg()` / `seekp()`", "**نقل** مؤشر القراءة/الكتابة لموضع معين (الوصول العشوائي)"], ["`tellg()` / `tellp()`", "**معرفة** الموضع الحالي لمؤشر القراءة/الكتابة"]]}, {"t": "warn", "text": "`seek` = **نقل** المؤشر، و`tell` = **معرفة** موضعه. والحرف الأخير: `g` = get (قراءة) و`p` = put (كتابة)."}, {"t": "table", "head": ["الصنف / الوضع", "الاستخدام"], "rows": [["`ofstream`", "كتابة فقط"], ["`ifstream`", "قراءة فقط"], ["`fstream`", "قراءة وكتابة"], ["`ios::out | ios::binary`", "كتابة سجلات في ملف ثنائي"], ["`ios::in | ios::binary`", "قراءة ملف ثنائي"], ["`ios::in | ios::out | ios::binary`", "الاتنين"]]}, {"t": "h", "text": "القراءة والكتابة الثنائية"}, {"t": "rule", "title": "أهم ثلاث جمل في برنامج الشيت", "code": "file.open(\"employee.dat\", ios::out | ios::binary);\nif (!file) { cout << \"Error opening of file\" << endl; return 1; }\nfile.write((char*)&emp, sizeof(emp));\nwhile (file.read((char*)&emp, sizeof(emp))) { /* print emp */ }", "items": ["`if (!file)`: يتحقق من **فشل الفتح** فيطبع رسالة خطأ.", "`(char*)&emp`: عنوان السجل محوَّل لمؤشر بايتات، و`sizeof(emp)`: عدد البايتات ⇐ يُكتب السجل كاملاً كما في الذاكرة.", "`while (file.read(...))`: يقرأ سجلاً سجلاً حتى **تفشل القراءة عند نهاية الملف**."], "after": "الشيت كتب `return ;` داخل `int main` عند فشل الفتح، والصحيح إرجاع قيمة مثل `return 1;`."}, {"t": "ex", "title": "واجب الشيت: عدد ومجموع المرتبات الأكبر من 1000", "code": "struct Emp { int id; float salary; };\nint main() {\n    Emp list[3] = {{1, 900}, {2, 1500}, {3, 1200}};\n    fstream file(\"emp.dat\", ios::out | ios::binary);\n    for (int i = 0; i < 3; i++)\n        file.write((char*)&list[i], sizeof(Emp));\n    file.close();\n    Emp e; int n = 0; float sum = 0;\n    file.open(\"emp.dat\", ios::in | ios::binary);\n    while (file.read((char*)&e, sizeof(e)))\n        if (e.salary > 1000) { n++; sum += e.salary; }\n    file.close();\n    cout << n << \" \" << sum;\n}", "out": "2 2700"}, {"t": "code", "code": "ofstream f(\"t.txt\");  f << 5 << \" \" << 7;  f.close();   // text file\nifstream g(\"t.txt\");  int a, b;  g >> a >> b;\ncout << a * b;", "out": "35"}, {"t": "tip", "text": "في نسخة الدوال: `void input(const char* filename)` و`display(const char* filename)` تستقبلان اسم الملف، و`main` تستدعي `input(\"employee.dat\"); display(\"employee.dat\");`."}], "keys": ["الملف: سجلات مترابطة منطقياً على وسيط خارجي بشكل دائم.", "حسب الوصول: تسلسلي وعشوائي. حسب التخزين: نصي (ASCII) وثنائي (أسرع وأصغر، للـstructs).", "`ifstream` قراءة، `ofstream` كتابة، `fstream` الاتنين. والكتابة الثنائية `ios::out | ios::binary`.", "`seekg/seekp` نقل المؤشر، `tellg/tellp` موضعه، `eof` نهاية الملف.", "`write((char*)&emp, sizeof(emp))`، و`while (file.read(...))` حتى نهاية الملف، و`if (!file)` لفشل الفتح."]}, {"n": 6, "title": "أنواع البيانات المجردة والمكدسات", "goal": "مفهوم ADT، والمكدسة وعملياتها، وتمثيلها بالمصفوفة، وخوارزميات push وpop وتتبعها.", "blocks": [{"t": "def", "title": "أنواع البيانات المجردة", "en": "Abstract Data Types (ADT)", "text": "نوع بيانات على شكل **كبسولة** يُعرّف بداخلها هيكل بيانات (مصفوفات، سجلات، مؤشرات) **مربوط بمجموعة العمليات** اللي تعالجه. أمثلة: المكدسات والصفوف واللوائح المنغلقة والأشجار. وتُعتبر **البداية الحقيقية للبرمجة الكائنية** (OOP)."}, {"t": "table", "head": ["الهيكل", "مجال الاستخدام (حسب المحاضرة)"], "rows": [["المكدسات", "**نظم التشغيل**"], ["الصفوف (الطوابير)", "**المحاكاة**"], ["الأشجار", "**المترجمات**"]]}, {"t": "h", "text": "المكدسة وعملياتها"}, {"t": "def", "title": "المكدسة", "en": "Stack", "text": "قائمة خطية تتم فيها **الإضافة والحذف من طرف واحد** اسمه **القمة (Top)**. في $S = (a_1, …, a_n)$: $a_1$ في **القاع** و$a_n$ في **القمة**. لو أضفنا A ثم B … ثم F، أول عنصر يمكن حذفه هو **F**.", "after": "المبدأ **LIFO**: Last In First Out (آخر من يدخل أول من يخرج)، زي كومة الأطباق."}, {"t": "table", "head": ["العملية", "وظيفتها"], "rows": [["`push(s, a)`", "إضافة $a$ في القمة"], ["`pop(s)`", "حذف عنصر القمة وإرجاعه"], ["`empty(s)`", "`true` لو المكدسة فارغة"], ["`full(s)`", "`true` لو ممتلئة"], ["`stacktop(s)`", "قراءة القمة **دون حذف**. ليست عملية جديدة: تكافئ `i = pop(s); push(s, i);`"]]}, {"t": "warn", "text": "`pop` من مكدسة **فارغة** ⇐ **underflow**، و`push` في مكدسة **ممتلئة** ⇐ **overflow**. لذلك نختبر `empty` قبل `pop` و`full` قبل `push`."}, {"t": "h", "text": "تمثيل المكدسة بالمصفوفة"}, {"t": "p", "text": "حجم المصفوفة ثابت والمكدسة متغيرة، فنعتبر المصفوفة **بيتاً للمكدسة**: نعلن عنها بأكبر حجم متوقع، ونثبت طرفاً كقاع، والقمة تتحرك صعوداً وهبوطاً. و`top` من نوع `int` لأنه **فهرس** موقع القمة."}, {"t": "table", "head": ["الحالة", "الشرط"], "rows": [["البداية (`initialize`)", "`s.top = -1`"], ["فارغة", "`s.top == -1`"], ["ممتلئة", "`s.top == maxstack - 1`"], ["عدد العناصر", "`top + 1`"]]}, {"t": "warn", "text": "الشيت كتب «`top = 3` تعني 3 عناصر `item[0..2]`»، وده خطأ مع اصطلاح `top = -1` للفارغة: 3 عناصر تعني **`top = 2`**. فبعد `initialize` و3 عمليات `push` تكون `s.top = 2`."}, {"t": "h", "text": "خوارزميات push وpop"}, {"t": "table", "head": ["pop (الحذف)", "push (الإضافة)"], "rows": [["1. اختبر الفراغ (لو فارغة ارجع للبرنامج المنادي)", "1. اختبر الامتلاء"], ["2. خذ عنصر القمة", "2. **زد** `top` بواحد"], ["3. **اطرح** 1 من `top`", "3. ضع العنصر في `item[top]`"], ["4. أرجع العنصر المحذوف", ""]]}, {"t": "code", "code": "const int maxstack = 100;\nstruct Stack { int item[maxstack]; int top; };\nvoid initialize(Stack &s) { s.top = -1; }\nbool empty(Stack s) { return s.top == -1; }\nbool full(Stack s)  { return s.top == maxstack - 1; }\nvoid push(Stack &s, int x) {\n    if (full(s)) cout << \"stack is full\" << endl;\n    else { s.top = s.top + 1; s.item[s.top] = x; }\n}\nint pop(Stack &s) {\n    if (empty(s)) { cout << \"Stack underflow\" << endl; return -1; }\n    int x = s.item[s.top];\n    s.top = s.top - 1;\n    return x;\n}\nint stacktop(Stack s) {\n    if (empty(s)) { cout << \"stack is empty\" << endl; return -1; }\n    return s.item[s.top];\n}\nbool addtop(Stack &s) {          // add the top two elements\n    int op2 = pop(s);\n    if (empty(s)) { push(s, op2); return true; }\n    int op1 = pop(s);\n    push(s, op1 + op2);\n    return false;\n}\nvoid addstack(Stack &s) {        // repeat addtop: sum everything\n    bool element;\n    do { element = addtop(s); } while (!element);\n}\nvoid display(Stack s) {          // from top down to 0\n    for (int i = s.top; i >= 0; i--) cout << s.item[i] << \" \";\n    cout << endl;\n}"}, {"t": "ex", "title": "برنامج الشيت الرئيسي", "code": "Stack s;  initialize(s);\npush(s, 5);  push(s, 10);  push(s, 20);\ndisplay(s);\ncout << \"top = \" << stacktop(s) << endl;\naddstack(s);\ndisplay(s);", "out": "20 10 5\ntop = 20\n35", "after": "`display` تطبع **من القمة نزولاً**، و`addstack` تجمع كل العناصر في عنصر واحد: $5 + 10 + 20 = 35$."}, {"t": "ex", "title": "تتبع أمثلة أخرى (نفس الدوال)", "code": "push(t, 2); push(t, 7); push(t, 4);\naddtop(t);  display(t);              // 4 + 7 = 11\n\npush(u, 1); push(u, 2); cout << pop(u) << \" \";\npush(u, 3); push(u, 4); cout << pop(u) << \" \" << pop(u) << endl;\ndisplay(u);\n\ncout << pop(v) << endl;              // v is empty\n\nint n = 13;                          // decimal -> binary\nwhile (n > 0) { push(w, n % 2); n = n / 2; }\nwhile (!empty(w)) cout << pop(w);", "out": "11 2\n2 4 3\n1\nStack underflow\n-1\n1101", "after": "`addtop` ترجع `false` هنا لأن المكدسة ما بقت عنصراً واحداً. وتمرين قلب الكلمة: دفع `HELLO` حرفاً حرفاً ثم السحب يطبع `OLLEH`."}], "keys": ["ADT = كبسولة هيكل بيانات + عملياته، وهي بداية OOP. المكدسات لنظم التشغيل، والصفوف للمحاكاة، والأشجار للمترجمات.", "المكدسة: إضافة وحذف من القمة فقط، LIFO، و$a_n$ في القمة.", "`stacktop` = `pop` ثم `push`. و`pop` من فارغة underflow، و`push` في ممتلئة overflow.", "فارغة `top == -1`، ممتلئة `top == maxstack - 1`، و3 عناصر ⇐ `top = 2`.", "pop: فراغ ← أخذ ← `top--` ← إرجاع. push: امتلاء ← `top++` ← تخزين. مخرجات الشيت: `20 10 5` و`35`."]}, {"n": 7, "title": "الصفوف (Queues)", "goal": "مفهوم الصف ومبدؤه، والصف الدائري وشروط الفراغ والامتلاء، والإضافة والحذف وتتبعهما.", "blocks": [{"t": "def", "title": "الصف (الطابور)", "en": "Queue", "text": "قائمة خطية **تُحذف** عناصرها من طرف اسمه **المقدمة/الرأس (front)**، و**تُضاف** من الطرف الآخر **المؤخرة/الذيل (rear)**. المبدأ **FIFO**: القادم أولاً يُخدم أولاً.", "items": ["أهم استخداماته: **المحاكاة** (Simulation).", "أنواعه في C++: **خطي** و**دائري**. ويكون static أو dynamic، والمحاضرة تدرس الـstatic بالمصفوفة (فممكن يحصل overflow)."]}, {"t": "table", "head": ["", "المكدسة", "الصف"], "rows": [["الإضافة والحذف", "من طرف واحد (top)", "إضافة في rear وحذف من front"], ["المبدأ", "LIFO", "FIFO"], ["الاستخدام", "نظم التشغيل", "المحاكاة"], ["التهيئة", "`top = -1`", "`rear = front = 0`"], ["المؤشر يشير إلى", "**آخر عنصر موجود**", "rear: **موقع فارغ** بعد آخر عنصر، وfront: أول عنصر"], ["الإضافة", "نزيد top **ثم** نخزن", "نخزن في `item[rear]` **ثم** نحرك rear"]]}, {"t": "h", "text": "الصف الدائري وشروطه"}, {"t": "rule", "title": "الشروط", "items": ["**فارغ**: `rear == front` بغض النظر عن قيمتهما.", "**ممتلئ**: rear خلف front مباشرة: `front == (rear + 1) % maxqueue`.", "التحريك الدائري: `rear = (rear + 1) % maxqueue` و`front = (front + 1) % maxqueue`. مثلاً `rear = 4` و`maxqueue = 5` ⇐ $(4 + 1) % 5 = 0$.", "**السعة الفعلية = `maxqueue − 1`** لأن موقعاً واحداً يبقى فارغاً دائماً (`maxqueue = 5` ⇐ 4 عناصر)."]}, {"t": "code", "code": "const int maxqueue = 5;\nstruct Queue { int item[maxqueue]; int rear, front; };\nvoid initialize(Queue &q) { q.rear = 0; q.front = 0; }\nbool empty(Queue q) { return q.rear == q.front; }\nbool full(Queue q)  { return q.front == (q.rear + 1) % maxqueue; }\nvoid insert(Queue &q, int x) {\n    if (full(q)) cout << \"queue is full\" << endl;\n    else { q.item[q.rear] = x; q.rear = (q.rear + 1) % maxqueue; }\n}\nint delet(Queue &q) {\n    if (empty(q)) { cout << \"queue is empty\" << endl; return -1; }\n    int x = q.item[q.front];\n    q.front = (q.front + 1) % maxqueue;\n    return x;\n}\nvoid display(Queue q) {\n    int i = q.front;\n    while (i != q.rear) { cout << q.item[i] << \" \"; i = (i + 1) % maxqueue; }\n    cout << endl;\n}"}, {"t": "p", "text": "في الشيت `maxqueue = 100`، وهنا 5 عشان نشوف الدوران. واسم الدالة `delet` لأن `delete` كلمة محجوزة."}, {"t": "h", "text": "تتبع الإضافة والحذف"}, {"t": "ex", "title": "مثال الشيت (قائمة الخيارات): إضافة 34 و4 و2 ثم حذف", "code": "insert(q, 34); insert(q, 4); insert(q, 2);\ndisplay(q);\ndelet(q);\ndisplay(q);", "out": "34 4 2\n4 2", "after": "الحذف من المقدمة فيطلع **34** (أول من دخل). الشيت طبع `2434` بدون مسافات لأن سطر الطباعة فيه مكتوب غلط؛ المعنى `34 4 2` ثم `4 2`."}, {"t": "ex", "title": "الدوران مع `maxqueue = 5`", "code": "for (int i = 1; i <= 4; i++) insert(r, i);   // rear = 4\ninsert(r, 99);                                // full: capacity 4\ndelet(r); delet(r);                           // front = 2\ninsert(r, 5);                                 // item[4], rear = 0\ninsert(r, 6);                                 // item[0], rear = 1\ndisplay(r);\ncout << \"front=\" << r.front << \" rear=\" << r.rear << endl;\ncout << delet(e);                             // e is empty", "out": "queue is full\n3 4 5 6\nfront=2 rear=1\nqueue is empty\n-1"}, {"t": "warn", "text": "مع `maxqueue = 3` السعة **2**: بعد إضافة 7 و8 تطلع `queue is full` لـ 9، والعرض `7 8`. وتهيئة الصف `rear = front = 0` (مش `−1` زي المكدسة)، وشرط الامتلاء بـ `rear + 1` مش `rear − 1`."}], "keys": ["الصف: حذف من front وإضافة في rear، FIFO، وأهم استخدام المحاكاة. وأنواعه خطي ودائري.", "rear يشير لموقع فارغ، وfront لأول عنصر، والتهيئة `rear = front = 0`.", "فارغ `rear == front`، ممتلئ `front == (rear + 1) % maxqueue`.", "السعة الفعلية `maxqueue − 1`، و`(4 + 1) % 5 = 0`.", "الإضافة: نخزن ثم نحرك rear (عكس المكدسة). مثال الشيت: `34 4 2` ثم بعد الحذف `4 2`."]}, {"n": 8, "title": "المؤشرات (Pointers)", "goal": "البنى المتحركة والعقد، والتصريح والحجز والتحرير، والوصول للحقول وإسناد المؤشرات.", "blocks": [{"t": "def", "title": "بنية البيانات المتحركة", "en": "Dynamic Data Type", "text": "تنمو (grow) وتنكمش **أثناء التنفيذ**. هي مجموعة عناصر تسمى **العقد (nodes)** تُربط ببعضها **بالمؤشرات**، والعقد في الحقيقة سجلات (struct). لو الربط خطي (عقدة ثم عقدة) تبقى **لائحة**."}, {"t": "table", "head": ["", "المصفوفة", "البنية المتحركة"], "rows": [["المساحة", "ثابتة تُحجز عند الإعلان ⇐ تجاوزها **array overflow**", "**مفتوحة**: كل عقدة تُحجز بـ `new` عند الحاجة"], ["الإضافة في الوسط", "إزاحة كل العناصر اللي بعدها (عمل شاق)", "عقدة جديدة بين عقدتين بتعديل المؤشرات فقط"], ["مثال المحاضرة", "قائمة ركاب طيران مرتبة أبجدياً: إضافة اسم = إزاحة", "إدخال الاسم بين اسمين بسهولة، وسهولة الحذف والنقل"]]}, {"t": "h", "text": "التصريح والحجز والتحرير"}, {"t": "code", "code": "dataType* pointerName;           // general form\ntypedef node* ptr;               // new name for the type node*\n\nstruct node { string name; int no; string place; };\nnode *x, *y, *z;                 // * = pointer operator, x y z = pointer variables\nx = new node;                    // reserve a node, store its address in x\ndelete x;                        // free the node's memory\nx = nullptr;                     // x points to nothing"}, {"t": "table", "head": ["الجملة", "وظيفتها"], "rows": [["`typedef node* ptr;`", "اسم جديد للنوع `node*` (لا يحجز ذاكرة ولا يعرّف متغيراً)، فنكتب `ptr p;`"], ["`x = new node;`", "حجز موقع جديد لعقدة وإرجاع عنوانه"], ["`delete x;`", "تحرير ذاكرة العقدة"], ["`x = nullptr;`", "المؤشر لا يشير لشيء (ما يبقى معلقاً على ذاكرة محررة)"]]}, {"t": "h", "text": "الوصول للحقول وإسناد المؤشرات"}, {"t": "rule", "title": "الوصول للحقل عبر المؤشر", "code": "cin >> p->no;\ncout << p->no;\n(*p).no            // same as p->no", "after": "الأقواس في `(*p).no` ضرورية لأن النقطة أعلى أولوية من `*`. وما تخلط: `e.salary` لمتغير سجل عادي، و`p->no` لمؤشر."}, {"t": "code", "code": "struct node { string name; int no; string place; };\ntypedef node* ptr;\nint main() {\n    ptr x = new node, y;\n    x->name = \"Ali\"; x->no = 88; x->place = \"Iraq\";\n    cout << x->name << \" \" << x->no << \" \" << x->place << endl;\n    y = x;              // y points to the SAME node\n    y->no = 5;\n    cout << x->no << \" \" << (*x).no << endl;\n    delete x;\n    x = nullptr; y = nullptr;\n}", "out": "Ali 88 Iraq\n5 5"}, {"t": "warn", "text": "`y = x` (لازم نفس النوع) يخلي المؤشرين يشيروا **لنفس العقدة**، مش نسخة منفصلة. فأي تعديل عبر `y` يظهر عبر `x`. وشكل العقدة: `head → [node] → nullptr`."}], "keys": ["البنية المتحركة: عقد (structs) مربوطة بمؤشرات تنمو أثناء التنفيذ، والخطية تسمى لائحة.", "المؤشرات ما فيها array overflow لأن المساحة مفتوحة، والإضافة في الوسط بلا إزاحة.", "`node *x` (`*` عامل المؤشر)، و`typedef node* ptr` اسم جديد للنوع.", "`new` تحجز وترجع العنوان، و`delete x; x = nullptr;` تحرر وتصفّر المؤشر.", "`p->no` = `(*p).no`، و`y = x` نفس العقدة."]}, {"n": 9, "title": "اللوائح المنغلقة (Linked Lists)", "goal": "مفهوم اللائحة وبنية العقدة، وإنشاء اللائحة والإضافة المرتبة، والبحث والحذف والطباعة.", "blocks": [{"t": "def", "title": "اللائحة المنغلقة", "en": "Linked List", "text": "سلسلة عقد، كل عقدة مربوطة بالتي تليها. مؤشر العقدة الأولى اسمه **الرأس (head)**، والعقدة الأخيرة تشير إلى **`nullptr`**. أبسط عقدة فيها حقلان: **البيانات** و**مؤشر للعقدة التالية**.", "after": "تُستخدم في **المترجمات** و**نظم التشغيل** و**نظم إدارة قواعد البيانات** (DBMS)."}, {"t": "code", "code": "struct node { int data; node* next; };\ntypedef node* lptr;\n\nlptr creatList() { return nullptr; }     // head = creatList();  =>  head ---> nullptr\n\nlptr getNode() {\n    int n;\n    cout << \"enter integer you want add to the list:\" << endl;\n    cin >> n;\n    lptr newlptr = new node;\n    newlptr->data = n;\n    newlptr->next = nullptr;\n    return newlptr;\n}"}, {"t": "p", "text": "`creatList` تنشئ لائحة **فارغة** (الرأس لا يشير لأي عقدة). و`getNode` تقرأ عدداً وتحجز عقدة فيها العدد و`next = nullptr`، **ولا تضيفها** للائحة: الإضافة شغل `add`."}, {"t": "h", "text": "الإضافة المرتبة (add)"}, {"t": "code", "code": "void add(lptr &head, lptr newlptr) {\n    if (head == nullptr)\n        head = newlptr;\n    else if (newlptr->data == head->data)\n        cout << \"this value is already in the list\" << endl;\n    else if (newlptr->data < head->data) {          // before head\n        lptr temp = head; head = newlptr; newlptr->next = temp;\n    }\n    else if (head->next != nullptr && newlptr->data > head->data\n             && newlptr->data < head->next->data) { // between head and next\n        lptr temp = head->next; head->next = newlptr; newlptr->next = temp;\n    }\n    else\n        add(head->next, newlptr);                   // recursive call\n}"}, {"t": "rule", "title": "ماذا تضمن add؟", "items": ["اللائحة **مرتبة تصاعدياً**.", "**بدون تكرار**: القيمة الموجودة تطبع `this value is already in the list` ولا تُضاف.", "لو الجديدة أصغر من الرأس ⇐ تُضاف **قبله وتصبح الرأس الجديد**.", "لو وصلنا لنهاية اللائحة ⇐ تُضاف في الآخر بالنداء الذاتي."]}, {"t": "h", "text": "البحث والحذف والطباعة"}, {"t": "code", "code": "void search(lptr head, int x, lptr &target, lptr &pred) {\n    if (head == nullptr) { cout << x << \" is not found\" << endl; target = nullptr; pred = nullptr; }\n    else if (head->data == x) { target = head; pred = nullptr; }\n    else if (head->next != nullptr && head->next->data == x) { target = head->next; pred = head; }\n    else if (head->next == nullptr || (x > head->data && x < head->next->data)) {\n        cout << x << \" is not found\" << endl; target = nullptr; pred = nullptr; }\n    else search(head->next, x, target, pred);\n}\nvoid deleteNode(lptr &head, int x) {\n    lptr target = nullptr, pred = nullptr;\n    search(head, x, target, pred);\n    if (target == nullptr) cout << \"this node is not found\" << endl;\n    else if (target == head && pred == nullptr) { head = head->next; delete target; }   // first\n    else if (target->next == nullptr) { pred->next = nullptr; delete target; }          // last\n    else { pred->next = target->next; delete target; }                                  // middle\n}\nvoid printlist(lptr head) {\n    while (head != nullptr) { cout << head->data << \" \" << endl; head = head->next; }\n}"}, {"t": "table", "head": ["حالة الحذف", "الشرط", "العمل"], "rows": [["غير موجودة", "`target == nullptr`", "رسالة `this node is not found`"], ["الأولى (الرأس)", "`target == head && pred == nullptr`", "`head = head->next;` ثم `delete target;`"], ["الأخيرة", "`target->next == nullptr`", "`pred->next = nullptr;` ثم `delete target;`"], ["في الوسط", "غير ذلك", "`pred->next = target->next;` ثم `delete target;`"]]}, {"t": "rule", "title": "ملاحظات مهمة", "items": ["`target` العقدة المطلوبة، و`pred` (predecessor) **العقدة اللي قبلها**، نحتاجها لنربطها بما بعد الهدف.", "البحث **يتوقف مبكراً** لو $x$ بين قيمتي عقدتين متتاليتين، لأن اللائحة مرتبة فمستحيل تكون بعد كده.", "اسمها `deleteNode` لأن `delete` **كلمة محجوزة** في C++ (لتحرير الذاكرة).", "`printlist` تدور `while (head != nullptr)` وتتوقف عند `nullptr` بعد آخر عقدة."]}, {"t": "ex", "title": "تتبع (`makeNode(v)` عقدة بالقيمة `v` مثل getNode، والطباعة في سطر واحد)", "code": "lptr head = creatList();\nadd(head, makeNode(30)); add(head, makeNode(10));\nadd(head, makeNode(20)); add(head, makeNode(10));\nprintlist(head);\n\nlptr h = creatList();\nfor (int v = 1; v <= 4; v++) add(h, makeNode(v));\ndeleteNode(h, 2);  printlist(h);     // middle\ndeleteNode(h, 25); printlist(h);     // not in the list\ndeleteNode(h, 1);  printlist(h);     // head", "out": "this value is already in the list\n10 20 30\n1 3 4\n25 is not found\nthis node is not found\n1 3 4\n3 4"}, {"t": "warn", "text": "عند حذف قيمة غير موجودة تظهر **رسالتان**: `25 is not found` من `search` ثم `this node is not found` من `deleteNode`. و`printlist` في الشيت تطبع `\" \" << endl` بعد كل قيمة فكل رقم في سطر؛ التتبع فوق يطبعها في سطر واحد، والترتيب هو المهم."}], "keys": ["اللائحة: عقد مربوطة، الأولى head والأخيرة تشير إلى `nullptr`، والعقدة data + next. تُستخدم في المترجمات ونظم التشغيل وDBMS.", "`creatList` ترجع `nullptr` (لائحة فارغة)، و`getNode` تحجز عقدة بـ `next = nullptr`.", "`add` ترتب تصاعدياً بلا تكرار، والأصغر من الرأس يصبح الرأس الجديد.", "حذف الرأس `head = head->next`، والأخيرة `pred->next = nullptr`، والوسط `pred->next = target->next`.", "`pred` = العقدة السابقة، و`deleteNode` لأن `delete` محجوزة."]}, {"n": 10, "title": "اللوائح ثنائية الانغلاق", "goal": "لماذا نحتاج اللائحة الثنائية، وحقول عقدتها، وعمليتا الحذف والإضافة يمين عقدة.", "blocks": [{"t": "def", "title": "اللائحة ثنائية الانغلاق", "en": "Doubly Linked List", "text": "في الأحادية **ما بنقدر نرجع لورا**: كل مؤشر يشير للأمام فقط. في الثنائية كل عقدة فيها **مؤشران**: للسابقة وللتالية، فنتحرك في الاتجاهين. وكلمتا السابقة والتالية (Predecessor/Successor) **بلا معنى** لأن اللائحة متماثلة.", "items": ["يمكن أن تكون **خطية أو دائرية** (الأولى تشير للأخيرة والأخيرة للأولى).", "ثلاثة حقول: **info** (البيانات) و**left** و**right**."]}, {"t": "code", "code": "struct node { int info; node *left, *right; };\ntypedef node* nodeptr;\n// left(p) = p->left , right(p) = p->right\n// left(right(p)) = p = right(left(p))\n// p->right->left == p && p->left->right == p"}, {"t": "warn", "text": "العلاقة الصحيحة `p->right->left == p` (التالية تشير للخلف إلى p) و`p->left->right == p`. أما `p->right->right == p` أو `p->left->left == p` فغلط. وحقول الأحادية `data, next`، والمكدسة `item, top`، والصف `item, rear, front`."}, {"t": "h", "text": "الحذف والإضافة"}, {"t": "code", "code": "void deleteNode(nodeptr p, int &x) {\n    nodeptr r, q;\n    if (p == nullptr) cout << \"NOTHING TO DELETE\" << endl;\n    else {\n        x = p->info;\n        r = p->left;\n        q = p->right;\n        r->right = q;\n        q->left = r;\n        delete p;\n    }\n}\nvoid insertright(nodeptr p, int x) {\n    nodeptr r, q;\n    if (p == nullptr) cout << \"NOTHING TO INSERT\" << endl;\n    else {\n        q = new node;\n        q->info = x;\n        r = p->right;\n        p->right = q;\n        r->left = q;\n        q->right = r;\n        q->left = p;\n    }\n}"}, {"t": "rule", "title": "خطوات الحذف", "items": ["نحفظ البيانات في `x` (لذلك `int &x` بالمرجع).", "`r = p->left` و`q = p->right`.", "نربط السابقة بالتالية **في الاتجاهين**: `r->right = q;` ثم `q->left = r;`.", "**بعدها** `delete p;`، ولا يجوز قبل الربط لأننا نحتاج مؤشرات p."], "after": "الإضافة يسار عقدة بنفس الطريقة مع تبديل left وright."}, {"t": "ex", "title": "تتبع: لائحة `1 ⇄ 3`، نضيف 2 يمين 1، ثم نحذفه", "code": "insertright(a, 2);\nfor (nodeptr p = a; p != nullptr; p = p->right) cout << p->info << \" \";\ncout << \"| \";\nfor (nodeptr p = c; p != nullptr; p = p->left)  cout << p->info << \" \";\ncout << endl;\nint x;\ndeleteNode(a->right, x);\ncout << x << \" | \";\nfor (nodeptr p = c; p != nullptr; p = p->left)  cout << p->info << \" \";", "out": "1 2 3 | 3 2 1\n2 | 3 1"}], "keys": ["الثنائية تحل مشكلة عدم الرجوع للخلف في الأحادية: كل عقدة لها مؤشران.", "الحقول `info, left, right`، وتكون خطية أو دائرية.", "`p->right->left == p` و`p->left->right == p`.", "الحذف: `r->right = q; q->left = r;` ثم `delete p;`، و`p == nullptr` تطبع `NOTHING TO DELETE`.", "`insertright` تربط `p->right` و`r->left` بالعقدة الجديدة، و`q->left = p` و`q->right = r`، ولـ `nullptr` تطبع `NOTHING TO INSERT`."]}]}</script>
+<div class="top"><div class="top-in">
+  <a class="back" href="index.html#courses">→ المواد</a>
+  <span class="tt" id="tt"></span>
+  <span class="pg" id="pg"></span>
+</div><div class="prog" id="prog"></div></div>
+<main id="app"></main>
+<button class="totop" id="totop" type="button" aria-label="إلى الأعلى">↑</button>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const KEY = "b33-sum-" + D.slug;
+const store = (() => { try { const k = "__t"; localStorage.setItem(k, "1"); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+const doneSet = new Set(JSON.parse((store && store.getItem(KEY)) || "[]"));
+const save = () => store && store.setItem(KEY, JSON.stringify([...doneSet]));
+function el(tag, props, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat(4)) if (k != null && k !== false) n.append(k);
+  return n;
+}
+/* math: text between $...$ ; M[a,b;c,d] matrix, D[..] determinant, x_1 / x_{ij}, x^2 / x^{n-1} */
+function matEl(kind, body) {
+  const rows = body.split(";").map(r => r.split(","));
+  const cols = Math.max(...rows.map(r => r.length));
+  return el("span", {class: "mat " + (kind === "D" ? "det" : "brk")},
+    el("span", {class: "mg", style: `grid-template-columns:repeat(${cols},auto)`}, rows.flat().map(c => el("span", null, mathNodes(c.trim())))));
+}
+function mathNodes(s) {
+  const out = [], re = /([MD])\[([^\]]*)\]|_\{([^}]*)\}|_([A-Za-z0-9])|\^\{([^}]*)\}|\^([A-Za-z0-9])/g;
+  const txt = t => t.replace(/(^|[^A-Za-z])-/g, "$1−");
+  let last = 0, m;
+  while ((m = re.exec(s))) {
+    if (m.index > last) out.push(txt(s.slice(last, m.index)));
+    if (m[1]) out.push(matEl(m[1], m[2]));
+    else if (m[3] != null || m[4] != null) out.push(el("sub", null, mathNodes(m[3] ?? m[4])));
+    else out.push(el("sup", null, mathNodes(m[5] ?? m[6])));
+    last = re.lastIndex;
+  }
+  if (last < s.length) out.push(txt(s.slice(last)));
+  return out;
+}
+/* inline: $math$, `code`, **bold** ; Latin runs are isolated so they read correctly inside Arabic */
+function latin(text) {
+  return String(text).split(/([A-Za-z_#\[{('"<>*.0-9][\x20-\x7E]*[A-Za-z0-9_)\]}'">+*%]|[A-Za-z_])/).map((p, i) => i % 2 ? el("bdi", {class: "l"}, p) : p);
+}
+function rich(text) {
+  return String(text).split(/(\$[^$]+\$|`[^`]+`|\*\*[^*]+\*\*)/).map(part => {
+    if (!part) return null;
+    if (part[0] === "$") return el("span", {class: "m"}, mathNodes(part.slice(1, -1)));
+    if (part[0] === "`") return el("code", {class: "m", style: "font-family:var(--mono);font-size:.9em"}, part.slice(1, -1));
+    if (part.startsWith("**")) return el("strong", null, rich(part.slice(2, -2)));
+    return latin(part);
+  });
+}
+const AR = /[\u0600-\u06FF]/;
+const mblock = src => el("div", {class: "mblock"}, String(src).split("\n").map(l => AR.test(l)
+  ? el("div", {dir: "rtl", class: "ar"}, rich(l))
+  : el("div", null, el("span", {class: "m"}, mathNodes(l)))));
+const LABEL = {def: "📘 تعريف", rule: "📐 قانون", ex: "✏️ مثال محلول", warn: "⚠️ انتبه · فخ شائع في الـMCQ", tip: "💡 فكرة تساعدك"};
+function block(b) {
+  switch (b.t) {
+    case "h": return el("h3", null, rich(b.text));
+    case "p": return el("p", null, rich(b.text));
+    case "list": return el("ul", {class: "pl"}, b.items.map(i => el("li", null, rich(i))));
+    case "math": return mblock(b.text);
+    case "code": return [el("pre", {class: "code"}, b.code), b.out != null && el("pre", {class: "out"}, b.out)];
+    case "table": return el("div", {class: "tw"}, el("table", {style: `min-width:max(100%,${b.head.length * (b.head.length > 6 ? 46 : 112)}px)`},
+      el("thead", null, el("tr", null, b.head.map(h => el("th", null, rich(h))))),
+      el("tbody", null, b.rows.map(r => el("tr", null, r.map(c => el("td", null, rich(c))))))));
+    default: {
+      const kids = [el("div", {class: "lb"}, LABEL[b.t])];
+      if (b.title) kids.push(el("div", {class: "hd"}, rich(b.title), b.en && el("bdi", {class: "en"}, b.en)));
+      if (b.text) kids.push(el("p", null, rich(b.text)));
+      if (b.math) kids.push(mblock(b.math));
+      if (b.items) kids.push(el("ul", {class: "pl"}, b.items.map(i => el("li", null, rich(i)))));
+      if (b.steps) kids.push(el("ol", {class: "steps"}, b.steps.map(s => el("li", null, rich(s)))));
+      if (b.table) kids.push(block({t: "table", head: b.table[0], rows: b.table.slice(1)}));
+      if (b.code) kids.push(el("pre", {class: "code"}, b.code), b.out != null && el("pre", {class: "out"}, b.out));
+      if (b.after) kids.push(el("p", null, rich(b.after)));
+      if (b.ans) kids.push(el("div", {class: "ans"}, "الناتج: ", rich(b.ans)));
+      return el("div", {class: "bx " + b.t}, kids);
+    }
+  }
+}
+function tocItem(L) {
+  return el("li", null, el("a", {href: "#l" + L.n, class: doneSet.has(L.n) ? "done" : null, "data-n": L.n},
+    el("span", {class: "n"}, String(L.n)), el("span", {class: "t"}, rich(L.title)), el("span", {class: "d"}, doneSet.has(L.n) ? "✓ تمت" : "")));
+}
+function lecture(L) {
+  const mark = el("button", {type: "button", "aria-pressed": String(doneSet.has(L.n)), onclick: () => {
+    doneSet.has(L.n) ? doneSet.delete(L.n) : doneSet.add(L.n); save();
+    mark.setAttribute("aria-pressed", String(doneSet.has(L.n))); mark.textContent = doneSet.has(L.n) ? "✓ خلّصت المحاضرة دي" : "علّمها كمكتملة";
+    document.querySelector(".toc ol").replaceWith(el("ol", null, D.lectures.map(tocItem)));
+  }}, doneSet.has(L.n) ? "✓ خلّصت المحاضرة دي" : "علّمها كمكتملة");
+  return el("section", {class: "lec", id: "l" + L.n, "data-title": L.title},
+    el("div", {class: "lec-h"}, el("span", {class: "n"}, String(L.n)), el("div", null, el("h2", null, rich(L.title)), L.goal && el("p", null, rich(L.goal)))),
+    L.blocks.map(block),
+    L.keys && el("div", {class: "keys"}, el("h4", null, "🎯 أهم ما يُسأل عنه في هذه المحاضرة"), el("ol", null, L.keys.map(k => el("li", null, rich(k))))),
+    el("div", {class: "lec-f"}, mark, el("a", {href: D.slug + "-trainer.html"}, "اختبر نفسك في المدرب ←")));
+}
+const app = document.getElementById("app");
+const nBlocks = D.lectures.reduce((a, L) => a + L.blocks.length, 0);
+app.append(...[
+  el("section", {class: "cover"},
+    el("small", null, "BATCH 33 · SUMMARY"),
+    el("h1", null, "ملخص " + D.title),
+    el("div", {class: "en"}, D.en),
+    el("p", null, rich(D.intro)),
+    el("div", {class: "meta"}, el("span", null, D.lectures.length + " محاضرات"), el("span", null, "مطابق لبنك الأسئلة"), D.meta && D.meta.map(m => el("span", null, m))),
+    el("div", {class: "legend"}, [["def", "تعريف"], ["rule", "قانون"], ["ex", "مثال محلول"], ["warn", "فخ شائع"], ["tip", "فكرة"]].map(([k, t]) => el("span", null, el("i", {style: `background:var(--${k})`}), t)))),
+  el("nav", {class: "toc", "aria-label": "الفهرس"}, el("h2", null, "الفهرس"), el("ol", null, D.lectures.map(tocItem))),
+  D.lectures.map(lecture),
+  el("section", {class: "end"}, el("b", null, "خلصت الملخص؟ ممتاز 👏"), el("p", {style: "color:var(--mute);margin:4px 0 0"}, "ثبّت المعلومة بالتدريب على الأسئلة"),
+    el("div", {class: "row"}, el("a", {class: "pri", href: D.slug + "-trainer.html"}, "مدرب الامتحان"), el("a", {href: D.slug + "-bank.html"}, "بنك الأسئلة"), el("a", {href: D.slug + "-summary.pdf", download: ""}, "تنزيل الملخص PDF"))),
+  el("footer", null, el("p", null, "ملخص مراجعة للمساعدة في الاستعداد، ولا يغني عن المرجع الأصلي."), el("p", null, el("b", null, "جميع الحقوق محفوظة لإدارة البرنامج الأكاديمي ولـ "), el("bdi", {class: "l"}, el("b", null, "Batch 33"))))].flat());
+/* top bar: current lecture + reading progress */
+const tt = document.getElementById("tt"), pg = document.getElementById("pg"), prog = document.getElementById("prog"), totop = document.getElementById("totop");
+tt.textContent = "ملخص " + D.title;
+const secs = [...document.querySelectorAll(".lec")];
+let raf = 0;
+function onScroll() {
+  raf = 0;
+  const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+  prog.style.width = (max > 0 ? Math.min(100, 100 * h.scrollTop / max) : 0) + "%";
+  let cur = null; for (const s of secs) if (s.getBoundingClientRect().top < 90) cur = s;
+  tt.textContent = cur ? cur.dataset.title : "ملخص " + D.title;
+  pg.textContent = cur ? `${secs.indexOf(cur) + 1}/${secs.length}` : "";
+  totop.classList.toggle("on", h.scrollTop > 600);
+}
+addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(onScroll); }, {passive: true});
+totop.addEventListener("click", () => scrollTo({top: 0}));
+onScroll();
+</script>
+<!-- b33-feedback -->
+<style>
+.b33fb-fab{position:fixed;left:12px;bottom:14px;z-index:40;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid #2e5b62;background:rgba(14,29,36,.92);color:#cfe9ec;font:700 .82rem Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.35);cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.b33fb-fab:hover{border-color:#4fc1cb;color:#fff}
+.b33fb-ov{position:fixed;inset:0;z-index:60;background:rgba(3,8,11,.72);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+@media(min-width:640px){.b33fb-ov{align-items:center}}
+.b33fb{width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:18px;border:1px solid #2e5b62;background:linear-gradient(160deg,#0e1d24,#132a31);color:#dce7eb;font-family:Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;direction:rtl;text-align:right;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.b33fb-bar{display:flex;align-items:center;gap:6px;padding:9px 14px;border-bottom:1px solid #22414a;background:#0a161c;font:600 .74rem ui-monospace,Consolas,monospace;color:#93a8b0;direction:ltr}
+.b33fb-bar i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.b33fb-bar span{margin-left:auto}
+.b33fb-in{padding:14px 16px 16px}
+.b33fb h3{margin:0 0 4px;font-size:1.08rem;color:#fff}
+.b33fb p.s{margin:0 0 12px;color:#93a8b0;font-size:.86rem;line-height:1.7}
+.b33fb-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.b33fb-k button{min-height:62px;border-radius:12px;border:1px solid #2a3e47;background:#16242b;color:#dce7eb;font:700 .82rem Cairo,"Noto Sans Arabic",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px}
+.b33fb-k button b{font-size:1.2rem;line-height:1}
+.b33fb-k button[aria-pressed="true"]{border-color:#4fc1cb;background:#123238;color:#fff;box-shadow:0 0 0 1px #4fc1cb inset}
+.b33fb-q{margin:0 0 10px;padding:10px 12px;border-radius:10px;border:1px dashed #3a5a63;background:#0b171c;font-size:.84rem;color:#b8cdd3;max-height:110px;overflow:auto;white-space:pre-wrap}
+.b33fb-q small{display:block;color:#4fc1cb;font-weight:700;margin-bottom:2px}
+.b33fb label{display:block;margin:8px 0 4px;font-size:.84rem;font-weight:700;color:#cfe0e5}
+.b33fb textarea,.b33fb input{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid #2a3e47;background:#0b171c;color:#eef6f8;font:500 .95rem Cairo,"Noto Sans Arabic",sans-serif;padding:10px 12px}
+.b33fb textarea{min-height:110px;resize:vertical;line-height:1.7}
+.b33fb textarea:focus,.b33fb input:focus{outline:none;border-color:#4fc1cb}
+.b33fb-row{display:flex;gap:8px;margin-top:14px}
+.b33fb-row button{flex:1;min-height:46px;border-radius:12px;font:800 .95rem Cairo,"Noto Sans Arabic",sans-serif;cursor:pointer;border:1px solid #2a3e47;background:#16242b;color:#dce7eb}
+.b33fb-row .go{background:linear-gradient(135deg,#4fc1cb,#37b39d);color:#062528;border:0}
+.b33fb-row .go:disabled{opacity:.55;cursor:wait}
+.b33fb-msg{margin:10px 0 0;font-size:.86rem;min-height:1.2em}
+.b33fb-msg.err{color:#ff9a8a}.b33fb-msg.ok{color:#37f2a0}
+.b33fb-done{text-align:center;padding:18px 6px 6px}
+.b33fb-done b{display:block;font-size:2.2rem}
+body::after{content:"";display:block;height:64px}
+</style>
+<script>
+(function () {
+  if (window.B33FB) return;
+  var URL_ = "https://jpkroxvpeqkxbxzfapgy.supabase.co/rest/v1/platform_feedback";
+  var KEY = "sb_publishable_TdLtIoE4jhvBqiktAIqSrQ_ip27qLLA";
+  var KINDS = [["error", "⚠️", "خطأ في سؤال"], ["suggestion", "💡", "اقتراح"], ["comment", "💬", "تعليق"]];
+  function h(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    for (var k in attrs || {}) { if (k === "text") e.textContent = attrs[k]; else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); }
+    (kids || []).forEach(function (c) { if (c) e.append(c); });
+    return e;
+  }
+  function currentQuestion() {
+    var o = document.querySelector(".opt, .tf-yes");
+    if (!o) return "";
+    var card = o.closest(".card") || o.parentElement && o.parentElement.parentElement;
+    if (!card) return "";
+    var parts = [];
+    var meta = card.querySelector(".qhead .mute, p.mute"); if (meta) parts.push(meta.innerText.trim());
+    var q = card.querySelector("h2, h3, .stmt"); if (q) parts.push(q.innerText.trim());
+    card.querySelectorAll("pre, .code").forEach(function (c) { if (parts.join("").length < 1200) parts.push(c.innerText.trim()); });
+    return parts.join("\n").slice(0, 1400);
+  }
+  function source() { try { return window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() ? "app" : "web"; } catch (e) { return "web"; } }
+  function pageName() { var p = location.pathname.split("/").pop() || "index.html"; return (p + (location.hash || "")).slice(0, 120); }
+  function open(opts) {
+    opts = opts || {};
+    if (document.querySelector(".b33fb-ov")) return;
+    var q = opts.noQuestion ? "" : currentQuestion();
+    var kind = opts.kind || (q ? "error" : "suggestion");
+    var ov, ta, contact, msg, send;
+    var kbtns = KINDS.map(function (k) {
+      return h("button", {type: "button", "data-k": k[0], "aria-pressed": String(k[0] === kind), onclick: function () { kind = k[0]; kbtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.k === kind)); }); ta.placeholder = ph(); }}, [h("b", {text: k[1]}), h("span", {text: k[2]})]);
+    });
+    function ph() { return kind === "error" ? "وضّح الخطأ: الإجابة الصحيحة في رأيك، أو المشكلة في صياغة السؤال..." : kind === "suggestion" ? "اكتب اقتراحك لتحسين المنصة أو التطبيق..." : "اكتب تعليقك أو رأيك..."; }
+    function close() { ov.remove(); document.removeEventListener("keydown", esc); }
+    function esc(e) { if (e.key === "Escape") close(); }
+    ta = h("textarea", {maxlength: "2000", placeholder: ph(), id: "b33fb-text"});
+    contact = h("input", {maxlength: "120", placeholder: "اختياري: اسمك أو رقمك لو حابب نرد عليك", id: "b33fb-contact"});
+    msg = h("p", {class: "b33fb-msg", role: "status"});
+    send = h("button", {type: "button", class: "go", id: "b33fb-send", onclick: submit, text: "إرسال"});
+    var body = h("div", {class: "b33fb-in"}, [
+      h("h3", {text: "راسل إدارة البرنامج الأكاديمي"}),
+      h("p", {class: "s", text: "بلّغ عن خطأ، أو أرسل اقتراحاً أو تعليقاً. رسالتك بتوصل للإدارة مباشرة."}),
+      h("div", {class: "b33fb-k", role: "group", "aria-label": "نوع الرسالة"}, kbtns),
+      q ? h("div", {class: "b33fb-q"}, [h("small", {text: "السؤال المعروض الآن (بيتم إرساله مع رسالتك)"}), document.createTextNode(q)]) : null,
+      h("label", {for: "b33fb-text", text: "رسالتك"}), ta,
+      h("label", {for: "b33fb-contact", text: "للتواصل (اختياري)"}), contact,
+      msg,
+      h("div", {class: "b33fb-row"}, [send, h("button", {type: "button", onclick: close, text: "إلغاء"})])]);
+    var box = h("div", {class: "b33fb", role: "dialog", "aria-modal": "true", "aria-label": "راسل الإدارة"}, [
+      h("div", {class: "b33fb-bar"}, [h("i", {style: "background:#ff5f57"}), h("i", {style: "background:#febc2e"}), h("i", {style: "background:#28c840"}), h("span", {text: "feedback.sh"})]), body]);
+    ov = h("div", {class: "b33fb-ov", onclick: function (e) { if (e.target === ov) close(); }}, [box]);
+    document.body.append(ov); document.addEventListener("keydown", esc);
+    setTimeout(function () { ta.focus(); }, 50);
+    function submit() {
+      var text = ta.value.trim();
+      if (text.length < 2) { msg.className = "b33fb-msg err"; msg.textContent = "اكتب رسالتك أولاً."; ta.focus(); return; }
+      var last = +(localStorage.getItem("b33-fb-last") || 0);
+      if (Date.now() - last < 20000) { msg.className = "b33fb-msg err"; msg.textContent = "انتظر ثواني قليلة قبل إرسال رسالة جديدة."; return; }
+      if (!navigator.onLine) { msg.className = "b33fb-msg err"; msg.textContent = "ما في اتصال بالإنترنت. أعد المحاولة لما يرجع النت."; return; }
+      send.disabled = true; send.textContent = "جاري الإرسال..."; msg.textContent = "";
+      fetch(URL_, {method: "POST", headers: {"apikey": KEY, "Content-Type": "application/json", "Prefer": "return=minimal"},
+        body: JSON.stringify({kind: kind, page: pageName(), question: q || null, message: text, contact: contact.value.trim() || null, source: source()})})
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          try { localStorage.setItem("b33-fb-last", String(Date.now())); } catch (e) {}
+          try { window.gtag && gtag("event", "feedback_sent", {kind: kind}); } catch (e) {}
+          body.replaceChildren(h("div", {class: "b33fb-done"}, [h("b", {text: "🤍"}), h("h3", {text: "وصلت رسالتك، شكراً ليك"}), h("p", {class: "s", text: "الإدارة بتراجعها في أقرب وقت."})]),
+            h("div", {class: "b33fb-row"}, [h("button", {type: "button", class: "go", onclick: close, text: "تمام"})]));
+        })
+        .catch(function () { send.disabled = false; send.textContent = "إرسال"; msg.className = "b33fb-msg err"; msg.textContent = "ما قدرنا نرسل الرسالة. تأكد من النت وجرّب تاني."; });
+    }
+  }
+  window.B33FB = {open: open};
+  function fab() {
+    if (document.body.dataset.b33fb === "inline") return;
+    var b = h("button", {type: "button", class: "b33fb-fab", "aria-label": "بلّغ عن خطأ أو أرسل اقتراحاً", onclick: function () { open(); }}, [document.createTextNode("⚑ بلّغ / اقترح")]);
+    document.body.append(b);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fab); else fab();
+})();
+</script>
+
+<script>
+/* Android hardware back button (app only): step back inside the app instead of closing it */
+(function () {
+  var C = window.Capacitor;
+  if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;
+  var P = C.Plugins && C.Plugins.App;
+  var listen = P && P.addListener ? function (fn) { return P.addListener("backButton", fn); }
+             : C.addListener ? function (fn) { return C.addListener("App", "backButton", fn); } : null;
+  var exitApp = function () { if (P && P.exitApp) P.exitApp(); else if (C.nativeCallback) C.nativeCallback("App", "exitApp", {}); };
+  if (!listen) return;
+  var App = {addListener: function (_e, fn) { return listen(fn); }, exitApp: exitApp};
+  var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  var screen = null, arcadeHome = false;
+  if (typeof window.render === "function" && !/^index\.html$|arcade\.html$/.test(page)) {
+    var r = window.render;
+    window.render = function (name) { screen = name; return r.apply(this, arguments); };
+  }
+  if (page === "arcade.html" && typeof window.home === "function" && typeof window.show === "function") {
+    var h = window.home, s = window.show;
+    window.show = function () { arcadeHome = false; return s.apply(this, arguments); };
+    window.home = function () { var v = h.apply(this, arguments); arcadeHome = true; return v; };
+    arcadeHome = true;
+  }
+  var lastPress = 0;
+  function toast(msg) {
+    var t = document.getElementById("b33-back-toast");
+    if (!t) {
+      t = document.createElement("div"); t.id = "b33-back-toast";
+      t.style.cssText = "position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9999;padding:10px 18px;border-radius:999px;background:rgba(10,20,26,.94);border:1px solid #2e5b62;color:#dce7eb;font:600 14px Cairo,'Noto Sans Arabic',Tahoma,sans-serif;direction:rtl;transition:opacity .25s;pointer-events:none";
+      document.body.appendChild(t);
+    }
+    t.textContent = msg; t.style.opacity = "1";
+    clearTimeout(t._h); t._h = setTimeout(function () { t.style.opacity = "0"; }, 1800);
+  }
+  function closeOverlay() {
+    var o = document.querySelector(".b33fb-ov, .soon-ov, .ov, [role=dialog][aria-modal=true]");
+    if (!o) return false;
+    var no = o.querySelector("#ask-no"); if (no) no.click(); else o.remove();
+    return true;
+  }
+  function toHub(hash) { location.href = "index.html#" + hash; }
+  App.addListener("backButton", function () {
+    if (closeOverlay()) return;
+    if (page === "index.html" || page === "") {
+      var enter = document.getElementById("enter");
+      var route = location.hash.replace("#", "").split("/")[0];
+      if (!(enter && enter.offsetParent) && route && route !== "home" && typeof window.go === "function") { window.go("home"); return; }
+      var now = Date.now();
+      if (now - lastPress < 2000) { App.exitApp(); return; }
+      lastPress = now; toast("اضغط رجوع مرة تانية للخروج من التطبيق"); return;
+    }
+    if (page === "arcade.html") {
+      if (!arcadeHome && typeof window.home === "function") { window.home(); scrollTo(0, 0); return; }
+      toHub("home"); return;
+    }
+    if (/-summary\.html$/.test(page)) { toHub("courses"); return; }
+    if (/-(trainer|bank)\.html$/.test(page)) {
+      if (!screen || screen === "home" || screen === "welcome") { toHub("courses"); return; }
+      var home = window.showHome;
+      if (typeof home !== "function") { toHub("courses"); return; }
+      if (/^(exam|quiz|practice)$/.test(screen) && typeof window.ask === "function") {
+        window.ask(screen === "practice" ? "ترجع للرئيسية وتوقف التدريب؟" : "ترجع للرئيسية؟ إجاباتك في الامتحان محفوظة وتقدر تكمّله بعدين.", "نعم، ارجع", function () { home(); scrollTo(0, 0); });
+        return;
+      }
+      home(); scrollTo(0, 0); return;
+    }
+    toHub("home");
+  });
+})();
+</script>
+<script>
+/* App only: confirm the bundle loaded, count app visits, and pull updates from the platform when online */
+(function () {
+  var C = window.Capacitor;
+  if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;
+  var REMOTE = "https://batch33-ap.github.io/Batch-33/app/";
+  function U(m, o) {
+    var P = C.Plugins && C.Plugins.CapacitorUpdater;
+    if (P && typeof P[m] === "function") return P[m](o || {});
+    if (C.nativePromise) return C.nativePromise("CapacitorUpdater", m, o || {});
+    return Promise.reject(new Error("no updater"));
+  }
+  U("notifyAppReady").catch(function () {});
+  try { if (!sessionStorage.getItem("b33-open")) { sessionStorage.setItem("b33-open", "1"); window.gtag && gtag("event", "app_open"); } } catch (e) {}
+  var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  if (page !== "index.html") return;
+  function parts(v) { return String(v || "0").split(".").map(function (x) { return parseInt(x, 10) || 0; }); }
+  function newer(a, b) { var x = parts(a), y = parts(b); for (var i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; }
+  function toast(id) {
+    if (document.getElementById("b33-upd")) return;
+    var t = document.createElement("div"); t.id = "b33-upd"; t.setAttribute("role", "status");
+    t.style.cssText = "position:fixed;left:12px;right:12px;bottom:84px;z-index:9998;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(10,24,30,.96);border:1px solid #37f2a0;color:#dce7eb;font:600 14px Cairo,'Noto Sans Arabic',Tahoma,sans-serif;direction:rtl;box-shadow:0 10px 30px rgba(0,0,0,.45)";
+    var m = document.createElement("span"); m.style.flex = "1"; m.textContent = "✓ نزل تحديث جديد للتطبيق. بيتطبق تلقائياً المرة الجاية، أو طبّقه الآن.";
+    var b = document.createElement("button"); b.type = "button"; b.textContent = "تطبيق الآن";
+    b.style.cssText = "flex:0 0 auto;min-height:38px;padding:0 14px;border-radius:10px;border:0;background:linear-gradient(135deg,#37f2a0,#4fc1cb);color:#062528;font:800 14px Cairo,'Noto Sans Arabic',sans-serif";
+    b.onclick = function () { b.disabled = true; b.textContent = "..."; U("set", {id: id}).catch(function () { t.remove(); }); };
+    var x = document.createElement("button"); x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", "إخفاء");
+    x.style.cssText = "flex:0 0 auto;width:34px;height:34px;border:0;background:transparent;color:#93a8b0;font-size:20px";
+    x.onclick = function () { t.remove(); };
+    t.append(m, b, x); document.body.appendChild(t);
+  }
+  function check() {
+    if (!navigator.onLine) return;
+    var local;
+    fetch("bundle-version.json", {cache: "no-store"}).then(function (r) { return r.json(); }).then(function (l) {
+      local = l;
+      return fetch(REMOTE + "app-version.json?t=" + Date.now(), {cache: "no-store"}).then(function (r) { return r.ok ? r.json() : null; });
+    }).then(function (remote) {
+      if (!remote || !remote.version || !Array.isArray(remote.manifest) || !newer(remote.version, local.version)) return;
+      var tried = ""; try { tried = sessionStorage.getItem("b33-upd-try") || ""; } catch (e) {}
+      if (tried === remote.version) return;
+      try { sessionStorage.setItem("b33-upd-try", remote.version); } catch (e) {}
+      var cur = null;
+      return U("current").then(function (c) { cur = c && c.bundle; return U("download", {url: REMOTE, version: remote.version, manifest: remote.manifest}); })
+        .then(function (b) {
+          return U("next", {id: b.id}).then(function () {
+            try { window.gtag && gtag("event", "app_update", {version: remote.version}); } catch (e) {}
+            U("list").then(function (l) { (l && l.bundles || []).forEach(function (x) { if (x.id !== b.id && (!cur || x.id !== cur.id) && x.id !== "builtin") U("delete", {id: x.id}).catch(function () {}); }); }).catch(function () {});
+            toast(b.id);
+          });
+        });
+    }).catch(function () {});
+  }
+  if (document.readyState === "complete") setTimeout(check, 1500); else addEventListener("load", function () { setTimeout(check, 1500); });
+  addEventListener("online", function () { setTimeout(check, 1500); });
+})();
+</script>
+</body>
+</html>

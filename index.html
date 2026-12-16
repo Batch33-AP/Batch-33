@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070d12">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://*.googletagmanager.com; connect-src 'self' https://batch33-ap.github.io https://jpkroxvpeqkxbxzfapgy.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-18QPC22JLC"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-18QPC22JLC");</script>
 <title>البرنامج الأكاديمي · Batch 33</title>
@@ -218,9 +218,46 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .it .story{font-size:1rem;line-height:2}
 .note{color:var(--mute);font-size:.82rem;text-align:center;margin:14px 0 0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* ---------- announcements ---------- */
+.anns{display:grid;gap:10px;margin:14px 0 0}
+.ann{position:relative;display:flex;gap:12px;align-items:flex-start;padding:12px 44px 12px 14px;border-radius:14px;border:1px solid #2e5b62;background:linear-gradient(135deg,#0f2a30,#16242b);animation:annIn .4s ease}
+.ann.important{border-color:#8a5a2b;background:linear-gradient(135deg,#2b1d10,#1e1a16)}
+.ann.celebrate{border-color:#5b4c8a;background:linear-gradient(135deg,#1d1a2e,#16242b)}
+.ann-i{font-size:1.4rem;line-height:1.4}
+.ann-t{flex:1;min-width:0}
+.ann-t small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.02em;color:var(--main)}
+.ann.important .ann-t small{color:#ffb86b}.ann.celebrate .ann-t small{color:#c9b6ff}
+.ann-t p{margin:2px 0 0;font-weight:700;white-space:pre-line;overflow-wrap:anywhere}
+.ann-t a{display:inline-block;margin-top:4px;color:var(--main);font-weight:800;text-decoration:none}
+.ann-x{position:absolute;top:6px;left:6px;width:34px;height:34px;border-radius:10px;border:0;background:transparent;color:var(--mute);font-size:1.3rem;cursor:pointer}
+.ann-x:hover{background:rgba(255,255,255,.06);color:#fff}
+@keyframes annIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* ---------- app download ---------- */
+.dl{margin:26px 0 0;border-radius:16px;border:1px solid #2e5b62;background:radial-gradient(ellipse at 85% 0%,rgba(55,242,160,.10),transparent 55%),linear-gradient(135deg,#0e1d24,#132a31);overflow:hidden;box-shadow:0 0 0 1px rgba(79,193,203,.08),0 8px 30px rgba(0,0,0,.25)}
+.dl-body{display:flex;gap:16px;align-items:center;padding:16px}
+.dl-phone{flex:0 0 auto;width:96px;height:176px;border-radius:22px;border:2px solid #3b6a72;background:linear-gradient(180deg,#0b1a20,#09141a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;box-shadow:0 0 24px rgba(79,193,203,.18) inset,0 10px 24px rgba(0,0,0,.35)}
+.dl-notch{position:absolute;top:8px;width:34px;height:6px;border-radius:6px;background:#1f3a41}
+.dl-phone img{width:56px;height:56px;border-radius:14px;box-shadow:0 0 18px rgba(55,242,160,.25)}
+.dl-phone b{font-family:var(--mono);font-size:.78rem;color:#effcff}
+.dl-phone span{font-family:var(--mono);font-size:.6rem;color:var(--mute);direction:ltr}
+.dl-info{flex:1;min-width:0}
+.dl-info h2{margin:2px 0 2px;font-size:1.15rem}
+.dl-sub{margin:0;color:var(--mute);font-size:.88rem}
+.dl-meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.dl-meta span{display:flex;flex-direction:column;align-items:center;min-width:58px;padding:4px 8px;border-radius:10px;border:1px solid var(--line);background:rgba(7,13,18,.5);font-size:.7rem;color:var(--mute)}
+.dl-meta b{font-size:.86rem;color:var(--neon);font-family:var(--mono)}
+.dl-feat{margin:10px 0 0;padding:0;list-style:none;font-size:.82rem;color:#cfe0e5}
+.dl-feat li::before{content:"✓ ";color:var(--neon);font-weight:800}
+.dl-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;margin:0 16px 10px;border-radius:12px;text-decoration:none;font-weight:800;font-size:1.02rem;color:#062528;background:linear-gradient(135deg,#37f2a0,#4fc1cb);box-shadow:0 4px 22px rgba(55,242,160,.28)}
+.dl-btn .h{font-family:var(--mono);font-size:.8rem;padding:1px 8px;border-radius:99px;background:rgba(6,37,40,.15)}
+.dl-note{margin:0 16px 14px;font-size:.76rem;color:var(--mute);line-height:1.7}
+@media(max-width:360px){.dl-phone{width:80px;height:150px}.dl-phone img{width:46px;height:46px}.dl-body{gap:12px}}
+.fb-btn{display:flex;align-items:center;justify-content:center;width:calc(100% - 32px);min-height:46px;margin:-6px 16px 16px;border-radius:12px;border:1px solid #2e5b62;background:rgba(7,13,18,.45);color:#cfe9ec;font:700 .9rem Cairo,"Noto Sans Arabic",sans-serif;cursor:pointer}
+.fb-btn:hover{border-color:var(--main);color:#fff}
 </style>
 </head>
-<body>
+<body data-b33fb="inline">
 <div id="welcome" role="dialog" aria-label="الواجهة الترحيبية">
   <canvas id="fx" aria-hidden="true"></canvas><div class="grid" aria-hidden="true"></div>
   <div class="w-in">
@@ -314,9 +351,9 @@ const STORIES = [
 ];
 
 /* ---------- exam timetable: first round, third semester (Jan 2027, Khartoum time) ---------- */
-const EXAM_START = "2027-01-03T00:00:00+02:00";
-const EXAM_END = "2027-01-14T00:00:00+02:00"; // last exam day in the timetable
-const EXAMS = [
+let EXAM_START = "2027-01-03T00:00:00+02:00";
+let EXAM_END = "2027-01-14T00:00:00+02:00", EXAM_ROUND = "الدور الأول، الفصل الثالث"; // last exam day in the timetable
+let EXAMS = [
   {d: "2027-01-03", day: "الأحد", s: "الجلسة الأولى", it: ["programming-methods", "طرائق البرمجة"], cs: ["python", "لغة برمجة 2 (بايثون)"]},
   {d: "2027-01-04", day: "الاثنين", s: "الجلسة الثانية", all: ["english", "اللغة الإنجليزية (E103)"]},
   {d: "2027-01-05", day: "الثلاثاء", s: "الجلسة الثانية", it: ["information-systems", "مبادئ نظم المعلومات"], cs: ["logic", "المنطق الرياضي"]},
@@ -445,6 +482,10 @@ function daily() {
 /* ---------- exams countdown ---------- */
 let tickId = 0;
 const DAY = 86400000;
+const AR_FMT = (iso, o) => new Date(iso).toLocaleDateString("ar-u-nu-latn", Object.assign({timeZone: "Africa/Khartoum"}, o));
+const fmtLong = iso => AR_FMT(iso, {weekday: "long", day: "numeric", month: "long", year: "numeric"}).replace(/،/g, "");
+const fmtShort = iso => AR_FMT(iso, {day: "numeric", month: "long", year: "numeric"});
+const dayName = d => AR_FMT(d + "T12:00:00+02:00", {weekday: "long"});
 function examSection() {
   const major = get("b33-major", "all");
   let track = get("b33-track", major === "cs" ? "cs" : "it");
@@ -454,7 +495,7 @@ function examSection() {
     return r;
   });
   const hT = el("h3", {id: "cd-title"}, "بداية الامتحانات إن شاء الله ", emo("🤍🚶‍♂️"));
-  const hD = el("p", {class: "cd-date", id: "cd-date"}, "الأحد 3 يناير 2027 · الدور الأول، الفصل الثالث");
+  const hD = el("p", {class: "cd-date", id: "cd-date"}, fmtLong(EXAM_START) + " · " + EXAM_ROUND);
   const head = el("div", {class: "cd-head"}, hT, hD);
   const list = el("div", {class: "xl", id: "exam-list"});
   const ttab = (k, label) => el("button", {class: "tab", type: "button", "data-track": k, "aria-pressed": String(track === k), onclick: e => { track = k; set("b33-track", k); box.querySelectorAll("[data-track]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.track === k))); fill(); }}, label);
@@ -468,7 +509,7 @@ function examSection() {
       const isNext = state !== "done" && !nextMarked; if (isNext) nextMarked = true;
       const c = COURSES[x.c[0]];
       return el("div", {class: "xr " + state + (isNext ? " next" : "")},
-        el("div", {class: "xd"}, el("b", null, ltr(x.d.slice(8).replace(/^0/, "") + "/1")), el("span", null, x.day)),
+        el("div", {class: "xd"}, el("b", null, ltr(+x.d.slice(8) + "/" + +x.d.slice(5, 7))), el("span", null, x.day || dayName(x.d))),
         el("div", {class: "xm"}, el("b", null, x.c[1]), el("span", null, x.s, x.all ? " · مشتركة" : "")),
         el("div", {class: "xs"}, state === "done" ? el("span", {class: "st ok"}, "انتهت ✓") : state === "today" ? el("span", {class: "st now"}, "اليوم، بالتوفيق") : el("span", {class: "mc", "data-t": String(dt.getTime())}),
           c && c.trainer ? el("a", {class: "xa", href: `${x.c[0]}-trainer.html`}, "تدرّب ←") : el("span", {class: "xa off"}, "قريباً")));
@@ -489,8 +530,8 @@ function examSection() {
     if (ph !== phase) {
       phase = ph; const cd = document.getElementById("cd");
       cd.classList.toggle("end", ph !== "pre"); cd.classList.toggle("fin", ph === "fin");
-      if (ph === "pre") { hT.replaceChildren("بداية الامتحانات إن شاء الله ", emo("🤍🚶‍♂️")); hD.textContent = "الأحد 3 يناير 2027 · الدور الأول، الفصل الثالث"; }
-      else { hT.replaceChildren(ph === "mid" ? "نهاية الامتحانات إن شاء الله " : "الدور الأول، الفصل الثالث ", emo("🤍🚶‍♂️")); hD.textContent = "الخميس 14 يناير 2027 · آخر يوم في جدول الامتحانات"; }
+      if (ph === "pre") { hT.replaceChildren("بداية الامتحانات إن شاء الله ", emo("🤍🚶‍♂️")); hD.textContent = fmtLong(EXAM_START) + " · " + EXAM_ROUND; }
+      else { hT.replaceChildren(ph === "mid" ? "نهاية الامتحانات إن شاء الله " : EXAM_ROUND + " ", emo("🤍🚶‍♂️")); hD.textContent = fmtLong(EXAM_END) + " · آخر يوم في جدول الامتحانات"; }
       fill();
     }
     const target = ph === "pre" ? start : end;
@@ -541,7 +582,7 @@ function section(s) {
     el("div", {class: "sec-h"}, el("span", {class: "tag"}, s.tag), el("h2", null, s.name), el("span", {class: "n"}, `${ready} من ${s.list.length} جاهزة`)),
     el("div", {class: "g"}, s.list.map(card)));
 }
-const TG = "https://t.me/naitro";
+let TG = "https://t.me/naitro", TG_HANDLE = "@naitro";
 const TG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M21.9 4.3 18.6 19.9c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6.1 13.4 1.2 11.9c-1.1-.3-1.1-1.1.2-1.6L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg>';
 function svgEl(cls, html) { const s = el("span", {class: cls}); s.innerHTML = html; return s; }
 function contact() {
@@ -551,7 +592,8 @@ function contact() {
       el("div", {class: "ct-txt"}, el("p", {class: "ct-cmd"}, "$ ./contact --admin --via telegram"),
         el("b", null, "تواصل مع إدارة البرنامج الأكاديمي"),
         el("span", null, "لأي استفسار أو ملاحظة أو خطأ في سؤال، راسلنا مباشرة"))),
-    el("a", {class: "tg-btn", href: TG, target: "_blank", rel: "noopener"}, svgEl("", TG_SVG), "راسلنا على تليجرام ", el("span", {class: "h"}, "@naitro")));
+    el("a", {class: "tg-btn", href: TG, target: "_blank", rel: "noopener"}, svgEl("", TG_SVG), "راسلنا على تليجرام ", el("span", {class: "h"}, TG_HANDLE)),
+    el("button", {class: "fb-btn", type: "button", onclick: () => window.B33FB && B33FB.open({noQuestion: true})}, "💬 بلّغ عن خطأ، أو أرسل اقتراحاً أو تعليقاً"));
 }
 function footer() {
   return el("footer", null, el("p", null, FOOT),
@@ -559,6 +601,78 @@ function footer() {
     el("p", {class: "en", dir: "ltr", style: "text-align:center"}, "International University of Africa · IUA - College of Computer Studies"));
 }
 
+
+/* ---------- live settings from the admin panel (site-config.json) ---------- */
+const IS_APP = (() => { try { return !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform()); } catch (e) { return false; } })();
+const CFG_URL = (IS_APP ? "https://batch33-ap.github.io/Batch-33/" : "") + "site-config.json";
+let CFG = {};
+function applyCfg(c) {
+  if (!c || typeof c !== "object") return;
+  CFG = c;
+  const x = c.exams || {};
+  if (/^\d{4}-\d\d-\d\d$/.test(x.start || "")) EXAM_START = x.start + "T00:00:00+02:00";
+  if (/^\d{4}-\d\d-\d\d$/.test(x.end || "")) EXAM_END = x.end + "T00:00:00+02:00";
+  if (x.round) EXAM_ROUND = x.round;
+  if (Array.isArray(x.list) && x.list.length) EXAMS = x.list.filter(r => r && /^\d{4}-\d\d-\d\d$/.test(r.d || "")).sort((a, b) => a.d < b.d ? -1 : 1);
+  const l = c.links || {};
+  if (/^https:\/\//.test(l.telegram || "")) TG = l.telegram;
+  if (l.telegramHandle) TG_HANDLE = l.telegramHandle;
+}
+try { applyCfg(JSON.parse(localStorage.getItem("b33-cfg") || "null")); } catch (e) {}
+function loadCfg() {
+  fetch(CFG_URL + "?t=" + Date.now(), {cache: "no-store"}).then(r => r.ok ? r.text() : null).then(txt => {
+    if (!txt) return;
+    let c; try { c = JSON.parse(txt); } catch (e) { return; }
+    let old = null; try { old = localStorage.getItem("b33-cfg"); } catch (e) {}
+    try { localStorage.setItem("b33-cfg", JSON.stringify(c)); } catch (e) {}
+    applyCfg(c);
+    if (old !== JSON.stringify(c) && !app.hidden) { const y = scrollY; route(true); scrollTo(0, y); }
+  }).catch(() => {});
+}
+function activeAnns() {
+  const today = new Date().toLocaleDateString("en-CA", {timeZone: "Africa/Khartoum"});
+  let hidden = []; try { hidden = JSON.parse(localStorage.getItem("b33-ann-hide") || "[]"); } catch (e) {}
+  return (CFG.announcements || []).filter(a => a && a.text && a.id && !hidden.includes(a.id) && (!a.until || a.until >= today));
+}
+function announcements() {
+  const list = activeAnns();
+  if (!list.length) return null;
+  const ICONS = {info: "📢", important: "⚠️", celebrate: "🎉"};
+  const box = el("div", {class: "anns", id: "anns"});
+  box.append(...list.map(a => {
+    const card = el("div", {class: "ann " + (ICONS[a.kind] ? a.kind : "info"), role: "status"},
+      el("span", {class: "ann-i", "aria-hidden": "true"}, ICONS[a.kind] || ICONS.info),
+      el("div", {class: "ann-t"}, el("small", null, a.kind === "important" ? "إعلان مهم" : a.kind === "celebrate" ? "تهنئة" : "إعلان"),
+        el("p", null, a.text),
+        /^https:\/\//.test(a.link || "") ? el("a", {href: a.link, target: "_blank", rel: "noopener"}, (a.linkText || "التفاصيل") + " ←") : null),
+      el("button", {class: "ann-x", type: "button", "aria-label": "إخفاء الإعلان", onclick: () => {
+        let h = []; try { h = JSON.parse(localStorage.getItem("b33-ann-hide") || "[]"); } catch (e) {}
+        h.push(a.id); try { localStorage.setItem("b33-ann-hide", JSON.stringify(h.slice(-50))); } catch (e) {}
+        card.remove(); if (!box.children.length) box.remove();
+      }}, "×"));
+    return card;
+  }));
+  return box;
+}
+function appDownload() {
+  const a = CFG.app || {};
+  if (IS_APP || a.show === false || !/^(https:\/\/\S+|[\w.-]+\.apk)$/.test(a.apk || "")) return null;
+  return el("section", {class: "dl", id: "download"},
+    el("div", {class: "term-bar"}, el("i", {class: "tb r"}), el("i", {class: "tb y"}), el("i", {class: "tb g"}), el("span", null, "install_app.sh")),
+    el("div", {class: "dl-body"},
+      el("div", {class: "dl-phone", "aria-hidden": "true"}, el("div", {class: "dl-notch"}), el("img", {src: "app-icon.png", alt: "", width: "64", height: "64"}), el("b", null, ltr("Batch 33")), el("span", null, "IUA · CCS")),
+      el("div", {class: "dl-info"},
+        el("p", {class: "ct-cmd"}, "$ ./install --apk"),
+        el("h2", null, "حمّل تطبيق المنصة"),
+        el("p", {class: "dl-sub"}, "كل المواد والمدربين والملخصات في جيبك، وتشتغل حتى بدون نت."),
+        el("div", {class: "dl-meta"},
+          el("span", null, el("b", null, ltr(a.size || "")), "الحجم"),
+          el("span", null, el("b", null, ltr("v" + (a.version || "1.0"))), "الإصدار"),
+          el("span", null, el("b", null, "Android"), "النظام")),
+        el("ul", {class: "dl-feat"}, el("li", null, "يعمل بدون إنترنت بعد التثبيت"), el("li", null, "يتحدث تلقائياً لما تفتح النت"), el("li", null, "زر الرجوع يتنقل بين الأقسام")))),
+    el("a", {class: "dl-btn", href: a.apk, download: "", rel: "noopener", onclick: () => { try { window.gtag && gtag("event", "app_download"); } catch (e) {} }}, "⬇ تحميل التطبيق ", el("span", {class: "h"}, ltr("APK"))),
+    el("p", {class: "dl-note"}, "أول مرة، الهاتف ممكن يطلب السماح بالتثبيت من «مصادر غير معروفة» لأن التطبيق خارج متجر Play. اسمح بيه للمتصفح وكمّل التثبيت."));
+}
 /* ---------- app navigation ---------- */
 const ICON = {"home": "<svg viewBox=\"0 0 24 24\"><path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9.5V21h5v-6h4v6h5V9.5\"/></svg>", "courses": "<svg viewBox=\"0 0 24 24\"><path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z\"/><path d=\"M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5\"/><path d=\"M8 7h8M8 11h6\"/></svg>", "exams": "<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4.5\" width=\"18\" height=\"17\" rx=\"2.5\"/><path d=\"M3 9.5h18M8 2.5v4M16 2.5v4\"/><path d=\"M12 13v3l2 1.5\"/></svg>", "arcade": "<svg viewBox=\"0 0 24 24\"><path d=\"M6.5 7h11a4.5 4.5 0 0 1 4.3 5.8l-1.2 4A3 3 0 0 1 15.5 18l-1.7-2h-3.6l-1.7 2a3 3 0 0 1-5.1-1.2l-1.2-4A4.5 4.5 0 0 1 6.5 7z\"/><path d=\"M8 10v4M6 12h4\"/><circle cx=\"15.5\" cy=\"11\" r=\".6\"/><circle cx=\"17.5\" cy=\"13\" r=\".6\"/></svg>", "faith": "<svg viewBox=\"0 0 24 24\"><path d=\"M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z\"/><path d=\"M17 3.5l.6 1.6 1.6.6-1.6.6L17 7.9l-.6-1.6-1.6-.6 1.6-.6z\"/></svg>", "play": "<svg viewBox=\"0 0 24 24\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg>", "fire": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 22c4 0 7-2.7 7-6.8 0-3.6-2.6-6-4.3-8.2-.3 2.1-1.3 3.4-2.7 4C12.4 7.6 10.8 4.5 8.5 2c.2 3.8-3.5 6.3-3.5 11.2C5 18.6 8 22 12 22z\"/></svg>", "tg": "<svg viewBox=\"0 0 24 24\"><path d=\"M21.5 4.5 2.8 11.4c-.9.3-.9 1.1 0 1.4l4.6 1.5 1.8 5.5c.2.6.9.7 1.3.3l2.6-2.3 4.7 3.5c.6.4 1.3.1 1.5-.6L22.6 5.6c.2-.9-.4-1.4-1.1-1.1z\"/><path d=\"M7.4 14.3 18 7.5l-8.2 8.1\"/></svg>"};
 function ico(k) { const s = el("span", {"aria-hidden": "true", style: "display:contents"}); s.innerHTML = ICON[k]; return s; }
@@ -577,7 +691,7 @@ function miniCountdown() {
   const s = new Date(EXAM_START).getTime(), e = new Date(EXAM_END).getTime() + DAY, now = Date.now();
   const days = n => n === 1 ? "يوم واحد" : n === 2 ? "يومان" : n + " يوماً";
   let n, title, sub;
-  if (now < s) { n = Math.ceil((s - now) / DAY); title = "باقي " + days(n) + " على الامتحانات"; sub = "تبدأ يوم 3 يناير 2027 · اضغط لجدول تخصصك"; }
+  if (now < s) { n = Math.ceil((s - now) / DAY); title = "باقي " + days(n) + " على الامتحانات"; sub = "تبدأ يوم " + fmtShort(EXAM_START) + " · اضغط لجدول تخصصك"; }
   else if (now < e) { n = Math.ceil((e - now) / DAY); title = "باقي " + days(n) + " على نهاية الامتحانات"; sub = "بالتوفيق يا أبطال · اضغط لجدول اليوم"; }
   else { n = "✓"; title = "انتهت الامتحانات بحمد الله"; sub = "نسأل الله التوفيق للجميع"; }
   return el("button", {class: "mini-cd", type: "button", onclick: () => go("exams")}, el("span", {class: "n"}, String(n)), el("div", null, el("b", null, title), el("span", null, sub)), el("span", {class: "go2", "aria-hidden": "true"}, "‹"));
@@ -587,6 +701,7 @@ function showMain() {
   const hr = new Date().getHours(), greet = hr < 12 ? "صباح الخير" : hr < 18 ? "مساء الخير" : "مساء النور";
   const ready = Object.values(COURSES).filter(c => c.trainer).length;
   render("home", [
+    announcements(),
     el("p", {class: "hello"}, greet + " 👋", el("b", null, "أهلاً بك في منصة Batch 33")),
     daily(),
     miniCountdown(),
@@ -605,6 +720,7 @@ function showMain() {
         el("div", {class: "mj"}, el("span", {class: "tag"}, "IT"), el("b", null, "تقنية المعلومات"), el("p", null, "البنية التقنية للمؤسسات: الشبكات والأنظمة وأمن المعلومات، وتشغيلها ودعم مستخدميها.")),
         el("div", {class: "mj"}, el("span", {class: "tag"}, "CS"), el("b", null, "علوم الحاسوب"), el("p", null, "أساس الحوسبة: البرمجة والخوارزميات وبنية البيانات، وتصميم البرمجيات وحل المشكلات.")),
         el("div", {class: "mj"}, el("span", {class: "tag"}, "IS"), el("b", null, "نظم المعلومات"), el("p", null, "الجسر بين التقنية والإدارة: تحليل النظم وتصميمها وقواعد البيانات لخدمة المؤسسات.")))),
+    appDownload(),
     contact()]);
 }
 function showCourses() {
@@ -646,19 +762,138 @@ function showFaith(tabKey) {
 }
 /* ---------- routing ---------- */
 function go(h) { if (location.hash !== "#" + h) location.hash = h; else route(); }
-function route() {
+function route(keep) {
   clearInterval(tickId);
   const h = location.hash.slice(1);
   if (h.startsWith("faith")) showFaith(h.split("/")[1]);
   else if (h === "courses") showCourses();
   else if (h === "exams") showExams();
   else showMain();
-  window.scrollTo(0, 0);
+  if (!keep) window.scrollTo(0, 0);
 }
 addEventListener("hashchange", () => { if (!app.hidden) route(); });
+loadCfg();
+addEventListener("online", loadCfg);
 let entered = false; try { entered = sessionStorage.getItem("b33-in") === "1"; } catch (e) {}
 if ((location.hash && location.hash !== "#welcome") || entered) { document.getElementById("welcome").remove(); app.hidden = false; route(); }
 else showWelcome();
 </script>
+<!-- b33-feedback -->
+<style>
+.b33fb-fab{position:fixed;left:12px;bottom:14px;z-index:40;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid #2e5b62;background:rgba(14,29,36,.92);color:#cfe9ec;font:700 .82rem Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.35);cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.b33fb-fab:hover{border-color:#4fc1cb;color:#fff}
+.b33fb-ov{position:fixed;inset:0;z-index:60;background:rgba(3,8,11,.72);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+@media(min-width:640px){.b33fb-ov{align-items:center}}
+.b33fb{width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:18px;border:1px solid #2e5b62;background:linear-gradient(160deg,#0e1d24,#132a31);color:#dce7eb;font-family:Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;direction:rtl;text-align:right;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.b33fb-bar{display:flex;align-items:center;gap:6px;padding:9px 14px;border-bottom:1px solid #22414a;background:#0a161c;font:600 .74rem ui-monospace,Consolas,monospace;color:#93a8b0;direction:ltr}
+.b33fb-bar i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.b33fb-bar span{margin-left:auto}
+.b33fb-in{padding:14px 16px 16px}
+.b33fb h3{margin:0 0 4px;font-size:1.08rem;color:#fff}
+.b33fb p.s{margin:0 0 12px;color:#93a8b0;font-size:.86rem;line-height:1.7}
+.b33fb-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.b33fb-k button{min-height:62px;border-radius:12px;border:1px solid #2a3e47;background:#16242b;color:#dce7eb;font:700 .82rem Cairo,"Noto Sans Arabic",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px}
+.b33fb-k button b{font-size:1.2rem;line-height:1}
+.b33fb-k button[aria-pressed="true"]{border-color:#4fc1cb;background:#123238;color:#fff;box-shadow:0 0 0 1px #4fc1cb inset}
+.b33fb-q{margin:0 0 10px;padding:10px 12px;border-radius:10px;border:1px dashed #3a5a63;background:#0b171c;font-size:.84rem;color:#b8cdd3;max-height:110px;overflow:auto;white-space:pre-wrap}
+.b33fb-q small{display:block;color:#4fc1cb;font-weight:700;margin-bottom:2px}
+.b33fb label{display:block;margin:8px 0 4px;font-size:.84rem;font-weight:700;color:#cfe0e5}
+.b33fb textarea,.b33fb input{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid #2a3e47;background:#0b171c;color:#eef6f8;font:500 .95rem Cairo,"Noto Sans Arabic",sans-serif;padding:10px 12px}
+.b33fb textarea{min-height:110px;resize:vertical;line-height:1.7}
+.b33fb textarea:focus,.b33fb input:focus{outline:none;border-color:#4fc1cb}
+.b33fb-row{display:flex;gap:8px;margin-top:14px}
+.b33fb-row button{flex:1;min-height:46px;border-radius:12px;font:800 .95rem Cairo,"Noto Sans Arabic",sans-serif;cursor:pointer;border:1px solid #2a3e47;background:#16242b;color:#dce7eb}
+.b33fb-row .go{background:linear-gradient(135deg,#4fc1cb,#37b39d);color:#062528;border:0}
+.b33fb-row .go:disabled{opacity:.55;cursor:wait}
+.b33fb-msg{margin:10px 0 0;font-size:.86rem;min-height:1.2em}
+.b33fb-msg.err{color:#ff9a8a}.b33fb-msg.ok{color:#37f2a0}
+.b33fb-done{text-align:center;padding:18px 6px 6px}
+.b33fb-done b{display:block;font-size:2.2rem}
+body::after{content:"";display:block;height:64px}
+</style>
+<script>
+(function () {
+  if (window.B33FB) return;
+  var URL_ = "https://jpkroxvpeqkxbxzfapgy.supabase.co/rest/v1/platform_feedback";
+  var KEY = "sb_publishable_TdLtIoE4jhvBqiktAIqSrQ_ip27qLLA";
+  var KINDS = [["error", "⚠️", "خطأ في سؤال"], ["suggestion", "💡", "اقتراح"], ["comment", "💬", "تعليق"]];
+  function h(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    for (var k in attrs || {}) { if (k === "text") e.textContent = attrs[k]; else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); }
+    (kids || []).forEach(function (c) { if (c) e.append(c); });
+    return e;
+  }
+  function currentQuestion() {
+    var o = document.querySelector(".opt, .tf-yes");
+    if (!o) return "";
+    var card = o.closest(".card") || o.parentElement && o.parentElement.parentElement;
+    if (!card) return "";
+    var parts = [];
+    var meta = card.querySelector(".qhead .mute, p.mute"); if (meta) parts.push(meta.innerText.trim());
+    var q = card.querySelector("h2, h3, .stmt"); if (q) parts.push(q.innerText.trim());
+    card.querySelectorAll("pre, .code").forEach(function (c) { if (parts.join("").length < 1200) parts.push(c.innerText.trim()); });
+    return parts.join("\n").slice(0, 1400);
+  }
+  function source() { try { return window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() ? "app" : "web"; } catch (e) { return "web"; } }
+  function pageName() { var p = location.pathname.split("/").pop() || "index.html"; return (p + (location.hash || "")).slice(0, 120); }
+  function open(opts) {
+    opts = opts || {};
+    if (document.querySelector(".b33fb-ov")) return;
+    var q = opts.noQuestion ? "" : currentQuestion();
+    var kind = opts.kind || (q ? "error" : "suggestion");
+    var ov, ta, contact, msg, send;
+    var kbtns = KINDS.map(function (k) {
+      return h("button", {type: "button", "data-k": k[0], "aria-pressed": String(k[0] === kind), onclick: function () { kind = k[0]; kbtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.k === kind)); }); ta.placeholder = ph(); }}, [h("b", {text: k[1]}), h("span", {text: k[2]})]);
+    });
+    function ph() { return kind === "error" ? "وضّح الخطأ: الإجابة الصحيحة في رأيك، أو المشكلة في صياغة السؤال..." : kind === "suggestion" ? "اكتب اقتراحك لتحسين المنصة أو التطبيق..." : "اكتب تعليقك أو رأيك..."; }
+    function close() { ov.remove(); document.removeEventListener("keydown", esc); }
+    function esc(e) { if (e.key === "Escape") close(); }
+    ta = h("textarea", {maxlength: "2000", placeholder: ph(), id: "b33fb-text"});
+    contact = h("input", {maxlength: "120", placeholder: "اختياري: اسمك أو رقمك لو حابب نرد عليك", id: "b33fb-contact"});
+    msg = h("p", {class: "b33fb-msg", role: "status"});
+    send = h("button", {type: "button", class: "go", id: "b33fb-send", onclick: submit, text: "إرسال"});
+    var body = h("div", {class: "b33fb-in"}, [
+      h("h3", {text: "راسل إدارة البرنامج الأكاديمي"}),
+      h("p", {class: "s", text: "بلّغ عن خطأ، أو أرسل اقتراحاً أو تعليقاً. رسالتك بتوصل للإدارة مباشرة."}),
+      h("div", {class: "b33fb-k", role: "group", "aria-label": "نوع الرسالة"}, kbtns),
+      q ? h("div", {class: "b33fb-q"}, [h("small", {text: "السؤال المعروض الآن (بيتم إرساله مع رسالتك)"}), document.createTextNode(q)]) : null,
+      h("label", {for: "b33fb-text", text: "رسالتك"}), ta,
+      h("label", {for: "b33fb-contact", text: "للتواصل (اختياري)"}), contact,
+      msg,
+      h("div", {class: "b33fb-row"}, [send, h("button", {type: "button", onclick: close, text: "إلغاء"})])]);
+    var box = h("div", {class: "b33fb", role: "dialog", "aria-modal": "true", "aria-label": "راسل الإدارة"}, [
+      h("div", {class: "b33fb-bar"}, [h("i", {style: "background:#ff5f57"}), h("i", {style: "background:#febc2e"}), h("i", {style: "background:#28c840"}), h("span", {text: "feedback.sh"})]), body]);
+    ov = h("div", {class: "b33fb-ov", onclick: function (e) { if (e.target === ov) close(); }}, [box]);
+    document.body.append(ov); document.addEventListener("keydown", esc);
+    setTimeout(function () { ta.focus(); }, 50);
+    function submit() {
+      var text = ta.value.trim();
+      if (text.length < 2) { msg.className = "b33fb-msg err"; msg.textContent = "اكتب رسالتك أولاً."; ta.focus(); return; }
+      var last = +(localStorage.getItem("b33-fb-last") || 0);
+      if (Date.now() - last < 20000) { msg.className = "b33fb-msg err"; msg.textContent = "انتظر ثواني قليلة قبل إرسال رسالة جديدة."; return; }
+      if (!navigator.onLine) { msg.className = "b33fb-msg err"; msg.textContent = "ما في اتصال بالإنترنت. أعد المحاولة لما يرجع النت."; return; }
+      send.disabled = true; send.textContent = "جاري الإرسال..."; msg.textContent = "";
+      fetch(URL_, {method: "POST", headers: {"apikey": KEY, "Content-Type": "application/json", "Prefer": "return=minimal"},
+        body: JSON.stringify({kind: kind, page: pageName(), question: q || null, message: text, contact: contact.value.trim() || null, source: source()})})
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          try { localStorage.setItem("b33-fb-last", String(Date.now())); } catch (e) {}
+          try { window.gtag && gtag("event", "feedback_sent", {kind: kind}); } catch (e) {}
+          body.replaceChildren(h("div", {class: "b33fb-done"}, [h("b", {text: "🤍"}), h("h3", {text: "وصلت رسالتك، شكراً ليك"}), h("p", {class: "s", text: "الإدارة بتراجعها في أقرب وقت."})]),
+            h("div", {class: "b33fb-row"}, [h("button", {type: "button", class: "go", onclick: close, text: "تمام"})]));
+        })
+        .catch(function () { send.disabled = false; send.textContent = "إرسال"; msg.className = "b33fb-msg err"; msg.textContent = "ما قدرنا نرسل الرسالة. تأكد من النت وجرّب تاني."; });
+    }
+  }
+  window.B33FB = {open: open};
+  function fab() {
+    if (document.body.dataset.b33fb === "inline") return;
+    var b = h("button", {type: "button", class: "b33fb-fab", "aria-label": "بلّغ عن خطأ أو أرسل اقتراحاً", onclick: function () { open(); }}, [document.createTextNode("⚑ بلّغ / اقترح")]);
+    document.body.append(b);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fab); else fab();
+})();
+</script>
+
 </body>
 </html>

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://jpkroxvpeqkxbxzfapgy.supabase.co https://batch33-ap.github.io; base-uri 'none'; form-action 'none'">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-18QPC22JLC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-18QPC22JLC",(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())?{page_location:"https://app.batch33/"+(location.pathname.split("/").pop()||"index.html")+location.hash}:{});</script>
+<meta name="theme-color" content="#0f191e">
+<title>طرائق البرمجة · الملخص · Batch 33</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--bg:#0f191e;--card:#16242b;--ink:#dce7eb;--mute:#93a8b0;--line:#2a3e47;--main:#4fc1cb;--on-main:#062528;--soft:#1c3a42;
+--def:#4fc1cb;--rule:#8fb3ff;--ex:#63d394;--warn:#f2c14e;--tip:#c59bff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;font-size:16.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+main{max-width:760px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--main)}
+bdi.l{unicode-bidi:isolate;direction:ltr}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(15,25,30,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 16px}
+.top a.back{text-decoration:none;font-weight:700;font-size:.9rem;white-space:nowrap}
+.top .tt{flex:1;min-width:0;font-weight:700;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.top .pg{font-family:var(--mono);font-size:.8rem;color:var(--mute);white-space:nowrap}
+.prog{height:3px;background:linear-gradient(90deg,var(--main),#37f2a0);width:0;transition:width .2s}
+/* cover */
+.cover{margin:18px 0 8px;padding:22px 18px;border-radius:20px;border:1px solid #2e5b62;background:radial-gradient(120% 140% at 100% 0,#16404a 0,#10262c 45%,#121c22 100%);position:relative;overflow:hidden}
+.cover small{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;color:#7fd6e0;direction:ltr;text-align:right}
+.cover h1{margin:6px 0 2px;font-size:1.75rem;line-height:1.4}
+.cover .en{direction:ltr;text-align:right;font-family:var(--mono);color:#8fb3c2;font-size:.95rem}
+.cover p{margin:10px 0 0;color:var(--mute);font-size:.95rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.meta span{font-size:.8rem;padding:3px 10px;border-radius:999px;background:#0c1a1f;border:1px solid var(--line);color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:14px 0 4px;font-size:.82rem;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:middle}
+/* toc */
+.toc{margin:16px 0;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.toc h2{margin:0 0 8px;font-size:1.05rem}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.toc a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;text-decoration:none;color:var(--ink);background:#111d23;border:1px solid transparent}
+.toc a:hover{border-color:var(--line)}
+.toc .n{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;background:var(--soft);color:var(--main)}
+.toc .t{flex:1;min-width:0}
+.toc .d{flex:none;font-size:.75rem;color:var(--mute)}
+.toc a.done .n{background:#14301f;color:#63d394}
+.toc a.done .d{color:#63d394}
+/* lecture */
+.lec{margin:26px 0 0;padding-top:6px}
+.lec-h{display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#123039,#152229);border:1px solid #2e5b62}
+.lec-h .n{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:var(--mono);font-weight:800;font-size:1.15rem;background:var(--main);color:var(--on-main)}
+.lec-h h2{margin:0;font-size:1.22rem;line-height:1.5}
+.lec-h p{margin:2px 0 0;color:var(--mute);font-size:.9rem}
+h3{font-size:1.05rem;margin:22px 0 6px;color:#e8f6fb;display:flex;align-items:center;gap:8px}
+h3::before{content:"";width:4px;height:1.1em;border-radius:2px;background:var(--main)}
+p{margin:8px 0}
+ul.pl{margin:6px 0;padding-inline-start:22px}
+ul.pl li{margin:3px 0}
+/* boxes */
+.bx{position:relative;margin:12px 0;padding:12px 14px 12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--c);overflow-wrap:anywhere;break-inside:avoid}
+.bx .lb{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:800;color:var(--c);margin-bottom:2px}
+.bx .hd{font-weight:800;font-size:1.02rem;margin:0 0 2px}
+.bx .hd .en{font-family:var(--mono);font-weight:500;font-size:.85rem;color:var(--mute);margin:0 8px;display:inline-block}
+.bx p{margin:4px 0}
+.bx.def{--c:var(--def)}
+.bx.rule{--c:var(--rule)}
+.bx.ex{--c:var(--ex)}
+.bx.warn{--c:var(--warn);background:#221f12;border-color:#4a4120}
+.bx.tip{--c:var(--tip)}
+.steps{margin:6px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding-inline-start:30px;margin:6px 0;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.25em;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:800;background:#14301f;color:var(--ex);font-family:var(--mono)}
+.ans{margin-top:8px;padding:6px 10px;border-radius:10px;background:#14301f;color:#bff0d2;font-weight:700;display:inline-block}
+/* math */
+.m{font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Noto Serif","Times New Roman",serif;font-size:1.08em;unicode-bidi:isolate;direction:ltr;padding:0 1px}
+.mblock .m{white-space:nowrap}
+.m sub,.m sup{font-size:.7em;line-height:0}
+.mblock{background:#0a1216;border:1px solid #22343c;border-radius:12px;padding:8px 14px;margin:8px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mblock div{margin:5px 0;white-space:nowrap;text-align:center}
+.mblock div.ar{white-space:normal;font-weight:700}
+.mat{display:inline-flex;vertical-align:middle;position:relative;margin:3px 4px;padding:1px 7px}
+.mat .mg{display:inline-grid;gap:2px 12px;text-align:center;line-height:1.4}
+.mat::before,.mat::after{content:"";position:absolute;top:0;bottom:0;width:5px;border:1.6px solid currentColor}
+.mat.brk::before{left:0;border-right:0}.mat.brk::after{right:0;border-left:0}
+.mat.det::before{left:1px;width:0;border-width:0 0 0 1.6px}.mat.det::after{right:1px;width:0;border-width:0 1.6px 0 0}
+/* code */
+.code{direction:ltr;text-align:left;font-family:var(--mono);font-size:.88rem;line-height:1.6;background:#0a1216;border:1px solid #22343c;border-radius:12px;padding:10px 12px;margin:8px 0;overflow-x:auto;white-space:pre;font-variant-ligatures:none;-webkit-overflow-scrolling:touch}
+.out{direction:ltr;text-align:left;font-family:var(--mono);font-size:.86rem;background:#0d1a12;border:1px dashed #2f5a3c;color:#bff0d2;border-radius:10px;padding:6px 12px;margin:4px 0 8px;white-space:pre;overflow-x:auto;font-variant-ligatures:none}
+.out::before{content:"Output ▸ ";color:#63d394;font-weight:700}
+/* table */
+.tw{overflow-x:auto;margin:10px 0;border-radius:12px;border:1px solid var(--line);-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:100%}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+th{background:#12242b;color:#cfeff3;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child,th:first-child{text-align:start}
+/* keys + check */
+.keys{margin:16px 0 0;padding:14px;border-radius:16px;background:linear-gradient(135deg,#1d2a14,#16242b);border:1px solid #3b5a2a}
+.keys h4{margin:0 0 6px;color:#a6e37a;font-size:1rem}
+.keys ol{margin:0;padding-inline-start:22px}
+.keys li{margin:4px 0}
+.lec-f{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.lec-f button,.lec-f a{flex:1 1 200px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 14px;border-radius:12px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.lec-f button{border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.lec-f button[aria-pressed="true"]{background:#14301f;border-color:#2f6b44;color:#8ff0b5}
+.lec-f a{border:1px solid var(--main);background:transparent;color:var(--main)}
+.end{margin:30px 0 0;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:center}
+.end .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.end .row a{flex:1 1 180px;min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid var(--main);text-decoration:none;font-weight:700}
+.end .row a.pri{background:var(--main);color:var(--on-main)}
+footer{margin:26px 0 0;text-align:center;color:var(--mute);font-size:.8rem;line-height:1.9}
+.totop{position:fixed;bottom:16px;left:16px;z-index:15;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(22,36,43,.95);color:var(--main);font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.on{opacity:1;pointer-events:auto}
+:focus-visible{outline:3px solid #e09b16;outline-offset:2px}
+@media (max-width:420px){body{font-size:16px}.cover h1{font-size:1.5rem}.lec-h h2{font-size:1.1rem}}
+/* print */
+@media print{
+ :root{--bg:#fff;--card:#fff;--ink:#111;--mute:#555;--line:#c9d3d6;--main:#0f5c66;--def:#0f7c88;--rule:#2f5bd3;--ex:#1d8a4a;--warn:#a87400;--tip:#7a3fc9}
+ @page{size:A4;margin:14mm 13mm 16mm}
+ :root{color-scheme:light}
+ html{background:#fff}
+ body{background:#fff;color:#111;font-size:11.5pt;line-height:1.75}
+ main{max-width:none;padding:0}
+ .top,.totop,.lec-f,.end .row,.toc .d,.noprint{display:none!important}
+ .cover{background:#eef7f8;border-color:#9cc7cc;break-after:avoid}
+ .cover small,.cover .en{color:#2b6670}.cover p,.meta span{color:#333}
+ .meta span{background:#fff}
+ .toc{break-after:page;background:#fff}.toc a{background:#f4f8f9;color:#111}.toc .n{background:#d9eef0;color:#0f5c66}
+ .lec{break-before:page;margin-top:0}
+ .lec-h{background:#e7f3f5;border-color:#9cc7cc}.lec-h .n{background:#0f5c66;color:#fff}.lec-h p{color:#444}
+ h3{color:#0b3d44;break-after:avoid}
+ .bx{background:#fff}.bx.warn{background:#fff8e6;border-color:#e6cf8c}
+ .mblock,.code{background:#f5f7f8;border-color:#d5dde0;color:#111;white-space:pre-wrap;overflow:visible}
+ .mblock div{white-space:normal}
+ .out{background:#eef8f1;border-color:#9bcfae;color:#0f4d26}
+ .ans{background:#e5f4ea;color:#0f4d26}
+ .steps li::before{background:#e5f4ea}
+ .tw{overflow:visible;border-color:#c9d3d6}th{background:#e7f3f5;color:#0b3d44}
+ .keys{background:#f3f9ee;border-color:#b9d9a3;break-inside:avoid}.keys h4{color:#2f6b14}
+ table{min-width:0!important}
+ table,tr,.bx,.keys,.mblock,.code{break-inside:avoid}
+ a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<script type="application/json" id="data">{"slug": "programming-methods", "title": "طرائق البرمجة", "en": "Programming Methods", "intro": "ملخص شرائح Zelle بلغة Python في 11 محاضرة بنفس ترتيب بنك الأسئلة: المفاهيم بمصطلحاتها الإنجليزية، والأكواد مع ناتج تشغيلها الحقيقي، ومربعات «انتبه» للفخاخ اللي بتجي في خيارات الـMCQ. وحيث تختلف الشرائح عن سلوك Python 3 الفعلي، اتبعنا Python ونبّهنا على الشرائح.", "meta": ["الفصول 1–8 و10 و12 و13", "كل الأكواد مجرّبة"], "lectures": [{"n": 1, "title": "الحاسوب والبرامج (Computers and Programs)", "goal": "Chapter 1: تعريف الحاسوب والبرنامج وعلم الحاسوب، ومكونات العتاد، ولغات البرمجة والترجمة، وأول برنامج Python.", "blocks": [{"t": "def", "title": "الحاسوب الحديث", "en": "The Universal Machine", "text": "«آلة **تخزن المعلومات وتعالجها** تحت سيطرة **برنامج قابل للتغيير** (changeable program)». الآلة تبقى كما هي، ولو غيّرنا البرنامج تؤدي مهمة مختلفة."}, {"t": "def", "title": "البرنامج والبرمجة", "en": "Program · Programming", "items": ["**البرنامج**: مجموعة تعليمات مفصّلة خطوة بخطوة تقول للحاسوب ماذا يفعل، وتنفّذه الـ CPU.", "**البرمجيات (software) تتحكم في العتاد (hardware)**، وعملية كتابتها اسمها programming."]}, {"t": "h", "text": "ما هو علم الحاسوب؟"}, {"t": "p", "text": "علم الحاسوب **ليس دراسة الحواسيب**. قال Dijkstra: «الحواسيب لعلم الحاسوب كالتلسكوبات لعلم الفلك»، يعني الحاسوب مجرد **أداة**، والسؤال الحقيقي: **What can be computed?** (أي العمليات يمكن وصفها وحسابها)."}, {"t": "table", "head": ["التقنية", "معناها"], "rows": [["**Design**", "نثبت إن المسألة قابلة للحل بتصميم **خوارزمية** (algorithm): خطوات متتابعة توصل للنتيجة. مثال: خوارزمية Euclid للـ GCD"], ["**Analysis**", "فحص الخوارزميات والمسائل **رياضياً**. بعض المسائل **غير قابلة للحل** (unsolvable) مثل halting problem"], ["**Experimentation**", "المسألة **معقدة جداً** على التحليل الدقيق، فنبني نظاماً **يحاكيها** (simulates) وندرس سلوكه"]]}, {"t": "h", "text": "مكونات العتاد (Hardware Basics)"}, {"t": "table", "head": ["المكوّن", "الوصف"], "rows": [["**CPU**", "«عقل» الحاسوب: ينفّذ العمليات الأساسية (حساب، مقارنة، طلبات I/O)"], ["**Main memory (RAM)**", "**سريعة** لكنها **متطايرة (volatile)**: يضيع محتواها عند انقطاع الكهرباء. والـ CPU **لا يصل مباشرة إلا إليها**"], ["**Secondary storage**", "**دائم** (permanent)، **أبطأ** وأرخص وأكبر سعة: hard disk وCD/DVD وflash"], ["Input / Output devices", "keyboard وmouse / monitor وprinter، وكلها **peripherals**"]]}, {"t": "rule", "title": "الذاكرة والوحدات", "items": ["خلية الذاكرة (word) لها **عنوان (address)** و**محتوى (contents)**، والمحتوى بيانات أو تعليمة.", "**1 byte = 8 bits**، وكل bit قيمته 0 أو 1."], "table": [["الوحدة", "KB", "MB", "GB", "TB", "PB", "EB"], ["بالبايت", "$2^{10}$", "$2^{20}$", "$2^{30}$", "$2^{40}$", "$2^{50}$", "$2^{60}$"]], "after": "ووحدات **السرعة**: MegaHertz وGigaHertz (سرعة إشارات ساعة النظام)."}, {"t": "warn", "text": "البرامج والبيانات على التخزين الثانوي **تُنقل إلى RAM أولاً** قبل ما الـ CPU يتعامل معها. و«volatile» = يضيع بانقطاع الكهرباء، مش «بطيء»."}, {"t": "h", "text": "لغات البرمجة والترجمة"}, {"t": "rule", "title": "Syntax و Semantics", "items": ["**Syntax** = الشكل الدقيق: قواعد الكتابة (الإملاء، ترتيب الكلمات، علامات الترقيم).", "**Semantics** = المعنى الدقيق: **ماذا يفعل** التركيب عند تنفيذه."], "after": "اللغة الطبيعية فيها **غموض** (ambiguity)، لذلك نكتب البرامج بلغات دقيقة. والبرنامج المكتوب اسمه **source code**، وكتابته اسمها **coding**."}, {"t": "table", "head": ["", "High-level", "Low-level"], "rows": [["الوصف", "مصممة ليفهمها البشر، و**portable** (تنتقل بين أنواع CPU بلا إعادة كتابة)", "**machine language** (أكواد ثنائية) وهي الوحيدة اللي يفهمها العتاد"], ["أمثلة الشرائح", "FORTRAN وCOBOL وPascal وPython وAda وC++ وJava", "machine language"]]}, {"t": "table", "head": ["", "Compiler (مترجم)", "Interpreter (مفسّر)"], "rows": [["طريقة العمل", "يحوّل **البرنامج كاملاً** إلى لغة الآلة، و**لا ينفّذ** الكود", "يحلّل وينفّذ **تعليمة تعليمة**، واحدة في كل مرة"], ["عند كل تشغيل", "لا نحتاج source code ولا compiler", "نحتاج **source code + interpreter** كل مرة"], ["الميزة", "**أسرع** لأن الترجمة **تحدث مرة واحدة**", "**أكثر مرونة**: تطوير وتشغيل تفاعلي"]]}, {"t": "rule", "title": "أدوات IDE", "items": ["**Translator**: compiler أو interpreter.", "**Editor**: ينشئ الملفات النصية.", "**Loader**: ينقل machine code إلى **RAM** ليُشغَّل.", "**Debugger**: لتتبع الأخطاء."]}, {"t": "h", "text": "داخل برنامج Python"}, {"t": "list", "items": ["`>>>` هو **Python prompt**، والأوامر اسمها **statements**. والملف بامتداد `.py`، وملف **module** نص عادي فيه تعريفات دوال.", "`#` **تعليق** للبشر، وPython يتجاهل من `#` لآخر السطر.", "`def main():` يعرّف دالة، و`main()` في الآخر **تشغّلها**.", "`for i in range(num):` **حلقة** تكرر جسمها، و**جسم الحلقة يتحدد بالإزاحة (indentation)**.", "`stars = stars + \"*\"` **assignment**: يُحسب الطرف الأيمن ثم يُخزَّن في المتغير."]}, {"t": "ex", "title": "برنامج النجوم (num = 5)", "code": "stars = \"\"\nnum = 5\nfor i in range(num):\n    stars = stars + \"*\"\nprint(stars)", "out": "*****", "after": "`print` غير مزاحة، فتُنفَّذ **مرة واحدة** بعد انتهاء الحلقة."}, {"t": "tip", "text": "دراسة الحالة: تحويل الأميال لكيلومترات: Input miles، Output kms، والعلاقة $1 mile = 1.609 km$. والاختبار بقيمة سهلة: 10 miles ⇐ 16.09 km."}], "keys": ["الحاسوب: آلة تخزن المعلومات وتعالجها تحت سيطرة برنامج قابل للتغيير.", "علم الحاسوب = What can be computed؟ وتقنياته Design وAnalysis وExperimentation (للمسائل المعقدة: محاكاة).", "RAM سريعة ومتطايرة والـ CPU يصل لها مباشرة فقط، والتخزين الثانوي دائم وأبطأ. 1 byte = 8 bits و1 GB = $2^{30}$.", "Syntax = الشكل، Semantics = المعنى. Compiler يترجم كله مرة واحدة (أسرع)، Interpreter سطراً سطراً (أمرن).", "Loader ينقل machine code إلى RAM. و`#` تعليق، وجسم الحلقة بالإزاحة."]}, {"n": 2, "title": "كتابة برامج بسيطة (Writing Simple Programs)", "goal": "Chapter 2: مراحل تطوير البرمجيات، والمعرّفات والتعبيرات، والإخراج والإسناد، والحلقة المحددة وأنواع الأخطاء.", "blocks": [{"t": "h", "text": "مراحل تطوير البرمجيات (Software Development Process)"}, {"t": "table", "head": ["#", "المرحلة", "ماذا يحدث فيها"], "rows": [["1", "**Analyze the Problem**", "نفهم المسألة بدقة، ونحلها يدوياً لتوليد بيانات اختبار"], ["2", "**Determine Specifications**", "**ماذا** سيفعل البرنامج (WHAT): المدخلات والمخرجات والعلاقة بينها، **بدون** الاهتمام بالكيفية"], ["3", "**Create a Design**", "**كيف** (HOW): البنية العامة والخوارزمية، وهنا نكتب **pseudocode**"], ["4", "**Implement the Design**", "ترجمة التصميم إلى لغة برمجة (Python)"], ["5", "**Test/Debug**", "نجرب البرنامج، والأخطاء (bugs) نحدد مكانها ونصلحها: **debugging**"], ["6", "**Maintain the Program**", "تطويره حسب احتياجات المستخدمين، ويستهلك في الواقع **نحو ثلثي (2/3) الوقت**"]]}, {"t": "def", "title": "Pseudocode", "text": "**إنجليزية دقيقة** تصف ما يفعله البرنامج **خطوة بخطوة**، فنركز على **الخوارزمية** بدل تفاصيل لغة البرمجة."}, {"t": "ex", "title": "محوّل الحرارة (IPO: Input, Process, Output)", "math": "fahrenheit = (9/5) × celsius + 32", "code": "for celsius in [0, 100, -40]:\n    print(9 / 5 * celsius + 32)", "out": "32.0\n212.0\n-40.0"}, {"t": "h", "text": "المعرّفات والتعبيرات (Identifiers, Expressions)"}, {"t": "rule", "title": "قواعد المعرّف (identifier)", "items": ["يبدأ بـ **حرف أو `_`**، ثم أي تسلسل من الحروف والأرقام و`_`.", "**بلا مسافات** وبلا رموز مثل `-` و`#`.", "**case sensitive**: `Spam` و`spam` و`spAm` **ثلاثة أسماء مختلفة** كلها صحيحة.", "لا نستخدم **reserved words (keywords)** مثل `and` و`del` و`for` و`is` و`in` و`raise` و`elif`."]}, {"t": "table", "head": ["Valid", "Not valid (والسبب)"], "rows": [["`age_of_dog`", "`age#` (فيه #)"], ["`taxRateY2K`", "`2000TaxRate` (يبدأ برقم)"], ["`PrintHeading`", "`Age-Of-Cat` (فيه -)"], ["`ageOfHorse`", "`in` (كلمة محجوزة)"]]}, {"t": "def", "title": "Expression", "text": "جزء من الكود **ينتج قيمة**: الـ **literals** مثل `3.9` و`1`، والمعرّفات البسيطة، وتركيبها بالمعاملات `+ - * / **`. والمسافات داخل التعبير لا تؤثر."}, {"t": "table", "head": ["الأولوية (من الأعلى)", "المعامل"], "rows": [["1", "`()` الأقواس"], ["2", "`function()` استدعاء دالة"], ["3", "`**` الأس"], ["4", "`*` `/`"], ["5", "`+` `-`"], ["6", "`=` الإسناد"]]}, {"t": "code", "code": "answer = 20 - ((5+3)/(5-1))\nprint(answer)\nprint(2 * (1 + 0.5), 2 * 1 + 0.5)", "out": "18.0\n3.0 2.5", "after": "`principal * (1 + apr)` **غير** `principal * 1 + apr`. الأقواس تغيّر الناتج."}, {"t": "warn", "text": "الشرائح كتبت ناتج `20 - ((5+3)/(5-1))` **18**، لكن Python 3 يطبع **`18.0`** لأن القسمة `/` تعطي float دائماً. واستخدام متغير ما أُسندت له قيمة مثل `print(spam)` يعطي **`NameError`**."}, {"t": "h", "text": "الإخراج والإسناد (print, Assignment)"}, {"t": "rule", "title": "print", "items": ["تطبع أي عدد من التعبيرات، و**تفصل بينها بمسافة**.", "كل `print` تطبع في سطر جديد، **إلا** مع `end=\" \"` فيبقى المؤشر في نفس السطر.", "`print()` الفارغة تطبع **سطراً فارغاً**."], "code": "print(3, 4, 3 + 4)\nprint(3, 4, end=\" \")\nprint(3 + 4)\nprint(\"The answer is\", 3 + 4)", "out": "3 4 7\n3 4 7\nThe answer is 7"}, {"t": "rule", "title": "الإسناد", "math": "<variable> = <expr>", "items": ["يُحسب الطرف الأيمن (RHS) أولاً ثم يُربط بالمتغير على اليسار (LHS).", "يمكن **إعادة الإسناد** كم مرة، والقيمة الجديدة تحل محل القديمة.", "الإسناد في Python أشبه بـ **«ورقة لاصقة» (sticky note)** على القيمة، مش صندوق نكتب فيه.", "نوع المتغير ممكن يتغير: `a = 5` ثم `a = \"abc\"`."], "code": "myVar = 0\nmyVar = 7\nmyVar = myVar + 1\nprint(myVar)", "out": "8"}, {"t": "rule", "title": "الإدخال", "math": "<variable> = eval(input(<prompt>))", "after": "الأقواس الداخلية أولاً: `input` تطبع الرسالة وتنتظر، ثم `eval` تحوّل النص المكتوب إلى قيمة Python (رقم). ويمكن إدخال عدة قيم: `a, b, c = eval(input(...))` والمستخدم يكتب `3, 2`."}, {"t": "rule", "title": "الإسناد المتزامن (Simultaneous Assignment)", "math": "<var>, <var>, … = <expr>, <expr>, …", "text": "تُحسب **كل** التعبيرات على اليمين أولاً، ثم تُسند. لذلك نبدّل قيمتين بسطر واحد بلا متغير مؤقت:", "code": "x, y = 3, 4\nx, y = y, x\nprint(x, y)\n\nx, y = 3, 4\nx = y          # the value 3 is lost\ny = x\nprint(x, y)", "out": "4 3\n4 4"}, {"t": "warn", "text": "`x = y` ثم `y = x` **لا تبدّل** القيمتين: الناتج `4 4`. الحل `x, y = y, x` أو متغير مؤقت."}, {"t": "h", "text": "الحلقة المحددة والأخطاء"}, {"t": "def", "title": "Definite loop", "en": "for", "text": "تُنفَّذ **عدداً محدداً** من المرات: Python **يعرف عدد الدورات عند بدء الحلقة** (عدد عناصر التسلسل). والمتغير بعد `for` اسمه **loop index**، ويأخذ كل قيمة بالترتيب. والحلقات تغيّر مسار التنفيذ فاسمها **control structures**.", "code": "for odd in [1, 3, 5, 7]:\n    print(odd * odd, end=\" \")\nprint()\nprint(list(range(10)))", "out": "1 9 25 49 \n[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]"}, {"t": "ex", "title": "القيمة المستقبلية (Future Value) لـ 100 بفائدة 5% لمدة 5 سنين", "code": "principal = 100\napr = 0.05\nfor i in range(5):\n    principal = principal * (1 + apr)\nprint(round(principal, 8))", "out": "127.62815625", "after": "يدوياً: 105.00 ثم 110.25 ثم 115.7625 ثم 121.550625 ثم 127.62815625. وبفائدة 10% ⇐ 161.051."}, {"t": "table", "head": ["", "Syntax errors", "Logic (semantic) errors"], "rows": [["السبب", "مخالفة قواعد الكتابة", "**خوارزمية خاطئة**"], ["من يكتشفها؟", "**المفسّر يبلّغ عنها**، والبرنامج **لا يعمل** بوجودها", "**لا يكتشفها المفسّر**، تُكتشف **بالاختبار فقط**"]]}], "keys": ["Specifications = WHAT (مدخلات ومخرجات وعلاقتها)، Design = HOW وفيه pseudocode، والصيانة تأخذ نحو 2/3 الوقت.", "المعرّف يبدأ بحرف أو `_`، وcase sensitive: `taxRateY2K` صحيح، و`2000TaxRate` و`age#` و`Age-Of-Cat` خطأ.", "`20 - ((5+3)/(5-1))` ⇐ `18.0`، ومتغير بلا قيمة ⇐ `NameError`، و`print()` سطر فارغ، و`end=\" \"` يبقى في السطر.", "`x, y = y, x` تبدّل القيمتين، بينما `x = y; y = x` تعطي `4 4`.", "for حلقة محددة (عدد الدورات معروف عند البدء). والأخطاء المنطقية لا يكتشفها المفسّر بل الاختبار."]}, {"n": 3, "title": "الحساب بالأرقام (Computing with Numbers)", "goal": "Chapter 3: الأنواع الرقمية int وfloat وعملياتها، ومكتبة math، ونمط المُراكم مع range، وحدود int وتحويل الأنواع.", "blocks": [{"t": "def", "title": "نوع البيانات", "en": "Data type", "text": "يحدد **القيم** اللي ممكن يأخذها الكائن و**العمليات** اللي تتعمل عليه. وداخل الحاسوب، الأعداد الصحيحة والكسرية **تُمثَّل بشكل مختلف تماماً**."}, {"t": "table", "head": ["", "`int`", "`float`"], "rows": [["ما هو؟", "أعداد صحيحة موجبة أو سالبة", "أعداد لها جزء كسري (floating point)"], ["كيف نعرفه؟", "literal **بلا** نقطة عشرية: `3`", "literal **فيه نقطة** حتى لو الكسر صفر: `3.0`"], ["الدقة", "**دقيق**", "يخزن **تقريباً (approximation)** فقط"]]}, {"t": "code", "code": "print(type(3), type(3.1), type(3.0))", "out": "<class 'int'> <class 'float'> <class 'float'>"}, {"t": "tip", "text": "**ليه نوعين؟** العدّ ما فيه كسور (ما في 3½ عملة)، والخوارزميات أكفأ مع الأعداد الصحيحة، وfloat تقريبي. لذلك: **استخدم int كلما أمكن**."}, {"t": "rule", "title": "العمليات", "items": ["`int` مع `int` ⇐ `int`، و`float` مع `float` ⇐ `float`، **إلا القسمة `/`** فتعطي **float دائماً**.", "`//` القسمة الصحيحة (\"gozinta\": كم مرة 3 تدخل في 10)، ونوع ناتجها يتبع المعاملات.", "`%` باقي القسمة، و`abs()` القيمة المطلقة، و`**` الأس."], "code": "print(3 + 4, 3.0 + 4.0, 3 * 4, 3.0 * 4.0)\nprint(10 / 3, 10 / 2)\nprint(10 // 3, 10.0 // 3.0, 10 % 3)", "out": "7 7.0 12 12.0\n3.3333333333333335 5.0\n3 3.0 1"}, {"t": "rule", "title": "علاقة القسمة والباقي", "math": "a = (a // b) × b + (a % b)", "code": "a, b = 17, 5\nx = (a // b) * b + (a % b)\nprint(x, x == a)", "out": "17 True", "after": "$17 // 5 = 3$، و$3 × 5 = 15$، و$17 % 5 = 2$، والمجموع 17."}, {"t": "warn", "text": "الشرائح كتبت العلاقة `a = (a/b)(b) + (a%b)` والمقصود **القسمة الصحيحة `//`**. وتذكّر: `10 / 2` تعطي `5.0` مش `5`."}, {"t": "h", "text": "مكتبة math"}, {"t": "rule", "title": "استخدام المكتبة", "text": "المكتبة (library) = **module** فيه تعريفات ودوال مفيدة. نكتب `import math` ثم نستدعي الدالة **بصيغة النقطة (dot notation)**: `math.sqrt(x)`. واستخدام `sqrt` **أكفأ** من `** 0.5`.", "math": "x = (−b ± √(b² − 4ac)) / 2a"}, {"t": "code", "code": "import math\na, b, c = 3, 4, -1\ndiscRoot = math.sqrt(b * b - 4 * a * c)\nprint((-b + discRoot) / (2 * a), (-b - discRoot) / (2 * a))\nprint(math.sqrt(2 * 2 - 4 * 1 * 3))", "out": "0.21525043702153024 -1.5485837703548635\nValueError: math domain error"}, {"t": "warn", "text": "لو المميز $b² − 4ac$ **سالب** (مثلاً $a, b, c = 1, 2, 3$ ⇐ $4 − 12 = −8$) يتعطل البرنامج بـ **`ValueError: math domain error`**، لأن `math.sqrt` ما بتقبل عدداً سالباً."}, {"t": "h", "text": "المُراكم والدالة range (Accumulator)"}, {"t": "rule", "title": "نمط المُراكم", "en": "Accumulator pattern", "items": ["**هيّئ** متغير المراكم (initialize).", "**كرّر** حتى الوصول للنتيجة.", "**حدّث** قيمة المراكم في كل دورة."], "after": "مثال: $6! = 6 × 5 × 4 × 3 × 2 × 1 = 720$ (عدد طرق ترتيب 6 أشخاص)."}, {"t": "table", "head": ["الشكل", "يعطي", "مثال ⇐ الناتج"], "rows": [["`range(n)`", "`0, 1, …, n−1`", "`list(range(10))` ⇐ `[0, …, 9]`"], ["`range(start, n)`", "`start, …, n−1`", "`list(range(5, 10))` ⇐ `[5, 6, 7, 8, 9]`"], ["`range(start, n, step)`", "بخطوة step حتى **قبل** n", "`list(range(5, 10, 2))` ⇐ `[5, 7, 9]`"]]}, {"t": "code", "code": "n = 5\nfact = 1\nfor factor in range(n, 1, -1):     # 5, 4, 3, 2\n    fact = fact * factor\nprint(fact)\nfact = 1\nfor factor in range(2, n + 1):     # 2, 3, 4, 5\n    fact = fact * factor\nprint(fact)", "out": "120\n120"}, {"t": "warn", "text": "المراكم في الضرب يبدأ بـ **1** مش 0 (الضرب في صفر يخلي الناتج صفراً دائماً)، وفي الجمع يبدأ بـ 0. وللعد حتى n **مع** n نكتب `range(2, n+1)` لأن range **لا تشمل النهاية**."}, {"t": "h", "text": "حدود int وتحويل الأنواع"}, {"t": "rule", "title": "حدود int", "items": ["في الحاسوب مدى محدود حسب عدد البتات: مع **32 bit** ⇐ $2^{32}$ قيمة، والمدى $−2^{31}$ إلى $2^{31} − 1$ (نطرح 1 عشان الصفر).", "في Python 1.5.2 القديمة، `13!` كانت تعطي `OverflowError`.", "التحويل لـ float يوسّع المدى لكن **يضيّع الدقة**: `15!` ⇐ `1.307674368e+012` (ضاعت 3 أرقام).", "**Python 3**: الـ int **غير ثابت الحجم ويتوسع** حسب القيمة، فنحصل على قيم ضخمة **دقيقة** مثل `100!`، **على حساب السرعة والذاكرة**."]}, {"t": "code", "code": "import math\nprint(len(str(math.factorial(100))), \"digits\")\nprint(float(math.factorial(15)))", "out": "158 digits\n1307674368000.0"}, {"t": "rule", "title": "تحويل الأنواع", "items": ["**ضمني**: في التعبير المختلط Python تحوّل **int إلى float**: `5.0 + 2` ⇐ `7.0` (تحويل float لـ int يضيّع معلومات).", "**صريح (explicit typing)**: `float()` و`int()` و`round()`."], "code": "print(5.0 + 2, float(22 // 5))\nprint(int(4.5), int(3.9), round(3.9), round(3))", "out": "7.0 4.0\n4 3 4 3"}, {"t": "warn", "text": "`int(3.9)` = **3** (يحذف الكسر بلا تقريب)، و`round(3.9)` = **4** (يقرّب لأقرب صحيح)."}], "keys": ["الرقم بنقطة عشرية float حتى لو `3.0`. وfloat تقريبي، فاستخدم int كلما أمكن.", "`/` تعطي float دائماً (`10/2 = 5.0`)، و`10 // 3 = 3` و`10.0 // 3.0 = 3.0` و`10 % 3 = 1`، و$a = (a//b)b + a%b$.", "`import math` ثم `math.sqrt(x)`، وجذر السالب ⇐ `ValueError: math domain error`.", "المراكم: هيّئ ثم كرّر وحدّث، ومراكم الضرب يبدأ بـ 1. و`range(5,10,2)` ⇐ `[5, 7, 9]`، و`range(2, n+1)` للعد حتى n.", "int في Python 3 يتوسع (100! دقيق) على حساب السرعة والذاكرة. والمختلط يتحول لـ float: `5.0 + 2 = 7.0`، و`int(3.9)=3` و`round(3.9)=4`."]}, {"n": 4, "title": "الكائنات والرسوميات (Objects and Graphics)", "goal": "Chapter 4: فكرة الكائن والمنشئ والدوال، ونافذة GraphWin ونظام الإحداثيات، والرسوميات التفاعلية.", "blocks": [{"t": "def", "title": "الكائن", "en": "Object", "text": "نوع بيانات **نشط** يجمع **البيانات والعمليات**: الكائن **يعرف أشياء** (contains data) و**يفعل أشياء** (has operations)، والكائنات **تتفاعل بإرسال رسائل** لبعضها. (النظرة التقليدية: البيانات خاملة passive والعمليات نشطة.)"}, {"t": "rule", "title": "الصنف والمنشئ والدوال", "items": ["`GraphWin` و`Point` و`Circle` و`Rectangle` و`Line` و`Oval` و`Text` أمثلة **classes**، وكل كائن **instance** من صنف.", "**Constructor** (المنشئ) ينشئ نسخة جديدة: `<class-name>(<args>)`، والوسائط تهيّئ الكائن: `p = Point(50, 100)`.", "**Methods** دوال «تعيش» داخل الكائن، تُستدعى بالنقطة: `<object>.<method>(<args>)`.", "**Accessors** مثل `p.getX()` و`p.getY()`: تتيح **الوصول** لمعلومات الكائن (بدون تغييرها)."]}, {"t": "h", "text": "نافذة الرسوميات والإحداثيات (GraphWin)"}, {"t": "list", "items": ["المكتبة `graphics.py`: نضعها في `Lib\\site-packages` أو في نفس مجلد البرنامج، ثم `from graphics import *`.", "`win = GraphWin()` تنشئ نافذة عنوانها \"Graphics Window\"، وهي مجموعة **pixels** (picture elements).", "**الحجم الافتراضي 200 × 200 pixels** (= 40,000 pixel)، و`GraphWin(\"Celsius Converter\", 300, 200)` بحجم مخصص."]}, {"t": "rule", "title": "نظام الإحداثيات الافتراضي", "items": ["**الأصل (0, 0) في الزاوية العليا اليسرى**، والزاوية **السفلى اليمنى (199, 199)**.", "**x تزيد من اليسار لليمين**، و**y تزيد من الأعلى للأسفل**."]}, {"t": "warn", "text": "الشرائح كتبت «X values increase from right to left»، وده يناقض موقع الأصل (0,0) فوق يسار و(199,199) تحت يمين: الصحيح إن **x تزيد من اليسار لليمين**."}, {"t": "def", "title": "setCoords", "text": "`win.setCoords(0.0, 0.0, 10.0, 10.0)` تغيّر **نظام الإحداثيات**: تصبح **(0,0) الزاوية السفلى اليسرى** و**(10,10) العليا اليمنى**، **بدون** تغيير حجم النافذة بالبكسل."}, {"t": "code", "code": "from graphics import *\nwin = GraphWin('Shapes')\ncenter = Point(100, 100)\ncirc = Circle(center, 30)\ncirc.setFill('red')\ncirc.draw(win)\nText(center, \"Red Circle\").draw(win)\nRectangle(Point(30, 30), Point(70, 70)).draw(win)\nLine(Point(20, 30), Point(180, 165)).draw(win)\nOval(Point(20, 150), Point(180, 199)).draw(win)"}, {"t": "h", "text": "الرسوميات التفاعلية (getMouse, Entry)"}, {"t": "def", "title": "Event-driven programming", "text": "نرسم عناصر الواجهة (**widgets**) ثم **ننتظر** المستخدم. و**الحدث (event)** يتولد عند تحريك الفأرة أو النقر أو ضغط مفتاح، وهو **كائن يغلّف معلومات عمّا فعله المستخدم**، ويُرسل للجزء المناسب من البرنامج."}, {"t": "table", "head": ["الأداة", "عملها"], "rows": [["`win.getMouse()`", "**يوقف** البرنامج و**ينتظر نقرة** داخل النافذة، ثم **يعيد موقعها كـ `Point`**"], ["`Entry(Point, width)`", "يرسم **صندوقاً لإدخال النص من لوحة المفاتيح**، يفهم `setText` و`getText` مثل `Text`، لكن **المستخدم يقدر يعدّل** محتواه"], ["`Text(Point, \"…\")`", "نص ثابت، ونغيّره بـ `setText()`"], ["`Polygon(p1, p2, p3)`", "مضلع من نقاط، مثل المثلث، مع `setFill` و`setOutline`"]]}, {"t": "code", "code": "win = GraphWin(\"Draw a Triangle\")\nwin.setCoords(0.0, 0.0, 10.0, 10.0)\np1 = win.getMouse(); p2 = win.getMouse(); p3 = win.getMouse()\ntriangle = Polygon(p1, p2, p3)\ntriangle.setFill(\"peachpuff\")\ntriangle.draw(win)"}, {"t": "tip", "text": "في برنامج `convert_gui`: الزر «Convert It» **للعرض فقط**، البرنامج ينتظر نقرة في أي مكان. ثم يقرأ النص بـ `eval(input.getText())` ويحوّله لـ Fahrenheit ويعرضه بـ `output.setText()`."}], "keys": ["الكائن يعرف أشياء (data) ويفعل أشياء (operations)، ويتفاعل بالرسائل.", "Constructor ينشئ instance: `Point(50, 100)`، وaccessors مثل `getX()` للوصول للمعلومات.", "GraphWin الافتراضية 200 × 200 = 40,000 pixel.", "الأصل (0,0) فوق يسار و(199,199) تحت يمين: x يمين، y لتحت. و`setCoords(0,0,10,10)` تجعل (0,0) تحت يسار.", "`getMouse()` تنتظر نقرة وتعيد Point، و`Entry` صندوق إدخال يعدّله المستخدم، والـ event كائن يحمل ما فعله المستخدم."]}, {"n": 5, "title": "التسلسلات: النصوص والقوائم والملفات (Sequences)", "goal": "Chapter 5: الفهرسة والتقطيع، وعمليات النصوص ودوالها، والقوائم وقابلية التغيير، والترميز ord وchr، والملفات.", "blocks": [{"t": "def", "title": "النص", "en": "String", "text": "**تسلسل من الحروف** بين `\"` أو `'`، ونوعه `str`. و`input()` تعيد النص **بدون تقييم** (بلا eval)."}, {"t": "h", "text": "الفهرسة والتقطيع (Indexing, Slicing)"}, {"t": "table", "head": ["الحرف", "H", "e", "l", "l", "o", "␣", "B", "o", "b"], "rows": [["الفهرس", "0", "1", "2", "3", "4", "5", "6", "7", "8"], ["السالب", "−9", "−8", "−7", "−6", "−5", "−4", "−3", "−2", "−1"]]}, {"t": "rule", "title": "القواعد", "items": ["الفهرسة تبدأ من **0**، وآخر حرف في نص طوله n موقعه $n − 1$، والسالب يعدّ من اليمين: `-1` آخر حرف.", "`s[start:end]` يبدأ من start و**يتوقف قبل end**، والطرف المحذوف يعني البداية أو النهاية."], "code": "greet = \"Hello Bob\"\nprint(greet[0], greet[2], greet[4])\nprint(greet[-1], greet[-3])\nx = 8\nprint(greet[x - 2])\nprint(repr(greet[0:3]), repr(greet[5:9]), repr(greet[:5]), repr(greet[5:]))", "out": "H l o\nb B\nB\n'Hel' ' Bob' 'Hello' ' Bob'"}, {"t": "warn", "text": "الشرائح كتبت ناتج `print(greet[0], greet[2], greet[4])` **`Hlo`**، والصحيح **`H l o`** لأن print تضع مسافة بين القيم. و`greet[5:9]` تبدأ **بالمسافة** ⇐ `' Bob'`."}, {"t": "ex", "title": "اسم المستخدم وجدول الشهور", "code": "first, last = \"donna\", \"rostenkowski\"\nprint(first[0] + last[:7])\nmonths = \"JanFebMarAprMayJunJulAugSepOctNovDec\"\nn = 4\npos = (n - 1) * 3\nprint(months[pos:pos + 3])\nmonths2 = [\"Jan\", \"Feb\", \"Mar\", \"Apr\"]\nprint(months2[n - 1])", "out": "drostenk\nApr\nApr", "after": "طريقة النص الطويل تعمل **فقط** لما كل المخرجات **بنفس الطول**. والقائمة أسهل: `months[n-1]`."}, {"t": "h", "text": "عمليات النصوص ودوالها"}, {"t": "table", "head": ["العملية", "المعنى", "العملية", "المعنى"], "rows": [["`+`", "Concatenation (لصق)", "`*`", "Repetition (تكرار)"], ["`s[i]`", "Indexing", "`s[i:j]`", "Slicing"], ["`len(s)`", "الطول", "`for ch in s`", "المرور على الحروف"]]}, {"t": "code", "code": "print((2 * \"spam\") + (\"eggs\" * 2))\nprint(len(\"spam\"), len(\" \"), len(\"\"))\nname = \"Bob Brown\"\nprint(name.find(\"B\"), name.find(\"row\"), name.find(\"Joe\"), name.find(\"o\"))\nprint(\"32,24,25,57\".split(\",\"), \"Hello string methods!\".split())\nprint(\"-\".join([\"a\", \"b\", \"c\"]))\ns = \"hello world\"\nprint(s.title(), \"|\", s.capitalize(), \"|\", s.upper())", "out": "spamspameggseggs\n4 1 0\n0 5 -1 1\n['32', '24', '25', '57'] ['Hello', 'string', 'methods!']\na-b-c\nHello World | Hello world | HELLO WORLD"}, {"t": "table", "head": ["الدالة", "وظيفتها", "الدالة", "وظيفتها"], "rows": [["`find(sub)`", "أول موقع من اليسار، و**−1** لو مش موجود", "`rfind(sub)`", "أقصى موقع من اليمين"], ["`split()` / `split(\",\")`", "قائمة **نصوص** عند المسافات / الفاصل", "`join(list)`", "يجمع القائمة بـ s فاصلاً"], ["`capitalize()`", "أول حرف **من النص** فقط كبير", "`title()`", "أول حرف **من كل كلمة** كبير"], ["`upper()` / `lower()`", "كله كبير / صغير", "`count(sub)`", "عدد مرات الظهور"], ["`replace(old, new)`", "استبدال", "`strip` / `lstrip` / `rstrip`", "حذف المسافات"], ["`center` / `ljust` / `rjust`", "محاذاة في عرض معيّن", "", ""]]}, {"t": "warn", "text": "`split(\",\")` تعيد **نصوصاً** `['32', '24']` مش أرقام. والتحويل بـ `int()` أو `eval()`، لكن `eval(\"05\")` تعطي `SyntaxError` (الصفر في البداية كان للنظام الثماني)، و`int(\"05\")` = 5."}, {"t": "table", "head": ["التحويل", "المعنى"], "rows": [["`float(<expr>)`", "إلى عدد عشري"], ["`int(<expr>)`", "إلى عدد صحيح"], ["`str(<expr>)`", "إلى نص: `str(3.14)` ⇐ `'3.14'`"], ["`eval(<string>)`", "يقيّم النص كتعبير Python"]]}, {"t": "p", "text": "ونص + رقم بدون تحويل مثل `value + \".\"` (و value = 3.14) يعطي `TypeError: unsupported operand type(s) for +: 'float' and 'str'`."}, {"t": "h", "text": "القوائم وقابلية التغيير (Lists)"}, {"t": "rule", "title": "القائمة تسلسل مثل النص", "text": "نفس العمليات (`+` و`*` والفهرسة والتقطيع و`len`)، لكن النص حروف فقط، والقائمة **أي قيم** مختلطة: `[1, \"Spam \", 4, \"U\"]`.", "code": "print([1, 2] + [3, 4], [1, 2] * 3)\ngrades = ['A', 'B', 'C', 'D', 'F']\nprint(grades[0], grades[2:4], len(grades))\nmyList = [34, 26, 15, 10]\nmyList[2] = 0\nprint(myList)\nmyString = \"Hello World\"\nmyString[2] = \"p\"", "out": "[1, 2, 3, 4] [1, 2, 1, 2, 1, 2]\nA ['C', 'D'] 5\n[34, 26, 0, 10]\nTypeError: 'str' object does not support item assignment"}, {"t": "warn", "text": "القوائم **mutable** (قابلة للتغيير)، والنصوص **immutable**: الإسناد لحرف داخل نص يعطي **`TypeError`**."}, {"t": "h", "text": "الترميز (ord, chr)"}, {"t": "rule", "title": "ord وchr", "items": ["داخل الحاسوب النص تسلسل أرقام ثنائية، **رقم لكل حرف**.", "`ord(\"A\")` يعطي **الرمز الرقمي** للحرف، و`chr(n)` **العكس**.", "**ASCII**: **128 رمزاً (0 إلى 127) بـ 7 bits**. وPython يدعم **Unicode** (أكثر من 100,000 رمز)."], "code": "print(ord(\"A\"), ord(\"a\"), chr(97), chr(65))\nprint([ord(ch) for ch in \"CS120\"])\nmsg = \"\"\nfor n in \"67 83\".split():\n    msg = msg + chr(int(n))\nprint(msg)", "out": "65 97 a A\n[67, 83, 49, 50, 48]\nCS"}, {"t": "warn", "text": "الشرائح كتبت إن ASCII «uses 127 eight-bit codes»، والصحيح **128 رمزاً بـ 7 بتات**. وفي فك الترميز `message` **مراكم** يبدأ بنص فارغ `\"\"`."}, {"t": "h", "text": "الملفات (Files)"}, {"t": "list", "items": ["الملف **تسلسل بيانات على التخزين الثانوي**، والأسهل الملفات النصية، والسطر ينتهي بـ **`\\n`**. والملفات تتيح بيانات أكثر من سعة RAM، ومستقلة عن البرنامج.", "**الوصول تتابعي (sequential)**: نقرأ السطر الأول ثم التاني… بلا رجوع ولا قفز.", "**Buffer**: نظام التشغيل يحجز جزءاً من RAM ويملؤه من القرص (لأن القرص بطيء)، و**buffer pointer** يتتبع ما أُعطي للبرنامج."]}, {"t": "table", "head": ["الدالة", "تعيد"], "rows": [["`open(name, \"r\")` / `open(name, \"w\")`", "كائن ملف للقراءة / الكتابة"], ["`read()`", "**كل** المحتوى المتبقي **كنص واحد**"], ["`readline()`", "**السطر التالي** شاملاً `\\n`"], ["`readlines()`", "**قائمة** بالأسطر المتبقية، وكل عنصر يتضمن `\\n`"], ["`for line in infile`", "الملف نفسه تسلسل أسطر"], ["`print(x, file=outfile)`", "**الكتابة** في الملف"], ["`close()`", "الإغلاق"]]}, {"t": "code", "code": "outfile = open(\"names.txt\", \"w\")\nprint(\"John Smith\", file=outfile)\nprint(\"Donna Rostenkowski\", file=outfile)\noutfile.close()\ninfile = open(\"names.txt\", \"r\")\nprint(infile.readlines())\ninfile.close()\nfor line in open(\"names.txt\"):\n    first, last = line.split()\n    print((first[0] + last[:7]).lower())", "out": "['John Smith\\n', 'Donna Rostenkowski\\n']\njsmith\ndrostenk"}, {"t": "warn", "text": "فتح ملف **موجود** بالوضع `\"w\"` **يمسح محتواه**، ولو مش موجود **ينشئه**: «destructive AND creative». ولازم **نغلق ملفات الإخراج** عشان آخر buffer **يتفرّغ (flushed)** للتخزين الدائم وما تضيع البيانات."}], "keys": ["الفهرسة من 0 و`-1` للأخير، و`s[5:9]` لا تشمل 9. و`greet[0], greet[2], greet[4]` ⇐ `H l o`.", "`+` لصق و`*` تكرار، و`find` تعيد −1 لو غير موجود، و`split` تعيد قائمة نصوص، و`title` لكل كلمة و`capitalize` لأول النص.", "القوائم mutable والنصوص immutable (الإسناد لحرف ⇐ `TypeError`).", "`ord(\"A\") = 65` و`ord(\"a\") = 97` و`chr` عكسها، وASCII 128 رمزاً بـ 7 bits.", "`readlines()` قائمة أسطر بـ `\\n`، و`\"w\"` تمسح الموجود، و`print(..., file=outfile)` للكتابة، والإغلاق يفرّغ الـ buffer."]}, {"n": 6, "title": "تعريف الدوال (Defining Functions)", "goal": "Chapter 6: فائدة الدوال وتعريفها وخطوات الاستدعاء الأربع، والمعاملات والوسائط، وإعادة القيم.", "blocks": [{"t": "rule", "title": "ليه نستخدم الدوال؟", "items": ["**تقلل تكرار الكود** وتجعل البرامج **أسهل فهماً وصيانة**.", "تسهّل العمل الجماعي، وإعادة الاستخدام، والاختبار والتصحيح، والتركيز على جزء واحد."]}, {"t": "def", "title": "الدالة", "en": "Function", "text": "**برنامج فرعي (subprogram)**: سلسلة تعليمات نعطيها **اسماً** وننفذها متى شئنا، كأننا نضيف «كلمات جديدة» للغة. الجزء اللي ينشئها اسمه **function definition**، واستخدامها اسمه **call / invoke**."}, {"t": "code", "code": "def happy():\n    print(\"Happy birthday to you!\")\n\ndef sing(person):\n    happy()\n    happy()\n    print(\"Happy birthday, dear\", person + \".\")\n    happy()\n\nsing(\"Fred\")", "out": "Happy birthday to you!\nHappy birthday to you!\nHappy birthday, dear Fred.\nHappy birthday to you!", "after": "`happy()` اتطبعت **3 مرات**، وسطر dear Fred مرة. والمعامل `person` أغنانا عن `singFred` و`singLucy`."}, {"t": "warn", "text": "**تعريف** الدالة لا يعني **تنفيذها**: لو عرّفنا `helper()` و`main()` واستدعينا `main()` فقط، تُطبع `main` بس."}, {"t": "rule", "title": "خطوات الاستدعاء الأربع", "items": ["**1.** البرنامج المستدعي **يتوقف** عند نقطة الاستدعاء.", "**2.** تُسند **قيم الوسائط** إلى **المعاملات**.", "**3.** يُنفَّذ جسم الدالة حتى آخره أو حتى `return`.", "**4.** يعود التحكم **لما بعد** نقطة الاستدعاء."], "math": "def <name>(<parameters>):\n    <body>"}, {"t": "h", "text": "المعاملات والوسائط (Parameters, Arguments)"}, {"t": "table", "head": ["Arguments (الوسائط)", "Parameters (المعاملات)"], "rows": [["تظهر **دائماً في الاستدعاء**", "تظهر **دائماً في رأس الدالة (def)**"], ["القيم المرسلة", "متغيرات «تحجز مكاناً» وتُهيّأ بقيم الوسائط"]]}, {"t": "rule", "title": "المطابقة", "items": ["**بالموقع**: الأول للأول والتاني للتاني.", "**العدد لازم يتطابق**.", "**الأسماء ما لازم تتطابق**.", "**scope**: متغيرات الدالة **محلية** لها، حتى لو نفس الاسم في دالة تانية."], "code": "def show(a, b):\n    print(b, a)\nshow(1, 3)\nshow(1)", "out": "3 1\nTypeError: show() missing 1 required positional argument: 'b'"}, {"t": "warn", "text": "الشرائح قالت إن عدم تطابق العدد يعطي **syntax error**، لكن Python يعطي **`TypeError`** أثناء التشغيل."}, {"t": "rule", "title": "Python يمرر بالقيمة (pass by value)", "text": "المعامل يستقبل **نسخة من قيمة** الوسيط، فإسناد قيمة جديدة له **لا يغيّر** متغير المستدعي. (في C++ وAda يوجد **pass by reference** يغيّر الأصل.)", "code": "def addOne(x):\n    x = x + 1\nn = 5\naddOne(n)\nprint(n)", "out": "5"}, {"t": "h", "text": "إعادة القيم (return)"}, {"t": "rule", "title": "return", "text": "عندما يصل Python لـ `return` **يخرج من الدالة فوراً** ويعيد القيمة لمكان الاستدعاء كنتيجة تعبير. ويمكن إعادة **أكثر من قيمة** نستقبلها بالإسناد المتزامن.", "code": "def square(x):\n    return x * x\nx = 5\nprint(square(x) + square(3))\n\ndef sumDiff(x, y):\n    return x + y, x - y\ns, d = sumDiff(7, 3)\nprint(\"The sum is\", s, \"and the difference is\", d)\n\ndef f():\n    print(1)\n    return\n    print(2)      # never runs\nf()", "out": "34\nThe sum is 10 and the difference is 4\n1"}, {"t": "table", "head": ["نوع الدالة", "طريقة الاستدعاء", "مثال"], "rows": [["**لا تعيد** قيمة", "باسمها ووسائطها **كتعليمة مستقلة**", "`print_stars(25)`"], ["**تعيد** قيمة", "**داخل تعليمة أخرى**: إسناد أو print أو شرط if/while", "`x = count_odds(list)` · `if count_odds(L) > 25:`"]]}, {"t": "rule", "title": "Parameter أم local variable؟", "items": ["المعلومة **تأتي من** دالة أخرى؟ ⇐ **parameter**.", "المعلومة **تذهب إلى** دالة أخرى؟ ⇐ **parameter أو return value**.", "**هذه الدالة فقط** تحتاجها؟ ⇐ **local variable**."]}], "keys": ["الدوال تقلل التكرار وتسهّل الفهم والصيانة، والتعريف وحده لا ينفّذ الدالة.", "خطوات الاستدعاء: توقف المستدعي ← إسناد الوسائط للمعاملات ← تنفيذ الجسم ← العودة لما بعد الاستدعاء.", "Arguments في الاستدعاء وParameters في def، والمطابقة بالموقع والعدد (الخطأ `TypeError`)، والأسماء لا يلزم تطابقها.", "Python يمرر بالقيمة: `addOne(n)` لا يغيّر n.", "`return` تخرج فوراً وتعيد قيمة أو أكثر، والدالة بلا قيمة تُستدعى كتعليمة مستقلة. والمعلومة الخاصة بالدالة فقط = local."]}, {"n": 7, "title": "بنى القرار (Decision Structures)", "goal": "Chapter 7: القرار البسيط والثنائي، والقرار المتعدد بـ elif واستراتيجيات أكبر ثلاث قيم، ومعالجة الاستثناءات.", "blocks": [{"t": "p", "text": "**Control structures** تغيّر التنفيذ التتابعي. و**decision structures** تخلّي البرنامج «يختار» تسلسل تعليمات حسب الحالة."}, {"t": "h", "text": "القرار البسيط والثنائي (if, if-else)"}, {"t": "rule", "title": "القرار البسيط (one-way decision)", "math": "if <condition>:\n    <body>", "after": "الجسم يُنفَّذ **فقط** لو الشرط صحيح، وفي **الحالتين** يكمل التحكم للتعليمة التالية بعد if."}, {"t": "table", "head": ["Python", "رياضيات", "المعنى", "Python", "رياضيات", "المعنى"], "rows": [["`<`", "<", "أصغر", "`>=`", "≥", "أكبر أو يساوي"], ["`<=`", "≤", "أصغر أو يساوي", "`>`", ">", "أكبر"], ["`==`", "=", "**يساوي**", "`!=`", "≠", "**لا يساوي**"]]}, {"t": "code", "code": "print(3 < 4, 3 * 4 < 3 + 4, \"hello\" == \"hello\", \"Hello\" < \"hello\")\ncelsius = 35\nfahrenheit = 9 / 5 * celsius + 32\nprint(fahrenheit, end=\" \")\nif fahrenheit >= 90:\n    print(\"hot\", end=\" \")\nif fahrenheit <= 30:\n    print(\"cold\", end=\" \")", "out": "True False True True\n95.0 hot "}, {"t": "warn", "text": "المساواة **`==`** مش `=`. والشروط نوعها **`bool`** وقيمها `True` و`False`. و`\"Hello\" < \"hello\"` **صحيح** لأن رمز الحرف الكبير أصغر (`ord(\"H\") = 72` و`ord(\"h\") = 104`)."}, {"t": "rule", "title": "القرار الثنائي (two-way: if-else)", "math": "if <condition>:\n    <statements>\nelse:\n    <statements>", "code": "a, b, c = 1, 1, 2\ndiscrim = b * b - 4 * a * c\nif discrim < 0:\n    print(\"no roots\", end=\" \")\nelse:\n    print(\"roots\", end=\" \")\nprint(\"done\")", "out": "no roots done"}, {"t": "warn", "title": "quadratic2: «almost worse than the version that crashes»", "text": "لما استخدمنا `if discrim >= 0:` فقط، المميز السالب يخلّي البرنامج **ينتهي بدون أي رسالة**، والمستخدم ما يعرف إيه الغلط. الحل **if-else** لطباعة رسالة في الحالة الأخرى (لأن الحالتين متنافيتان)."}, {"t": "h", "text": "القرار المتعدد (if-elif-else)"}, {"t": "def", "title": "elif", "text": "**`elif` = `else` متبوعة مباشرة بـ `if`** في كلمة واحدة، بدل التداخل (nesting) لعدة مستويات (قرار خماسي بالتداخل يحتاج 4 مستويات). Python تقيّم الشروط **بالترتيب** وتنفّذ **أول شرط صحيح** وتتخطى الباقي. و**`else` اختيارية**: بدونها ممكن ما يُنفَّذ أي جزء."}, {"t": "code", "code": "x = 75\nif x >= 90:\n    print(\"A\")\nelif x >= 70:\n    print(\"B\")\nelif x >= 50:\n    print(\"C\")\nelse:\n    print(\"F\")\n\na, b, c = 1, 2, 1\ndiscrim = b * b - 4 * a * c\nif discrim < 0:\n    print(\"no roots\")\nelif discrim == 0:\n    print(\"double\", -b / (2 * a))\nelse:\n    print(\"two roots\")", "out": "B\ndouble -1.0", "after": "75 تحقق `>= 70` أولاً فتُطبع B، وما يُنظر لـ `>= 50`. والمميز صفر ⇐ جذر مزدوج $−b/2a$."}, {"t": "table", "head": ["استراتيجية أكبر 3 قيم", "الفكرة", "ملاحظة"], "rows": [["1. **Compare Each to All**", "`if x1 >= x2 and x1 >= x3`…", "مع 5 قيم: 4 شروط كل واحد فيه 4 مقارنات"], ["2. **Decision Tree**", "if-else **متداخلة**", "**مقارنتان بالضبط** دائماً، لكنها أعقد (4 قيم ⇐ 3 مستويات و8 إسنادات)"], ["3. **Sequential Processing**", "نفترض الأول هو الأكبر ونحدّثه", "سهلة التعميم بحلقة (maxn.py)"], ["4. **Use Python**", "`max(x1, x2, x3)`", "دالة مدمجة"]]}, {"t": "code", "code": "x1, x2, x3 = 4, 9, 7\nmax = x1\nif x2 > max:\n    max = x2\nif x3 > max:\n    max = x3\nprint(max)", "out": "9"}, {"t": "h", "text": "معالجة الاستثناءات (try, except)"}, {"t": "p", "text": "قبل الاستثناءات: بعض الدوال تعيد **قيمة خاصة** للخطأ (مثل `otherSqrt` تعيد **−1**)، وكثرة الفحوص تعقّد الخوارزمية. الحل: «نفّذ الخطوات، ولو ظهرت مشكلة عالجها كذا»."}, {"t": "rule", "title": "try / except", "math": "try:\n    <body>\nexcept <ErrorType>:\n    <handler>", "items": ["لا خطأ ⇐ يُتخطى except ويكمل بعد try…except.", "خطأ ⇐ يبحث عن **except بنوع مطابق** وينفذ معالجه.", "عبارات except المتعددة **تعمل مثل elif**، و**except المجردة** في الآخر **مثل else** تلتقط أي خطأ.", "لا except مطابقة ولا مجردة ⇐ البرنامج **يتعطل** ويبلّغ عن الخطأ."]}, {"t": "code", "code": "import math\ntry:\n    x = 10 / 2\n    print(\"ok\", end=\" \")\nexcept ZeroDivisionError:\n    print(\"error\", end=\" \")\nprint(\"end\")\ntry:\n    discRoot = math.sqrt(1 * 1 - 4 * 1 * 1)\nexcept ValueError:\n    print(\"No real roots\")\ntry:\n    math.sqrt(-1)\nexcept ValueError as excObj:\n    print(str(excObj))\ntry:\n    print(5 / 0)\nexcept ValueError:\n    print(\"bad value\")", "out": "ok end\nNo real roots\nmath domain error\nZeroDivisionError: division by zero"}, {"t": "p", "text": "`except ValueError as excObj` تسند **كائن الاستثناء** للمعرّف (الاستثناءات نفسها كائنات). وفي quadratic6 أخطاء أخرى: `NameError` (معرّف بدل رقم) و`TypeError` (مدخلات مش أرقام) و`SyntaxError` (صيغة خاطئة)."}], "keys": ["القرار البسيط: الجسم لو الشرط صحيح ثم التعليمة التالية دائماً. و`!=` لا يساوي و`==` يساوي، و`\"Hello\" < \"hello\"` صحيح.", "quadratic2 «أسوأ من التعطل» لأنه لا يطبع شيئاً مع المميز السالب، والحل if-else.", "elif = else + if، وأول شرط صحيح فقط يُنفَّذ، وelse اختيارية.", "Decision tree: مقارنتان بالضبط، والمعالجة المتسلسلة: افترض الأول أكبر وحدّث.", "except المتعددة مثل elif والمجردة مثل else، وبدون مطابقة يتعطل البرنامج. و`as excObj` يعطي كائن الخطأ، والقيمة الخاصة −1 كانت الطريقة القديمة."]}, {"n": 8, "title": "الحلقات والقيم المنطقية (Loop Structures and Booleans)", "goal": "Chapter 8: الحلقات المحددة وغير المحددة، وأنماط الحلقات التفاعلية والحارسة والمتداخلة، والعوامل المنطقية.", "blocks": [{"t": "h", "text": "الحلقات المحددة وغير المحددة"}, {"t": "table", "head": ["", "`for`", "`while`"], "rows": [["النوع", "**Definite loop** (محددة)", "**Indefinite / conditional loop** (غير محددة)"], ["عدد الدورات", "**معروف عند بدء الحلقة**", "تستمر **ما دام الشرط صحيحاً**"], ["متغير الحلقة", "يُدار **تلقائياً**", "المبرمج **يهيّئه ويزيده** بنفسه"]]}, {"t": "def", "title": "Pre-test loop", "text": "شرط `while` **يُختبر أعلى الحلقة قبل الجسم**، فلو كان خطأ من البداية **لا يُنفَّذ الجسم أبداً**.", "code": "i = 0\nwhile i <= 3:\n    print(i, end=\" \")\n    i = i + 1", "out": "0 1 2 3 ", "after": "وتعادل `for i in range(4)`."}, {"t": "warn", "title": "الحلقة اللانهائية (infinite loop)", "text": "`i = 0` ثم `while i <= 10: print(i)` بدون `i = i + 1`: تبقى i صفراً والشرط صحيح للأبد. الخروج: **Ctrl+C**، ثم Ctrl+Alt+Delete، ثم زر reset."}, {"t": "code", "code": "total1 = 0\ntotal2 = 0.0\nfor x in [4, 5]:\n    total1 = total1 + x\n    total2 = total2 + x\nprint(total1 / 2, total2 / 2)", "out": "4.5 4.5"}, {"t": "warn", "text": "الشرائح قالت إن `sum` يُهيّأ بـ `0.0` «عشان `sum/n` تعطي float»، وده كان لازماً في **Python 2** فقط. في Python 3 الـ `/` تعطي float دائماً."}, {"t": "h", "text": "أنماط الحلقات"}, {"t": "table", "head": ["النمط", "الفكرة"], "rows": [["**Interactive loop**", "نسأل المستخدم بعد كل عنصر: في بيانات أكثر؟ و`moredata` يُهيّأ بـ `\"yes\"` لدخول الحلقة أول مرة"], ["**Sentinel loop**", "نعالج البيانات حتى **قيمة خاصة (sentinel)** تدل على النهاية، ولازم تكون **مميزة** عن البيانات لأنها **لا تُعالج**"], ["**Nested loops**", "حلقة داخل حلقة: الخارجية لكل سطر والداخلية لكل رقم في السطر"]]}, {"t": "tip", "text": "`while moredata[0] == 'y':` تفحص **الحرف الأول** فتقبل أي إجابة تبدأ بـ y مثل `y` و`yes` و`yeah` و`yup`."}, {"t": "rule", "title": "Sentinel loop و priming read", "items": ["نقرأ **العنصر الأول قبل الحلقة**: اسمها **priming read** (تشغّل العملية).", "ما دام العنصر ليس الحارس: عالجه ثم اقرأ التالي.", "لو العنصر الأول هو الحارس تنتهي الحلقة بلا معالجة.", "الحارس قد يكون **عدداً سالباً** (للدرجات)، أو **نصاً فارغاً `\"\"`** (المستخدم يضغط Enter)."], "code": "data = [20, 40, -1, 50]\nk = 0\nsum = 0.0\ncount = 0\nx = data[k]               # priming read\nwhile x >= 0:\n    sum = sum + x\n    count = count + 1\n    k = k + 1\n    x = data[k]\nprint(sum / count, count)", "out": "30.0 2"}, {"t": "rule", "title": "الحلقات المتداخلة", "text": "صمّم الخارجية بدون التفكير في الداخل، ثم الداخلية متجاهلاً الخارجية، ثم ادمجهما مع الحفاظ على الإزاحة.", "code": "lines = [\"1,2,3\", \"4,5\"]\nfor line in lines:\n    count = 0\n    for xStr in line.split(\",\"):\n        count = count + 1\n    print(count, end=\" \")", "out": "3 2 "}, {"t": "h", "text": "العوامل المنطقية (and, or, not)"}, {"t": "table", "head": ["P", "Q", "P and Q", "P or Q", "not P"], "rows": [["T", "T", "**T**", "T", "F"], ["T", "F", "F", "**T**", "F"], ["F", "T", "F", "**T**", "T"], ["F", "F", "F", "F", "T"]]}, {"t": "rule", "title": "التعريف والأولوية", "items": ["`and` صحيح **فقط** لو الطرفان صحيحان، و`or` لو **أحدهما على الأقل**، و`not` **unary** تعكس.", "**الأولوية من الأعلى: `not` ثم `and` ثم `or`**."], "math": "a or not b and c   ≡   (a or ((not b) and c))", "code": "a, b, c = False, True, True\nprint(a or not b and c)", "out": "False"}, {"t": "rule", "title": "Post-test loop (التحقق من المدخلات)", "text": "Python ما فيها حلقة تختبر الشرط **في النهاية**، فنهيّئ الشرط بقيمة تضمن **دخول الحلقة مرة على الأقل**:", "code": "number = -1\nwhile number < 0:\n    number = eval(input(\"Enter a positive number: \"))"}, {"t": "rule", "title": "التعابير المنطقية كقرارات", "items": ["النص **الفارغ** `\"\"` يُعامَل **False**، وأي نص **غير فارغ** **True**.", "`x or y` تعيد x لو كانت «صحيحة»، وإلا تعيد y."], "code": "ans1, ans2 = \"\", \"chocolate\"\nprint(ans1 or \"vanilla\", ans2 or \"vanilla\")\nresponse = \"no\"\nprint(response[0] == \"y\" or \"Y\")", "out": "vanilla chocolate\nY"}, {"t": "warn", "text": "`response[0] == \"y\" or \"Y\"` تُقرأ `(response[0] == \"y\") or (\"Y\")`، و`\"Y\"` نص غير فارغ = **صحيح دائماً**، فالشرط **دائماً صحيح**: خطأ شائع. الصحيح `response[0] == \"y\" or response[0] == \"Y\"`."}], "keys": ["for محددة (العدد معروف عند البدء)، وwhile غير محددة وpre-test (الشرط قبل الجسم، وقد لا يُنفَّذ أبداً).", "نسيان زيادة المتغير ⇐ infinite loop (Ctrl+C). و`0` أو `0.0` كبداية للمجموع لا يفرقان في Python 3.", "Sentinel: قيمة خاصة لا تُعالج، والقراءة الأولى قبل الحلقة = priming read. و`moredata[0] == 'y'` تقبل yes وyeah.", "الأولوية not ثم and ثم or: `False or not True and True` ⇐ `False`. و`and` صحيح فقط لو الاثنان صحيحان.", "`number = -1` قبل حلقة التحقق لضمان دخولها، و`\"\" or \"vanilla\"` ⇐ vanilla، و`== \"y\" or \"Y\"` صحيح دائماً (خطأ شائع)."]}, {"n": 9, "title": "تعريف الأصناف (Defining Classes)", "goal": "Chapter 10: مراجعة الكائنات (instance variables وmethods وattributes)، وكتابة صنف Shape.", "blocks": [{"t": "h", "text": "مراجعة الكائنات (Objects Review)"}, {"t": "def", "title": "مكونات الكائن", "items": ["المعلومات تُخزن في **instance variables** (مثل `center` و`radius` في Circle).", "العمليات اسمها **methods**: دوال «تعيش» داخل الكائن (مثل `draw` و`move`).", "**instance variables + methods = attributes** (خصائص الكائن)."]}, {"t": "def", "title": "الصنف", "en": "Class", "text": "**وصف لما تعرفه نسخه وما تفعله**. كل كائن **instance** من صنف، والصنف يحدد خصائصه. ونقدر نشبّه الصنف بـ **مصنع (factory)** ينتج النسخ عبر **constructor**."}, {"t": "rule", "title": "myCircle = Circle(Point(0,0), 20)", "items": ["تستدعي **constructor** الصنف Circle وتنشئ **نسخة جديدة**.", "تخزن **مرجعاً** إليها في `myCircle`.", "الوسائط تهيّئ instance variables (`center` و`radius`).", "بعدها نستدعي methods: `myCircle.draw(win)` و`myCircle.move(dx, dy)`."]}, {"t": "h", "text": "تعريف صنف (Defining Classes)"}, {"t": "rule", "title": "الصيغة", "math": "class <class-name>:\n    <method-definitions>", "items": ["**`__init__`** هو **constructor** في Python، يُستدعى **تلقائياً** عند `Shape(100, 45)` ويهيّئ `self.x` و`self.y`.", "**`self`** المعامل الأول في كل method، ويشير إلى **الكائن اللي استُدعيت عليه الدالة**."]}, {"t": "code", "code": "class Shape:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n    def area(self):\n        return self.x * self.y\n    def perimeter(self):\n        return 2 * self.x + 2 * self.y\n    def scaleSize(self, scale):\n        self.x = self.x * scale\n        self.y = self.y * scale\n\nrectangle = Shape(100, 45)\nprint(rectangle.area(), rectangle.perimeter())\nrectangle.scaleSize(0.5)\nprint(rectangle.area())", "out": "4500 290\n1125.0"}, {"t": "warn", "text": "`scaleSize(0.5)` تصغّر **كل بُعد** للنصف، فالمساحة تصير **الربع** ($4500 ⇐ 1125.0$) مش النصف. والناتج float لأن الضرب في 0.5."}, {"t": "code", "code": "class Shape:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\na = Shape(2, 3)\nb = Shape(2, 5)\na.x = 10\nprint(a.x, b.x)", "out": "10 2"}, {"t": "p", "text": "**لكل كائن نسخته الخاصة** من instance variables، فتغيير `a.x` ما يأثر في `b.x`."}], "keys": ["instance variables + methods = attributes.", "الصنف وصف لما تعرفه نسخه وتفعله، وكالمصنع ينتج النسخ بالـ constructor.", "`Circle(Point(0,0), 20)` ينشئ كائناً ويخزن مرجعه في myCircle، والرسم يحتاج `draw(win)`.", "`__init__` هو constructor ويُستدعى تلقائياً، و`self` الكائن الذي استُدعيت عليه الدالة.", "Shape(100, 45): المساحة 4500 والمحيط 290، وبعد `scaleSize(0.5)` المساحة 1125.0. ولكل كائن متغيراته الخاصة."]}, {"n": 10, "title": "التصميم الكائني (Object-Oriented Design)", "goal": "Chapter 12: مبادئ OO الثلاثة، والوراثة (subclass وsuperclass) وإعادة التعريف، وتعدد الأشكال.", "blocks": [{"t": "def", "title": "مبادئ OO الثلاثة", "text": "الأسلوب الكائني يساعد في إنتاج برمجيات معقدة **أكثر موثوقية وأقل تكلفة**، ويقوم على: **Encapsulation** (التغليف) و**Polymorphism** (تعدد الأشكال) و**Inheritance** (الوراثة)."}, {"t": "h", "text": "الوراثة (Inheritance)"}, {"t": "def", "title": "الوراثة", "text": "صنف جديد **يستعير السلوك** من صنف آخر. الصنف **اللي يستعير** اسمه **subclass**، و**المستعار منه** اسمه **superclass**. في `class Square(Shape):` الـ subclass هو **Square** والـ superclass هو **Shape**."}, {"t": "code", "code": "class Shape:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n    def area(self):\n        return self.x * self.y\n    def perimeter(self):\n        return 2 * self.x + 2 * self.y\n    def scaleSize(self, scale):\n        self.x = self.x * scale\n        self.y = self.y * scale\n\nclass Square(Shape):\n    def __init__(self, x):\n        self.x = x\n        self.y = x\n\nclass DoubleSquare(Square):\n    def __init__(self, y):\n        self.x = 2 * y\n        self.y = y\n    def perimeter(self):          # overridden\n        return 2 * self.x + 3 * self.y\n\nyourSquare = Square(4)\nprint(yourSquare.area(), yourSquare.perimeter())\nyourSquare.scaleSize(0.5)\nprint(yourSquare.area())\ntwoSquare = DoubleSquare(4)\nprint(twoSquare.area(), twoSquare.perimeter())\ntwoSquare.scaleSize(0.5)\nprint(twoSquare.area())", "out": "16 16\n4.0\n32 28\n8.0"}, {"t": "table", "head": ["الكائن", "x, y", "area (موروثة)", "perimeter"], "rows": [["`Square(4)`", "4, 4", "$4 × 4 = 16$", "موروثة: $2·4 + 2·4 = 16$"], ["`DoubleSquare(4)`", "8, 4", "$8 × 4 = 32$", "**معاد تعريفها**: $2·8 + 3·4 = 28$"], ["بعد `scaleSize(0.5)`", "4.0, 2.0", "$8.0$", "scaleSize **موروثة** من Shape"]]}, {"t": "warn", "text": "في `main()` بالشرائح استُدعيت `yourSquare.scaleSize(0.5)` بدل `twoSquare`، فطُبعت «المساحة الجديدة» لـ DoubleSquare **32** بدون تغيير. لو صغّرنا `twoSquare` فعلاً تصير **8.0**."}, {"t": "h", "text": "تعدد الأشكال (Polymorphism)"}, {"t": "def", "title": "Polymorphism", "text": "حرفياً **«many forms»** (أشكال كثيرة): ما يفعله الكائن استجابةً لرسالة (استدعاء method) **يعتمد على نوعه أو صنفه**. فالسطر الواحد قد يستدعي دوالاً مختلفة من لحظة لأخرى."}, {"t": "rule", "title": "مثال الشرائح", "code": "for obj in objects:\n    obj.draw(win)", "after": "لو `obj` دائرة تُنفَّذ `draw` الخاصة بـ **Circle**، ولو مستطيل فـ `draw` الخاصة بـ **Rectangle**، وهكذا لـ Polygon: **draw الخاصة بصنف كل كائن**."}, {"t": "code", "code": "class Shape:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n    def perimeter(self):\n        return 2 * self.x + 2 * self.y\n\nclass Tri(Shape):\n    def perimeter(self):\n        return 3 * self.x\n\nfor s in [Shape(2, 2), Tri(3, 3)]:\n    print(s.perimeter(), end=\" \")", "out": "8 9 "}], "keys": ["مبادئ OO: Encapsulation وPolymorphism وInheritance.", "subclass يستعير السلوك من superclass: في `Square(Shape)` الـ superclass هو Shape.", "`Square(4)`: area 16 وperimeter 16. `DoubleSquare(4)`: x=8 وy=4، area 32 وperimeter المعاد تعريفه 28.", "الدوال غير المعاد تعريفها موروثة: `scaleSize(0.5)` على DoubleSquare(4) ⇐ مساحة 8.0 (الشرائح طبعت 32 لأنها صغّرت yourSquare).", "Polymorphism = many forms: `obj.draw(win)` ينفّذ draw الخاصة بصنف كل كائن."]}, {"n": 11, "title": "التصميم العودي (Algorithm Design and Recursion)", "goal": "Chapter 13: التعريفات العودية والحالة الأساسية، والدوال العودية: المضروب وفيبوناتشي، والعودية مقابل التكرار.", "blocks": [{"t": "h", "text": "التعريفات العودية (Recursive Definitions)"}, {"t": "def", "title": "Recursive definition", "text": "**وصف لشيء يشير إلى نفسه**. أشهر مثال المضروب:", "math": "n! = 1                 if n = 0\nn! = n × (n − 1)!      otherwise"}, {"t": "ex", "title": "4! بالتعريف", "steps": ["$4! = 4(3!) = 4(3)(2!) = 4(3)(2)(1!)$", "$= 4(3)(2)(1)(0!) = 4(3)(2)(1)(1)$"], "ans": "$24$"}, {"t": "rule", "title": "الحالة الأساسية (base case)", "text": "$0! = 1$ **لا تعتمد** على تعريف المضروب نفسه، فتعطي تعبيراً مغلقاً يُحسب مباشرة. وبسببها التعريف **عودي لكن ليس دائرياً (not circular)**."}, {"t": "rule", "title": "خاصيتا كل تعريف عودي جيد", "items": ["**حالة أساسية واحدة أو أكثر** لا تُطبَّق فيها العودية.", "**كل سلسلة عودية تنتهي** في النهاية عند حالة أساسية."], "after": "أبسط طريقة لتحقيقهما: كل استدعاء يعمل على **نسخة أصغر** من المسألة، وأصغر نسخة تُحل بلا عودية تصير الحالة الأساسية."}, {"t": "h", "text": "الدوال العودية (Recursive Functions)"}, {"t": "code", "code": "def fact(n):\n    if n == 0:              # base case\n        return 1\n    else:\n        return n * fact(n - 1)\nprint(fact(4), fact(10))", "out": "24 3628800", "after": "**كل استدعاء يبدأ من جديد بنسخه الخاصة** من المتغيرات المحلية والمعاملات، فـ `n` في `fact(4)` ما يتداخل مع `n` في `fact(3)`."}, {"t": "rule", "title": "فيبوناتشي", "en": "Fibonacci", "text": "المتتالية $1, 1, 2, 3, 5, 8, …$: تبدأ بواحدين، وكل عدد مجموع العددين قبله.", "math": "fib(n) = 1                          if n < 3\nfib(n) = fib(n − 1) + fib(n − 2)    otherwise"}, {"t": "code", "code": "def fib(n):\n    if n < 3:\n        return 1\n    else:\n        return fib(n - 1) + fib(n - 2)\n\ndef loopfib(n):\n    curr = 1\n    prev = 1\n    for i in range(n - 2):\n        curr, prev = curr + prev, curr\n    return curr\n\nprint([fib(i) for i in range(1, 8)])\nprint(loopfib(7))", "out": "[1, 1, 2, 3, 5, 8, 13]\n13"}, {"t": "warn", "text": "حلقة `loopfib(n)` تدور **n − 2** مرة فقط لأن **أول قيمتين (1 و1) معروفتان مسبقاً**. و`curr, prev = curr + prev, curr` **إسناد متزامن** يحسب القيمتين الجديدتين معاً. مع `loopfib(7)`: 2، 3، 5، 8، 13."}, {"t": "ex", "title": "عدّ تنازلي عودي", "code": "def countdown(n):\n    if n == 0:\n        print(\"go\")\n    else:\n        print(n, end=\" \")\n        countdown(n - 1)\ncountdown(3)", "out": "3 2 1 go"}, {"t": "rule", "title": "العودية مقابل التكرار (Recursion vs. Iteration)", "items": ["**أي شيء يُنجز بحلقة يمكن إنجازه بدالة عودية بسيطة**.", "بعض لغات البرمجة تعتمد **العودية فقط**.", "بعض المسائل **سهلة بالعودية وصعبة جداً بالحلقات**.", "والمضروب يُحسب بالطريقتين: مراكم في حلقة (المحاضرة 3) أو `fact` العودية."]}], "keys": ["التعريف العودي يشير إلى نفسه، مثل $n! = n(n−1)!$.", "$0! = 1$ هي base case، فالتعريف عودي لا دائري.", "كل تعريف عودي جيد: حالة أساسية أو أكثر، وكل سلسلة تنتهي عندها (بالعمل على نسخة أصغر).", "`fact(4) = 24`، وكل استدعاء له نسخه الخاصة من المتغيرات المحلية والمعاملات.", "fib: 1 1 2 3 5 8، و`loopfib(7) = 13` بحلقة تدور n−2 مرة. وأي حلقة يمكن كتابتها عودياً."]}]}</script>
+<div class="top"><div class="top-in">
+  <a class="back" href="index.html#courses">→ المواد</a>
+  <span class="tt" id="tt"></span>
+  <span class="pg" id="pg"></span>
+</div><div class="prog" id="prog"></div></div>
+<main id="app"></main>
+<button class="totop" id="totop" type="button" aria-label="إلى الأعلى">↑</button>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const KEY = "b33-sum-" + D.slug;
+const store = (() => { try { const k = "__t"; localStorage.setItem(k, "1"); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+const doneSet = new Set(JSON.parse((store && store.getItem(KEY)) || "[]"));
+const save = () => store && store.setItem(KEY, JSON.stringify([...doneSet]));
+function el(tag, props, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat(4)) if (k != null && k !== false) n.append(k);
+  return n;
+}
+/* math: text between $...$ ; M[a,b;c,d] matrix, D[..] determinant, x_1 / x_{ij}, x^2 / x^{n-1} */
+function matEl(kind, body) {
+  const rows = body.split(";").map(r => r.split(","));
+  const cols = Math.max(...rows.map(r => r.length));
+  return el("span", {class: "mat " + (kind === "D" ? "det" : "brk")},
+    el("span", {class: "mg", style: `grid-template-columns:repeat(${cols},auto)`}, rows.flat().map(c => el("span", null, mathNodes(c.trim())))));
+}
+function mathNodes(s) {
+  const out = [], re = /([MD])\[([^\]]*)\]|_\{([^}]*)\}|_([A-Za-z0-9])|\^\{([^}]*)\}|\^([A-Za-z0-9])/g;
+  const txt = t => t.replace(/(^|[^A-Za-z])-/g, "$1−");
+  let last = 0, m;
+  while ((m = re.exec(s))) {
+    if (m.index > last) out.push(txt(s.slice(last, m.index)));
+    if (m[1]) out.push(matEl(m[1], m[2]));
+    else if (m[3] != null || m[4] != null) out.push(el("sub", null, mathNodes(m[3] ?? m[4])));
+    else out.push(el("sup", null, mathNodes(m[5] ?? m[6])));
+    last = re.lastIndex;
+  }
+  if (last < s.length) out.push(txt(s.slice(last)));
+  return out;
+}
+/* inline: $math$, `code`, **bold** ; Latin runs are isolated so they read correctly inside Arabic */
+function latin(text) {
+  return String(text).split(/([A-Za-z_#\[{('"<>*.0-9][\x20-\x7E]*[A-Za-z0-9_)\]}'">+*%]|[A-Za-z_])/).map((p, i) => i % 2 ? el("bdi", {class: "l"}, p) : p);
+}
+function rich(text) {
+  return String(text).split(/(\$[^$]+\$|`[^`]+`|\*\*[^*]+\*\*)/).map(part => {
+    if (!part) return null;
+    if (part[0] === "$") return el("span", {class: "m"}, mathNodes(part.slice(1, -1)));
+    if (part[0] === "`") return el("code", {class: "m", style: "font-family:var(--mono);font-size:.9em"}, part.slice(1, -1));
+    if (part.startsWith("**")) return el("strong", null, rich(part.slice(2, -2)));
+    return latin(part);
+  });
+}
+const AR = /[\u0600-\u06FF]/;
+const mblock = src => el("div", {class: "mblock"}, String(src).split("\n").map(l => AR.test(l)
+  ? el("div", {dir: "rtl", class: "ar"}, rich(l))
+  : el("div", null, el("span", {class: "m"}, mathNodes(l)))));
+const LABEL = {def: "📘 تعريف", rule: "📐 قانون", ex: "✏️ مثال محلول", warn: "⚠️ انتبه · فخ شائع في الـMCQ", tip: "💡 فكرة تساعدك"};
+function block(b) {
+  switch (b.t) {
+    case "h": return el("h3", null, rich(b.text));
+    case "p": return el("p", null, rich(b.text));
+    case "list": return el("ul", {class: "pl"}, b.items.map(i => el("li", null, rich(i))));
+    case "math": return mblock(b.text);
+    case "code": return [el("pre", {class: "code"}, b.code), b.out != null && el("pre", {class: "out"}, b.out)];
+    case "table": return el("div", {class: "tw"}, el("table", {style: `min-width:max(100%,${b.head.length * (b.head.length > 6 ? 46 : 112)}px)`},
+      el("thead", null, el("tr", null, b.head.map(h => el("th", null, rich(h))))),
+      el("tbody", null, b.rows.map(r => el("tr", null, r.map(c => el("td", null, rich(c))))))));
+    default: {
+      const kids = [el("div", {class: "lb"}, LABEL[b.t])];
+      if (b.title) kids.push(el("div", {class: "hd"}, rich(b.title), b.en && el("bdi", {class: "en"}, b.en)));
+      if (b.text) kids.push(el("p", null, rich(b.text)));
+      if (b.math) kids.push(mblock(b.math));
+      if (b.items) kids.push(el("ul", {class: "pl"}, b.items.map(i => el("li", null, rich(i)))));
+      if (b.steps) kids.push(el("ol", {class: "steps"}, b.steps.map(s => el("li", null, rich(s)))));
+      if (b.table) kids.push(block({t: "table", head: b.table[0], rows: b.table.slice(1)}));
+      if (b.code) kids.push(el("pre", {class: "code"}, b.code), b.out != null && el("pre", {class: "out"}, b.out));
+      if (b.after) kids.push(el("p", null, rich(b.after)));
+      if (b.ans) kids.push(el("div", {class: "ans"}, "الناتج: ", rich(b.ans)));
+      return el("div", {class: "bx " + b.t}, kids);
+    }
+  }
+}
+function tocItem(L) {
+  return el("li", null, el("a", {href: "#l" + L.n, class: doneSet.has(L.n) ? "done" : null, "data-n": L.n},
+    el("span", {class: "n"}, String(L.n)), el("span", {class: "t"}, rich(L.title)), el("span", {class: "d"}, doneSet.has(L.n) ? "✓ تمت" : "")));
+}
+function lecture(L) {
+  const mark = el("button", {type: "button", "aria-pressed": String(doneSet.has(L.n)), onclick: () => {
+    doneSet.has(L.n) ? doneSet.delete(L.n) : doneSet.add(L.n); save();
+    mark.setAttribute("aria-pressed", String(doneSet.has(L.n))); mark.textContent = doneSet.has(L.n) ? "✓ خلّصت المحاضرة دي" : "علّمها كمكتملة";
+    document.querySelector(".toc ol").replaceWith(el("ol", null, D.lectures.map(tocItem)));
+  }}, doneSet.has(L.n) ? "✓ خلّصت المحاضرة دي" : "علّمها كمكتملة");
+  return el("section", {class: "lec", id: "l" + L.n, "data-title": L.title},
+    el("div", {class: "lec-h"}, el("span", {class: "n"}, String(L.n)), el("div", null, el("h2", null, rich(L.title)), L.goal && el("p", null, rich(L.goal)))),
+    L.blocks.map(block),
+    L.keys && el("div", {class: "keys"}, el("h4", null, "🎯 أهم ما يُسأل عنه في هذه المحاضرة"), el("ol", null, L.keys.map(k => el("li", null, rich(k))))),
+    el("div", {class: "lec-f"}, mark, el("a", {href: D.slug + "-trainer.html"}, "اختبر نفسك في المدرب ←")));
+}
+const app = document.getElementById("app");
+const nBlocks = D.lectures.reduce((a, L) => a + L.blocks.length, 0);
+app.append(...[
+  el("section", {class: "cover"},
+    el("small", null, "BATCH 33 · SUMMARY"),
+    el("h1", null, "ملخص " + D.title),
+    el("div", {class: "en"}, D.en),
+    el("p", null, rich(D.intro)),
+    el("div", {class: "meta"}, el("span", null, D.lectures.length + " محاضرات"), el("span", null, "مطابق لبنك الأسئلة"), D.meta && D.meta.map(m => el("span", null, m))),
+    el("div", {class: "legend"}, [["def", "تعريف"], ["rule", "قانون"], ["ex", "مثال محلول"], ["warn", "فخ شائع"], ["tip", "فكرة"]].map(([k, t]) => el("span", null, el("i", {style: `background:var(--${k})`}), t)))),
+  el("nav", {class: "toc", "aria-label": "الفهرس"}, el("h2", null, "الفهرس"), el("ol", null, D.lectures.map(tocItem))),
+  D.lectures.map(lecture),
+  el("section", {class: "end"}, el("b", null, "خلصت الملخص؟ ممتاز 👏"), el("p", {style: "color:var(--mute);margin:4px 0 0"}, "ثبّت المعلومة بالتدريب على الأسئلة"),
+    el("div", {class: "row"}, el("a", {class: "pri", href: D.slug + "-trainer.html"}, "مدرب الامتحان"), el("a", {href: D.slug + "-bank.html"}, "بنك الأسئلة"), el("a", {href: D.slug + "-summary.pdf", download: ""}, "تنزيل الملخص PDF"))),
+  el("footer", null, el("p", null, "ملخص مراجعة للمساعدة في الاستعداد، ولا يغني عن المرجع الأصلي."), el("p", null, el("b", null, "جميع الحقوق محفوظة لإدارة البرنامج الأكاديمي ولـ "), el("bdi", {class: "l"}, el("b", null, "Batch 33"))))].flat());
+/* top bar: current lecture + reading progress */
+const tt = document.getElementById("tt"), pg = document.getElementById("pg"), prog = document.getElementById("prog"), totop = document.getElementById("totop");
+tt.textContent = "ملخص " + D.title;
+const secs = [...document.querySelectorAll(".lec")];
+let raf = 0;
+function onScroll() {
+  raf = 0;
+  const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+  prog.style.width = (max > 0 ? Math.min(100, 100 * h.scrollTop / max) : 0) + "%";
+  let cur = null; for (const s of secs) if (s.getBoundingClientRect().top < 90) cur = s;
+  tt.textContent = cur ? cur.dataset.title : "ملخص " + D.title;
+  pg.textContent = cur ? `${secs.indexOf(cur) + 1}/${secs.length}` : "";
+  totop.classList.toggle("on", h.scrollTop > 600);
+}
+addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(onScroll); }, {passive: true});
+totop.addEventListener("click", () => scrollTo({top: 0}));
+onScroll();
+</script>
+<!-- b33-feedback -->
+<style>
+.b33fb-fab{position:fixed;left:12px;bottom:14px;z-index:40;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid #2e5b62;background:rgba(14,29,36,.92);color:#cfe9ec;font:700 .82rem Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.35);cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.b33fb-fab:hover{border-color:#4fc1cb;color:#fff}
+.b33fb-ov{position:fixed;inset:0;z-index:60;background:rgba(3,8,11,.72);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+@media(min-width:640px){.b33fb-ov{align-items:center}}
+.b33fb{width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:18px;border:1px solid #2e5b62;background:linear-gradient(160deg,#0e1d24,#132a31);color:#dce7eb;font-family:Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;direction:rtl;text-align:right;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.b33fb-bar{display:flex;align-items:center;gap:6px;padding:9px 14px;border-bottom:1px solid #22414a;background:#0a161c;font:600 .74rem ui-monospace,Consolas,monospace;color:#93a8b0;direction:ltr}
+.b33fb-bar i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.b33fb-bar span{margin-left:auto}
+.b33fb-in{padding:14px 16px 16px}
+.b33fb h3{margin:0 0 4px;font-size:1.08rem;color:#fff}
+.b33fb p.s{margin:0 0 12px;color:#93a8b0;font-size:.86rem;line-height:1.7}
+.b33fb-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.b33fb-k button{min-height:62px;border-radius:12px;border:1px solid #2a3e47;background:#16242b;color:#dce7eb;font:700 .82rem Cairo,"Noto Sans Arabic",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px}
+.b33fb-k button b{font-size:1.2rem;line-height:1}
+.b33fb-k button[aria-pressed="true"]{border-color:#4fc1cb;background:#123238;color:#fff;box-shadow:0 0 0 1px #4fc1cb inset}
+.b33fb-q{margin:0 0 10px;padding:10px 12px;border-radius:10px;border:1px dashed #3a5a63;background:#0b171c;font-size:.84rem;color:#b8cdd3;max-height:110px;overflow:auto;white-space:pre-wrap}
+.b33fb-q small{display:block;color:#4fc1cb;font-weight:700;margin-bottom:2px}
+.b33fb label{display:block;margin:8px 0 4px;font-size:.84rem;font-weight:700;color:#cfe0e5}
+.b33fb textarea,.b33fb input{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid #2a3e47;background:#0b171c;color:#eef6f8;font:500 .95rem Cairo,"Noto Sans Arabic",sans-serif;padding:10px 12px}
+.b33fb textarea{min-height:110px;resize:vertical;line-height:1.7}
+.b33fb textarea:focus,.b33fb input:focus{outline:none;border-color:#4fc1cb}
+.b33fb-row{display:flex;gap:8px;margin-top:14px}
+.b33fb-row button{flex:1;min-height:46px;border-radius:12px;font:800 .95rem Cairo,"Noto Sans Arabic",sans-serif;cursor:pointer;border:1px solid #2a3e47;background:#16242b;color:#dce7eb}
+.b33fb-row .go{background:linear-gradient(135deg,#4fc1cb,#37b39d);color:#062528;border:0}
+.b33fb-row .go:disabled{opacity:.55;cursor:wait}
+.b33fb-msg{margin:10px 0 0;font-size:.86rem;min-height:1.2em}
+.b33fb-msg.err{color:#ff9a8a}.b33fb-msg.ok{color:#37f2a0}
+.b33fb-done{text-align:center;padding:18px 6px 6px}
+.b33fb-done b{display:block;font-size:2.2rem}
+body::after{content:"";display:block;height:64px}
+</style>
+<script>
+(function () {
+  if (window.B33FB) return;
+  var URL_ = "https://jpkroxvpeqkxbxzfapgy.supabase.co/rest/v1/platform_feedback";
+  var KEY = "sb_publishable_TdLtIoE4jhvBqiktAIqSrQ_ip27qLLA";
+  var KINDS = [["error", "⚠️", "خطأ في سؤال"], ["suggestion", "💡", "اقتراح"], ["comment", "💬", "تعليق"]];
+  function h(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    for (var k in attrs || {}) { if (k === "text") e.textContent = attrs[k]; else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); }
+    (kids || []).forEach(function (c) { if (c) e.append(c); });
+    return e;
+  }
+  function currentQuestion() {
+    var o = document.querySelector(".opt, .tf-yes");
+    if (!o) return "";
+    var card = o.closest(".card") || o.parentElement && o.parentElement.parentElement;
+    if (!card) return "";
+    var parts = [];
+    var meta = card.querySelector(".qhead .mute, p.mute"); if (meta) parts.push(meta.innerText.trim());
+    var q = card.querySelector("h2, h3, .stmt"); if (q) parts.push(q.innerText.trim());
+    card.querySelectorAll("pre, .code").forEach(function (c) { if (parts.join("").length < 1200) parts.push(c.innerText.trim()); });
+    return parts.join("\n").slice(0, 1400);
+  }
+  function source() { try { return window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() ? "app" : "web"; } catch (e) { return "web"; } }
+  function pageName() { var p = location.pathname.split("/").pop() || "index.html"; return (p + (location.hash || "")).slice(0, 120); }
+  function open(opts) {
+    opts = opts || {};
+    if (document.querySelector(".b33fb-ov")) return;
+    var q = opts.noQuestion ? "" : currentQuestion();
+    var kind = opts.kind || (q ? "error" : "suggestion");
+    var ov, ta, contact, msg, send;
+    var kbtns = KINDS.map(function (k) {
+      return h("button", {type: "button", "data-k": k[0], "aria-pressed": String(k[0] === kind), onclick: function () { kind = k[0]; kbtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.k === kind)); }); ta.placeholder = ph(); }}, [h("b", {text: k[1]}), h("span", {text: k[2]})]);
+    });
+    function ph() { return kind === "error" ? "وضّح الخطأ: الإجابة الصحيحة في رأيك، أو المشكلة في صياغة السؤال..." : kind === "suggestion" ? "اكتب اقتراحك لتحسين المنصة أو التطبيق..." : "اكتب تعليقك أو رأيك..."; }
+    function close() { ov.remove(); document.removeEventListener("keydown", esc); }
+    function esc(e) { if (e.key === "Escape") close(); }
+    ta = h("textarea", {maxlength: "2000", placeholder: ph(), id: "b33fb-text"});
+    contact = h("input", {maxlength: "120", placeholder: "اختياري: اسمك أو رقمك لو حابب نرد عليك", id: "b33fb-contact"});
+    msg = h("p", {class: "b33fb-msg", role: "status"});
+    send = h("button", {type: "button", class: "go", id: "b33fb-send", onclick: submit, text: "إرسال"});
+    var body = h("div", {class: "b33fb-in"}, [
+      h("h3", {text: "راسل إدارة البرنامج الأكاديمي"}),
+      h("p", {class: "s", text: "بلّغ عن خطأ، أو أرسل اقتراحاً أو تعليقاً. رسالتك بتوصل للإدارة مباشرة."}),
+      h("div", {class: "b33fb-k", role: "group", "aria-label": "نوع الرسالة"}, kbtns),
+      q ? h("div", {class: "b33fb-q"}, [h("small", {text: "السؤال المعروض الآن (بيتم إرساله مع رسالتك)"}), document.createTextNode(q)]) : null,
+      h("label", {for: "b33fb-text", text: "رسالتك"}), ta,
+      h("label", {for: "b33fb-contact", text: "للتواصل (اختياري)"}), contact,
+      msg,
+      h("div", {class: "b33fb-row"}, [send, h("button", {type: "button", onclick: close, text: "إلغاء"})])]);
+    var box = h("div", {class: "b33fb", role: "dialog", "aria-modal": "true", "aria-label": "راسل الإدارة"}, [
+      h("div", {class: "b33fb-bar"}, [h("i", {style: "background:#ff5f57"}), h("i", {style: "background:#febc2e"}), h("i", {style: "background:#28c840"}), h("span", {text: "feedback.sh"})]), body]);
+    ov = h("div", {class: "b33fb-ov", onclick: function (e) { if (e.target === ov) close(); }}, [box]);
+    document.body.append(ov); document.addEventListener("keydown", esc);
+    setTimeout(function () { ta.focus(); }, 50);
+    function submit() {
+      var text = ta.value.trim();
+      if (text.length < 2) { msg.className = "b33fb-msg err"; msg.textContent = "اكتب رسالتك أولاً."; ta.focus(); return; }
+      var last = +(localStorage.getItem("b33-fb-last") || 0);
+      if (Date.now() - last < 20000) { msg.className = "b33fb-msg err"; msg.textContent = "انتظر ثواني قليلة قبل إرسال رسالة جديدة."; return; }
+      if (!navigator.onLine) { msg.className = "b33fb-msg err"; msg.textContent = "ما في اتصال بالإنترنت. أعد المحاولة لما يرجع النت."; return; }
+      send.disabled = true; send.textContent = "جاري الإرسال..."; msg.textContent = "";
+      fetch(URL_, {method: "POST", headers: {"apikey": KEY, "Content-Type": "application/json", "Prefer": "return=minimal"},
+        body: JSON.stringify({kind: kind, page: pageName(), question: q || null, message: text, contact: contact.value.trim() || null, source: source()})})
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          try { localStorage.setItem("b33-fb-last", String(Date.now())); } catch (e) {}
+          try { window.gtag && gtag("event", "feedback_sent", {kind: kind}); } catch (e) {}
+          body.replaceChildren(h("div", {class: "b33fb-done"}, [h("b", {text: "🤍"}), h("h3", {text: "وصلت رسالتك، شكراً ليك"}), h("p", {class: "s", text: "الإدارة بتراجعها في أقرب وقت."})]),
+            h("div", {class: "b33fb-row"}, [h("button", {type: "button", class: "go", onclick: close, text: "تمام"})]));
+        })
+        .catch(function () { send.disabled = false; send.textContent = "إرسال"; msg.className = "b33fb-msg err"; msg.textContent = "ما قدرنا نرسل الرسالة. تأكد من النت وجرّب تاني."; });
+    }
+  }
+  window.B33FB = {open: open};
+  function fab() {
+    if (document.body.dataset.b33fb === "inline") return;
+    var b = h("button", {type: "button", class: "b33fb-fab", "aria-label": "بلّغ عن خطأ أو أرسل اقتراحاً", onclick: function () { open(); }}, [document.createTextNode("⚑ بلّغ / اقترح")]);
+    document.body.append(b);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fab); else fab();
+})();
+</script>
+
+<script>
+/* Android hardware back button (app only): step back inside the app instead of closing it */
+(function () {
+  var C = window.Capacitor;
+  if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;
+  var P = C.Plugins && C.Plugins.App;
+  var listen = P && P.addListener ? function (fn) { return P.addListener("backButton", fn); }
+             : C.addListener ? function (fn) { return C.addListener("App", "backButton", fn); } : null;
+  var exitApp = function () { if (P && P.exitApp) P.exitApp(); else if (C.nativeCallback) C.nativeCallback("App", "exitApp", {}); };
+  if (!listen) return;
+  var App = {addListener: function (_e, fn) { return listen(fn); }, exitApp: exitApp};
+  var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  var screen = null, arcadeHome = false;
+  if (typeof window.render === "function" && !/^index\.html$|arcade\.html$/.test(page)) {
+    var r = window.render;
+    window.render = function (name) { screen = name; return r.apply(this, arguments); };
+  }
+  if (page === "arcade.html" && typeof window.home === "function" && typeof window.show === "function") {
+    var h = window.home, s = window.show;
+    window.show = function () { arcadeHome = false; return s.apply(this, arguments); };
+    window.home = function () { var v = h.apply(this, arguments); arcadeHome = true; return v; };
+    arcadeHome = true;
+  }
+  var lastPress = 0;
+  function toast(msg) {
+    var t = document.getElementById("b33-back-toast");
+    if (!t) {
+      t = document.createElement("div"); t.id = "b33-back-toast";
+      t.style.cssText = "position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9999;padding:10px 18px;border-radius:999px;background:rgba(10,20,26,.94);border:1px solid #2e5b62;color:#dce7eb;font:600 14px Cairo,'Noto Sans Arabic',Tahoma,sans-serif;direction:rtl;transition:opacity .25s;pointer-events:none";
+      document.body.appendChild(t);
+    }
+    t.textContent = msg; t.style.opacity = "1";
+    clearTimeout(t._h); t._h = setTimeout(function () { t.style.opacity = "0"; }, 1800);
+  }
+  function closeOverlay() {
+    var o = document.querySelector(".b33fb-ov, .soon-ov, .ov, [role=dialog][aria-modal=true]");
+    if (!o) return false;
+    var no = o.querySelector("#ask-no"); if (no) no.click(); else o.remove();
+    return true;
+  }
+  function toHub(hash) { location.href = "index.html#" + hash; }
+  App.addListener("backButton", function () {
+    if (closeOverlay()) return;
+    if (page === "index.html" || page === "") {
+      var enter = document.getElementById("enter");
+      var route = location.hash.replace("#", "").split("/")[0];
+      if (!(enter && enter.offsetParent) && route && route !== "home" && typeof window.go === "function") { window.go("home"); return; }
+      var now = Date.now();
+      if (now - lastPress < 2000) { App.exitApp(); return; }
+      lastPress = now; toast("اضغط رجوع مرة تانية للخروج من التطبيق"); return;
+    }
+    if (page === "arcade.html") {
+      if (!arcadeHome && typeof window.home === "function") { window.home(); scrollTo(0, 0); return; }
+      toHub("home"); return;
+    }
+    if (/-summary\.html$/.test(page)) { toHub("courses"); return; }
+    if (/-(trainer|bank)\.html$/.test(page)) {
+      if (!screen || screen === "home" || screen === "welcome") { toHub("courses"); return; }
+      var home = window.showHome;
+      if (typeof home !== "function") { toHub("courses"); return; }
+      if (/^(exam|quiz|practice)$/.test(screen) && typeof window.ask === "function") {
+        window.ask(screen === "practice" ? "ترجع للرئيسية وتوقف التدريب؟" : "ترجع للرئيسية؟ إجاباتك في الامتحان محفوظة وتقدر تكمّله بعدين.", "نعم، ارجع", function () { home(); scrollTo(0, 0); });
+        return;
+      }
+      home(); scrollTo(0, 0); return;
+    }
+    toHub("home");
+  });
+})();
+</script>
+<script>
+/* App only: confirm the bundle loaded, count app visits, and pull updates from the platform when online */
+(function () {
+  var C = window.Capacitor;
+  if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;
+  var REMOTE = "https://batch33-ap.github.io/Batch-33/app/";
+  function U(m, o) {
+    var P = C.Plugins && C.Plugins.CapacitorUpdater;
+    if (P && typeof P[m] === "function") return P[m](o || {});
+    if (C.nativePromise) return C.nativePromise("CapacitorUpdater", m, o || {});
+    return Promise.reject(new Error("no updater"));
+  }
+  U("notifyAppReady").catch(function () {});
+  try { if (!sessionStorage.getItem("b33-open")) { sessionStorage.setItem("b33-open", "1"); window.gtag && gtag("event", "app_open"); } } catch (e) {}
+  var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  if (page !== "index.html") return;
+  function parts(v) { return String(v || "0").split(".").map(function (x) { return parseInt(x, 10) || 0; }); }
+  function newer(a, b) { var x = parts(a), y = parts(b); for (var i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; }
+  function toast(id) {
+    if (document.getElementById("b33-upd")) return;
+    var t = document.createElement("div"); t.id = "b33-upd"; t.setAttribute("role", "status");
+    t.style.cssText = "position:fixed;left:12px;right:12px;bottom:84px;z-index:9998;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(10,24,30,.96);border:1px solid #37f2a0;color:#dce7eb;font:600 14px Cairo,'Noto Sans Arabic',Tahoma,sans-serif;direction:rtl;box-shadow:0 10px 30px rgba(0,0,0,.45)";
+    var m = document.createElement("span"); m.style.flex = "1"; m.textContent = "✓ نزل تحديث جديد للتطبيق. بيتطبق تلقائياً المرة الجاية، أو طبّقه الآن.";
+    var b = document.createElement("button"); b.type = "button"; b.textContent = "تطبيق الآن";
+    b.style.cssText = "flex:0 0 auto;min-height:38px;padding:0 14px;border-radius:10px;border:0;background:linear-gradient(135deg,#37f2a0,#4fc1cb);color:#062528;font:800 14px Cairo,'Noto Sans Arabic',sans-serif";
+    b.onclick = function () { b.disabled = true; b.textContent = "..."; U("set", {id: id}).catch(function () { t.remove(); }); };
+    var x = document.createElement("button"); x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", "إخفاء");
+    x.style.cssText = "flex:0 0 auto;width:34px;height:34px;border:0;background:transparent;color:#93a8b0;font-size:20px";
+    x.onclick = function () { t.remove(); };
+    t.append(m, b, x); document.body.appendChild(t);
+  }
+  function check() {
+    if (!navigator.onLine) return;
+    var local;
+    fetch("bundle-version.json", {cache: "no-store"}).then(function (r) { return r.json(); }).then(function (l) {
+      local = l;
+      return fetch(REMOTE + "app-version.json?t=" + Date.now(), {cache: "no-store"}).then(function (r) { return r.ok ? r.json() : null; });
+    }).then(function (remote) {
+      if (!remote || !remote.version || !Array.isArray(remote.manifest) || !newer(remote.version, local.version)) return;
+      var tried = ""; try { tried = sessionStorage.getItem("b33-upd-try") || ""; } catch (e) {}
+      if (tried === remote.version) return;
+      try { sessionStorage.setItem("b33-upd-try", remote.version); } catch (e) {}
+      var cur = null;
+      return U("current").then(function (c) { cur = c && c.bundle; return U("download", {url: REMOTE, version: remote.version, manifest: remote.manifest}); })
+        .then(function (b) {
+          return U("next", {id: b.id}).then(function () {
+            try { window.gtag && gtag("event", "app_update", {version: remote.version}); } catch (e) {}
+            U("list").then(function (l) { (l && l.bundles || []).forEach(function (x) { if (x.id !== b.id && (!cur || x.id !== cur.id) && x.id !== "builtin") U("delete", {id: x.id}).catch(function () {}); }); }).catch(function () {});
+            toast(b.id);
+          });
+        });
+    }).catch(function () {});
+  }
+  if (document.readyState === "complete") setTimeout(check, 1500); else addEventListener("load", function () { setTimeout(check, 1500); });
+  addEventListener("online", function () { setTimeout(check, 1500); });
+})();
+</script>
+</body>
+</html>

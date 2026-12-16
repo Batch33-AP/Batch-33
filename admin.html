@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://api.github.com https://jpkroxvpeqkxbxzfapgy.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Batch 33 · لوحة التحكم</title>
+<style>
+:root{color-scheme:dark;--bg:#0f191e;--bg2:#070d12;--card:#16242b;--card2:#1b2c34;--ink:#dce7eb;--mute:#93a8b0;--line:#2a3e47;--main:#4fc1cb;--on-main:#062528;--neon:#37f2a0;--gold:#e6c35c;--red:#ff8a7a;--mono:ui-monospace,"Cascadia Code",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#10303a 0%,var(--bg) 55%) fixed;color:var(--ink);font-family:Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;font-size:15px;line-height:1.7;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--main);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px 110px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.mono{font-family:var(--mono)}
+/* top */
+.top{display:flex;align-items:center;gap:10px;padding:10px 0 14px}
+.logo{width:40px;height:40px;border-radius:11px;box-shadow:0 0 16px rgba(55,242,160,.25)}
+.top h1{margin:0;font-size:1.1rem;line-height:1.2}
+.top small{display:block;font-family:var(--mono);color:var(--main);font-size:.7rem;letter-spacing:.08em;direction:ltr;text-align:right}
+.top .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:rgba(7,13,18,.5);font-size:.74rem;color:var(--mute)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--neon);box-shadow:0 0 8px var(--neon)}
+.pill.demo i{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.ghost{border:1px solid var(--line);background:transparent;border-radius:10px;padding:6px 12px;cursor:pointer;color:var(--mute);font-size:.82rem}
+.ghost:hover{color:#fff;border-color:var(--main)}
+/* term card */
+.term{border-radius:16px;border:1px solid #2e5b62;background:linear-gradient(160deg,#0e1d24,#132a31);overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.25);margin:0 0 14px}
+.bar{display:flex;align-items:center;gap:6px;padding:8px 14px;border-bottom:1px solid #22414a;background:#0a161c;font:600 .74rem var(--mono);color:var(--mute);direction:ltr}
+.bar i{width:10px;height:10px;border-radius:50%}
+.bar i:nth-child(1){background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar span{margin-left:auto}
+.in{padding:16px}
+h2{margin:0 0 4px;font-size:1.08rem}
+h3{margin:14px 0 6px;font-size:.95rem}
+.sub{margin:0 0 12px;color:var(--mute);font-size:.86rem}
+label{display:block;margin:10px 0 4px;font-size:.84rem;font-weight:700;color:#cfe0e5}
+input,select,textarea{width:100%;border-radius:10px;border:1px solid var(--line);background:#0b171c;color:#eef6f8;padding:9px 12px}
+textarea{min-height:96px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--main)}
+.hint{font-size:.76rem;color:var(--mute);margin:4px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:800}
+.btn:hover{border-color:var(--main)}
+.btn.pri{background:linear-gradient(135deg,var(--main),#37b39d);color:var(--on-main);border:0}
+.btn.pri:disabled{opacity:.5;cursor:not-allowed}
+.btn.dang{color:var(--red);border-color:#5a2c2a;background:#22161a}
+.btn.sm{min-height:34px;padding:0 10px;font-size:.8rem;border-radius:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row > *{flex:0 0 auto}
+.grow{flex:1 1 160px !important}
+.err{color:var(--red);font-size:.86rem;min-height:1.2em;margin:8px 0 0}
+/* tabs */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.tabs button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:rgba(22,36,43,.7);cursor:pointer;font-weight:700;font-size:.86rem;color:var(--mute)}
+.tabs button[aria-selected="true"]{color:var(--on-main);background:var(--main);border-color:var(--main)}
+.badge{display:inline-flex;min-width:20px;height:20px;padding:0 6px;border-radius:99px;align-items:center;justify-content:center;background:var(--red);color:#2a0b07;font-size:.72rem;font-weight:800}
+/* chips */
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#0b171c;cursor:pointer;font-weight:700;font-size:.84rem}
+.chips button[aria-pressed="true"]{border-color:var(--main);background:#123238;color:#fff;box-shadow:0 0 0 1px var(--main) inset}
+/* list items */
+.item{border:1px solid var(--line);background:rgba(7,13,18,.45);border-radius:12px;padding:12px;margin:0 0 10px}
+.item .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.76rem;color:var(--mute);margin:0 0 6px}
+.item p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:.72rem;font-weight:800;border:1px solid var(--line)}
+.tag.error{color:#ffb86b;border-color:#6a4a2a}.tag.suggestion{color:var(--neon);border-color:#22604a}.tag.comment{color:#a9c8ff;border-color:#33507a}
+.tag.new{color:#2a0b07;background:var(--red);border-color:var(--red)}.tag.done{color:var(--mute)}
+.q{margin:8px 0 0;padding:8px 10px;border-radius:9px;border:1px dashed #3a5a63;background:#0b171c;font-size:.82rem;color:#b8cdd3;white-space:pre-wrap;max-height:140px;overflow:auto}
+.empty{padding:24px 10px;text-align:center;color:var(--mute)}
+/* announcement preview */
+.ann{position:relative;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:1px solid #2e5b62;background:linear-gradient(135deg,#0f2a30,#16242b)}
+.ann.important{border-color:#8a5a2b;background:linear-gradient(135deg,#2b1d10,#1e1a16)}
+.ann.celebrate{border-color:#5b4c8a;background:linear-gradient(135deg,#1d1a2e,#16242b)}
+.ann b.i{font-size:1.3rem;line-height:1.4}
+.ann small{display:block;font-size:.72rem;font-weight:800;color:var(--main)}
+.ann.important small{color:#ffb86b}.ann.celebrate small{color:#c9b6ff}
+.ann p{margin:2px 0 0;font-weight:700;white-space:pre-line;overflow-wrap:anywhere}
+.ann.off{opacity:.45}
+/* exams */
+.ex{border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 0 8px;background:rgba(7,13,18,.45)}
+.ex .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ex .g label{margin:0 0 2px;font-size:.74rem}
+@media(min-width:620px){.ex .g{grid-template-columns:1fr 1fr 1fr}}
+.slot{margin-top:6px;padding:8px;border-radius:10px;background:#0b171c;border:1px solid #20343c}
+.slot b{font-size:.74rem;color:var(--main);font-family:var(--mono)}
+.slot .g{grid-template-columns:1fr 1fr}
+/* publish bar */
+.pub{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(7,13,18,.92);border-top:1px solid #22414a;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transform:translateY(110%);transition:transform .25s ease}
+.pub.on{transform:none}
+.pub .wrapb{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.pub p{margin:0;flex:1;font-size:.84rem;color:var(--gold)}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:50;max-width:92vw;padding:10px 16px;border-radius:12px;background:#0f2a30;border:1px solid var(--main);font-weight:700;font-size:.88rem;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast.bad{border-color:var(--red);background:#2a1614}
+.ov{position:fixed;inset:0;z-index:40;background:rgba(3,8,11,.72);display:flex;align-items:center;justify-content:center;padding:14px}
+.ov .term{max-width:420px;width:100%}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:0 0 12px}
+.stat div{border:1px solid var(--line);border-radius:12px;padding:10px;background:rgba(7,13,18,.45);text-align:center}
+.stat b{display:block;font-size:1.4rem;color:var(--neon);font-family:var(--mono)}
+.stat span{font-size:.76rem;color:var(--mute)}
+ol.steps{margin:6px 0 0;padding-inline-start:20px;font-size:.88rem}
+ol.steps li{margin:0 0 6px}
+a{color:var(--main)}
+</style>
+</head>
+<body>
+<div class="wrap" id="root"></div>
+<script>
+"use strict";
+const REPO = "Batch33-AP/Batch-33", FILE = "site-config.json";
+const SUPA = "https://jpkroxvpeqkxbxzfapgy.supabase.co/rest/v1/rpc/", SKEY = "sb_publishable_TdLtIoE4jhvBqiktAIqSrQ_ip27qLLA";
+const COURSES = [["python","لغة برمجة 2 (بايثون)"],["programming-methods","طرائق البرمجة"],["data-structures","بنية البيانات 1"],["linear-algebra","الجبر الخطي"],["statistics","مقدمة الإحصاء"],["physics","فيزياء 3"],["it-principles","مبادئ تقانة المعلومات"],["information-systems","مبادئ نظم المعلومات"],["arabic","اللغة العربية المتخصصة"],["management","مبادئ الإدارة"],["islamic-thought","الفكر الإسلامي والمفاهيم المعاصرة"],["logic","المنطق الرياضي"],["english","اللغة الإنجليزية (E103)"]];
+const SESSIONS = ["الجلسة الأولى", "الجلسة الثانية", "الجلسة الثالثة"];
+const KIND_AR = {error: "خطأ في سؤال", suggestion: "اقتراح", comment: "تعليق"};
+const root = document.getElementById("root");
+let S = {token: "", key: "", demo: false, cfg: null, saved: "", sha: "", tab: "ann", fb: null, fbFilter: "new"};
+
+function el(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const k in props || {}) {
+    const v = props[k];
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else if (k === "value") e.value = v; else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat(5)) if (c != null && c !== false) e.append(c.nodeType ? c : String(c));
+  return e;
+}
+const term = (name, ...kids) => el("section", {class: "term"}, el("div", {class: "bar"}, el("i"), el("i"), el("i"), el("span", null, name)), el("div", {class: "in"}, kids));
+function toast(msg, bad) { document.querySelectorAll(".toast").forEach(x => x.remove()); const t = el("div", {class: "toast" + (bad ? " bad" : ""), role: "status"}, msg); document.body.append(t); setTimeout(() => t.remove(), 3600); }
+function ask(msg, yesLabel, onYes) {
+  const ov = el("div", {class: "ov"});
+  ov.append(term("confirm.sh", el("p", {style: "margin:0 0 14px;font-weight:700"}, msg),
+    el("div", {class: "row"}, el("button", {class: "btn dang", onclick: () => { ov.remove(); onYes(); }}, yesLabel), el("button", {class: "btn", onclick: () => ov.remove()}, "إلغاء"))));
+  document.body.append(ov);
+}
+const ls = {get: k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }, set: (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} }};
+const today = () => new Date().toLocaleDateString("en-CA", {timeZone: "Africa/Khartoum"});
+const dayName = d => new Date(d + "T12:00:00+02:00").toLocaleDateString("ar-u-nu-latn", {weekday: "long", timeZone: "Africa/Khartoum"});
+const b64 = s => btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), c => c.charCodeAt(0)));
+const dirty = () => S.cfg && JSON.stringify(S.cfg) !== S.saved;
+
+/* ---------- GitHub ---------- */
+async function gh(path, opts = {}) {
+  const r = await fetch("https://api.github.com/repos/" + REPO + path, Object.assign({}, opts, {headers: Object.assign({"Accept": "application/vnd.github+json", "Authorization": "Bearer " + S.token, "X-GitHub-Api-Version": "2022-11-28"}, opts.headers || {})}));
+  if (!r.ok) { const e = new Error("GitHub " + r.status); e.status = r.status; throw e; }
+  return r.json();
+}
+async function loadCfg() {
+  if (S.demo) { const r = await fetch("site-config.json?t=" + Date.now(), {cache: "no-store"}); S.cfg = await r.json(); S.sha = "demo"; }
+  else { const j = await gh("/contents/" + FILE + "?ref=main&t=" + Date.now()); S.cfg = JSON.parse(unb64(j.content)); S.sha = j.sha; }
+  S.cfg.announcements = S.cfg.announcements || []; S.cfg.exams = S.cfg.exams || {list: []}; S.cfg.links = S.cfg.links || {}; S.cfg.app = S.cfg.app || {};
+  S.saved = JSON.stringify(S.cfg);
+}
+async function publish() {
+  const btn = document.getElementById("pub-btn"); if (btn) { btn.disabled = true; btn.textContent = "جاري النشر..."; }
+  const ex = S.cfg.exams;
+  ex.list = (ex.list || []).filter(r => r.d).sort((a, b) => a.d < b.d ? -1 : 1);
+  if (ex.list.length) { ex.start = ex.list[0].d; ex.end = ex.list[ex.list.length - 1].d; }
+  S.cfg.updated = today();
+  const body = JSON.stringify(S.cfg, null, 1) + "\n";
+  try {
+    if (S.demo) await new Promise(r => setTimeout(r, 700));
+    else {
+      const j = await gh("/contents/" + FILE, {method: "PUT", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({message: "Admin panel: update site settings (" + today() + ")", content: b64(body), sha: S.sha, branch: "main"})});
+      S.sha = j.content.sha;
+    }
+    S.saved = JSON.stringify(S.cfg);
+    toast(S.demo ? "وضع التجربة: ما اتنشر شي فعلياً ✓" : "تم النشر ✓ بيظهر للطلاب خلال دقيقة تقريباً");
+  } catch (e) {
+    toast(e.status === 409 ? "في تعديل أحدث على الملف. حدّث الصفحة وجرّب تاني." : e.status === 401 || e.status === 403 ? "مفتاح GitHub ما صالح أو ما عنده صلاحية الكتابة." : "فشل النشر. تأكد من النت وجرّب تاني.", true);
+  }
+  draw();
+}
+
+/* ---------- feedback (Supabase) ---------- */
+const DEMO_FB = [
+  {id: 3, created_at: new Date(Date.now() - 36e5).toISOString(), kind: "error", page: "statistics-trainer.html", question: "الدرس 5 · قانونا دي مورغان\nإذا كان P(A ∪ B) = 3/4 ...", message: "أظن الإجابة الصحيحة 3/8 وليست 1/8", contact: "أحمد", source: "app", status: "new"},
+  {id: 2, created_at: new Date(Date.now() - 864e5).toISOString(), kind: "suggestion", page: "index.html#home", question: null, message: "ممكن تضيفوا وضع فاتح للقراءة بالنهار", contact: null, source: "web", status: "new"},
+  {id: 1, created_at: new Date(Date.now() - 2 * 864e5).toISOString(), kind: "comment", page: "python-summary.html", question: null, message: "الملخص ممتاز جداً، جزاكم الله خير", contact: null, source: "web", status: "done"}];
+async function rpc(fn, args) {
+  const r = await fetch(SUPA + fn, {method: "POST", headers: {"apikey": SKEY, "Content-Type": "application/json"}, body: JSON.stringify(Object.assign({p_key: S.key}, args))});
+  if (!r.ok) { const e = new Error("rpc " + r.status); e.status = r.status; throw e; }
+  const t = await r.text(); return t ? JSON.parse(t) : null;
+}
+async function loadFb() {
+  if (S.demo) { S.fb = S.fb || DEMO_FB.map(x => Object.assign({}, x)); return; }
+  if (!S.key) { S.fb = null; return; }
+  try { S.fb = await rpc("admin_feedback_list", {}); } catch (e) { S.fb = "error"; }
+}
+async function setFb(id, status) {
+  try {
+    if (!S.demo) await rpc("admin_feedback_set", {p_id: id, p_status: status});
+    if (status === "delete") S.fb = S.fb.filter(x => x.id !== id); else S.fb.find(x => x.id === id).status = status;
+    draw();
+  } catch (e) { toast("ما قدرنا نحدّث البلاغ. جرّب تاني.", true); }
+}
+
+/* ---------- screens ---------- */
+function login() {
+  const tok = el("input", {type: "password", id: "tok", class: "ltr mono", placeholder: "github_pat_...", autocomplete: "off"});
+  const key = el("input", {type: "password", id: "fkey", class: "ltr mono", placeholder: "b33-...", autocomplete: "off"});
+  const err = el("p", {class: "err", role: "alert"});
+  const go = async () => {
+    S.token = tok.value.trim(); S.key = key.value.trim(); S.demo = false;
+    if (!S.token) { err.textContent = "اكتب مفتاح GitHub أولاً."; return; }
+    err.textContent = "جاري التحقق...";
+    try { await loadCfg(); ls.set("b33-admin-tok", S.token); ls.set("b33-admin-key", S.key); await loadFb(); draw(); }
+    catch (e) { err.textContent = e.status === 401 ? "مفتاح GitHub غير صحيح أو منتهي." : e.status === 404 || e.status === 403 ? "المفتاح ما عنده صلاحية على مستودع Batch-33." : "تعذّر الاتصال. تأكد من النت."; }
+  };
+  root.replaceChildren(header(),
+    term("admin_login.sh",
+      el("h2", null, "دخول لوحة التحكم"),
+      el("p", {class: "sub"}, "اللوحة دي خاصة بإدارة البرنامج الأكاديمي. المفاتيح بتتحفظ في جهازك ده بس، وما بتتنشر في أي مكان."),
+      el("label", {for: "tok"}, "مفتاح GitHub (للنشر)"), tok,
+      el("p", {class: "hint"}, "مفتاح «Fine-grained» لمستودع Batch-33 فقط، بصلاحية Contents: Read and write."),
+      el("label", {for: "fkey"}, "مفتاح البلاغات"), key,
+      el("p", {class: "hint"}, "لقراءة بلاغات واقتراحات الطلاب. أرسلته ليك في المحادثة."),
+      err,
+      el("div", {class: "row", style: "margin-top:10px"}, el("button", {class: "btn pri grow", id: "login-btn", onclick: go}, "دخول"),
+        el("button", {class: "btn", id: "demo-btn", onclick: async () => { S.demo = true; S.token = ""; await loadCfg(); await loadFb(); draw(); }}, "تجربة بدون مفاتيح"))));
+}
+function header() {
+  return el("header", {class: "top"},
+    el("img", {class: "logo", src: "app-icon.png", alt: ""}),
+    el("div", null, el("small", null, "BATCH 33 · ADMIN"), el("h1", null, "لوحة التحكم")),
+    el("span", {class: "sp"}),
+    S.cfg ? el("span", {class: "pill" + (S.demo ? " demo" : "")}, el("i"), S.demo ? "وضع التجربة" : "متصل") : null,
+    S.cfg ? el("button", {class: "ghost", onclick: () => ask("تسجيل الخروج يمسح المفاتيح من الجهاز ده. متأكد؟", "خروج", () => { ls.set("b33-admin-tok", ""); ls.set("b33-admin-key", ""); S = {tab: "ann", fbFilter: "new"}; login(); })}, "خروج") : null);
+}
+function draw() {
+  if (!S.cfg) return login();
+  const newFb = Array.isArray(S.fb) ? S.fb.filter(x => x.status === "new").length : 0;
+  const T = [["ann", "📢 الإعلانات"], ["exams", "📅 الامتحانات"], ["links", "🔗 الروابط والتطبيق"], ["fb", "📥 البلاغات"], ["stats", "📊 الإحصائيات"]];
+  const tabs = el("div", {class: "tabs", role: "tablist"}, T.map(([k, label]) => el("button", {role: "tab", "data-tab": k, "aria-selected": String(S.tab === k), onclick: () => { S.tab = k; draw(); }}, label, k === "fb" && newFb ? el("span", {class: "badge"}, newFb) : null)));
+  const body = {ann: annTab, exams: examsTab, links: linksTab, fb: fbTab, stats: statsTab}[S.tab]();
+  const pub = el("div", {class: "pub" + (dirty() ? " on" : ""), id: "pub"}, el("div", {class: "wrapb"}, el("p", null, "عندك تعديلات ما اتنشرت"),
+    el("button", {class: "btn sm", onclick: async () => { await loadCfg(); draw(); }}, "تراجع"),
+    el("button", {class: "btn pri", id: "pub-btn", onclick: publish}, "نشر التغييرات")));
+  root.replaceChildren(header(), tabs, ...[body].flat(), pub);
+}
+const refreshPub = () => { const p = document.getElementById("pub"); if (p) p.classList.toggle("on", dirty()); };
+
+function annPreview(a, off) {
+  const I = {info: "📢", important: "⚠️", celebrate: "🎉"};
+  return el("div", {class: "ann " + (a.kind || "info") + (off ? " off" : "")}, el("b", {class: "i"}, I[a.kind] || I.info),
+    el("div", null, el("small", null, a.kind === "important" ? "إعلان مهم" : a.kind === "celebrate" ? "تهنئة" : "إعلان"), el("p", null, a.text || "نص الإعلان بيظهر هنا..."), a.link ? el("small", null, (a.linkText || "التفاصيل") + " ←") : null));
+}
+function annTab() {
+  const d = {text: "", kind: "info", until: "", link: "", linkText: ""};
+  const prev = el("div"); const upd = () => prev.replaceChildren(annPreview(d));
+  const ta = el("textarea", {id: "ann-text", maxlength: "400", placeholder: "مثال: تم تعديل موعد امتحان الإحصاء إلى يوم الخميس...", oninput: e => { d.text = e.target.value; upd(); }});
+  const kinds = el("div", {class: "chips"}, [["info", "📢 عادي"], ["important", "⚠️ مهم"], ["celebrate", "🎉 تهنئة"]].map(([k, l]) =>
+    el("button", {type: "button", "aria-pressed": String(d.kind === k), "data-kind": k, onclick: e => { d.kind = k; kinds.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.kind === k))); upd(); }}, l)));
+  const until = el("input", {type: "date", id: "ann-until", class: "ltr", min: today(), oninput: e => d.until = e.target.value});
+  const link = el("input", {type: "url", id: "ann-link", class: "ltr", placeholder: "https://...", oninput: e => { d.link = e.target.value.trim(); upd(); }});
+  const linkText = el("input", {id: "ann-linktext", placeholder: "مثلاً: افتح القروب", oninput: e => { d.linkText = e.target.value; upd(); }});
+  const err = el("p", {class: "err"});
+  upd();
+  const list = S.cfg.announcements;
+  return [
+    term("new_announcement.sh",
+      el("h2", null, "إعلان جديد للطلاب"),
+      el("p", {class: "sub"}, "بيظهر في أعلى الرئيسية في المنصة والتطبيق لكل من عنده نت، والطالب يقدر يقفله بعد ما يقراه."),
+      el("label", {for: "ann-text"}, "نص الإعلان"), ta,
+      el("label", null, "النوع"), kinds,
+      el("label", {for: "ann-until"}, "يختفي تلقائياً بعد يوم (اختياري)"), until,
+      el("div", {class: "row"}, el("div", {class: "grow"}, el("label", {for: "ann-link"}, "رابط (اختياري)"), link), el("div", {class: "grow"}, el("label", {for: "ann-linktext"}, "نص الرابط"), linkText)),
+      el("h3", null, "المعاينة"), prev, err,
+      el("div", {class: "row", style: "margin-top:12px"}, el("button", {class: "btn pri grow", id: "ann-add", onclick: () => {
+        if (d.text.trim().length < 3) { err.textContent = "اكتب نص الإعلان أولاً."; return; }
+        if (d.link && !/^https:\/\//.test(d.link)) { err.textContent = "الرابط لازم يبدأ بـ https://"; return; }
+        const a = {id: "a" + Date.now().toString(36), text: d.text.trim(), kind: d.kind};
+        if (d.until) a.until = d.until; if (d.link) { a.link = d.link; if (d.linkText.trim()) a.linkText = d.linkText.trim(); }
+        list.unshift(a); draw(); toast("اتضاف الإعلان. اضغط «نشر التغييرات» تحت عشان يوصل الطلاب.");
+      }}, "إضافة الإعلان"))),
+    term("announcements.json",
+      el("h2", null, "الإعلانات الحالية"),
+      list.length ? list.map((a, i) => {
+        const expired = a.until && a.until < today();
+        return el("div", {class: "item"},
+          el("div", {class: "meta"}, expired ? el("span", {class: "tag done"}, "منتهي") : el("span", {class: "tag suggestion"}, "ظاهر"), a.until ? el("span", null, "حتى " + a.until) : el("span", null, "بدون تاريخ انتهاء")),
+          annPreview(a, expired),
+          el("div", {class: "row", style: "margin-top:8px"},
+            i > 0 ? el("button", {class: "btn sm", onclick: () => { list.splice(i - 1, 0, list.splice(i, 1)[0]); draw(); }}, "↑ لفوق") : null,
+            el("button", {class: "btn sm dang", onclick: () => ask("حذف الإعلان ده؟", "حذف", () => { list.splice(i, 1); draw(); })}, "حذف")));
+      }) : el("p", {class: "empty"}, "ما في إعلانات حالياً."))];
+}
+function courseSelect(val, onch) {
+  return el("select", {onchange: e => onch(e.target.value)}, el("option", {value: ""}, "— بدون —"), COURSES.map(([id, n]) => el("option", {value: id, selected: id === val}, n)));
+}
+function examsTab() {
+  const ex = S.cfg.exams; ex.list = ex.list || [];
+  const rows = ex.list.map((r, i) => {
+    const type = r.all ? "all" : "split";
+    const slot = (key, label) => {
+      const v = r[key] || ["", ""];
+      return el("div", {class: "slot"}, el("b", null, label),
+        el("div", {class: "g", style: "display:grid;gap:6px"},
+          courseSelect(v[0], id => { if (!id) delete r[key]; else r[key] = [id, (COURSES.find(c => c[0] === id) || [])[1] || id]; draw(); }),
+          r[key] ? el("input", {value: r[key][1], "aria-label": "اسم المادة كما يظهر", oninput: e => { r[key][1] = e.target.value; refreshPub(); }}) : el("span")));
+    };
+    return el("div", {class: "ex"},
+      el("div", {class: "g"},
+        el("div", null, el("label", null, "التاريخ"), el("input", {type: "date", class: "ltr", value: r.d, oninput: e => { r.d = e.target.value; refreshPub(); }, onchange: () => draw()})),
+        el("div", null, el("label", null, "اليوم"), el("input", {value: r.d ? dayName(r.d) : "", disabled: true})),
+        el("div", null, el("label", null, "الجلسة"), el("select", {onchange: e => { r.s = e.target.value; refreshPub(); }}, SESSIONS.map(s => el("option", {selected: s === r.s}, s)))),
+        el("div", null, el("label", null, "النوع"), el("select", {onchange: e => { if (e.target.value === "all") { r.all = r.it || r.cs || ["statistics", "مقدمة الإحصاء"]; delete r.it; delete r.cs; } else { r.it = r.all; delete r.all; } draw(); }},
+          el("option", {value: "all", selected: type === "all"}, "مشتركة لكل التخصصات"), el("option", {value: "split", selected: type === "split"}, "حسب التخصص")))),
+      type === "all" ? slot("all", "ALL · المادة المشتركة") : [slot("it", "IT · تقنية المعلومات"), slot("cs", "CS & IS · علوم الحاسوب ونظم المعلومات")],
+      el("div", {class: "row", style: "margin-top:8px"}, el("button", {class: "btn sm dang", onclick: () => ask("حذف امتحان يوم " + (r.d || "") + "؟", "حذف", () => { ex.list.splice(i, 1); draw(); })}, "حذف اليوم ده")));
+  });
+  return [
+    term("exams_timetable.sh",
+      el("h2", null, "جدول الامتحانات"),
+      el("p", {class: "sub"}, "العداد في المنصة بياخد أول وآخر يوم من الجدول تلقائياً. أي تعديل هنا بيظهر للطلاب بعد النشر."),
+      el("label", {for: "round"}, "عنوان الدورة"), el("input", {id: "round", value: ex.round || "", oninput: e => { ex.round = e.target.value; refreshPub(); }}),
+      el("h3", null, "الأيام (" + ex.list.length + ")"),
+      rows,
+      el("button", {class: "btn", id: "ex-add", onclick: () => { const last = ex.list[ex.list.length - 1]; let d = today(); if (last && last.d) { const t = new Date(last.d + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() + 1); d = t.toISOString().slice(0, 10); } ex.list.push({d, s: "الجلسة الثانية", all: ["statistics", "مقدمة الإحصاء"]}); draw(); }}, "+ إضافة يوم امتحان"))];
+}
+function linksTab() {
+  const l = S.cfg.links, a = S.cfg.app;
+  const inp = (obj, k, attrs) => el("input", Object.assign({value: obj[k] || "", oninput: e => { obj[k] = e.target.value.trim(); refreshPub(); }}, attrs));
+  return [
+    term("contact_links.sh",
+      el("h2", null, "روابط التواصل"),
+      el("label", null, "رابط تليجرام"), inp(l, "telegram", {class: "ltr", type: "url"}),
+      el("label", null, "اسم الحساب كما يظهر"), inp(l, "telegramHandle", {class: "ltr"})),
+    term("app_download.sh",
+      el("h2", null, "قسم «حمّل تطبيقنا»"),
+      el("p", {class: "sub"}, "بيظهر في آخر الرئيسية في المتصفح بس (ما بيظهر جوه التطبيق نفسه)."),
+      el("label", {class: "row", style: "gap:8px;cursor:pointer"}, el("input", {type: "checkbox", style: "width:auto", checked: a.show !== false, onchange: e => { a.show = e.target.checked; refreshPub(); }}), "إظهار القسم"),
+      el("div", {class: "row"}, el("div", {class: "grow"}, el("label", null, "الإصدار"), inp(a, "version", {class: "ltr"})), el("div", {class: "grow"}, el("label", null, "الحجم"), inp(a, "size", {class: "ltr"}))),
+      el("label", null, "رابط تحميل الـAPK"), inp(a, "apk", {class: "ltr"}),
+      el("p", {class: "hint"}, "«Batch33.apk» يعني ملف التطبيق المرفوع في المنصة نفسها، وبنحدّثه مع كل نسخة جديدة. ما محتاج تغيّره.")),
+    term("about.sh", el("p", {class: "sub", style: "margin:0"}, "آخر تحديث للإعدادات: ", el("b", {class: "ltr"}, S.cfg.updated || "—")))];
+}
+function fbTab() {
+  if (!S.demo && !S.key) return term("feedback.sh", el("h2", null, "البلاغات"), el("p", {class: "sub"}, "محتاج مفتاح البلاغات. اخرج وادخل تاني واكتبه في خانته."));
+  if (S.fb === "error") return term("feedback.sh", el("h2", null, "البلاغات"), el("p", {class: "err"}, "ما قدرنا نجيب البلاغات. تأكد من مفتاح البلاغات أو النت."), el("button", {class: "btn", onclick: async () => { await loadFb(); draw(); }}, "إعادة المحاولة"));
+  const all = S.fb || [];
+  const f = S.fbFilter;
+  const shown = all.filter(x => f === "all" ? true : f === "new" || f === "done" ? x.status === f : x.kind === f);
+  const chip = (k, l) => el("button", {type: "button", "aria-pressed": String(f === k), onclick: () => { S.fbFilter = k; draw(); }}, l);
+  return term("feedback_inbox.sh",
+    el("div", {class: "row"}, el("h2", {class: "grow", style: "margin:0"}, "صندوق البلاغات والاقتراحات"), el("button", {class: "btn sm", id: "fb-refresh", onclick: async () => { await loadFb(); draw(); toast("اتحدثت القائمة"); }}, "↻ تحديث")),
+    el("p", {class: "sub"}, "كل رسائل الطلاب من زر «بلّغ / اقترح» في المنصة والتطبيق."),
+    el("div", {class: "chips", style: "margin:0 0 12px"}, chip("new", "جديد (" + all.filter(x => x.status === "new").length + ")"), chip("done", "تمت المعالجة"), chip("error", "أخطاء"), chip("suggestion", "اقتراحات"), chip("comment", "تعليقات"), chip("all", "الكل")),
+    shown.length ? shown.map(x => el("div", {class: "item"},
+      el("div", {class: "meta"}, el("span", {class: "tag " + x.kind}, KIND_AR[x.kind] || x.kind), el("span", {class: "tag " + x.status}, x.status === "new" ? "جديد" : "تمت"),
+        el("span", {class: "ltr"}, new Date(x.created_at).toLocaleString("ar-u-nu-latn", {dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Khartoum"})),
+        el("span", null, x.source === "app" ? "📱 التطبيق" : "🌐 المتصفح"), x.page ? el("span", {class: "ltr mono"}, x.page) : null),
+      el("p", null, x.message),
+      x.question ? el("div", {class: "q"}, x.question) : null,
+      x.contact ? el("p", {class: "hint"}, "للتواصل: ", x.contact) : null,
+      el("div", {class: "row", style: "margin-top:8px"},
+        x.status === "new" ? el("button", {class: "btn sm", onclick: () => setFb(x.id, "done")}, "✓ تمت المعالجة") : el("button", {class: "btn sm", onclick: () => setFb(x.id, "new")}, "إرجاع لجديد"),
+        el("button", {class: "btn sm dang", onclick: () => ask("حذف الرسالة نهائياً؟", "حذف", () => setFb(x.id, "delete"))}, "حذف"))))
+      : el("p", {class: "empty"}, "ما في رسائل هنا."));
+}
+function statsTab() {
+  const all = Array.isArray(S.fb) ? S.fb : [];
+  return [
+    term("quick_stats.sh",
+      el("h2", null, "نظرة سريعة"),
+      el("div", {class: "stat"},
+        el("div", null, el("b", null, all.length), el("span", null, "رسالة من الطلاب")),
+        el("div", null, el("b", null, all.filter(x => x.kind === "error").length), el("span", null, "بلاغ خطأ")),
+        el("div", null, el("b", null, all.filter(x => x.source === "app").length), el("span", null, "من التطبيق")),
+        el("div", null, el("b", null, S.cfg.announcements.length), el("span", null, "إعلان")))),
+    term("google_analytics.sh",
+      el("h2", null, "الزيارات والمشاهدات"),
+      el("p", {class: "sub"}, "أرقام الزيارات الكاملة في Google Analytics، وهو الأدق والأسرع. افتحه من التطبيق في هاتفك أو من الرابط:"),
+      el("a", {class: "btn pri", href: "https://analytics.google.com/", target: "_blank", rel: "noopener"}, "فتح Google Analytics ←"),
+      el("h3", null, "تفرّق بين المنصة والتطبيق كيف؟"),
+      el("ol", {class: "steps"},
+        el("li", null, "في التقارير افتح «الصفحات والشاشات» أو «نظرة عامة»."),
+        el("li", null, "أضف بُعد «اسم المضيف» (Hostname)."),
+        el("li", null, el("b", {class: "ltr mono"}, "batch33-ap.github.io"), " = المنصة في المتصفح، و", el("b", {class: "ltr mono"}, "app.batch33"), " = التطبيق.")),
+      el("h3", null, "أحداث مفيدة"),
+      el("ol", {class: "steps"},
+        el("li", null, el("b", {class: "ltr mono"}, "app_open"), ": فتح التطبيق."),
+        el("li", null, el("b", {class: "ltr mono"}, "app_download"), ": ضغط زر تحميل التطبيق في المنصة."),
+        el("li", null, el("b", {class: "ltr mono"}, "app_update"), ": تحديث تلقائي اتنزل في تطبيق طالب."),
+        el("li", null, el("b", {class: "ltr mono"}, "feedback_sent"), ": رسالة بلاغ أو اقتراح.")))];
+}
+
+window.addEventListener("beforeunload", e => { if (dirty()) { e.preventDefault(); e.returnValue = ""; } });
+(async () => {
+  S.token = ls.get("b33-admin-tok"); S.key = ls.get("b33-admin-key");
+  if (S.token) { try { await loadCfg(); await loadFb(); return draw(); } catch (e) {} }
+  login();
+})();
+</script>
+</body>
+</html>
