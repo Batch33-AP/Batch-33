@@ -279,6 +279,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .dl-btn.alt{background:transparent;border:1px solid #2e5b62;color:#cfe9ec;box-shadow:none;font-size:.92rem;min-height:46px}
 .dl-note a{color:var(--main);font-weight:700}
 .pwa-ok{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:70;max-width:92vw;padding:10px 16px;border-radius:12px;background:#0f2c22;border:1px solid #37f2a0;color:#37f2a0;font:700 .88rem Cairo,"Noto Sans Arabic",sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4);text-align:center}
+.dl-note.pc-mob{margin:14px 16px 0;padding:10px 12px;border:1px dashed #2e5b62;border-radius:12px;color:var(--ink);text-align:center}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f191e">
@@ -740,10 +741,10 @@ addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = 
 addEventListener("appinstalled", () => { swCacheAll(); try { window.gtag && gtag("event", "pc_install"); } catch (e) {} const n = el("div", {class: "pwa-ok", role: "status"}, "✓ اتثبّتت المنصة على جهازك. بتلقاها في سطح المكتب وقائمة البرامج."); document.body.append(n); setTimeout(() => n.remove(), 5000); });
 function desktopDownload() {
   const a = CFG.app || {};
-  if (IS_APP || IS_MOBILE || IS_DESKTOP_APP || IS_STANDALONE || a.show === false) return null;
+  if (IS_APP || IS_DESKTOP_APP || IS_STANDALONE || a.show === false) return null;
   const exe = /^(https:\/\/\S+|[\w.-]+\.exe)$/.test(a.exe || "") ? a.exe : null;
   const hint = el("p", {class: "dl-note", id: "pc-hint", hidden: true}, "لو الزر ما اشتغل: من قائمة المتصفح (⋮ في كروم أو … في إيدج) اختار «تثبيت Batch 33» أو «Install». ومتصفحات زي فايرفوكس ما بتدعم التثبيت، استخدم كروم أو إيدج.");
-  return el("section", {class: "dl", id: "download"},
+  return el("section", {class: "dl", id: "download-pc"},
     el("div", {class: "term-bar"}, el("i", {class: "tb r"}), el("i", {class: "tb y"}), el("i", {class: "tb g"}), el("span", null, "install_desktop.sh")),
     el("div", {class: "dl-body"},
       el("div", {class: "dl-pc", "aria-hidden": "true"}, el("div", {class: "dl-scr"}, el("img", {src: "app-icon.png", alt: "", width: "48", height: "48"}), el("b", null, ltr("Batch 33"))), el("div", {class: "dl-base"})),
@@ -752,14 +753,13 @@ function desktopDownload() {
         el("h2", null, "المنصة على اللابتوب"),
         el("p", {class: "dl-sub"}, "ثبّتها كبرنامج على جهازك: تفتح من سطح المكتب، وتشتغل بدون نت، وتتحدث براها."),
         el("ul", {class: "dl-feat"}, el("li", null, "ويندوز وماك ولينكس (كروم أو إيدج)"), el("li", null, "كل المواد والملخصات محفوظة على جهازك"), el("li", null, "خفيفة: ما محتاجة تحميل ملف")))),
-    el("button", {class: "dl-btn", id: "pc-install", type: "button", onclick: async () => {
+    IS_MOBILE ? el("p", {class: "dl-note pc-mob"}, "💻 افتح رابط المنصة من اللابتوب أو الكمبيوتر، وبتلقى هنا زر «ثبّت على جهازك».") : el("button", {class: "dl-btn", id: "pc-install", type: "button", onclick: async () => {
       if (!installEvt) { document.getElementById("pc-hint").hidden = false; return; }
       installEvt.prompt(); try { await installEvt.userChoice; } catch (e) {} installEvt = null;
     }}, "💻 ثبّت على جهازك"),
-    hint,
+    IS_MOBILE ? null : hint,
     exe ? el("a", {class: "dl-btn alt", href: exe, rel: "noopener", onclick: () => { try { window.gtag && gtag("event", "exe_download"); } catch (e) {} }}, "⬇ أو حمّل برنامج ويندوز ", el("span", {class: "h"}, ltr(".exe" + (a.exeSize ? " · " + a.exeSize : "")))) : null,
-    exe ? el("p", {class: "dl-note"}, "برنامج ويندوز: لو ظهرت رسالة «Windows protected your PC»، اضغط «More info» ثم «Run anyway». الرسالة دي بتظهر لأي برنامج جديد ما عنده توقيع مدفوع.") : null,
-    /^(https:\/\/\S+|[\w.-]+\.apk)$/.test(a.apk || "") ? el("p", {class: "dl-note"}, "عايز التطبيق في الهاتف؟ ", el("a", {href: a.apk, download: ""}, "حمّل نسخة أندرويد APK"), ltr(a.size ? " (" + a.size + ")" : "")) : null);
+    exe ? el("p", {class: "dl-note"}, "برنامج ويندوز: لو ظهرت رسالة «Windows protected your PC»، اضغط «More info» ثم «Run anyway». الرسالة دي بتظهر لأي برنامج جديد ما عنده توقيع مدفوع.") : null);
 }
 /* ---------- app navigation ---------- */
 const ICON = {"home": "<svg viewBox=\"0 0 24 24\"><path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9.5V21h5v-6h4v6h5V9.5\"/></svg>", "courses": "<svg viewBox=\"0 0 24 24\"><path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z\"/><path d=\"M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5\"/><path d=\"M8 7h8M8 11h6\"/></svg>", "exams": "<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4.5\" width=\"18\" height=\"17\" rx=\"2.5\"/><path d=\"M3 9.5h18M8 2.5v4M16 2.5v4\"/><path d=\"M12 13v3l2 1.5\"/></svg>", "arcade": "<svg viewBox=\"0 0 24 24\"><path d=\"M6.5 7h11a4.5 4.5 0 0 1 4.3 5.8l-1.2 4A3 3 0 0 1 15.5 18l-1.7-2h-3.6l-1.7 2a3 3 0 0 1-5.1-1.2l-1.2-4A4.5 4.5 0 0 1 6.5 7z\"/><path d=\"M8 10v4M6 12h4\"/><circle cx=\"15.5\" cy=\"11\" r=\".6\"/><circle cx=\"17.5\" cy=\"13\" r=\".6\"/></svg>", "faith": "<svg viewBox=\"0 0 24 24\"><path d=\"M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z\"/><path d=\"M17 3.5l.6 1.6 1.6.6-1.6.6L17 7.9l-.6-1.6-1.6-.6 1.6-.6z\"/></svg>", "play": "<svg viewBox=\"0 0 24 24\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg>", "fire": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 22c4 0 7-2.7 7-6.8 0-3.6-2.6-6-4.3-8.2-.3 2.1-1.3 3.4-2.7 4C12.4 7.6 10.8 4.5 8.5 2c.2 3.8-3.5 6.3-3.5 11.2C5 18.6 8 22 12 22z\"/></svg>", "tg": "<svg viewBox=\"0 0 24 24\"><path d=\"M21.5 4.5 2.8 11.4c-.9.3-.9 1.1 0 1.4l4.6 1.5 1.8 5.5c.2.6.9.7 1.3.3l2.6-2.3 4.7 3.5c.6.4 1.3.1 1.5-.6L22.6 5.6c.2-.9-.4-1.4-1.1-1.1z\"/><path d=\"M7.4 14.3 18 7.5l-8.2 8.1\"/></svg>"};
@@ -808,7 +808,7 @@ function showMain() {
         el("div", {class: "mj"}, el("span", {class: "tag"}, "IT"), el("b", null, "تقنية المعلومات"), el("p", null, "البنية التقنية للمؤسسات: الشبكات والأنظمة وأمن المعلومات، وتشغيلها ودعم مستخدميها.")),
         el("div", {class: "mj"}, el("span", {class: "tag"}, "CS"), el("b", null, "علوم الحاسوب"), el("p", null, "أساس الحوسبة: البرمجة والخوارزميات وبنية البيانات، وتصميم البرمجيات وحل المشكلات.")),
         el("div", {class: "mj"}, el("span", {class: "tag"}, "IS"), el("b", null, "نظم المعلومات"), el("p", null, "الجسر بين التقنية والإدارة: تحليل النظم وتصميمها وقواعد البيانات لخدمة المؤسسات.")))),
-    IS_MOBILE ? appDownload() : desktopDownload(),
+    ...(IS_MOBILE ? [appDownload(), desktopDownload()] : [desktopDownload(), appDownload()]),
     contact()]);
 }
 function showCourses() {
