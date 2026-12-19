@@ -116,6 +116,8 @@
   "version": "1.0",
   "size": "24 MB",
   "apk": "Batch33.apk",
-  "note": "يعمل بدون نت · يتحدث تلقائياً"
+  "note": "يعمل بدون نت · يتحدث تلقائياً",
+  "exe": "Batch33-Setup.exe",
+  "exeSize": "78 MB"
  }
 }

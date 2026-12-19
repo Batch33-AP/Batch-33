@@ -150,7 +150,7 @@ async function gh(path, opts = {}) {
 async function loadCfg() {
   if (S.demo) { const r = await fetch("site-config.json?t=" + Date.now(), {cache: "no-store"}); S.cfg = await r.json(); S.sha = "demo"; }
   else { const j = await gh("/contents/" + FILE + "?ref=main&t=" + Date.now()); S.cfg = JSON.parse(unb64(j.content)); S.sha = j.sha; }
-  S.cfg.announcements = S.cfg.announcements || []; S.cfg.exams = S.cfg.exams || {list: []}; S.cfg.links = S.cfg.links || {}; S.cfg.app = S.cfg.app || {};
+  S.cfg.announcements = S.cfg.announcements || []; S.cfg.sheets = S.cfg.sheets || {}; S.cfg.exams = S.cfg.exams || {list: []}; S.cfg.links = S.cfg.links || {}; S.cfg.app = S.cfg.app || {};
   S.saved = JSON.stringify(S.cfg);
 }
 async function publish() {
@@ -175,6 +175,21 @@ async function publish() {
   draw();
 }
 
+/* ---------- sheets (files in the repo's sheets/ folder) ---------- */
+const readB64 = file => new Promise((ok, bad) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = bad; r.readAsDataURL(file); });
+async function uploadSheet(course, title, file) {
+  const ext = (file.name.match(/\.(pdf|png|jpe?g|webp)$/i) || [".pdf"])[0].toLowerCase();
+  const path = "sheets/" + course + "/" + Date.now().toString(36) + ext;
+  if (!S.demo) {
+    const content = await readB64(file);
+    await gh("/contents/" + path, {method: "PUT", headers: {"Content-Type": "application/json"}, body: JSON.stringify({message: "Admin panel: add sheet " + course + " (" + today() + ")", content, branch: "main"})});
+  } else await new Promise(r => setTimeout(r, 500));
+  (S.cfg.sheets[course] = S.cfg.sheets[course] || []).push({title, file: path, size: file.size, added: today()});
+}
+async function deleteSheetFile(path) {
+  if (S.demo) return;
+  try { const j = await gh("/contents/" + path + "?ref=main"); await gh("/contents/" + path, {method: "DELETE", headers: {"Content-Type": "application/json"}, body: JSON.stringify({message: "Admin panel: remove sheet", sha: j.sha, branch: "main"})}); } catch (e) {}
+}
 /* ---------- feedback (Supabase) ---------- */
 const DEMO_FB = [
   {id: 3, created_at: new Date(Date.now() - 36e5).toISOString(), kind: "error", page: "statistics-trainer.html", question: "الدرس 5 · قانونا دي مورغان\nإذا كان P(A ∪ B) = 3/4 ...", message: "أظن الإجابة الصحيحة 3/8 وليست 1/8", contact: "أحمد", source: "app", status: "new"},
@@ -233,9 +248,9 @@ function header() {
 function draw() {
   if (!S.cfg) return login();
   const newFb = Array.isArray(S.fb) ? S.fb.filter(x => x.status === "new").length : 0;
-  const T = [["ann", "📢 الإعلانات"], ["exams", "📅 الامتحانات"], ["links", "🔗 الروابط والتطبيق"], ["fb", "📥 البلاغات"], ["stats", "📊 الإحصائيات"]];
+  const T = [["ann", "📢 الإعلانات"], ["exams", "📅 الامتحانات"], ["sheets", "🗂️ الشيتات"], ["links", "🔗 الروابط والتطبيق"], ["fb", "📥 البلاغات"], ["stats", "📊 الإحصائيات"]];
   const tabs = el("div", {class: "tabs", role: "tablist"}, T.map(([k, label]) => el("button", {role: "tab", "data-tab": k, "aria-selected": String(S.tab === k), onclick: () => { S.tab = k; draw(); }}, label, k === "fb" && newFb ? el("span", {class: "badge"}, newFb) : null)));
-  const body = {ann: annTab, exams: examsTab, links: linksTab, fb: fbTab, stats: statsTab}[S.tab]();
+  const body = {ann: annTab, sheets: sheetsTab, exams: examsTab, links: linksTab, fb: fbTab, stats: statsTab}[S.tab]();
   const pub = el("div", {class: "pub" + (dirty() ? " on" : ""), id: "pub"}, el("div", {class: "wrapb"}, el("p", null, "عندك تعديلات ما اتنشرت"),
     el("button", {class: "btn sm", onclick: async () => { await loadCfg(); draw(); }}, "تراجع"),
     el("button", {class: "btn pri", id: "pub-btn", onclick: publish}, "نشر التغييرات")));
@@ -287,6 +302,43 @@ function annTab() {
             i > 0 ? el("button", {class: "btn sm", onclick: () => { list.splice(i - 1, 0, list.splice(i, 1)[0]); draw(); }}, "↑ لفوق") : null,
             el("button", {class: "btn sm dang", onclick: () => ask("حذف الإعلان ده؟", "حذف", () => { list.splice(i, 1); draw(); })}, "حذف")));
       }) : el("p", {class: "empty"}, "ما في إعلانات حالياً."))];
+}
+function sheetsTab() {
+  const d = {course: "", title: "", file: null};
+  const err = el("p", {class: "err"});
+  const fileIn = el("input", {type: "file", id: "sh-file", accept: ".pdf,image/*", onchange: e => { d.file = e.target.files[0] || null; if (d.file && !d.title) { titleIn.value = d.file.name.replace(/\.[^.]+$/, ""); d.title = titleIn.value; } }});
+  const titleIn = el("input", {id: "sh-title", maxlength: "120", placeholder: "مثلاً: شيت 1 · الفصل الأول", oninput: e => d.title = e.target.value});
+  const btn = el("button", {class: "btn pri grow", id: "sh-add", onclick: async () => {
+    err.textContent = "";
+    if (!d.course) return err.textContent = "اختار المادة.";
+    if (!d.file) return err.textContent = "اختار ملف الشيت.";
+    if (d.file.size > 25 * 1048576) return err.textContent = "الملف أكبر من 25 ميجا. صغّره أو قسّمه.";
+    if (d.title.trim().length < 2) return err.textContent = "اكتب عنوان الشيت.";
+    btn.disabled = true; btn.textContent = "جاري رفع الملف...";
+    try { await uploadSheet(d.course, d.title.trim(), d.file); await publish(); toast(S.demo ? "وضع التجربة: ما اترفع شي فعلياً ✓" : "اترفع الشيت ✓ بيظهر للطلاب خلال دقيقة تقريباً"); }
+    catch (e) { btn.disabled = false; btn.textContent = "رفع ونشر الشيت"; err.textContent = e.status === 401 || e.status === 403 ? "مفتاح GitHub ما عنده صلاحية الكتابة." : "فشل الرفع. تأكد من النت وجرّب تاني."; }
+  }}, "رفع ونشر الشيت");
+  const all = Object.entries(S.cfg.sheets).filter(([, v]) => v && v.length);
+  return [
+    term("upload_sheet.sh",
+      el("h2", null, "رفع شيت جديد"),
+      el("p", {class: "sub"}, "الشيت بيظهر في بطاقة المادة في المنصة والتطبيق، تحت زر «🗂️ الشيتات». ملفات PDF أو صور، حتى 25 ميجا."),
+      el("label", null, "المادة"), courseSelect("", v => d.course = v),
+      el("label", {for: "sh-file"}, "الملف"), fileIn,
+      el("label", {for: "sh-title"}, "عنوان الشيت"), titleIn,
+      err, el("div", {class: "row", style: "margin-top:12px"}, btn)),
+    term("sheets.json",
+      el("h2", null, "الشيتات الحالية"),
+      all.length ? all.map(([course, list]) => [
+        el("h3", null, (COURSES.find(c => c[0] === course) || [course, course])[1] + " (" + list.length + ")"),
+        list.map((s, i) => el("div", {class: "item"},
+          el("div", {class: "meta"}, el("span", {class: "ltr"}, s.added || ""), el("span", {class: "ltr mono"}, s.file)),
+          el("p", null, s.title),
+          el("div", {class: "row", style: "margin-top:8px"},
+            el("a", {class: "btn sm", href: s.file, target: "_blank", rel: "noopener"}, "فتح"),
+            i > 0 ? el("button", {class: "btn sm", onclick: () => { list.splice(i - 1, 0, list.splice(i, 1)[0]); draw(); }}, "↑ لفوق") : null,
+            el("button", {class: "btn sm dang", onclick: () => ask("حذف «" + s.title + "» من المنصة؟", "حذف", async () => { list.splice(i, 1); if (!list.length) delete S.cfg.sheets[course]; await deleteSheetFile(s.file); await publish(); })}, "حذف"))))])
+        : el("p", {class: "empty"}, "ما في شيتات لسه."))];
 }
 function courseSelect(val, onch) {
   return el("select", {onchange: e => onch(e.target.value)}, el("option", {value: ""}, "— بدون —"), COURSES.map(([id, n]) => el("option", {value: id, selected: id === val}, n)));

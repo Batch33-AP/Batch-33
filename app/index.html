@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070d12">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://*.googletagmanager.com; connect-src 'self' https://batch33-ap.github.io https://jpkroxvpeqkxbxzfapgy.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://*.googletagmanager.com; connect-src 'self' https://batch33-ap.github.io https://jpkroxvpeqkxbxzfapgy.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-18QPC22JLC"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-18QPC22JLC",(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())?{page_location:"https://app.batch33/"+(location.pathname.split("/").pop()||"index.html")+location.hash}:{});</script>
 <title>البرنامج الأكاديمي · Batch 33</title>
@@ -81,6 +81,8 @@ main{max-width:860px;margin:0 auto;padding:18px 16px 30px}
 .b{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;text-align:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:.9rem;background:var(--card2)}
 .b.p{background:var(--soft);border-color:#2e5b62;color:#d9f6f8}
 .b.s{border-color:#5b4c8a;color:#e2d6ff;background:#1d1a2e}
+.b.sh{border-color:#7a5a22;color:#ffe2a8;background:#251d10;cursor:pointer;font:inherit}
+.cnt-b{display:inline-flex;min-width:20px;height:20px;padding:0 6px;border-radius:99px;align-items:center;justify-content:center;background:#ffb86b;color:#2a1a05;font-size:.72rem;font-weight:800}
 .b:hover{border-color:var(--main)}
 .soon{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px dashed #5a4b22;border-radius:10px;color:var(--gold);font-weight:700;font-size:.95rem;background:rgba(44,38,20,.35)}
 .soon i{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pulse 1.4s infinite}
@@ -255,7 +257,32 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 @media(max-width:360px){.dl-phone{width:80px;height:150px}.dl-phone img{width:46px;height:46px}.dl-body{gap:12px}}
 .fb-btn{display:flex;align-items:center;justify-content:center;width:calc(100% - 32px);min-height:46px;margin:-6px 16px 16px;border-radius:12px;border:1px solid #2e5b62;background:rgba(7,13,18,.45);color:#cfe9ec;font:700 .9rem Cairo,"Noto Sans Arabic",sans-serif;cursor:pointer}
 .fb-btn:hover{border-color:var(--main);color:#fff}
+
+/* ---------- sheets ---------- */
+.back-l{display:inline-flex;align-items:center;gap:6px;margin:14px 0 0;min-height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--main);font:700 .88rem Cairo,"Noto Sans Arabic",sans-serif;cursor:pointer}
+.sheets{display:grid;gap:10px;margin:10px 0 0}
+@media(min-width:760px){.sheets{grid-template-columns:1fr 1fr}}
+.sheet{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1px solid #4a3a1c;background:linear-gradient(135deg,#1d1810,#16242b);color:var(--ink);text-decoration:none}
+.sheet:hover{border-color:#ffb86b}
+.sheet-i{flex:0 0 auto;width:46px;height:54px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:#2a1f0e;border:1px solid #7a5a22;color:#ffb86b;font:800 .72rem var(--mono)}
+.sheet-t{flex:1;min-width:0}
+.sheet-t b{display:block;overflow-wrap:anywhere}
+.sheet-t span{font-size:.76rem;color:var(--mute)}
+.sheet-go{flex:0 0 auto;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(255,184,107,.12);color:#ffb86b}
+/* ---------- desktop install ---------- */
+.dl-pc{flex:0 0 auto;width:128px;display:flex;flex-direction:column;align-items:center}
+.dl-scr{width:128px;height:84px;border-radius:10px;border:2px solid #3b6a72;background:linear-gradient(180deg,#0b1a20,#09141a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 0 22px rgba(79,193,203,.18) inset}
+.dl-scr img{width:38px;height:38px;border-radius:10px}
+.dl-scr b{font-family:var(--mono);font-size:.66rem;color:#effcff}
+.dl-base{width:150px;height:8px;border-radius:0 0 8px 8px;background:#2a4950;margin-top:-1px}
+.dl-btn{border:0;width:calc(100% - 32px);cursor:pointer;font-family:inherit}
+.dl-btn.alt{background:transparent;border:1px solid #2e5b62;color:#cfe9ec;box-shadow:none;font-size:.92rem;min-height:46px}
+.dl-note a{color:var(--main);font-weight:700}
+.pwa-ok{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:70;max-width:92vw;padding:10px 16px;border-radius:12px;background:#0f2c22;border:1px solid #37f2a0;color:#37f2a0;font:700 .88rem Cairo,"Noto Sans Arabic",sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4);text-align:center}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f191e">
+<link rel="apple-touch-icon" href="app-icon.png">
 </head>
 <body data-b33fb="inline">
 <div id="welcome" role="dialog" aria-label="الواجهة الترحيبية">
@@ -572,6 +599,7 @@ function card(id) {
         c.trainer && el("a", {class: "b p", href: `${id}-trainer.html`, onclick: () => set("b33-last", id)}, emo("🎓"), "مدرب الامتحان"),
         c.bank && el("a", {class: "b", href: `${id}-bank.html`, onclick: () => set("b33-last", id)}, emo("📝"), "بنك الأسئلة"),
         SUMMARY.has(id) && el("a", {class: "b s", href: `${id}-summary.html`, onclick: () => set("b33-last", id)}, emo("📘"), "الملخص"),
+        sheetsOf(id).length ? el("button", {class: "b sh", type: "button", onclick: () => go("sheets/" + id)}, emo("🗂️"), "الشيتات ", el("span", {class: "cnt-b"}, String(sheetsOf(id).length))) : null,
         c.pdf && el("a", {class: "b", href: `${id}-reference.pdf`, download: ""}, emo("📄"), "المرجع PDF"))
     : el("div", {class: "soon"}, el("i"), "قريباً إن شاء الله..");
   return el("article", {class: "c", "data-course": id}, el("h3", null, c.ar), el("p", {class: "en"}, c.en), body);
@@ -673,6 +701,66 @@ function appDownload() {
     el("a", {class: "dl-btn", href: a.apk, download: "", rel: "noopener", onclick: () => { try { window.gtag && gtag("event", "app_download"); } catch (e) {} }}, "⬇ تحميل التطبيق ", el("span", {class: "h"}, ltr("APK"))),
     el("p", {class: "dl-note"}, "أول مرة، الهاتف ممكن يطلب السماح بالتثبيت من «مصادر غير معروفة» لأن التطبيق خارج متجر Play. اسمح بيه للمتصفح وكمّل التثبيت."));
 }
+
+/* ---------- sheets ---------- */
+const SITE = "https://batch33-ap.github.io/Batch-33/";
+function sheetsOf(id) { const s = (CFG.sheets || {})[id]; return Array.isArray(s) ? s.filter(x => x && x.title && /^sheets\/[\w\-./]+$/.test(x.file || "")) : []; }
+function fmtSize(b) { if (typeof b === "string") return b.slice(0, 12); return !(b > 0) ? "" : b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB"; }
+function showSheets(id) {
+  const c = COURSES[id];
+  if (!c) return showCourses();
+  const list = sheetsOf(id);
+  const url = f => (IS_APP ? SITE : "") + f;
+  render("courses", [
+    el("button", {class: "back-l", type: "button", onclick: () => go("courses")}, "→ المواد"),
+    pageHead("شيتات " + c.ar, list.length ? list.length + " شيت · اضغط لفتح الشيت أو تحميله" : "ما في شيتات للمادة دي حالياً"),
+    el("div", {class: "sheets"}, list.map((s, i) => el("a", {class: "sheet", href: url(s.file), target: "_blank", rel: "noopener",
+      onclick: () => { try { window.gtag && gtag("event", "sheet_open", {course: id}); } catch (e) {} }},
+      el("span", {class: "sheet-i", "aria-hidden": "true"}, /\.pdf$/i.test(s.file) ? "PDF" : "IMG"),
+      el("div", {class: "sheet-t"}, el("b", null, s.title), el("span", null, [s.added ? ltr(s.added) : null, fmtSize(s.size) ? ltr(fmtSize(s.size)) : null].filter(Boolean).flatMap((x, j) => j ? [" · ", x] : [x]))),
+      el("span", {class: "sheet-go", "aria-hidden": "true"}, "⬇")))),
+    IS_APP && list.length ? el("p", {class: "hint"}, "فتح الشيتات من التطبيق محتاج نت، والشيت بيفتح في المتصفح.") : null]);
+}
+/* ---------- install on laptop / desktop ---------- */
+const IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+const IS_DESKTOP_APP = /Batch33Desktop/.test(navigator.userAgent);
+const IS_STANDALONE = (() => { try { return matchMedia("(display-mode: standalone)").matches; } catch (e) { return false; } })();
+let installEvt = null;
+function swCacheAll() {
+  if (!("serviceWorker" in navigator)) return;
+  navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage("cache-all")).catch(() => {});
+}
+if (!IS_APP && "serviceWorker" in navigator && location.protocol === "https:") {
+  navigator.serviceWorker.register("sw.js").then(() => { if (IS_STANDALONE || IS_DESKTOP_APP) swCacheAll(); }).catch(() => {});
+  navigator.serviceWorker.addEventListener("message", e => {
+    if (e.data && e.data.type === "cached" && e.data.first) { const n = el("div", {class: "pwa-ok", role: "status"}, "✓ المنصة كاملة محفوظة على جهازك وتشتغل بدون نت"); document.body.append(n); setTimeout(() => n.remove(), 5000); }
+  });
+}
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; const b = document.getElementById("pc-install"); if (b) b.disabled = false; });
+addEventListener("appinstalled", () => { swCacheAll(); try { window.gtag && gtag("event", "pc_install"); } catch (e) {} const n = el("div", {class: "pwa-ok", role: "status"}, "✓ اتثبّتت المنصة على جهازك. بتلقاها في سطح المكتب وقائمة البرامج."); document.body.append(n); setTimeout(() => n.remove(), 5000); });
+function desktopDownload() {
+  const a = CFG.app || {};
+  if (IS_APP || IS_MOBILE || IS_DESKTOP_APP || IS_STANDALONE || a.show === false) return null;
+  const exe = /^(https:\/\/\S+|[\w.-]+\.exe)$/.test(a.exe || "") ? a.exe : null;
+  const hint = el("p", {class: "dl-note", id: "pc-hint", hidden: true}, "لو الزر ما اشتغل: من قائمة المتصفح (⋮ في كروم أو … في إيدج) اختار «تثبيت Batch 33» أو «Install». ومتصفحات زي فايرفوكس ما بتدعم التثبيت، استخدم كروم أو إيدج.");
+  return el("section", {class: "dl", id: "download"},
+    el("div", {class: "term-bar"}, el("i", {class: "tb r"}), el("i", {class: "tb y"}), el("i", {class: "tb g"}), el("span", null, "install_desktop.sh")),
+    el("div", {class: "dl-body"},
+      el("div", {class: "dl-pc", "aria-hidden": "true"}, el("div", {class: "dl-scr"}, el("img", {src: "app-icon.png", alt: "", width: "48", height: "48"}), el("b", null, ltr("Batch 33"))), el("div", {class: "dl-base"})),
+      el("div", {class: "dl-info"},
+        el("p", {class: "ct-cmd"}, "$ ./install --desktop"),
+        el("h2", null, "المنصة على اللابتوب"),
+        el("p", {class: "dl-sub"}, "ثبّتها كبرنامج على جهازك: تفتح من سطح المكتب، وتشتغل بدون نت، وتتحدث براها."),
+        el("ul", {class: "dl-feat"}, el("li", null, "ويندوز وماك ولينكس (كروم أو إيدج)"), el("li", null, "كل المواد والملخصات محفوظة على جهازك"), el("li", null, "خفيفة: ما محتاجة تحميل ملف")))),
+    el("button", {class: "dl-btn", id: "pc-install", type: "button", onclick: async () => {
+      if (!installEvt) { document.getElementById("pc-hint").hidden = false; return; }
+      installEvt.prompt(); try { await installEvt.userChoice; } catch (e) {} installEvt = null;
+    }}, "💻 ثبّت على جهازك"),
+    hint,
+    exe ? el("a", {class: "dl-btn alt", href: exe, rel: "noopener", onclick: () => { try { window.gtag && gtag("event", "exe_download"); } catch (e) {} }}, "⬇ أو حمّل برنامج ويندوز ", el("span", {class: "h"}, ltr(".exe" + (a.exeSize ? " · " + a.exeSize : "")))) : null,
+    exe ? el("p", {class: "dl-note"}, "برنامج ويندوز: لو ظهرت رسالة «Windows protected your PC»، اضغط «More info» ثم «Run anyway». الرسالة دي بتظهر لأي برنامج جديد ما عنده توقيع مدفوع.") : null,
+    /^(https:\/\/\S+|[\w.-]+\.apk)$/.test(a.apk || "") ? el("p", {class: "dl-note"}, "عايز التطبيق في الهاتف؟ ", el("a", {href: a.apk, download: ""}, "حمّل نسخة أندرويد APK"), ltr(a.size ? " (" + a.size + ")" : "")) : null);
+}
 /* ---------- app navigation ---------- */
 const ICON = {"home": "<svg viewBox=\"0 0 24 24\"><path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9.5V21h5v-6h4v6h5V9.5\"/></svg>", "courses": "<svg viewBox=\"0 0 24 24\"><path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z\"/><path d=\"M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5\"/><path d=\"M8 7h8M8 11h6\"/></svg>", "exams": "<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4.5\" width=\"18\" height=\"17\" rx=\"2.5\"/><path d=\"M3 9.5h18M8 2.5v4M16 2.5v4\"/><path d=\"M12 13v3l2 1.5\"/></svg>", "arcade": "<svg viewBox=\"0 0 24 24\"><path d=\"M6.5 7h11a4.5 4.5 0 0 1 4.3 5.8l-1.2 4A3 3 0 0 1 15.5 18l-1.7-2h-3.6l-1.7 2a3 3 0 0 1-5.1-1.2l-1.2-4A4.5 4.5 0 0 1 6.5 7z\"/><path d=\"M8 10v4M6 12h4\"/><circle cx=\"15.5\" cy=\"11\" r=\".6\"/><circle cx=\"17.5\" cy=\"13\" r=\".6\"/></svg>", "faith": "<svg viewBox=\"0 0 24 24\"><path d=\"M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z\"/><path d=\"M17 3.5l.6 1.6 1.6.6-1.6.6L17 7.9l-.6-1.6-1.6-.6 1.6-.6z\"/></svg>", "play": "<svg viewBox=\"0 0 24 24\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg>", "fire": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 22c4 0 7-2.7 7-6.8 0-3.6-2.6-6-4.3-8.2-.3 2.1-1.3 3.4-2.7 4C12.4 7.6 10.8 4.5 8.5 2c.2 3.8-3.5 6.3-3.5 11.2C5 18.6 8 22 12 22z\"/></svg>", "tg": "<svg viewBox=\"0 0 24 24\"><path d=\"M21.5 4.5 2.8 11.4c-.9.3-.9 1.1 0 1.4l4.6 1.5 1.8 5.5c.2.6.9.7 1.3.3l2.6-2.3 4.7 3.5c.6.4 1.3.1 1.5-.6L22.6 5.6c.2-.9-.4-1.4-1.1-1.1z\"/><path d=\"M7.4 14.3 18 7.5l-8.2 8.1\"/></svg>"};
 function ico(k) { const s = el("span", {"aria-hidden": "true", style: "display:contents"}); s.innerHTML = ICON[k]; return s; }
@@ -720,7 +808,7 @@ function showMain() {
         el("div", {class: "mj"}, el("span", {class: "tag"}, "IT"), el("b", null, "تقنية المعلومات"), el("p", null, "البنية التقنية للمؤسسات: الشبكات والأنظمة وأمن المعلومات، وتشغيلها ودعم مستخدميها.")),
         el("div", {class: "mj"}, el("span", {class: "tag"}, "CS"), el("b", null, "علوم الحاسوب"), el("p", null, "أساس الحوسبة: البرمجة والخوارزميات وبنية البيانات، وتصميم البرمجيات وحل المشكلات.")),
         el("div", {class: "mj"}, el("span", {class: "tag"}, "IS"), el("b", null, "نظم المعلومات"), el("p", null, "الجسر بين التقنية والإدارة: تحليل النظم وتصميمها وقواعد البيانات لخدمة المؤسسات.")))),
-    appDownload(),
+    IS_MOBILE ? appDownload() : desktopDownload(),
     contact()]);
 }
 function showCourses() {
@@ -766,6 +854,7 @@ function route(keep) {
   clearInterval(tickId);
   const h = location.hash.slice(1);
   if (h.startsWith("faith")) showFaith(h.split("/")[1]);
+  else if (h.startsWith("sheets/")) showSheets(h.slice(7));
   else if (h === "courses") showCourses();
   else if (h === "exams") showExams();
   else showMain();
