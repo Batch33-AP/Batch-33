@@ -1,7 +1,7 @@
 {
- "version": "20261220.2151",
- "files": 64,
- "bytes": 27223719,
+ "version": "20261220.2318",
+ "files": 69,
+ "bytes": 28726251,
  "manifest": [
   {
    "file_name": "app-icon.png",
@@ -40,7 +40,7 @@
   },
   {
    "file_name": "bundle-version.json",
-   "file_hash": "82edfb1da87d7abe5cbab503518e40e36f5aa949155656470debba3aa3893154",
+   "file_hash": "edabf401c09bd48907a693431c2e4bfac46c07a296bfa1f8f56e92b5d7c30378",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/bundle-version.json"
   },
   {
@@ -69,8 +69,33 @@
    "download_url": "https://batch33-ap.github.io/Batch-33/app/data-structures-trainer.html"
   },
   {
+   "file_name": "english-bank.html",
+   "file_hash": "3e6c38fed00f3efa6bcafea549c03c554268d65238b97a1de7348021657702eb",
+   "download_url": "https://batch33-ap.github.io/Batch-33/app/english-bank.html"
+  },
+  {
+   "file_name": "english-reference.pdf",
+   "file_hash": "f91d84c1a7725322052b03b2d1580ba40688398b5605e65c9e2f69b65a8cd829",
+   "download_url": "https://batch33-ap.github.io/Batch-33/app/english-reference.pdf"
+  },
+  {
+   "file_name": "english-summary.html",
+   "file_hash": "74ffd7d4d8d88debb7f2e4661710352ffd410dba1b2f56f7fb0299dff9be4992",
+   "download_url": "https://batch33-ap.github.io/Batch-33/app/english-summary.html"
+  },
+  {
+   "file_name": "english-summary.pdf",
+   "file_hash": "4b331b37a4d43495f1ee9e360c173b089bd30a70e86aea6b6aeae20d15161261",
+   "download_url": "https://batch33-ap.github.io/Batch-33/app/english-summary.pdf"
+  },
+  {
+   "file_name": "english-trainer.html",
+   "file_hash": "a79544ec35cd7d0f5e49b39ad1a472b731965d1f4eb43f258dcf6cd998be8a8a",
+   "download_url": "https://batch33-ap.github.io/Batch-33/app/english-trainer.html"
+  },
+  {
    "file_name": "index.html",
-   "file_hash": "16f8828cf725e2ed781c9684dd23dcee7ec71f5ad32a7eea1a3ba602433e7655",
+   "file_hash": "d1ee5cebad39376d5680311bab97215ea87c4bdef50d16c766d744b0902363b0",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/index.html"
   },
   {
