@@ -1,7 +1,7 @@
 {
- "version": "20261219.1108",
+ "version": "20261220.1703",
  "files": 59,
- "bytes": 25228423,
+ "bytes": 25476001,
  "manifest": [
   {
    "file_name": "app-icon.png",
@@ -40,7 +40,7 @@
   },
   {
    "file_name": "bundle-version.json",
-   "file_hash": "f9fee8319a9987c9e6526d0ec2c6497643b255f03870a47e77de093ec1b1aea6",
+   "file_hash": "39922527454212dcc1327eff6aa73fa7de799555f57591a9a1dd4165b47e3a42",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/bundle-version.json"
   },
   {
@@ -200,27 +200,27 @@
   },
   {
    "file_name": "physics-bank.html",
-   "file_hash": "b16d85acf83c2f36dfb2acdac1b6bb267674e9b11461249e287dba1f60c50205",
+   "file_hash": "17c0633d2f34fcb1057c81e80a5cb081b0ce3dfa3632b70c17342f519216ba84",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/physics-bank.html"
   },
   {
    "file_name": "physics-reference.pdf",
-   "file_hash": "ab0c96662ccc4358f7039f4cb15a0d419e1d04eaf80671b2142f24c406cdb2bd",
+   "file_hash": "c656f96338b4b5b3344f409bd44d93c79a3b7a8869db2a1cd432a7cabd31eb12",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/physics-reference.pdf"
   },
   {
    "file_name": "physics-summary.html",
-   "file_hash": "99d61f679e5cb0c39b57bba3ecea3b7988021915ceb95d4a6d8fc5b25a925135",
+   "file_hash": "792fca7ebefca3037774ee6d48b390dc132bc40811284780ec24115475bbbf2b",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/physics-summary.html"
   },
   {
    "file_name": "physics-summary.pdf",
-   "file_hash": "0f70e90e43573182aed9ec143fabd5cb9be922247a84153f809e06b1dd4900c8",
+   "file_hash": "4e300e9caf5d8f7cf0f53770865d6a778aa073cc8774b3d9dcb3a48d8a4deb0c",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/physics-summary.pdf"
   },
   {
    "file_name": "physics-trainer.html",
-   "file_hash": "964a20351b5edd32429d960ee4f71e6f5c999d8dc38bffd780a6232db426fd6f",
+   "file_hash": "f0c3a4aca0177326c02327230190bfd8ef65d3a85e608702b8265f0b4b8af94c",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/physics-trainer.html"
   },
   {
