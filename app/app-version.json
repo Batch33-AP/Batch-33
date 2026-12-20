@@ -1,7 +1,7 @@
 {
- "version": "20261220.2131",
- "files": 59,
- "bytes": 25584470,
+ "version": "20261220.2151",
+ "files": 64,
+ "bytes": 27223719,
  "manifest": [
   {
    "file_name": "app-icon.png",
@@ -40,7 +40,7 @@
   },
   {
    "file_name": "bundle-version.json",
-   "file_hash": "70f17c8b505893afb95059068c831be1ac23bc5e4ac60ad248577cbfc2f436d7",
+   "file_hash": "82edfb1da87d7abe5cbab503518e40e36f5aa949155656470debba3aa3893154",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/bundle-version.json"
   },
   {
@@ -70,7 +70,7 @@
   },
   {
    "file_name": "index.html",
-   "file_hash": "013d3c49aa795f788c776d335c0727b311cb5798e49511e3d527e1f945e4fbf5",
+   "file_hash": "16f8828cf725e2ed781c9684dd23dcee7ec71f5ad32a7eea1a3ba602433e7655",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/index.html"
   },
   {
@@ -172,6 +172,31 @@
    "file_name": "linear-algebra-trainer.html",
    "file_hash": "2a950f21ae46f948923316e1e6266cbbad970b2f7bc6eb14d3489c278024fab2",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/linear-algebra-trainer.html"
+  },
+  {
+   "file_name": "logic-bank.html",
+   "file_hash": "d9855006a1c5127b791743e0874d91ffb8014f99862bbcbaf3031f901848c014",
+   "download_url": "https://batch33-ap.github.io/Batch-33/app/logic-bank.html"
+  },
+  {
+   "file_name": "logic-reference.pdf",
+   "file_hash": "76fd37d64a1a673fdf15722505812d9d233b3bcab913476f6aebcb04bbaa23ef",
+   "download_url": "https://batch33-ap.github.io/Batch-33/app/logic-reference.pdf"
+  },
+  {
+   "file_name": "logic-summary.html",
+   "file_hash": "9c63a4195ed0d6e16947974a85c92c4aba4d4926b01eb31fa076799eda5241a0",
+   "download_url": "https://batch33-ap.github.io/Batch-33/app/logic-summary.html"
+  },
+  {
+   "file_name": "logic-summary.pdf",
+   "file_hash": "6ecc0ad9689f16458772321ade2a6aa01de4d4091c8eb80d80458f923c86bac9",
+   "download_url": "https://batch33-ap.github.io/Batch-33/app/logic-summary.pdf"
+  },
+  {
+   "file_name": "logic-trainer.html",
+   "file_hash": "da08ed32a157d7873daec5a02cb56ca989f3c748ed0dec43b5e5f478f881466c",
+   "download_url": "https://batch33-ap.github.io/Batch-33/app/logic-trainer.html"
   },
   {
    "file_name": "management-bank.html",

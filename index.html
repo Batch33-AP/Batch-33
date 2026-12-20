@@ -334,7 +334,7 @@ const COURSES = {
   arabic: {ar: "اللغة العربية المتخصصة", en: "Specialized Arabic", trainer: 1, bank: 1, pdf: 1},
   management: {ar: "مبادئ الإدارة", en: "Principles of Management", trainer: 1, bank: 1, pdf: 1},
   "islamic-thought": {ar: "الفكر الإسلامي والمفاهيم المعاصرة", en: "Islamic Thought", trainer: 1, bank: 1, pdf: 1},
-  logic: {ar: "المنطق الرياضي", en: "Mathematical Logic"},
+  logic: {ar: "المنطق الرياضي", en: "Mathematical Logic", trainer: 1, bank: 1, pdf: 1},
   english: {ar: "اللغة الإنجليزية", en: "English Language"},
 };
 const SECTIONS = [
@@ -651,7 +651,7 @@ function openTheme() {
   document.body.append(sheet); document.addEventListener("keydown", esc);
   const on = sheet.querySelector(".th-opt.on"); if (on) on.focus();
 }
-const SUMMARY = new Set(["statistics","python","programming-methods","linear-algebra","data-structures","it-principles","arabic","management","physics","information-systems","islamic-thought"]);
+const SUMMARY = new Set(["statistics","python","programming-methods","linear-algebra","data-structures","it-principles","arabic","management","physics","information-systems","islamic-thought","logic"]);
 function card(id) {
   const c = COURSES[id];
   const body = c.trainer || c.bank
