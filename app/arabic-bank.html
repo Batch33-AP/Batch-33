@@ -719,6 +719,11 @@ body::after{content:"";display:block;height:64px}
 })();
 </script>
 
+<script>/* usage */(function(){try{var d=localStorage.getItem("b33-wm-dev");if(!d||!/^[A-Za-z0-9]{8,40}$/.test(d)){d="";for(var i=0;i<24;i++)d+="abcdefghijklmnopqrstuvwxyz0123456789"[Math.floor(Math.random()*36)];localStorage.setItem("b33-wm-dev",d);}
+var p=(location.pathname.split("/").pop()||"index.html").toLowerCase();if(!/^[a-z0-9-]{1,60}\.html$/.test(p))return;
+var C=window.Capacitor,src=C&&C.isNativePlatform&&C.isNativePlatform()?"app":location.protocol==="file:"?"desktop":"web";
+if(!navigator.onLine)return;var K="sb_publishable_TdLtIoE4jhvBqiktAIqSrQ_ip27qLLA";
+setTimeout(function(){fetch("https://jpkroxvpeqkxbxzfapgy.supabase.co/rest/v1/rpc/track_visit",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",apikey:K,Authorization:"Bearer "+K},body:JSON.stringify({p_device:d,p_page:p,p_source:src})}).catch(function(){});},1500);}catch(e){}})();</script>
 <script>
 /* Android hardware back button (app only): step back inside the app instead of closing it */
 (function () {
