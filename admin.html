@@ -430,7 +430,7 @@ function fbTab() {
 const WM_NAME = Object.fromEntries(COURSES);
 const wmCol = p => p == null ? "var(--line)" : p < 50 ? "var(--red)" : p < 70 ? "var(--gold)" : "var(--main)";
 async function wmQs() { if (!S.wmQ) { try { S.wmQ = await (await fetch("wm-questions.json?t=" + Date.now(), {cache: "no-store"})).json(); } catch (e) { S.wmQ = {}; } } return S.wmQ; }
-function wmDemo(Q, days) {
+function wmDemo(Q, days0) { const days = days0 < 0 ? 120 : days0;
   let seed = 33 + days; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const topics = [], questions = [], subjects = [];
   let tot = 0, ok = 0;
@@ -446,7 +446,7 @@ function wmDemo(Q, days) {
   }
   const weeks = []; for (let i = 11; i >= 0; i--) { const d = new Date(Date.now() - i * 7 * 864e5); weeks.push({w: d.toISOString().slice(0, 10), n: Math.round(800 + rnd() * 2500 + (11 - i) * 300), d: Math.round(30 + (11 - i) * 5 + rnd() * 10), p: Math.round(52 + (11 - i) * 1.6 + rnd() * 5)}); }
   questions.sort((a, b) => a.p - b.p);
-  return {totals: {answers: tot, devices: 96, pct: Math.round(100 * ok / tot)}, subjects, topics, questions: questions.slice(0, 300), weeks};
+  return {totals: {answers: tot, devices: 96, pct: Math.round(100 * ok / tot), history: days0 < 0 ? Math.round(tot * .6) : 0}, subjects, topics, questions: questions.slice(0, 300), weeks};
 }
 async function loadWm() {
   const Q = await wmQs();
@@ -471,7 +471,8 @@ function wmTab() {
     term("weakness_map.sh",
       el("div", {class: "row"}, el("h2", {class: "grow", style: "margin:0"}, "خريطة ضعف الدفعة"), el("button", {class: "btn sm", onclick: reload}, "↻ تحديث")),
       el("p", {class: "sub"}, "نتايج التدريب في المدربين بدون أسماء. ظاهرة ليك هنا بس."),
-      el("div", {class: "chips", style: "margin:0 0 12px"}, [[7, "آخر أسبوع"], [30, "آخر شهر"], [90, "آخر 3 شهور"]].map(([d, l]) => chip(d, l, S.wmDays, v => { S.wmDays = v; reload(); }))),
+      S.wmDays < 0 && W.totals.history ? el("p", {class: "hint"}, "منها " + W.totals.history.toLocaleString("en") + " إجابة من تاريخ الطلاب قبل التحديث (يومها غير معروف).") : null,
+      el("div", {class: "chips", style: "margin:0 0 12px"}, [[7, "آخر أسبوع"], [30, "آخر شهر"], [90, "آخر 3 شهور"], [-1, "من البداية"]].map(([d, l]) => chip(d, l, S.wmDays, v => { S.wmDays = v; reload(); }))),
       el("div", {class: "stat"},
         el("div", null, el("b", null, (W.totals.answers || 0).toLocaleString("en")), el("span", null, "إجابة")),
         el("div", null, el("b", null, W.totals.devices || 0), el("span", null, "طالب (جهاز)")),
@@ -497,9 +498,46 @@ function wmTab() {
       weeks.length ? el("div", {class: "wm-weeks"}, weeks.map(w => el("div", {class: "wm-wk", title: w.n + " إجابة · " + w.d + " طالب"},
         el("b", null, w.p + "%"), el("i", {style: "height:" + Math.round(100 * w.p / wmax) + "%;background:" + wmCol(w.p)}), el("small", {class: "ltr"}, w.w.slice(5))))) : el("p", {class: "empty"}, "لسه ما في بيانات."))];
 }
+/* ---------- المستخدمين ---------- */
+function usageDemo() {
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const days = []; for (let i = 29; i >= 0; i--) { const d = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10); const n = Math.round(25 + (29 - i) * 1.5 + rnd() * 25); days.push({day: d, d: n, v: Math.round(n * (3 + rnd() * 3))}); }
+  const pages = ["index.html", "python-trainer.html", "programming-methods-trainer.html", "python-summary.html", "physics-trainer.html", "statistics-trainer.html", "arcade.html", "linear-algebra-summary.html", "data-structures-trainer.html", "management-bank.html"].map((p, i) => ({p, v: Math.round(1900 / (i + 1.3)), d: Math.round(110 / (i + 1.5))}));
+  return {since: days[0].day, all: 132, today: days[29].d, week: 98, month: 124, visits30: days.reduce((a, x) => a + x.v, 0), sources: {web: 71, app: 49, desktop: 4}, pages, days, learners: 88};
+}
+async function loadUsage() {
+  if (S.demo) { S.use = usageDemo(); return; }
+  if (!S.key) { S.use = null; return; }
+  try { S.use = await rpc("admin_usage", {}); } catch (e) { S.use = "error"; }
+}
+const PAGE_AR = p => { if (p === "index.html") return "الرئيسية"; if (p === "arcade.html") return "استراحة المذاكرة"; const m = p.match(/^(.*)-(trainer|summary|bank)\.html$/); return m ? (WM_NAME[m[1]] || m[1]) + " · " + ({trainer: "المدرب", summary: "الملخص", bank: "البنك"})[m[2]] : p; };
+function usageBlock() {
+  if (S.use === undefined) { loadUsage().then(draw); return term("users.sh", el("h2", null, "المستخدمين"), el("p", {class: "sub"}, "جاري التحميل…")); }
+  if (!S.demo && !S.key) return term("users.sh", el("h2", null, "المستخدمين"), el("p", {class: "sub"}, "محتاج مفتاح البلاغات."));
+  if (S.use === "error" || !S.use) return term("users.sh", el("h2", null, "المستخدمين"), el("p", {class: "err"}, "ما قدرنا نجيب الأرقام."), el("button", {class: "btn", onclick: () => { S.use = undefined; draw(); }}, "إعادة المحاولة"));
+  const U = S.use, src = U.sources || {}, tot = (src.web || 0) + (src.app || 0) + (src.desktop || 0) || 1, days = U.days || [], dmax = Math.max(1, ...days.map(x => x.d));
+  const pages = U.pages || [], pmax = Math.max(1, ...pages.map(x => x.v));
+  return term("users.sh",
+    el("div", {class: "row"}, el("h2", {class: "grow", style: "margin:0"}, "المستخدمين"), el("button", {class: "btn sm", onclick: () => { S.use = undefined; draw(); }}, "↻ تحديث")),
+    el("p", {class: "sub"}, "كل جهاز فتح المنصة أو التطبيق بيتحسب طالب واحد، بدون أسماء." + (U.since ? " الحساب من " + U.since + "." : "")),
+    el("div", {class: "stat"},
+      el("div", null, el("b", null, U.today || 0), el("span", null, "اليوم")),
+      el("div", null, el("b", null, U.week || 0), el("span", null, "آخر 7 أيام")),
+      el("div", null, el("b", null, U.month || 0), el("span", null, "آخر 30 يوم")),
+      el("div", null, el("b", null, U.all || 0), el("span", null, "الكل")),
+      el("div", null, el("b", null, (U.visits30 || 0).toLocaleString("en")), el("span", null, "زيارة في الشهر")),
+      el("div", null, el("b", null, U.learners || 0), el("span", null, "اتدربوا في الشهر"))),
+    el("h3", null, "من وين بيفتحوا (آخر 30 يوم)"),
+    [["web", "🌐 المتصفح"], ["app", "📱 التطبيق"], ["desktop", "💻 برنامج الكمبيوتر"]].filter(([k]) => src[k]).map(([k, l]) => el("div", {class: "wm-row"}, el("div", {class: "wm-lab"}, el("span", null, l)), el("div", {class: "wm-bar"}, el("i", {style: "width:" + Math.round(100 * src[k] / tot) + "%;background:var(--main)"})), el("b", null, Math.round(100 * src[k] / tot) + "%"), el("small", {class: "wm-n"}, src[k]))),
+    el("h3", null, "الطلاب كل يوم (آخر 30 يوم)"),
+    days.length ? el("div", {class: "wm-weeks"}, days.map(x => el("div", {class: "wm-wk", title: x.day + " · " + x.d + " طالب · " + x.v + " زيارة"}, el("i", {style: "height:" + Math.round(100 * x.d / dmax) + "%;background:var(--main)"})))) : el("p", {class: "empty"}, "لسه ما في بيانات."),
+    el("h3", null, "أكتر الصفحات زيارة (آخر 30 يوم)"),
+    pages.length ? pages.map(x => el("div", {class: "wm-row"}, el("div", {class: "wm-lab"}, el("span", null, PAGE_AR(x.p)), el("small", null, x.d + " طالب")), el("div", {class: "wm-bar"}, el("i", {style: "width:" + Math.round(100 * x.v / pmax) + "%;background:var(--main)"})), el("b", null, x.v), el("small", {class: "wm-n"}, ""))) : el("p", {class: "empty"}, "لسه ما في بيانات."));
+}
 function statsTab() {
   const all = Array.isArray(S.fb) ? S.fb : [];
   return [
+    usageBlock(),
     term("quick_stats.sh",
       el("h2", null, "نظرة سريعة"),
       el("div", {class: "stat"},
