@@ -738,9 +738,38 @@ setTimeout(function(){fetch("https://jpkroxvpeqkxbxzfapgy.supabase.co/rest/v1/rp
   var App = {addListener: function (_e, fn) { return listen(fn); }, exitApp: exitApp};
   var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   var screen = null, arcadeHome = false;
+  /* trainer/bank pages: remember every screen and how to redraw it, so back goes exactly one step */
+  var stack = [], cur = null;
   if (typeof window.render === "function" && !/^index\.html$|arcade\.html$/.test(page)) {
     var r = window.render;
-    window.render = function (name) { screen = name; return r.apply(this, arguments); };
+    window.render = function (name) {
+      screen = name;
+      var e = {s: name, fn: cur && cur.fn, a: cur && cur.a}, top = stack[stack.length - 1];
+      if (name === "home" || name === "welcome") stack = [e];
+      else if (top && top.s === name && top.fn === e.fn) stack[stack.length - 1] = e;
+      else stack.push(e);
+      return r.apply(this, arguments);
+    };
+    Object.getOwnPropertyNames(window).forEach(function (n) {
+      if (!/^show[A-Z]/.test(n) || typeof window[n] !== "function") return;
+      var f = window[n];
+      window[n] = function () {
+        var prev = cur; cur = {fn: n, a: Array.prototype.slice.call(arguments)};
+        try { return f.apply(this, arguments); } finally { cur = prev; }
+      };
+    });
+  }
+  var LIVE = /^(exam|practice|quiz)$/;                                     // a test in progress: ask before leaving
+  var SKIP = /^(exam|practice|quiz|confirm|cards|tf|fill|cmp|ord|symbolsq)$/; // never a place to step back into
+  function stepBack() {
+    for (var i = stack.length - 2; i >= 0; i--) {
+      var e = stack[i];
+      if (e.fn && typeof window[e.fn] === "function" && !SKIP.test(e.s)) {
+        stack = stack.slice(0, i); window[e.fn].apply(window, e.a || []); scrollTo(0, 0); return true;
+      }
+    }
+    if (typeof window.showHome === "function") { stack = []; window.showHome(); scrollTo(0, 0); return true; }
+    return false;
   }
   if (page === "arcade.html" && typeof window.home === "function" && typeof window.show === "function") {
     var h = window.home, s = window.show;
@@ -783,13 +812,13 @@ setTimeout(function(){fetch("https://jpkroxvpeqkxbxzfapgy.supabase.co/rest/v1/rp
     if (/-summary\.html$/.test(page)) { toHub("courses"); return; }
     if (/-(trainer|bank)\.html$/.test(page)) {
       if (!screen || screen === "home" || screen === "welcome") { toHub("courses"); return; }
-      var home = window.showHome;
-      if (typeof home !== "function") { toHub("courses"); return; }
-      if (/^(exam|quiz|practice)$/.test(screen) && typeof window.ask === "function") {
-        window.ask(screen === "practice" ? "ترجع للرئيسية وتوقف التدريب؟" : "ترجع للرئيسية؟ إجاباتك في الامتحان محفوظة وتقدر تكمّله بعدين.", "نعم، ارجع", function () { home(); scrollTo(0, 0); });
+      if (screen === "confirm" && typeof window.showQuiz === "function") { window.showQuiz(); return; }
+      if (LIVE.test(screen) && typeof window.ask === "function") {
+        window.ask(screen === "exam" ? "ترجع خطوة؟ إجاباتك في الامتحان محفوظة وتقدر تكمّله بعدين." : "ترجع خطوة وتوقف الاختبار؟", "نعم، ارجع", function () { if (!stepBack()) toHub("courses"); });
         return;
       }
-      home(); scrollTo(0, 0); return;
+      if (!stepBack()) toHub("courses");
+      return;
     }
     toHub("home");
   });
