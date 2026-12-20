@@ -308,7 +308,28 @@ try {
   }
 } catch (e) {}
 function persist() { try { localStorage.setItem(KEY, JSON.stringify(ST)); storageOk = true; } catch (e) { storageOk = false; } }
-function rec(id, ok) { const s = ST.q[id] || (ST.q[id] = [0, 0]); s[0]++; if (ok) s[1]++; persist(); }
+function rec(id, ok) { const s = ST.q[id] || (ST.q[id] = [0, 0]); s[0]++; if (ok) s[1]++; persist(); try { wmPush(id, ok); } catch (e) {} }
+/* wm */ (function () {
+  var U = "https://jpkroxvpeqkxbxzfapgy.supabase.co/rest/v1/rpc/submit_practice", K = "sb_publishable_TdLtIoE4jhvBqiktAIqSrQ_ip27qLLA";
+  var S = (location.pathname.split("/").pop() || "").replace("-trainer.html", ""), QK = "b33-wm-queue", DK = "b33-wm-dev", t = 0, busy = false;
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function dev() { var d = ls(DK); if (!d || !/^[A-Za-z0-9]{8,40}$/.test(d)) { d = ""; for (var i = 0; i < 24; i++) d += "abcdefghijklmnopqrstuvwxyz0123456789"[Math.floor(Math.random() * 36)]; ls(DK, d); } return d; }
+  function q() { try { return JSON.parse(ls(QK) || "[]"); } catch (e) { return []; } }
+  function flush() {
+    if (busy || !navigator.onLine) return; var a = q(); if (!a.length) return; var b = a.slice(0, 100); busy = true;
+    fetch(U, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json", apikey: K, Authorization: "Bearer " + K }, body: JSON.stringify({ p_device: dev(), p_items: b }) })
+      .then(function (r) { if (r.ok) { ls(QK, JSON.stringify(q().slice(b.length))); } })
+      .catch(function () {}).then(function () { busy = false; if (q().length) t = setTimeout(flush, 5000); });
+  }
+  window.wmPush = function (id, ok) {
+    if (!/^[a-z-]{2,40}$/.test(S)) return; var x = typeof BY_ID !== "undefined" && BY_ID.get(id);
+    var a = q(); a.push({ s: S, q: String(id).slice(0, 40), t: x && x.topic ? String(x.topic).slice(0, 200) : null, c: !!ok, at: Date.now() });
+    if (a.length > 800) a = a.slice(-800); ls(QK, JSON.stringify(a)); clearTimeout(t); t = setTimeout(flush, 4000);
+  };
+  addEventListener("online", flush); addEventListener("pagehide", flush);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") flush(); });
+  setTimeout(flush, 3000);
+})();
 const EXAM_KEY = KEY + "-exam";
 function saveExam(z) { try { localStorage.setItem(EXAM_KEY, JSON.stringify(z)); } catch (e) {} }
 function clearExam() { try { localStorage.removeItem(EXAM_KEY); } catch (e) {} }

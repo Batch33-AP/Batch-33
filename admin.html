@@ -102,6 +102,17 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--main)}
 ol.steps{margin:6px 0 0;padding-inline-start:20px;font-size:.88rem}
 ol.steps li{margin:0 0 6px}
 a{color:var(--main)}
+.wm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.wm-cell{display:flex;flex-direction:column;gap:2px;text-align:start;padding:10px 12px;border-radius:12px;border:1px solid var(--line);border-inline-start-width:5px;background:var(--card2);color:var(--ink);cursor:pointer;font:inherit}
+.wm-cell[aria-pressed="true"]{outline:2px solid var(--main)}
+.wm-cell b{font-size:1.35rem}.wm-cell small,.wm-row small{color:var(--mute);font-size:.75rem}
+.wm-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(60px,1fr) 44px 38px;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.wm-lab{display:flex;flex-direction:column;min-width:0}.wm-lab span{overflow-wrap:anywhere}
+.wm-bar{height:10px;border-radius:99px;background:var(--card2);overflow:hidden}.wm-bar i{display:block;height:100%;border-radius:99px}
+.wm-n{text-align:end}
+.wm-weeks{display:flex;align-items:flex-end;gap:6px;height:170px;padding-top:8px}
+.wm-wk{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}
+.wm-wk i{display:block;width:100%;max-width:28px;border-radius:6px 6px 0 0}.wm-wk b{font-size:.7rem}.wm-wk small{font-size:.65rem;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -250,9 +261,9 @@ function draw() {
   const newFb = Array.isArray(S.fb) ? S.fb.filter(x => x.status === "new").length : 0;
   const sheetsOn = !!(S.cfg && S.cfg.features && S.cfg.features.sheets);
   if (!sheetsOn && S.tab === "sheets") S.tab = "ann";
-  const T = [["ann", "📢 الإعلانات"], ["exams", "📅 الامتحانات"], sheetsOn ? ["sheets", "🗂️ الشيتات"] : null, ["links", "🔗 الروابط والتطبيق"], ["fb", "📥 البلاغات"], ["stats", "📊 الإحصائيات"]].filter(Boolean);
+  const T = [["ann", "📢 الإعلانات"], ["exams", "📅 الامتحانات"], sheetsOn ? ["sheets", "🗂️ الشيتات"] : null, ["links", "🔗 الروابط والتطبيق"], ["fb", "📥 البلاغات"], ["wm", "🗺️ خريطة الضعف"], ["stats", "📊 الإحصائيات"]].filter(Boolean);
   const tabs = el("div", {class: "tabs", role: "tablist"}, T.map(([k, label]) => el("button", {role: "tab", "data-tab": k, "aria-selected": String(S.tab === k), onclick: () => { S.tab = k; draw(); }}, label, k === "fb" && newFb ? el("span", {class: "badge"}, newFb) : null)));
-  const body = {ann: annTab, sheets: sheetsTab, exams: examsTab, links: linksTab, fb: fbTab, stats: statsTab}[S.tab]();
+  const body = {ann: annTab, sheets: sheetsTab, exams: examsTab, links: linksTab, fb: fbTab, wm: wmTab, stats: statsTab}[S.tab]();
   const pub = el("div", {class: "pub" + (dirty() ? " on" : ""), id: "pub"}, el("div", {class: "wrapb"}, el("p", null, "عندك تعديلات ما اتنشرت"),
     el("button", {class: "btn sm", onclick: async () => { await loadCfg(); draw(); }}, "تراجع"),
     el("button", {class: "btn pri", id: "pub-btn", onclick: publish}, "نشر التغييرات")));
@@ -414,6 +425,77 @@ function fbTab() {
         x.status === "new" ? el("button", {class: "btn sm", onclick: () => setFb(x.id, "done")}, "✓ تمت المعالجة") : el("button", {class: "btn sm", onclick: () => setFb(x.id, "new")}, "إرجاع لجديد"),
         el("button", {class: "btn sm dang", onclick: () => ask("حذف الرسالة نهائياً؟", "حذف", () => setFb(x.id, "delete"))}, "حذف"))))
       : el("p", {class: "empty"}, "ما في رسائل هنا."));
+}
+/* ---------- خريطة الضعف (للمسؤول فقط) ---------- */
+const WM_NAME = Object.fromEntries(COURSES);
+const wmCol = p => p == null ? "var(--line)" : p < 50 ? "var(--red)" : p < 70 ? "var(--gold)" : "var(--main)";
+async function wmQs() { if (!S.wmQ) { try { S.wmQ = await (await fetch("wm-questions.json?t=" + Date.now(), {cache: "no-store"})).json(); } catch (e) { S.wmQ = {}; } } return S.wmQ; }
+function wmDemo(Q, days) {
+  let seed = 33 + days; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const topics = [], questions = [], subjects = [];
+  let tot = 0, ok = 0;
+  for (const s in Q) {
+    const base = 45 + rnd() * 40, byT = {}; let sn = 0, sok = 0;
+    for (const id in Q[s]) {
+      const n = Math.round(5 + rnd() * 40 * days / 30), p = Math.max(5, Math.min(98, Math.round(base + (rnd() - .5) * 60)));
+      const t = Q[s][id][0]; (byT[t] = byT[t] || [0, 0]); byT[t][0] += n; byT[t][1] += n * p / 100;
+      questions.push({s, q: id, t, n, p}); sn += n; sok += n * p / 100;
+    }
+    for (const t in byT) topics.push({s, t, n: byT[t][0], d: Math.round(20 + rnd() * 60), p: Math.round(100 * byT[t][1] / byT[t][0])});
+    subjects.push({s, n: sn, d: Math.round(40 + rnd() * 50), p: Math.round(100 * sok / sn)}); tot += sn; ok += sok;
+  }
+  const weeks = []; for (let i = 11; i >= 0; i--) { const d = new Date(Date.now() - i * 7 * 864e5); weeks.push({w: d.toISOString().slice(0, 10), n: Math.round(800 + rnd() * 2500 + (11 - i) * 300), d: Math.round(30 + (11 - i) * 5 + rnd() * 10), p: Math.round(52 + (11 - i) * 1.6 + rnd() * 5)}); }
+  questions.sort((a, b) => a.p - b.p);
+  return {totals: {answers: tot, devices: 96, pct: Math.round(100 * ok / tot)}, subjects, topics, questions: questions.slice(0, 300), weeks};
+}
+async function loadWm() {
+  const Q = await wmQs();
+  if (S.demo) { S.wm = wmDemo(Q, S.wmDays); return; }
+  if (!S.key) { S.wm = null; return; }
+  try { S.wm = await rpc("admin_weakness", {p_days: S.wmDays}); } catch (e) { S.wm = "error"; }
+}
+function wmTab() {
+  S.wmDays = S.wmDays || 30; S.wmSub = S.wmSub || "";
+  if (S.wm === undefined) { loadWm().then(draw); return term("weakness_map.sh", el("h2", null, "خريطة الضعف"), el("p", {class: "sub"}, "جاري التحميل…")); }
+  if (!S.demo && !S.key) return term("weakness_map.sh", el("h2", null, "خريطة الضعف"), el("p", {class: "sub"}, "محتاج مفتاح البلاغات. اخرج وادخل تاني واكتبه في خانته."));
+  if (S.wm === "error" || !S.wm) return term("weakness_map.sh", el("h2", null, "خريطة الضعف"), el("p", {class: "err"}, "ما قدرنا نجيب البيانات. تأكد من المفتاح أو النت."), el("button", {class: "btn", onclick: async () => { S.wm = undefined; draw(); }}, "إعادة المحاولة"));
+  const W = S.wm, Q = S.wmQ || {}, sub = S.wmSub;
+  const chip = (k, l, cur, set) => el("button", {type: "button", "aria-pressed": String(cur === k), onclick: () => { set(k); }}, l);
+  const reload = () => { S.wm = undefined; draw(); };
+  const subs = (W.subjects || []).slice().sort((a, b) => a.p - b.p);
+  const topics = (W.topics || []).filter(x => !sub || x.s === sub).sort((a, b) => a.p - b.p);
+  const qs = (W.questions || []).filter(x => !sub || x.s === sub).slice(0, 15);
+  const bar = (p) => el("div", {class: "wm-bar"}, el("i", {style: "width:" + Math.max(2, p) + "%;background:" + wmCol(p)}));
+  const weeks = W.weeks || [], wmax = Math.max(1, ...weeks.map(w => w.p || 0));
+  return [
+    term("weakness_map.sh",
+      el("div", {class: "row"}, el("h2", {class: "grow", style: "margin:0"}, "خريطة ضعف الدفعة"), el("button", {class: "btn sm", onclick: reload}, "↻ تحديث")),
+      el("p", {class: "sub"}, "نتايج التدريب في المدربين بدون أسماء. ظاهرة ليك هنا بس."),
+      el("div", {class: "chips", style: "margin:0 0 12px"}, [[7, "آخر أسبوع"], [30, "آخر شهر"], [90, "آخر 3 شهور"]].map(([d, l]) => chip(d, l, S.wmDays, v => { S.wmDays = v; reload(); }))),
+      el("div", {class: "stat"},
+        el("div", null, el("b", null, (W.totals.answers || 0).toLocaleString("en")), el("span", null, "إجابة")),
+        el("div", null, el("b", null, W.totals.devices || 0), el("span", null, "طالب (جهاز)")),
+        el("div", null, el("b", {style: "color:" + wmCol(W.totals.pct)}, (W.totals.pct || 0) + "%"), el("span", null, "نسبة الصاح"))),
+      el("h3", null, "المواد من الأضعف للأقوى"),
+      el("div", {class: "wm-grid"}, subs.map(x => el("button", {type: "button", class: "wm-cell", "aria-pressed": String(sub === x.s), style: "border-color:" + wmCol(x.p), onclick: () => { S.wmSub = sub === x.s ? "" : x.s; draw(); }},
+        el("b", {style: "color:" + wmCol(x.p)}, x.p + "%"), el("span", null, WM_NAME[x.s] || x.s), el("small", null, x.d + " طالب · " + x.n + " إجابة")))),
+      el("p", {class: "hint"}, "🔴 أقل من 50٪   🟡 من 50 لـ70٪   🟢 فوق 70٪. اضغط على مادة عشان تشوف محاورها وأسئلتها.")),
+    term("topics.sh",
+      el("h2", null, sub ? "محاور " + (WM_NAME[sub] || sub) : "أضعف المحاور في كل المواد"),
+      topics.length ? (sub ? topics : topics.slice(0, 15)).map(x => el("div", {class: "wm-row"},
+        el("div", {class: "wm-lab"}, el("span", null, x.t || "بدون محور"), sub ? null : el("small", null, WM_NAME[x.s] || x.s)),
+        bar(x.p), el("b", {style: "color:" + wmCol(x.p)}, x.p + "%"), el("small", {class: "wm-n"}, x.n))) : el("p", {class: "empty"}, "لسه ما في بيانات.")),
+    term("hardest_questions.sh",
+      el("h2", null, "أكتر الأسئلة الدفعة بتغلط فيها"),
+      el("p", {class: "sub"}, "الأسئلة الجاوب عليها 5 مرات أو أكتر."),
+      qs.length ? qs.map((x, i) => el("div", {class: "item"},
+        el("div", {class: "meta"}, el("span", {class: "tag error"}, x.p + "% صاح"), el("span", null, WM_NAME[x.s] || x.s), el("span", {class: "ltr mono"}, x.q), el("span", null, x.n + " محاولة")),
+        el("p", null, ((Q[x.s] || {})[x.q] || [])[1] || "—"),
+        el("p", {class: "hint"}, x.t || ((Q[x.s] || {})[x.q] || [])[0] || ""))) : el("p", {class: "empty"}, "لسه ما في بيانات.")),
+    term("weekly_trend.sh",
+      el("h2", null, "تطور الدفعة أسبوع بأسبوع"),
+      weeks.length ? el("div", {class: "wm-weeks"}, weeks.map(w => el("div", {class: "wm-wk", title: w.n + " إجابة · " + w.d + " طالب"},
+        el("b", null, w.p + "%"), el("i", {style: "height:" + Math.round(100 * w.p / wmax) + "%;background:" + wmCol(w.p)}), el("small", {class: "ltr"}, w.w.slice(5))))) : el("p", {class: "empty"}, "لسه ما في بيانات."))];
 }
 function statsTab() {
   const all = Array.isArray(S.fb) ? S.fb : [];
