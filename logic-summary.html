@@ -194,12 +194,26 @@ function mathNodes(s) {
 function latin(text) {
   return String(text).split(/([A-Za-z_#\[{('"<>*.0-9][\x20-\x7E]*[A-Za-z0-9_)\]}'">+*%]|[A-Za-z_])/).map((p, i) => i % 2 ? el("bdi", {class: "l"}, p) : p);
 }
+/* ltrRuns (English course): a whole English stretch, bold included, reads left to right as one unit inside Arabic */
+const LTR_RUN = /([^\u0600-\u06FF«»،؛؟]*[A-Za-z][^\u0600-\u06FF«»،؛؟]*)/;
 function rich(text) {
+  if (D.ltrRuns) return String(text).split(LTR_RUN).map((seg, i) => {
+    if (!(i % 2)) return seg ? richCore(seg) : null;
+    const m = seg.match(/^([\s:;,.!?]*)([\s\S]*?)([\s(⇐]*)$/);
+    let [, lead, body, tail] = m;
+    const cnt = (s, c) => s.split(c).length - 1;
+    if (body.startsWith("(") && cnt(body, "(") > cnt(body, ")")) { lead += "("; body = body.slice(1); }
+    if (body.endsWith(")") && cnt(body, ")") > cnt(body, "(")) { tail = ")" + tail; body = body.slice(0, -1); }
+    return [lead, el("bdi", {class: "l"}, richCore(body.replace(/⇐/g, "→"))), tail];
+  }).flat();
+  return richCore(text);
+}
+function richCore(text) {
   return String(text).split(/(\$[^$]+\$|`[^`]+`|\*\*[^*]+\*\*)/).map(part => {
     if (!part) return null;
     if (part[0] === "$") return el("span", {class: "m"}, mathNodes(part.slice(1, -1)));
     if (part[0] === "`") return el("code", {class: "m", style: "font-family:var(--mono);font-size:.9em"}, part.slice(1, -1));
-    if (part.startsWith("**")) return el("strong", null, rich(part.slice(2, -2)));
+    if (part.startsWith("**")) return el("strong", null, richCore(part.slice(2, -2)));
     return latin(part);
   });
 }

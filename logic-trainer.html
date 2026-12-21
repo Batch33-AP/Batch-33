@@ -899,7 +899,7 @@ function showWelcome() {
     };
     frames.push(requestAnimationFrame(count));
   }
-  const tags = ["Electric Field", "Gauss", "Potential", "Capacitors", "Dielectric", "Biot-Savart", "Ampere", "Lorentz", "RLC", "Transformer"];
+  const tags = ["Propositions", "Truth Tables", "Tautology", "De Morgan", "Quantifiers", "Sets", "Relations", "Equivalence", "Functions", "Archimedes"];
   render("welcome",
     el("div", {class: "hero"},
       el("span", {class: "chip"}, el("i", {class: "dot"}), "اللجنة الأكاديمية"),
@@ -913,7 +913,7 @@ function showWelcome() {
       el("section", {class: "panel"},
         el("span", {class: "k"}, "// SUBJECT"),
         el("h2", null, "المنطق الرياضي", el("br"), el("bdi", {dir: "ltr"}, "Mathematical Logic")),
-        el("p", null, `يغطي المقرر المجال الكهربائي وتطبيقاته والتدفق، ثم قانون غاوس والموصلات، والجهد الكهربائي والطاقة الكامنة، والمكثفات والعوازل، وبعدها المجال المغناطيسي وقوة لورنتز، وأخيراً دوائر التيار المتردد، موزعة على ${LECTURES.length} محاضرات و${ALL_KEYS.length} محوراً.`),
+        el("p", null, `يغطي المقرر القضايا المنطقية وأدوات الربط وجداول الصواب، ثم الشرط والتكافؤ وقوانين دي مورغان، والجمل المفتوحة والمسوّرات، والمنطق والمجموعات، والعلاقات وعلاقة التكافؤ، والدوال، وأخيراً قابلية القسمة وخاصية أرخميدس، موزعة على ${LECTURES.length} محاضرات و${ALL_KEYS.length} محوراً.`),
         el("div", {class: "tags"}, tags.map(t => el("span", null, t)))),
       el("section", {class: "panel"},
         el("span", {class: "k"}, "// ABOUT"),

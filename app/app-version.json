@@ -1,7 +1,7 @@
 {
- "version": "20261220.2318",
+ "version": "20261221.0540",
  "files": 69,
- "bytes": 28726251,
+ "bytes": 28727475,
  "manifest": [
   {
    "file_name": "app-icon.png",
@@ -40,7 +40,7 @@
   },
   {
    "file_name": "bundle-version.json",
-   "file_hash": "edabf401c09bd48907a693431c2e4bfac46c07a296bfa1f8f56e92b5d7c30378",
+   "file_hash": "867bdab7d52f8926e2c54a74afe8da6e419e521fe68c460ad3411cd39aed9255",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/bundle-version.json"
   },
   {
@@ -70,7 +70,7 @@
   },
   {
    "file_name": "english-bank.html",
-   "file_hash": "3e6c38fed00f3efa6bcafea549c03c554268d65238b97a1de7348021657702eb",
+   "file_hash": "a203eb2a09a61fbe4966d1cbeca88319d1835c6a357985b2e099bb73a7b46851",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/english-bank.html"
   },
   {
@@ -90,7 +90,7 @@
   },
   {
    "file_name": "english-trainer.html",
-   "file_hash": "a79544ec35cd7d0f5e49b39ad1a472b731965d1f4eb43f258dcf6cd998be8a8a",
+   "file_hash": "a89804fb1a1d2a10d5ca4f0fd37c34ad953eddb77a250f10725010452cd45523",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/english-trainer.html"
   },
   {
@@ -200,7 +200,7 @@
   },
   {
    "file_name": "logic-bank.html",
-   "file_hash": "d9855006a1c5127b791743e0874d91ffb8014f99862bbcbaf3031f901848c014",
+   "file_hash": "32a89d5b23a76e7374386e286672b3f45fce0734847fa9abd6ff4324f52e8734",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/logic-bank.html"
   },
   {
@@ -210,7 +210,7 @@
   },
   {
    "file_name": "logic-summary.html",
-   "file_hash": "9c63a4195ed0d6e16947974a85c92c4aba4d4926b01eb31fa076799eda5241a0",
+   "file_hash": "c5b2524f684ea6b8955e1ef16be48840eab58b65dc79ba36c13c9e080f6bb43e",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/logic-summary.html"
   },
   {
@@ -220,7 +220,7 @@
   },
   {
    "file_name": "logic-trainer.html",
-   "file_hash": "da08ed32a157d7873daec5a02cb56ca989f3c748ed0dec43b5e5f478f881466c",
+   "file_hash": "1f4e5cb2b879da514d4565c29c49970f4a69bf4e4ce7e5e967e009495aa4fad2",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/logic-trainer.html"
   },
   {
