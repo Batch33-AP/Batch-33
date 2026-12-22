@@ -507,7 +507,7 @@ function showReview(result, onlyMissed) {
 /* ---------- welcome screen ---------- */
 
 function showRef(chapter) {
-  if (chapter === undefined) chapter = 1;
+  if (typeof chapter !== "number") chapter = 1;
   const qs = BANK.filter(q => !chapter || lectureOf(q.id) === chapter);
   const blocks = [];
   let ax = null, ch = 0;

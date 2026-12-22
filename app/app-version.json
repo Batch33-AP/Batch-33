@@ -1,7 +1,7 @@
 {
- "version": "20261221.0540",
+ "version": "20261222.2018",
  "files": 69,
- "bytes": 28727475,
+ "bytes": 28727553,
  "manifest": [
   {
    "file_name": "app-icon.png",
@@ -10,7 +10,7 @@
   },
   {
    "file_name": "arabic-bank.html",
-   "file_hash": "f2dd197d83f7f7454b26f956100ba742b2c8cd2749cc4fd63caa04a7cb8f481c",
+   "file_hash": "eeb699e82d3e71d1634dc8dcc82133e782070062421632a3a4731e4fca7c85d6",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/arabic-bank.html"
   },
   {
@@ -40,12 +40,12 @@
   },
   {
    "file_name": "bundle-version.json",
-   "file_hash": "867bdab7d52f8926e2c54a74afe8da6e419e521fe68c460ad3411cd39aed9255",
+   "file_hash": "c2b399509bb5b3b63942d8fca1bb2d8439516a7ad188e1cd8afe271cc1d580aa",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/bundle-version.json"
   },
   {
    "file_name": "data-structures-bank.html",
-   "file_hash": "b30917b2afdbadd64cd48571513e94fa84d55a39326d47c4561edcf141b0bf4c",
+   "file_hash": "917c1744b458cb57ba85ae0b08f64e1fa2c541b72abe860ff6b79977909515a1",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/data-structures-bank.html"
   },
   {
@@ -70,7 +70,7 @@
   },
   {
    "file_name": "english-bank.html",
-   "file_hash": "a203eb2a09a61fbe4966d1cbeca88319d1835c6a357985b2e099bb73a7b46851",
+   "file_hash": "221bda70e13d5b79465472eae81ae6359f244013969cfac3b7fb443d4a0e094f",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/english-bank.html"
   },
   {
@@ -100,7 +100,7 @@
   },
   {
    "file_name": "information-systems-bank.html",
-   "file_hash": "001e4238639d2f40614ef37ad409e421215a4cdb6fcdccb8f73cada36eac1778",
+   "file_hash": "947807053cecdc10384bfa18787a761241ad81108b3bc500de2a5e66385afd87",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/information-systems-bank.html"
   },
   {
@@ -125,7 +125,7 @@
   },
   {
    "file_name": "islamic-thought-bank.html",
-   "file_hash": "1425819bcdd933af13e6e838c4d54c5f0078590311680a6b078aca7117a865e5",
+   "file_hash": "6c759836d39afc561bf76af1decefb67dc34425dcaaa2fd4156962cba86a34c1",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/islamic-thought-bank.html"
   },
   {
@@ -150,7 +150,7 @@
   },
   {
    "file_name": "it-principles-bank.html",
-   "file_hash": "0e4818c8b365fe62aa4bdd370a792691387850e0bcd7cb75984d4fb9db07cd96",
+   "file_hash": "0fbc40d116903542a4616c23a950a1dd5c47f5792f0f91562988fad85c628a08",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/it-principles-bank.html"
   },
   {
@@ -175,7 +175,7 @@
   },
   {
    "file_name": "linear-algebra-bank.html",
-   "file_hash": "1e8251d0946d756a193e46b84619924c23e2361a6b1ef20b744dd512e55a821f",
+   "file_hash": "7e3fe9ce942c4fb8404c9ee5508833982cf33ca64c971633e4b52589724f440b",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/linear-algebra-bank.html"
   },
   {
@@ -200,7 +200,7 @@
   },
   {
    "file_name": "logic-bank.html",
-   "file_hash": "32a89d5b23a76e7374386e286672b3f45fce0734847fa9abd6ff4324f52e8734",
+   "file_hash": "e987576ad6ba7af28af32c9adc3e7de455b392aa18325e3562230f2f79df5e02",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/logic-bank.html"
   },
   {
@@ -225,7 +225,7 @@
   },
   {
    "file_name": "management-bank.html",
-   "file_hash": "764f3036ad791bc043e23fc23605c730443c0b5b4c345e27976c07867342f4f7",
+   "file_hash": "8975bf1d38411c67926d065de563923fc5bbb23ba492ecbc3d6bef13016d2466",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/management-bank.html"
   },
   {
@@ -250,7 +250,7 @@
   },
   {
    "file_name": "physics-bank.html",
-   "file_hash": "a97f35028dcdffb3bc400fa8b15089d901268a3c277962501142b1d3f94c93eb",
+   "file_hash": "0e965e3ec00e5bc88f09abdc1c383f3e7a12e8084607e8092061f3d3097fb71b",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/physics-bank.html"
   },
   {
@@ -275,7 +275,7 @@
   },
   {
    "file_name": "programming-methods-bank.html",
-   "file_hash": "4507d2745a7bd58742c6991ee0eaf59e7bb588972c834c1bee7b4b53994da5e9",
+   "file_hash": "31acdbdaca81dee7be39afa092ef5a4dcdcd27338b70200ac264aaa9f393aaa3",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/programming-methods-bank.html"
   },
   {
@@ -300,7 +300,7 @@
   },
   {
    "file_name": "python-bank.html",
-   "file_hash": "deeab376a467df9696bab78be05a38d907d366f69759e4ccd33c0695eb567fbe",
+   "file_hash": "ffd559ade9b3a149f1fd64a00930fbb48e7c4f7a4a3728307098decbc184df84",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/python-bank.html"
   },
   {
@@ -325,7 +325,7 @@
   },
   {
    "file_name": "statistics-bank.html",
-   "file_hash": "41e169fc87afdcb8b26d2242be47931a6f05d3a5cdfb08530632fd4eea88af9d",
+   "file_hash": "bbc1451af6ae2a7cc91700eabf963fe534298a107c65d759b9a0303e57cfe6e4",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/statistics-bank.html"
   },
   {
