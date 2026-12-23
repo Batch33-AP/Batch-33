@@ -1,6 +1,13 @@
 {
- "updated": "2026-12-19",
- "announcements": [],
+ "updated": "2026-12-23",
+ "announcements": [
+  {
+   "id": "amy0e6ocb",
+   "text": "مونتي مر من هنا.. 🚶‍♂️",
+   "kind": "info",
+   "until": "2026-12-24"
+  }
+ ],
  "exams": {
   "start": "2027-01-03",
   "end": "2027-01-14",
