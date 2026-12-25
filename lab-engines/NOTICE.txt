@@ -1,0 +1,5 @@
+Engines used by the Batch 33 code lab (lab.html). Unmodified builds, large files stored gzipped.
+
+pyodide/  Pyodide 314.0.8 (CPython for WebAssembly), Mozilla Public License 2.0. https://pyodide.org  https://github.com/pyodide/pyodide
+clang/    YoWASP Clang/LLD 22.0.0-git20695-13 (@yowasp/clang), ISC License; LLVM is under the Apache License 2.0 with LLVM Exceptions. https://yowasp.org  https://github.com/YoWASP/clang
+wasi/     @bjorn3/browser_wasi_shim 0.4.2, MIT OR Apache-2.0. https://github.com/bjorn3/browser_wasi_shim

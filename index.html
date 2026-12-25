@@ -651,6 +651,7 @@ function openTheme() {
   document.body.append(sheet); document.addEventListener("keydown", esc);
   const on = sheet.querySelector(".th-opt.on"); if (on) on.focus();
 }
+const LAB_OF = {"python": "py", "programming-methods": "py", "data-structures": "cpp"};
 const SUMMARY = new Set(["statistics","python","programming-methods","linear-algebra","data-structures","it-principles","arabic","management","physics","information-systems","islamic-thought","logic","english"]);
 function card(id) {
   const c = COURSES[id];
@@ -659,6 +660,7 @@ function card(id) {
         c.trainer && el("a", {class: "b p", href: `${id}-trainer.html`, onclick: () => set("b33-last", id)}, emo("🎓"), "مدرب الامتحان"),
         c.bank && el("a", {class: "b", href: `${id}-bank.html`, onclick: () => set("b33-last", id)}, emo("📝"), "بنك الأسئلة"),
         SUMMARY.has(id) && el("a", {class: "b s", href: `${id}-summary.html`, onclick: () => set("b33-last", id)}, emo("📘"), "الملخص"),
+        LAB_OF[id] && el("a", {class: "b s", href: `lab.html#${LAB_OF[id]}`, onclick: () => set("b33-last", id)}, emo("🧪"), "مختبر الأكواد"),
         sheetsOf(id).length ? el("button", {class: "b sh", type: "button", onclick: () => go("sheets/" + id)}, emo("🗂️"), "الشيتات ", el("span", {class: "cnt-b"}, String(sheetsOf(id).length))) : null,
         c.pdf && el("a", {class: "b", href: `${id}-reference.pdf`, download: ""}, emo("📄"), "المرجع PDF"))
     : el("div", {class: "soon"}, el("i"), "قريباً إن شاء الله..");

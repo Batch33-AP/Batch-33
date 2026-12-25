@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><script>try{var t=localStorage.getItem("b33-theme");if(t&&t!=="dark"){document.documentElement.dataset.theme=t;document.addEventListener("DOMContentLoaded",function(){var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=getComputedStyle(document.body).backgroundColor})}}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; worker-src 'self'; connect-src 'self' https://batch33-ap.github.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-18QPC22JLC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-18QPC22JLC");</script>
+<meta name="theme-color" content="#0f191e">
+<title>Batch 33 · مختبر الأكواد</title>
+<meta name="claude:search" content="مختبر أكواد داخل المنصة لتجربة بايثون و C++ مباشرة في المتصفح بدون نت بعد أول تنزيل: محرر، ومدخلات، وناتج، وأمثلة لكل محاضرة، وشرح الأخطاء بالعربي، وتمارين بتصحيح تلقائي. Code lab Python C++ runner.">
+<style>/*b33-theme:start*/:root{--t0:#0f191e;--t1:#070d12;--t2:#16242b;--t3:#1b2c34;--t4:#dce7eb;--t5:#93a8b0;--t6:#2a3e47;--t7:#4fc1cb;--t8:#062528;--t9:#1c3a42;--t10:#37f2a0;--t11:#e6c36a;--t12:#2c2614;--t13:#0f2c22;--t14:#ff7b7b;--t15:#341a1d;--t16:rgba(79,193,203,.035);--t17:#effcff;--t18:#5a4b22;--t19:rgba(44,38,20,.45);--t20:#ff6b6b;--t21:#ffd166;--t22:#2e5b62;--t23:#0e1d24;--t24:#132a31;--t25:rgba(7,13,18,.55);--t26:#4b6670;--t27:#ff9f6b;--t28:#062518;--t29:#2a0a0c;--t30:#123139;--t31:#0c1c22;--t32:#0a1216;--t33:#22343c;--t34:#e6edf3;--t35:#ff7b72;--t36:#a5d6ff;--t37:#79c0ff;--t38:#8b949e;--t39:#d2a8ff;--t40:#ffa657;--t41:#0d1d23;--t42:#173a42;--t43:#132e35;--t44:#13252c;--t45:#0c2116;--t46:#b8f5c9;--t47:#0f3a3f;--t48:#3a300f;--t49:rgba(55,242,160,.35);--t50:#221f12;--t51:rgba(0,0,0,.4);--t52:rgba(10,18,22,.94);}:root[data-theme=light]{color-scheme:light;--t0:#ebf3f7;--t1:#ffffff;--t2:#dae4ea;--t3:#cfdbe0;--t4:#1e2224;--t5:#4d575b;--t6:#b8c5cb;--t7:#0c575d;--t8:#d7e9eb;--t9:#bbcdd2;--t10:#095635;--t11:#58450b;--t12:#e0dcd0;--t13:#d0e2da;--t14:#951324;--t15:#f0dbdd;--t16:rgba(12,87,93,0.035);--t17:#0f1415;--t18:#bcab81;--t19:rgba(224,220,208,0.45);--t20:#a40521;--t21:#5b4404;--t22:#92abaf;--t23:#e4eef4;--t24:#d1dfe4;--t25:rgba(255,255,255,0.55);--t26:#8a999f;--t27:#743100;--t28:#d9ece2;--t29:#ffefee;--t30:#c6d9de;--t31:#e5f0f5;--t32:#f7fcff;--t33:#c5d1d6;--t34:#1a1d1f;--t35:#96141a;--t36:#1d4b6e;--t37:#014b7c;--t38:#61656a;--t39:#59307d;--t40:#6b3902;--t41:#e4eff4;--t42:#baced4;--t43:#cbdbe0;--t44:#d8e4ea;--t45:#e0efe6;--t46:#195531;--t47:#b9d1d4;--t48:#d5cfbb;--t49:rgba(9,86,53,0.35);--t50:#e9e7dd;--t51:rgba(0,0,0,0.18);--t52:rgba(247,252,255,0.94);}:root[data-theme=warm]{color-scheme:light;--t0:#efe4d6;--t1:#fcf2e4;--t2:#e1d6c9;--t3:#d7cdbf;--t4:#2a1f10;--t5:#5f5343;--t6:#c2b8aa;--t7:#0c575d;--t8:#e3d9cb;--t9:#c9beb1;--t10:#095635;--t11:#58450b;--t12:#dbd0c3;--t13:#dcd1c4;--t14:#951324;--t15:#e0d5c7;--t16:rgba(12,87,93,0.035);--t17:#1b1104;--t18:#ada396;--t19:rgba(219,208,195,0.45);--t20:#a40521;--t21:#5b4404;--t22:#a99c8a;--t23:#eae0d2;--t24:#dbd1c3;--t25:rgba(252,242,228,0.55);--t26:#a29482;--t27:#743100;--t28:#e5dbcd;--t29:#f1e6d8;--t30:#d3c9bb;--t31:#ece2d4;--t32:#f9eee0;--t33:#cdc3b6;--t34:#241a0c;--t35:#96141a;--t36:#1d4b6e;--t37:#014b7c;--t38:#6f6352;--t39:#59307d;--t40:#6b3902;--t41:#ebe0d2;--t42:#c9bfb2;--t43:#d7ccbf;--t44:#e0d6c8;--t45:#e9ded0;--t46:#195531;--t47:#cbc0b3;--t48:#cec3b6;--t49:rgba(9,86,53,0.35);--t50:#e5dacc;--t51:rgba(0,0,0,0.18);--t52:rgba(249,238,224,0.94);}:root[data-theme=black]{color-scheme:dark;--t0:#020405;--t1:#000101;--t2:#060b0e;--t3:#0b1216;--t4:#dce7eb;--t5:#93a8b0;--t6:#192226;--t7:#4fc1cb;--t8:#020b0c;--t9:#111e21;--t10:#37f2a0;--t11:#e6c36a;--t12:#110e07;--t13:#05110c;--t14:#ff7b7b;--t15:#130809;--t16:rgba(79,193,203,0.035);--t17:#effcff;--t18:#5a4b22;--t19:rgba(17,14,7,0.45);--t20:#ff6b6b;--t21:#ffd166;--t22:#2e5b62;--t23:#020608;--t24:#071013;--t25:rgba(0,1,1,0.55);--t26:#3a474b;--t27:#ff9f6b;--t28:#020a05;--t29:#2a0a0c;--t30:#091619;--t31:#020507;--t32:#010102;--t33:#11191d;--t34:#e6edf3;--t35:#ff7b72;--t36:#a5d6ff;--t37:#79c0ff;--t38:#8b949e;--t39:#d2a8ff;--t40:#ffa657;--t41:#020608;--t42:#0f1e21;--t43:#081316;--t44:#050c0f;--t45:#020804;--t46:#b8f5c9;--t47:#0c1d1f;--t48:#3a300f;--t49:rgba(55,242,160,0.35);--t50:#090804;--t51:rgba(1,1,1,0.4);--t52:rgba(1,1,2,0.94);}/*b33-theme:end*/
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--t0);color:var(--t4);font:15px/1.6 Cairo,"Noto Sans Arabic",Tahoma,sans-serif}
+button,select,textarea,input{font:inherit;color:inherit}
+a{color:var(--t7)}
+.wrap{max-width:980px;margin:0 auto;padding:12px 14px 40px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.top h1{font-size:19px;margin:0;flex:1;display:flex;align-items:center;gap:8px}
+.top h1 small{font:600 12px/1 ui-monospace,Consolas,monospace;color:var(--t5);direction:ltr;unicode-bidi:isolate}
+.ib{border:1px solid var(--t6);background:var(--t2);border-radius:10px;padding:6px 12px;cursor:pointer;text-decoration:none;color:var(--t4);font-size:14px;white-space:nowrap}
+.ib:hover{border-color:var(--t7)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:120px;border:1px solid var(--t6);background:var(--t2);border-radius:12px;padding:9px 10px;cursor:pointer;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--t8);border-color:var(--t7);color:var(--t7)}
+.tabs{display:flex;gap:6px;margin:10px 0}
+.tabs button{border:0;border-bottom:2px solid transparent;background:none;padding:6px 10px;cursor:pointer;color:var(--t5);font-weight:700}
+.tabs button[aria-selected=true]{color:var(--t7);border-bottom-color:var(--t7)}
+.card{background:var(--t2);border:1px solid var(--t6);border-radius:14px;padding:12px;margin:10px 0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>label{font-size:13px;color:var(--t5)}
+select{background:var(--t1);border:1px solid var(--t6);border-radius:10px;padding:7px 10px;flex:1;min-width:0;max-width:100%}
+.term{border:1px solid var(--t6);border-radius:12px;overflow:hidden;background:var(--t32)}
+.term-h{display:flex;align-items:center;gap:6px;padding:6px 10px;background:var(--t1);border-bottom:1px solid var(--t6);font:600 12px ui-monospace,Consolas,monospace;color:var(--t5);direction:ltr}
+.term-h i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.term-h .fn{flex:1;text-align:center}
+.term-h .ar{font:600 12px Cairo,"Noto Sans Arabic",Tahoma,sans-serif}
+.ed{display:flex;direction:ltr;min-height:220px;max-height:62vh}
+.gut{padding:10px 6px 10px 8px;text-align:right;color:var(--t26);font:13px/1.55 ui-monospace,"Cascadia Mono",Consolas,monospace;user-select:none;overflow:hidden;background:var(--t31);min-width:38px;white-space:pre}
+textarea.code{flex:1;resize:none;border:0;outline:0;background:transparent;color:var(--t34);padding:10px;font:13px/1.55 ui-monospace,"Cascadia Mono",Consolas,monospace;white-space:pre;overflow:auto;tab-size:4;min-height:220px}
+.keys{display:flex;gap:5px;overflow-x:auto;padding:7px;border-top:1px solid var(--t6);background:var(--t1);direction:ltr;scrollbar-width:thin}
+.keys button{flex:0 0 auto;min-width:36px;padding:5px 9px;border:1px solid var(--t6);border-radius:8px;background:var(--t3);font:600 14px ui-monospace,Consolas,monospace;cursor:pointer}
+.io{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+@media (min-width:820px){.io{grid-template-columns:1fr 1.6fr}}
+textarea.inp::placeholder{direction:rtl;text-align:right;font-family:Cairo,"Noto Sans Arabic",Tahoma,sans-serif}
+textarea.inp{width:100%;min-height:86px;resize:vertical;border:0;outline:0;background:transparent;color:var(--t34);padding:10px;font:13px/1.55 ui-monospace,Consolas,monospace;direction:ltr}
+pre.out{margin:0;padding:10px;min-height:120px;max-height:48vh;overflow:auto;font:13px/1.55 ui-monospace,"Cascadia Mono",Consolas,monospace;white-space:pre-wrap;word-break:break-word;direction:ltr;text-align:left;color:var(--t34);unicode-bidi:plaintext}
+pre.out .err{color:var(--t35)}
+pre.out .in{color:var(--t10)}
+pre.out .sys{color:var(--t5)}
+.hint-ar{font-size:12.5px;color:var(--t5);padding:6px 10px;border-top:1px dashed var(--t6)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{border:1px solid var(--t6);background:var(--t2);border-radius:12px;padding:9px 14px;cursor:pointer;font-weight:700}
+.btn.run{background:var(--t7);border-color:var(--t7);color:var(--t8);min-width:120px}
+.btn.run:disabled{opacity:.55;cursor:progress}
+.btn.stop{border-color:var(--t14);color:var(--t14)}
+.btn:disabled{opacity:.5}
+.status{font-size:13px;color:var(--t5);margin-top:8px;min-height:20px}
+.bar{height:6px;border-radius:99px;background:var(--t3);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:var(--t7);transition:width .2s}
+.hint{border:1px solid var(--t18);background:var(--t12);color:var(--t4);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px}
+.hint b{color:var(--t11)}
+.hint.ok{border-color:var(--t49);background:var(--t13)}
+.hint.ok b{color:var(--t10)}
+.dl{border:1px dashed var(--t7);background:var(--t8);border-radius:14px;padding:14px;margin-top:10px}
+.dl p{margin:0 0 10px}
+.banner{border:1px solid var(--t7);background:var(--t8);border-radius:12px;padding:8px 12px;font-size:14px;margin-top:8px}
+details.lim{margin-top:14px;font-size:13.5px;color:var(--t5)}
+details.lim summary{cursor:pointer;color:var(--t4);font-weight:700}
+details.lim li{margin:3px 0}
+.ex-list{display:grid;gap:8px}
+.ex{display:flex;align-items:center;gap:10px;border:1px solid var(--t6);background:var(--t2);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:right;width:100%}
+.ex:hover{border-color:var(--t7)}
+.ex .n{font:700 12px ui-monospace,Consolas,monospace;color:var(--t5);min-width:22px}
+.ex .t{flex:1;font-weight:700}
+.ex .s{font-size:13px}
+.task{border:1px solid var(--t7);background:var(--t8);border-radius:12px;padding:10px 12px;margin-top:10px}
+.task h3{margin:0 0 4px;font-size:16px}
+.task p{margin:0}
+.task .eg{margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.task .eg div{background:var(--t32);border:1px solid var(--t6);border-radius:8px;padding:6px 8px}
+.task .eg span{display:block;font-size:12px;color:var(--t5)}
+.task .eg pre{margin:0;font:12.5px ui-monospace,Consolas,monospace;direction:ltr;text-align:left;white-space:pre-wrap}
+.tests{display:grid;gap:6px;margin-top:10px}
+.test{border:1px solid var(--t6);border-radius:10px;padding:8px 10px;font-size:13.5px;background:var(--t2)}
+.test.pass{border-color:var(--t49)}
+.test.fail{border-color:var(--t14)}
+.test pre{margin:4px 0 0;font:12.5px ui-monospace,Consolas,monospace;direction:ltr;text-align:left;white-space:pre-wrap;background:var(--t32);padding:6px 8px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+body.embed .wrap{padding-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="top">
+    <a class="ib" id="back" href="index.html#courses">→ المنصة</a>
+    <h1>🧪 مختبر الأكواد <small>$ ./lab</small></h1>
+  </div>
+  <div class="seg" role="group" aria-label="اللغة">
+    <button type="button" id="lang-py" aria-pressed="true">🐍 بايثون</button>
+    <button type="button" id="lang-cpp" aria-pressed="false">⚙️ <bdi dir="ltr">C++</bdi></button>
+  </div>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tab-ed" aria-selected="true">المحرر والأمثلة</button>
+    <button type="button" role="tab" id="tab-ex" aria-selected="false">التمارين</button>
+  </div>
+  <div id="view"></div>
+</div>
+<script type="application/json" id="data">{"py": {"lectures": ["مقدمة وأساسيات لغة بايثون", "الشروط المنطقية والحلقات التكرارية", "هياكل البيانات", "الدوال", "الأصناف والوراثة والملفات", "معالجة الأخطاء والرسم وقواعد البيانات"], "examples": [{"lecture": 1, "title": "المتغيرات والعمليات الحسابية", "code": "# اقرأ رقمين واحسب المجموع والمتوسط\na = int(input(\"الرقم الأول: \"))\nb = int(input(\"الرقم التاني: \"))\ntotal = a + b\nprint(\"المجموع =\", total)\nprint(\"المتوسط =\", total / 2)\nprint(\"القسمة الصحيحة =\", a // b, \"والباقي =\", a % b)\nprint(\"الأس:\", a ** 2)\nprint(type(a), type(total / 2))\n", "input": "7\n3"}, {"lecture": 1, "title": "النصوص (Strings)", "code": "name = input(\"اسمك: \")\nprint(\"مرحباً\", name)\ns = \"Python Programming\"\nprint(len(s))          # عدد الحروف\nprint(s.upper())       # حروف كبيرة\nprint(s[0:6])          # التقطيع\nprint(s[::-1])         # عكس النص\nprint(s.count(\"o\"), s.find(\"Pro\"))\nprint(f\"{name} يتعلم {s[:6]}\")\n", "input": "Ahmed"}, {"lecture": 2, "title": "الشروط if / elif / else", "code": "mark = int(input(\"الدرجة: \"))\nif mark >= 80:\n    grade = \"A\"\nelif mark >= 70:\n    grade = \"B\"\nelif mark >= 60:\n    grade = \"C\"\nelif mark >= 50:\n    grade = \"D\"\nelse:\n    grade = \"F\"\nprint(\"التقدير:\", grade)\nprint(\"ناجح\" if mark >= 50 else \"راسب\")\n", "input": "73"}, {"lecture": 2, "title": "الحلقات for و while", "code": "n = int(input(\"جدول ضرب رقم: \"))\nfor i in range(1, 11):\n    print(n, \"x\", i, \"=\", n * i)\n\n# while: اجمع أرقام لحدي ما تكتب 0\ntotal = 0\nx = int(input(\"رقم (0 للنهاية): \"))\nwhile x != 0:\n    total += x\n    x = int(input(\"رقم (0 للنهاية): \"))\nprint(\"المجموع:\", total)\n", "input": "5\n4\n6\n0"}, {"lecture": 3, "title": "القوائم (Lists)", "code": "nums = [5, 3, 8, 1]\nnums.append(10)\nnums.insert(0, 7)\nnums.remove(3)\nprint(nums, len(nums))\nprint(\"الأكبر:\", max(nums), \"الأصغر:\", min(nums), \"المجموع:\", sum(nums))\nnums.sort()\nprint(\"بعد الترتيب:\", nums)\nsquares = [x * x for x in range(1, 6)]\nprint(squares)\nprint(nums[1:3], nums[-1])\n", "input": ""}, {"lecture": 3, "title": "Tuple و Set و Dictionary", "code": "point = (3, 4)\nprint(point[0], point[1])\n\ns = {1, 2, 3, 3, 2}\ns.add(5)\nprint(s, 2 in s)\nprint({1, 2, 3} & {2, 3, 4}, {1, 2} | {5})\n\nstudent = {\"name\": \"Sara\", \"age\": 20, \"gpa\": 3.5}\nstudent[\"dept\"] = \"CS\"\nfor key, value in student.items():\n    print(key, \":\", value)\nprint(student.get(\"age\"), list(student.keys()))\n", "input": ""}, {"lecture": 4, "title": "تعريف الدوال", "code": "def area(width, height=1):\n    return width * height\n\ndef stats(nums):\n    return min(nums), max(nums), sum(nums) / len(nums)\n\nprint(area(5, 4))\nprint(area(7))            # height بتاخد القيمة الافتراضية\nlo, hi, avg = stats([4, 9, 2, 7])\nprint(lo, hi, avg)\n\nsquare = lambda x: x * x\nprint(list(map(square, [1, 2, 3])))\nprint(list(filter(lambda x: x % 2 == 0, range(10))))\n", "input": ""}, {"lecture": 4, "title": "الاستدعاء الذاتي (Recursion)", "code": "def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\ndef fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nn = int(input(\"n = \"))\nprint(n, \"! =\", factorial(n))\nprint([fib(i) for i in range(n)])\n", "input": "6"}, {"lecture": 5, "title": "الأصناف والكائنات (Classes)", "code": "class Student:\n    def __init__(self, name, marks):\n        self.name = name\n        self.marks = marks\n\n    def average(self):\n        return sum(self.marks) / len(self.marks)\n\n    def __str__(self):\n        return f\"{self.name}: {self.average():.1f}\"\n\ns1 = Student(\"Ali\", [80, 90, 70])\ns2 = Student(\"Mona\", [95, 85, 90])\nprint(s1)\nprint(s2)\nprint(s2.average() > s1.average())\n", "input": ""}, {"lecture": 5, "title": "الوراثة (Inheritance)", "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        return \"...\"\n    def info(self):\n        return f\"{self.name} يقول {self.speak()}\"\n\nclass Dog(Animal):\n    def speak(self):\n        return \"هوو هوو\"\n\nclass Cat(Animal):\n    def speak(self):\n        return \"مياو\"\n\nfor a in [Dog(\"Rex\"), Cat(\"Mimi\"), Animal(\"X\")]:\n    print(a.info())\nprint(isinstance(Dog(\"d\"), Animal))\n", "input": ""}, {"lecture": 5, "title": "الملفات (Files)", "code": "# الكتابة في ملف ثم القراءة منه (الملف بيتخزن مؤقتاً داخل المختبر)\nwith open(\"marks.txt\", \"w\") as f:\n    f.write(\"Ali 80\\n\")\n    f.write(\"Mona 95\\n\")\n    f.write(\"Omar 67\\n\")\n\nwith open(\"marks.txt\") as f:\n    for line in f:\n        name, mark = line.split()\n        print(name, \"->\", int(mark))\n\nwith open(\"marks.txt\", \"a\") as f:\n    f.write(\"Sara 88\\n\")\nprint(open(\"marks.txt\").read())\n", "input": ""}, {"lecture": 6, "title": "معالجة الأخطاء try / except", "code": "try:\n    a = int(input(\"a = \"))\n    b = int(input(\"b = \"))\n    print(\"a / b =\", a / b)\nexcept ValueError:\n    print(\"لازم تكتب رقم صحيح\")\nexcept ZeroDivisionError:\n    print(\"ما بنقدر نقسم على صفر\")\nelse:\n    print(\"العملية تمت بدون أخطاء\")\nfinally:\n    print(\"انتهى البرنامج\")\n", "input": "10\n0"}, {"lecture": 6, "title": "قواعد البيانات sqlite3", "code": "import sqlite3\ncon = sqlite3.connect(\":memory:\")\ncur = con.cursor()\ncur.execute(\"CREATE TABLE students (name TEXT, gpa REAL)\")\ncur.executemany(\"INSERT INTO students VALUES (?, ?)\",\n                [(\"Ali\", 3.2), (\"Mona\", 3.8), (\"Omar\", 2.9)])\ncon.commit()\nfor row in cur.execute(\"SELECT name, gpa FROM students WHERE gpa > 3 ORDER BY gpa DESC\"):\n    print(row)\nprint(cur.execute(\"SELECT AVG(gpa) FROM students\").fetchone()[0])\ncon.close()\n", "input": ""}], "exercises": [{"title": "مجموع رقمين", "statement": "اقرأ رقمين صحيحين (كل رقم في سطر) واطبع مجموعهما بس.", "starter": "a = int(input())\nb = int(input())\n# اطبع المجموع\n", "tests": [["3\n4", "7"], ["-2\n10", "8"], ["100\n250", "350"]]}, {"title": "زوجي أم فردي", "statement": "اقرأ رقماً صحيحاً واطبع Even لو كان زوجياً، وOdd لو كان فردياً.", "starter": "n = int(input())\n", "tests": [["4", "Even"], ["7", "Odd"], ["0", "Even"], ["-3", "Odd"]]}, {"title": "أكبر رقم", "statement": "السطر الأول فيه n، وبعده n أرقام كل رقم في سطر. اطبع أكبر رقم.", "starter": "n = int(input())\n", "tests": [["4\n3\n9\n2\n7", "9"], ["3\n-5\n-1\n-8", "-1"], ["1\n42", "42"]]}, {"title": "عكس النص", "statement": "اقرأ نصاً واطبعه معكوساً.", "starter": "s = input()\n", "tests": [["hello", "olleh"], ["Python", "nohtyP"], ["a", "a"]]}, {"title": "المضروب بدالة", "statement": "اكتب دالة factorial(n) ترجع مضروب n، ثم اقرأ n واطبع factorial(n).", "starter": "def factorial(n):\n    pass\n\nn = int(input())\nprint(factorial(n))\n", "tests": [["5", "120"], ["0", "1"], ["10", "3628800"]]}, {"title": "عدد الحروف المتحركة", "statement": "اقرأ كلمة إنجليزية واطبع عدد الحروف المتحركة فيها (a e i o u) بغض النظر عن حالة الحرف.", "starter": "word = input()\n", "tests": [["Programming", "3"], ["AEIOU", "5"], ["rhythm", "0"]]}, {"title": "المربعات", "statement": "اقرأ n واطبع مربعات الأرقام من 1 لحدي n، كل مربع في سطر.", "starter": "n = int(input())\n", "tests": [["3", "1\n4\n9"], ["5", "1\n4\n9\n16\n25"], ["1", "1"]]}, {"title": "صنف المستطيل", "statement": "اكتب صنف Rectangle فيه الدالتين area وperimeter. اقرأ العرض والطول (كل واحد في سطر) واطبع المساحة في سطر والمحيط في السطر التاني.", "starter": "class Rectangle:\n    def __init__(self, w, h):\n        self.w = w\n        self.h = h\n\nw = int(input())\nh = int(input())\n", "tests": [["3\n4", "12\n14"], ["5\n5", "25\n20"], ["1\n10", "10\n22"]]}]}, "cpp": {"lectures": ["مقدمة في هياكل البيانات", "المصفوفة أحادية البعد", "المصفوفة ثنائية البعد", "السجلات (struct)", "الملفات (Files)", "أنواع البيانات المجردة والمكدسات", "الصفوف (Queues)", "المؤشرات (Pointers)", "اللوائح المنغلقة (Linked Lists)", "اللوائح ثنائية الانغلاق"], "examples": [{"lecture": 1, "title": "أنواع البيانات والإدخال والإخراج", "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int age;\n    double gpa;\n    char grade;\n    cout << \"Age, GPA and grade: \";\n    cin >> age >> gpa >> grade;\n    cout << \"\\nAge: \" << age << endl;\n    cout << \"GPA: \" << gpa << endl;\n    cout << \"Grade: \" << grade << endl;\n    cout << \"sizeof(int) = \" << sizeof(int) << \", sizeof(double) = \" << sizeof(double) << endl;\n    return 0;\n}\n", "input": "20 3.5 A"}, {"lecture": 2, "title": "مصفوفة: المجموع والأكبر", "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int a[100];\n    for (int i = 0; i < n; i++)\n        cin >> a[i];\n\n    int sum = 0, mx = a[0];\n    for (int i = 0; i < n; i++) {\n        sum += a[i];\n        if (a[i] > mx) mx = a[i];\n    }\n    cout << \"Sum = \" << sum << endl;\n    cout << \"Max = \" << mx << endl;\n    cout << \"Average = \" << (double)sum / n << endl;\n    return 0;\n}\n", "input": "5\n4 9 2 7 5"}, {"lecture": 2, "title": "البحث الخطي والترتيب الفقاعي", "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a[] = {29, 10, 14, 37, 13};\n    int n = 5, key = 37;\n\n    int pos = -1;\n    for (int i = 0; i < n; i++)\n        if (a[i] == key) { pos = i; break; }\n    cout << \"Found \" << key << \" at index \" << pos << endl;\n\n    for (int i = 0; i < n - 1; i++)          // Bubble sort\n        for (int j = 0; j < n - 1 - i; j++)\n            if (a[j] > a[j + 1]) { int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; }\n\n    for (int i = 0; i < n; i++) cout << a[i] << \" \";\n    cout << endl;\n    return 0;\n}\n", "input": ""}, {"lecture": 3, "title": "مصفوفة ثنائية: مجموع الصفوف والقطر", "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int m[3][3] = {{1, 2, 3},\n                   {4, 5, 6},\n                   {7, 8, 9}};\n    int diag = 0;\n    for (int i = 0; i < 3; i++) {\n        int rowSum = 0;\n        for (int j = 0; j < 3; j++) {\n            cout << m[i][j] << \"\\t\";\n            rowSum += m[i][j];\n        }\n        cout << \"| row sum = \" << rowSum << endl;\n        diag += m[i][i];\n    }\n    cout << \"Main diagonal = \" << diag << endl;\n    return 0;\n}\n", "input": ""}, {"lecture": 4, "title": "السجلات struct: بيانات الطلاب", "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Student {\n    string name;\n    int id;\n    double gpa;\n};\n\nint main() {\n    int n;\n    cin >> n;\n    Student s[50];\n    for (int i = 0; i < n; i++)\n        cin >> s[i].name >> s[i].id >> s[i].gpa;\n\n    int best = 0;\n    for (int i = 1; i < n; i++)\n        if (s[i].gpa > s[best].gpa) best = i;\n\n    cout << \"Top student: \" << s[best].name << \" (\" << s[best].id << \") GPA \" << s[best].gpa << endl;\n    return 0;\n}\n", "input": "3\nAli 101 3.2\nMona 102 3.9\nOmar 103 2.8"}, {"lecture": 5, "title": "الملفات: الكتابة والقراءة", "code": "#include <iostream>\n#include <fstream>\n#include <string>\nusing namespace std;\n\nint main() {\n    ofstream out(\"data.txt\");          // كتابة\n    out << \"Ali 80\\n\" << \"Mona 95\\n\" << \"Omar 67\\n\";\n    out.close();\n\n    ifstream in(\"data.txt\");           // قراءة\n    string name;\n    int mark, total = 0, count = 0;\n    while (in >> name >> mark) {\n        cout << name << \" -> \" << mark << endl;\n        total += mark;\n        count++;\n    }\n    in.close();\n    cout << \"Average = \" << (double)total / count << endl;\n    return 0;\n}\n", "input": ""}, {"lecture": 6, "title": "المكدس Stack باستخدام مصفوفة", "code": "#include <iostream>\nusing namespace std;\n\nconst int MAX = 5;\nint stackArr[MAX];\nint top = -1;\n\nbool isEmpty() { return top == -1; }\nbool isFull()  { return top == MAX - 1; }\n\nvoid push(int x) {\n    if (isFull()) { cout << \"Stack Overflow\" << endl; return; }\n    stackArr[++top] = x;\n}\n\nint pop() {\n    if (isEmpty()) { cout << \"Stack Underflow\" << endl; return -1; }\n    return stackArr[top--];\n}\n\nint main() {\n    push(10); push(20); push(30);\n    cout << \"Top = \" << stackArr[top] << endl;\n    while (!isEmpty())\n        cout << pop() << \" \";\n    cout << endl;\n    pop();\n    return 0;\n}\n", "input": ""}, {"lecture": 7, "title": "الصف Queue الدائري", "code": "#include <iostream>\nusing namespace std;\n\nconst int SIZE = 4;\nint q[SIZE];\nint front = 0, rear = -1, items = 0;\n\nvoid enqueue(int x) {\n    if (items == SIZE) { cout << \"Queue is full\" << endl; return; }\n    rear = (rear + 1) % SIZE;\n    q[rear] = x;\n    items++;\n}\n\nint dequeue() {\n    if (items == 0) { cout << \"Queue is empty\" << endl; return -1; }\n    int x = q[front];\n    front = (front + 1) % SIZE;\n    items--;\n    return x;\n}\n\nint main() {\n    enqueue(1); enqueue(2); enqueue(3);\n    cout << dequeue() << \" \" << dequeue() << endl;\n    enqueue(4); enqueue(5); enqueue(6);\n    enqueue(7);\n    while (items > 0) cout << dequeue() << \" \";\n    cout << endl;\n    return 0;\n}\n", "input": ""}, {"lecture": 8, "title": "المؤشرات والذاكرة الديناميكية", "code": "#include <iostream>\nusing namespace std;\n\nvoid swapPtr(int *a, int *b) {\n    int t = *a;\n    *a = *b;\n    *b = t;\n}\n\nint main() {\n    int x = 5, y = 9;\n    int *p = &x;\n    cout << \"x = \" << x << \", *p = \" << *p << endl;\n    *p = 50;\n    cout << \"x after *p = 50: \" << x << endl;\n\n    swapPtr(&x, &y);\n    cout << \"after swap: x = \" << x << \", y = \" << y << endl;\n\n    int n = 4;\n    int *arr = new int[n];             // حجز ديناميكي\n    for (int i = 0; i < n; i++) *(arr + i) = i * 10;\n    for (int i = 0; i < n; i++) cout << arr[i] << \" \";\n    cout << endl;\n    delete[] arr;                      // تحرير الذاكرة\n    return 0;\n}\n", "input": ""}, {"lecture": 9, "title": "اللائحة المنغلقة: إضافة وعرض وحذف", "code": "#include <iostream>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node *next;\n};\n\nNode *head = NULL;\n\nvoid insertFirst(int x) {\n    Node *n = new Node;\n    n->data = x;\n    n->next = head;\n    head = n;\n}\n\nvoid insertLast(int x) {\n    Node *n = new Node;\n    n->data = x;\n    n->next = NULL;\n    if (head == NULL) { head = n; return; }\n    Node *p = head;\n    while (p->next != NULL) p = p->next;\n    p->next = n;\n}\n\nvoid removeValue(int x) {\n    Node *p = head, *prev = NULL;\n    while (p != NULL && p->data != x) { prev = p; p = p->next; }\n    if (p == NULL) return;\n    if (prev == NULL) head = p->next; else prev->next = p->next;\n    delete p;\n}\n\nvoid display() {\n    for (Node *p = head; p != NULL; p = p->next) cout << p->data << \" -> \";\n    cout << \"NULL\" << endl;\n}\n\nint main() {\n    insertFirst(20); insertFirst(10); insertLast(30); insertLast(40);\n    display();\n    removeValue(30);\n    display();\n    return 0;\n}\n", "input": ""}, {"lecture": 10, "title": "اللائحة ثنائية الانغلاق", "code": "#include <iostream>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node *prev, *next;\n};\n\nNode *head = NULL, *tail = NULL;\n\nvoid append(int x) {\n    Node *n = new Node{x, tail, NULL};\n    if (tail == NULL) head = tail = n;\n    else { tail->next = n; tail = n; }\n}\n\nvoid showForward() {\n    for (Node *p = head; p; p = p->next) cout << p->data << \" \";\n    cout << endl;\n}\n\nvoid showBackward() {\n    for (Node *p = tail; p; p = p->prev) cout << p->data << \" \";\n    cout << endl;\n}\n\nint main() {\n    for (int i = 1; i <= 5; i++) append(i * 10);\n    cout << \"Forward:  \"; showForward();\n    cout << \"Backward: \"; showBackward();\n    return 0;\n}\n", "input": ""}], "exercises": [{"title": "مجموع رقمين", "statement": "اقرأ رقمين صحيحين واطبع مجموعهما بس.", "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    // اطبع المجموع\n    return 0;\n}\n", "tests": [["3 4", "7"], ["-2 10", "8"], ["100 250", "350"]]}, {"title": "أكبر عنصر في مصفوفة", "statement": "اقرأ n، ثم n أرقام. اطبع أكبر رقم.", "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, a[100];\n    cin >> n;\n    \n    return 0;\n}\n", "tests": [["5\n4 9 2 7 5", "9"], ["3\n-5 -1 -8", "-1"], ["1\n42", "42"]]}, {"title": "عكس المصفوفة", "statement": "اقرأ n، ثم n أرقام. اطبعها بالعكس في سطر واحد بينها مسافة.", "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, a[100];\n    cin >> n;\n    \n    return 0;\n}\n", "tests": [["4\n1 2 3 4", "4 3 2 1"], ["1\n7", "7"], ["3\n10 -5 0", "0 -5 10"]]}, {"title": "مجموع القطر الرئيسي", "statement": "اقرأ n، ثم مصفوفة n×n. اطبع مجموع عناصر القطر الرئيسي.", "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, m[10][10];\n    cin >> n;\n    \n    return 0;\n}\n", "tests": [["3\n1 2 3\n4 5 6\n7 8 9", "15"], ["2\n5 1\n1 5", "10"], ["1\n-4", "-4"]]}, {"title": "أعلى طالب (struct)", "statement": "اقرأ n، ثم n أسطر في كل سطر اسم الطالب ودرجته. اطبع اسم صاحب أعلى درجة.", "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Student {\n    string name;\n    int mark;\n};\n\nint main() {\n    int n;\n    cin >> n;\n    Student s[50];\n    \n    return 0;\n}\n", "tests": [["3\nAli 70\nMona 95\nOmar 80", "Mona"], ["1\nSara 50", "Sara"], ["2\nX 10\nY 20", "Y"]]}, {"title": "العكس باستخدام مكدس", "statement": "اقرأ n، ثم n أرقام. ادخلها في مكدس (push) ثم اطلعها كلها (pop) واطبعها في سطر واحد بينها مسافة.", "starter": "#include <iostream>\nusing namespace std;\n\nint st[100], top = -1;\nvoid push(int x) { st[++top] = x; }\nint pop() { return st[top--]; }\n\nint main() {\n    int n;\n    cin >> n;\n    \n    return 0;\n}\n", "tests": [["4\n1 2 3 4", "4 3 2 1"], ["2\n9 8", "8 9"], ["1\n5", "5"]]}, {"title": "التبديل بالمؤشرات", "statement": "اكتب دالة swapPtr(int *a, int *b) تبدّل القيمتين. اقرأ رقمين، بدّلهم بالدالة، واطبعهم بعد التبديل بينهما مسافة.", "starter": "#include <iostream>\nusing namespace std;\n\nvoid swapPtr(int *a, int *b) {\n    \n}\n\nint main() {\n    int x, y;\n    cin >> x >> y;\n    swapPtr(&x, &y);\n    cout << x << \" \" << y << endl;\n    return 0;\n}\n", "tests": [["3 9", "9 3"], ["-1 5", "5 -1"], ["7 7", "7 7"]]}, {"title": "لائحة منغلقة: المجموع والعدد", "statement": "اقرأ n، ثم n أرقام. أضف كل رقم في آخر لائحة منغلقة، ثم مر على اللائحة واطبع عدد العقد في سطر ومجموعها في السطر التاني.", "starter": "#include <iostream>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node *next;\n};\n\nint main() {\n    Node *head = NULL;\n    int n;\n    cin >> n;\n    \n    return 0;\n}\n", "tests": [["4\n1 2 3 4", "4\n10"], ["1\n-7", "1\n-7"], ["3\n10 20 30", "3\n60"]]}]}}</script>
+<script>
+"use strict";
+const LAB_REMOTE = false;
+const D = JSON.parse(document.getElementById("data").textContent);
+const ENGINE_BASE = LAB_REMOTE ? "https://batch33-ap.github.io/Batch-33/lab-engines/" : new URL("lab-engines/", location.href).href;
+const EMBED = location.hash.includes("embed") || window.parent !== window;
+const $ = s => document.querySelector(s);
+function el(tag, props, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat(3)) if (k != null && k !== false) n.append(k);
+  return n;
+}
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const track = (name, p) => { try { if (window.gtag) gtag("event", name, p || {}); } catch (e) {} };
+
+/* ---------------- state ---------------- */
+const LANGS = {
+  py: {name: "بايثون", file: "main.py", ext: "py", size: "7.5", examples: D.py.examples, exercises: D.py.exercises, lectures: D.py.lectures,
+       course: "لغة برمجة 2 (بايثون)", files: ["pyodide/pyodide.mjs", "pyodide/pyodide.asm.mjs", "pyodide/pyodide.asm.wasm", "pyodide/python_stdlib.zip", "pyodide/pyodide-lock.json"]},
+  cpp: {name: "C++", file: "main.cpp", ext: "cpp", size: "27", examples: D.cpp.examples, exercises: D.cpp.exercises, lectures: D.cpp.lectures,
+       course: "بنية البيانات", files: ["clang/bundle.js", "clang/llvm.core.wasm", "clang/llvm.core2.wasm", "clang/llvm.core3.wasm", "clang/llvm.core4.wasm", "clang/llvm-resources.tar", "wasi/wasi-shim.mjs"]}
+};
+let lang = "py", tab = "ed", exIndex = -1;
+const S = {code: store.get("b33-lab-code", {}), input: store.get("b33-lab-input", {}), solved: store.get("b33-lab-solved", {})};
+
+/* ---------------- engines ---------------- */
+const E = {py: {w: null, ready: false, booting: null}, cc: {w: null, ready: false, booting: null}, run: {w: null, ready: false, booting: null}};
+let progress = {}, busy = false, runTimer = 0, onLine = null, onDone = null;
+
+function mkWorker(kind) {
+  const file = kind === "py" ? "lab-py.js" : kind === "cc" ? "lab-cc.js" : "lab-run.js";
+  const w = new Worker(file, {type: "module"});
+  const e = E[kind];
+  e.w = w; e.ready = false;
+  e.booting = new Promise((res, rej) => {
+    w.onmessage = ev => {
+      const m = ev.data;
+      if (m.type === "progress") { progress[m.file] = [m.done, m.total]; showProgress(); }
+      else if (m.type === "ready") { e.ready = true; res(); }
+      else if (m.type === "fail") rej(new Error(m.text));
+      else if (onLine && m.type === "out") onLine(m.kind, m.text);
+      else if (onDone && (m.type === "done" || m.type === "compiled" || m.type === "cerror")) onDone(m);
+    };
+    w.onerror = ev => rej(new Error(ev.message || "worker error"));
+  });
+  w.postMessage({type: "init", base: ENGINE_BASE});
+  return e.booting;
+}
+function ensure(kind) { const e = E[kind]; return e.booting && e.w ? e.booting : mkWorker(kind); }
+function kill(kind) { const e = E[kind]; if (e.w) e.w.terminate(); e.w = null; e.ready = false; e.booting = null; }
+async function engineCached(l) {
+  try { const c = await caches.open("b33-lab-engines-py314-clang22"); for (const f of LANGS[l].files) if (!(await c.match(ENGINE_BASE + f))) return false; return true; }
+  catch (e) { return false; }
+}
+function showProgress() {
+  const files = LANGS[lang].files;
+  let d = 0, t = 0;
+  for (const f of files) { const p = progress[f]; if (p) { d += p[0]; t += p[1]; } }
+  const bar = $("#bar i"), st = $("#status");
+  if (!bar || !t) return;
+  const pct = Math.min(100, Math.round(d / t * 100));
+  bar.style.width = pct + "%";
+  if (pct < 100) st.textContent = `⏬ بتنزيل ${lang === "py" ? "محرك بايثون" : "مترجم C++"}: ${(d / 1048576).toFixed(1)} من ${(t / 1048576).toFixed(1)} ميجا (${pct}%)`;
+  else st.textContent = lang === "py" ? "⏳ بتجهيز بايثون…" : "⏳ بتجهيز المترجم… (أول مرة بتاخد شوية)";
+}
+
+/* ---------------- C++ helpers ---------------- */
+const CPP_HEADERS = ["iostream", "string", "cstring", "cmath", "cstdlib", "fstream", "iomanip", "vector", "algorithm", "stack", "queue"];
+function wrapCpp(src) {
+  let lines = src.replace(/\r/g, "").split("\n");
+  const map = [];
+  const out = [];
+  const push = (text, orig) => { out.push(text); map.push(orig); };
+  const bits = lines.some(l => /#\s*include\s*<bits\/stdc\+\+\.h>/.test(l));
+  const has = h => lines.some(l => new RegExp("#\\s*include\\s*<" + h.replace(/\+/g, "\\+") + ">").test(l));
+  const hasMain = /\bmain\s*\(/.test(src);
+  const usesStd = /using\s+namespace\s+std/.test(src);
+  const head = [];
+  for (const h of CPP_HEADERS) if (bits || (!hasMain && !has(h))) head.push(`#include <${h}>`);
+  if (!hasMain && !has("iostream") && !head.includes("#include <iostream>")) head.unshift("#include <iostream>");
+  if (hasMain && !has("iostream") && !bits && /\b(cout|cin|endl)\b/.test(src)) head.push("#include <iostream>");
+  if (hasMain && /\bstring\b/.test(src) && !has("string") && !bits) head.push("#include <string>");
+  head.forEach(h => push(h, 0));
+  if (!usesStd) push("using namespace std;", 0);
+  const fix = l => l.replace(/#\s*include\s*<bits\/stdc\+\+\.h>/, "");
+  if (hasMain) { lines.forEach((l, i) => push(fix(l), i + 1)); return {code: out.join("\n") + "\n", map, wrapped: head.length > 0 || !usesStd}; }
+  /* a fragment from a question: keep type and function definitions outside main, run the rest inside it */
+  const FN = /^\s*(?:static\s+|inline\s+|const\s+)*[A-Za-z_][\w:<>,]*(?:\s*[*&]+\s*|\s+)[*&]*[A-Za-z_]\w*\s*\([^;]*\)\s*(?:const\s*)?\{?\s*$/;
+  const KW = /^\s*(?:if|for|while|switch|return|else|do|cout|cin)\b/;
+  const GLOBAL = /^\s*(?:struct|class|typedef|template|#|using\s|enum\b)/;
+  const blocks = []; let depth = 0, cur = null;
+  lines.forEach((l, i) => {
+    const s = l.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\/\/.*$/g, "");
+    const openFn = cur && cur.kind === "f" && depth === 0 && !cur.opened && /^\s*\{/.test(s);
+    if (depth === 0 && !openFn) {
+      const kind = GLOBAL.test(s) ? "g" : (FN.test(s) && !KW.test(s)) ? "f" : "s";
+      cur = {kind, lines: [], opened: s.includes("{")}; blocks.push(cur);
+    }
+    if (openFn) cur.opened = true;
+    cur.lines.push([l, i + 1]);
+    for (const ch of s) { if (ch === "{") depth++; else if (ch === "}") depth = Math.max(0, depth - 1); }
+  });
+  /* a function header whose "{" is on the next line */
+  const lastFn = blocks.map(b => b.kind).lastIndexOf("f");
+  blocks.forEach((b, i) => { if (lastFn >= 0 && i < lastFn && b.kind === "s") b.kind = "g"; });
+  blocks.filter(b => b.kind !== "s").forEach(b => b.lines.forEach(([l, n]) => push(fix(l), n)));
+  push("int main() {", 0);
+  blocks.filter(b => b.kind === "s").forEach(b => b.lines.forEach(([l, n]) => push("    " + fix(l), n)));
+  push("    return 0;", 0); push("}", 0);
+  return {code: out.join("\n") + "\n", map, wrapped: true};
+}
+function cppLog(log, map) {
+  return log.replace(/(?:\/tmp\/)?main\.cpp:(\d+):(\d+):/g, (m, ln) => { const o = map[+ln - 1]; return o ? `line ${o}:` : "line ?:"; })
+            .replace(/^.*rt\.cpp.*$/gm, "").replace(/\n{3,}/g, "\n\n").trim();
+}
+
+/* ---------------- Arabic hints ---------------- */
+function pyHint(err, askedEmpty) {
+  const t = err.type, x = err.text || "";
+  if (t === "EOFError" || askedEmpty) return "البرنامج طلب مدخلات بـ input() وخانة <b>المدخلات</b> فاضية أو خلصت. اكتب كل قيمة في سطر منفصل في خانة المدخلات وشغّل تاني.";
+  if (t === "IndentationError" || t === "TabError") return "<b>خطأ في المسافات البادئة:</b> بايثون بتعتمد على المسافات في أول السطر. السطر بعد <code>:</code> (if أو for أو def) لازم يتزاح لجوه بنفس العدد (غالباً 4 مسافات)، وكل أسطر الكتلة الواحدة لازم تكون بنفس الإزاحة.";
+  if (t === "SyntaxError") {
+    if (/was never closed|unexpected EOF|'\(' was never closed/.test(x)) return "<b>خطأ في الكتابة:</b> في قوس أو علامة تنصيص مفتوحة وما اتقفلت. راجع الأقواس ( ) [ ] { } وعلامات \" '.";
+    if (/expected ':'/.test(x)) return "<b>ناقص نقطتين :</b> في نهاية سطر if أو for أو while أو def أو class.";
+    if (/invalid character/.test(x)) return "<b>حرف غريب في الكود:</b> غالباً علامة تنصيص أو فاصلة عربية (، “ ”) بدل الإنجليزية. اكتبها بالكيبورد الإنجليزي.";
+    if (/Missing parentheses in call to 'print'/.test(x)) return "في بايثون 3 لازم <code>print</code> يكون بأقواس: <code>print(\"...\")</code>.";
+    if (/'=' .*'=='|cannot assign/.test(x)) return "<b>خلط بين = و ==:</b> علامة = للإسناد، و == للمقارنة جوه if وwhile.";
+    return "<b>خطأ في كتابة الكود (Syntax):</b> بايثون ما قدرت تفهم السطر المكتوب رقمه فوق. راجع الأقواس والنقطتين : وعلامات التنصيص في السطر ده والسطر القبله.";
+  }
+  if (t === "NameError") { const n = (x.match(/name '(\w+)' is not defined/) || [])[1]; return `<b>اسم غير معروف${n ? `: ${n}` : ""}.</b> يا إما المتغير أو الدالة ما اتعرّف قبل ما تستخدمه، يا إما في خطأ إملائي. خلي بالك: بايثون بتفرّق بين الحروف الكبيرة والصغيرة (Name غير name)، والنصوص لازم تكون بين علامات تنصيص.`; }
+  if (t === "TypeError") {
+    if (/can only concatenate str|unsupported operand type.*'str'|must be str, not int/.test(x)) return "<b>خلط بين نص ورقم:</b> ما بتقدر تجمع نص مع رقم مباشرة. حوّل الرقم لنص بـ <code>str()</code>، أو حوّل المدخل لرقم بـ <code>int()</code>، أو استخدم الفاصلة في print.";
+    if (/missing \d+ required positional argument/.test(x)) return "<b>الدالة محتاجة قيم أكتر:</b> استدعيت الدالة بعدد قيم أقل من المطلوب في تعريفها.";
+    if (/takes \d+ positional argument/.test(x)) return "<b>قيم زيادة للدالة:</b> أرسلت قيم أكتر من المعرّفة. لو الدالة جوه class، لا تنسى <code>self</code> كأول معامل.";
+    if (/not callable/.test(x)) return "<b>استدعاء شي ما دالة:</b> في متغير اسمه زي اسم دالة أو استخدمت أقواس ( ) بعد قيمة عادية.";
+    if (/not subscriptable/.test(x)) return "<b>استخدمت [ ] مع قيمة ما بتقبلها،</b> زي رقم. الأقواس المربعة للقوائم والنصوص والقواميس.";
+    return "<b>نوع قيمة غلط (TypeError):</b> العملية دي ما بتنفع مع نوع القيمة المستخدمة. راجع أنواع المتغيرات في السطر المكتوب فوق.";
+  }
+  if (t === "ValueError") { if (/invalid literal for int/.test(x)) return "<b>حوّلت نص ما رقم لرقم:</b> <code>int()</code> استلمت قيمة فيها حروف أو كسور أو مسافات. راجع المدخلات، وللكسور استخدم <code>float()</code>."; return "<b>قيمة غير مناسبة (ValueError):</b> النوع صحيح لكن القيمة نفسها ما مقبولة للعملية دي."; }
+  if (t === "ZeroDivisionError") return "<b>قسمة على صفر:</b> المقسوم عليه صفر. اتأكد منه بـ if قبل القسمة أو استخدم try/except.";
+  if (t === "IndexError") return "<b>رقم خانة برة الحدود:</b> بتحاول توصل لعنصر ما موجود. أول خانة رقمها 0 وآخر خانة رقمها <code>len(...) - 1</code>.";
+  if (t === "KeyError") return "<b>مفتاح ما موجود في القاموس:</b> استخدم <code>in</code> للتأكد، أو <code>.get(key)</code>.";
+  if (t === "AttributeError") return "<b>خاصية أو دالة ما موجودة للكائن ده:</b> راجع الاسم (مثلاً append للقوائم بس)، أو اتأكد إنك عرّفت <code>self.x</code> جوه <code>__init__</code>.";
+  if (t === "ModuleNotFoundError" || t === "ImportError") { if (/turtle|tkinter|matplotlib|pygame|graphics/.test(x)) return "<b>مكتبات الرسم والواجهات (turtle وtkinter وmatplotlib وgraphics) ما مدعومة في المختبر،</b> لأنها محتاجة شاشة رسم. جرّبها في IDLE أو Thonny على الكمبيوتر."; return "<b>المكتبة دي ما موجودة في المختبر.</b> المكتبات القياسية الأساسية (math وrandom وsqlite3 وغيرها) موجودة، لكن المكتبات الخارجية ما مدعومة."; }
+  if (t === "RecursionError") return "<b>الاستدعاء الذاتي ما بيقيف:</b> الدالة بتنادي نفسها بدون نهاية. اتأكد من شرط التوقف (base case) وإن القيمة بتقرب منه في كل استدعاء.";
+  if (t === "FileNotFoundError") return "<b>الملف ما موجود:</b> المختبر ما بيشوف ملفات جهازك. أنشئ الملف بالكود أولاً بـ <code>open(name, \"w\")</code> وبعدها اقرأه.";
+  if (t === "UnboundLocalError") return "<b>متغير محلي استخدمته قبل ما تديه قيمة:</b> لو قصدك المتغير العام جوه الدالة استخدم <code>global</code>.";
+  return "";
+}
+function cppHint(log) {
+  const H = [];
+  const add = (re, s) => { if (re.test(log) && !H.includes(s)) H.push(s); };
+  add(/conio\.h|getch\b|clrscr/, "<b>conio.h وgetch وclrscr</b> مكتبات قديمة خاصة بويندوز (Turbo C++). احذفها، وما محتاج getch في الآخر.");
+  add(/iostream\.h/, "اكتب <code>#include &lt;iostream&gt;</code> بدون <code>.h</code> وأضف <code>using namespace std;</code>.");
+  add(/expected ';'/, "<b>ناقص فاصلة منقوطة ;</b> في آخر الجملة في السطر المكتوب (أو السطر القبله).");
+  add(/expected '\}'|expected '\)'|expected '\]'/, "<b>قوس ناقص:</b> في قوس اتفتح وما اتقفل. عدّ الأقواس { } و ( ).");
+  add(/use of undeclared identifier|was not declared/, "<b>اسم ما معرّف:</b> متغير أو دالة استخدمتها قبل ما تعرّفها، أو في خطأ إملائي. C++ بتفرّق بين الحروف الكبيرة والصغيرة، والدالة لازم تكون معرّفة فوق main أو ليها تصريح (prototype).");
+  add(/unknown type name 'string'|no type named 'string'/, "لاستخدام <code>string</code> أضف <code>#include &lt;string&gt;</code> و<code>using namespace std;</code>.");
+  add(/'main' must return 'int'/, "<b>main لازم تكون int:</b> اكتب <code>int main()</code> بدل <code>void main()</code> وفي آخرها <code>return 0;</code>.");
+  add(/undefined symbol: main|undefined reference to `main'/, "البرنامج محتاج دالة <code>int main()</code>.");
+  add(/undefined symbol|undefined reference/, "<b>دالة صرّحت بيها لكن ما كتبت جسمها</b> (أو اسمها مختلف في التعريف).");
+  add(/no matching function for call/, "<b>استدعاء دالة بقيم ما مطابقة:</b> عدد أو نوع القيم ما زي تعريف الدالة.");
+  add(/redefinition of/, "<b>تعريف مكرر:</b> نفس الاسم معرّف مرتين في نفس المكان.");
+  add(/invalid operands to binary expression/, "<b>عملية بين نوعين ما متوافقين،</b> مثلاً << مع struct كامل بدل عنصر منه، أو جمع string مع رقم.");
+  add(/no member named/, "<b>العنصر ده ما موجود في الـstruct أو الـclass:</b> راجع الاسم، واستخدم <code>.</code> مع المتغير و<code>-></code> مع المؤشر.");
+  add(/member reference type .* is a pointer|did you mean to use '->'/, "مع المؤشر استخدم <code>-></code> بدل <code>.</code> (مثلاً <code>p->next</code>).");
+  add(/is not a structure or union|member reference base type .* is not a structure/, "استخدمت <code>-></code> مع متغير عادي: مع المتغير العادي استخدم <code>.</code>.");
+  add(/cannot initialize|incompatible pointer|cannot convert/, "<b>أنواع ما متوافقة في الإسناد:</b> مثلاً تديه مؤشر لمتغير عادي أو العكس. راجع <code>&amp;</code> و<code>*</code>.");
+  add(/variable-sized object may not be initialized|variable length array/, "حجم المصفوفة لازم يكون ثابت معروف (مثلاً <code>const int N = 100;</code>)، أو استخدم <code>new</code>.");
+  add(/array index .* is past the end|array index -?\d+ is before the beginning/, "<b>رقم الخانة برة حدود المصفوفة:</b> المصفوفة <code>a[n]</code> خاناتها من 0 لحدي n-1.");
+  add(/control reaches end of non-void function|non-void function does not return/, "<b>تنبيه:</b> في دالة المفروض ترجع قيمة (مش void) لكن في طريق فيها ما فيه <code>return</code>.");
+  add(/using the result of an assignment as a condition/, "<b>تنبيه:</b> جوه if استخدمت = بدل ==. علامة = إسناد، و == مقارنة.");
+  add(/uninitialized/, "<b>تنبيه:</b> متغير استخدمته قبل ما تديه قيمة أولية، فقيمته عشوائية.");
+  add(/file not found/, "<b>المكتبة دي ما موجودة في المترجم.</b> المكتبات القياسية زي iostream وstring وfstream وvector وstack وqueue موجودة.");
+  return H.slice(0, 3).join("<br>");
+}
+function runHint(m) {
+  if (m.exception) return "<b>البرنامج رمى استثناء (throw):</b> المترجم في المختبر ما بيدعم try/catch، فالبرنامج بيوقف عند أي throw. جرّب الكود ده على الكمبيوتر، أو تحقق من الشرط بـ if بدل الاستثناء.";
+  if (m.trap) {
+    if (/out of bounds/.test(m.trap)) return "<b>وصول لذاكرة برة الحدود:</b> غالباً رقم خانة برة المصفوفة، أو مؤشر ما متهيأ أو اتحذف.";
+    if (/unreachable/.test(m.trap)) return "<b>البرنامج وقف فجأة:</b> غالباً حصل throw، أو abort، أو دالة ما رجعت قيمة.";
+    if (/stack|recursion|call stack/i.test(m.trap)) return "<b>استدعاء ذاتي ما بيقيف:</b> الدالة بتنادي نفسها بدون نهاية. راجع شرط التوقف.";
+    if (/divide by zero|integer divide/.test(m.trap)) return "<b>قسمة على صفر</b> في عملية بين أعداد صحيحة.";
+    return "<b>البرنامج وقف بسبب خطأ أثناء التشغيل.</b>";
+  }
+  if (m.askedEmpty) return "البرنامج طلب مدخلات بـ cin وخانة <b>المدخلات</b> فاضية، فالمتغيرات فضلت بقيم ما مضبوطة. اكتب المدخلات في الخانة (مفصولة بمسافات أو أسطر) وشغّل تاني.";
+  return "";
+}
+
+/* ---------------- editor ---------------- */
+function editor(code, onchange) {
+  const gut = el("div", {class: "gut", "aria-hidden": "true"});
+  const ta = el("textarea", {class: "code", id: "code", spellcheck: "false", autocapitalize: "off", autocomplete: "off", autocorrect: "off", wrap: "off", "aria-label": "الكود", dir: "ltr"});
+  ta.value = code;
+  const nums = () => { const n = ta.value.split("\n").length; let s = ""; for (let i = 1; i <= n; i++) s += i + "\n"; gut.textContent = s; gut.scrollTop = ta.scrollTop; };
+  ta.addEventListener("input", () => { nums(); onchange(ta.value); });
+  ta.addEventListener("scroll", () => { gut.scrollTop = ta.scrollTop; });
+  ta.addEventListener("keydown", e => {
+    if (e.key === "Tab" && !e.ctrlKey && !e.altKey) { e.preventDefault(); insert(ta, "    "); }
+    else if (e.key === "Enter" && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.isComposing) {
+      e.preventDefault();
+      const before = ta.value.slice(0, ta.selectionStart), line = before.slice(before.lastIndexOf("\n") + 1);
+      let ind = (line.match(/^\s*/) || [""])[0];
+      if (/[:{]\s*$/.test(line)) ind += "    ";
+      insert(ta, "\n" + ind);
+    } else if (e.key === "}" && lang === "cpp") {
+      const before = ta.value.slice(0, ta.selectionStart), line = before.slice(before.lastIndexOf("\n") + 1);
+      if (/^\s{4,}$/.test(line)) { e.preventDefault(); ta.setRangeText("}", ta.selectionStart - 4, ta.selectionStart, "end"); ta.dispatchEvent(new Event("input")); }
+    } else if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); run(); }
+  });
+  nums();
+  return {node: el("div", {class: "ed"}, gut, ta), ta, refresh: nums};
+}
+function insert(ta, text) {
+  const s = ta.selectionStart, e = ta.selectionEnd;
+  ta.setRangeText(text, s, e, "end");
+  ta.focus();
+  ta.dispatchEvent(new Event("input"));
+}
+function keysBar(ta) {
+  const K = lang === "py"
+    ? ["⇥", ":", "(", ")", "[", "]", "{", "}", "\"", "'", "=", "==", "+", "-", "*", "/", "%", "<", ">", "#", ",", ".", "_", "print()", "input()", "range()", "len()"]
+    : ["⇥", ";", "{", "}", "(", ")", "[", "]", "<<", ">>", "\"", "'", "=", "==", "<", ">", "+", "-", "*", "&", "->", "!", "|", "#", "::", "cout << ", "cin >> ", "endl", "int ", "for (int i = 0; i < n; i++) {"];
+  return el("div", {class: "keys", role: "toolbar", "aria-label": "رموز سريعة"}, K.map(k => el("button", {type: "button", onmousedown: e => e.preventDefault(), onclick: () => {
+    if (k === "⇥") return insert(ta, "    ");
+    if (/\(\)$/.test(k)) { insert(ta, k); ta.selectionStart = ta.selectionEnd = ta.selectionStart - 1; return; }
+    insert(ta, k);
+  }}, k)));
+}
+
+/* ---------------- views ---------------- */
+let ed = null, inp = null, outPre = null, hintBox = null, runBtn = null, stopBtn = null;
+function render() {
+  $("#lang-py").setAttribute("aria-pressed", String(lang === "py"));
+  $("#lang-cpp").setAttribute("aria-pressed", String(lang === "cpp"));
+  $("#tab-ed").setAttribute("aria-selected", String(tab === "ed"));
+  $("#tab-ex").setAttribute("aria-selected", String(tab === "ex"));
+  const v = $("#view");
+  v.replaceChildren(tab === "ed" ? editorView() : exIndex >= 0 ? exerciseView(exIndex) : exercisesList());
+  if (ed) ed.refresh();
+}
+function defaultCode() { const x = LANGS[lang].examples[0]; return x.code; }
+function editorView() {
+  const L = LANGS[lang];
+  const code = S.code[lang] != null ? S.code[lang] : defaultCode();
+  const banner = handoff && handoff.lang === lang ? el("div", {class: "banner"}, "📥 ده الكود من السؤال. عدّل فيه وشغّله، وشوف النتيجة بنفسك.") : null;
+  const sel = el("select", {id: "examples", "aria-label": "الأمثلة", onchange: e => {
+    const i = +e.target.value; if (i < 0) return;
+    const x = L.examples[i];
+    ed.ta.value = x.code; ed.ta.dispatchEvent(new Event("input"));
+    inp.value = x.input || ""; inp.dispatchEvent(new Event("input"));
+    clearOut(); e.target.value = "-1"; track("lab_example", {lang});
+  }},
+    el("option", {value: "-1"}, `📚 أمثلة ${L.course} حسب المحاضرة…`),
+    L.lectures.map((t, li) => {
+      const items = L.examples.map((x, i) => [x, i]).filter(([x]) => x.lecture === li + 1);
+      return items.length ? el("optgroup", {label: `المحاضرة ${li + 1}: ${t}`}, items.map(([x, i]) => el("option", {value: String(i)}, x.title))) : null;
+    }));
+  ed = editor(code, val => { S.code[lang] = val; saveSoon(); });
+  inp = el("textarea", {class: "inp", id: "input", spellcheck: "false", "aria-label": "المدخلات", placeholder: lang === "py" ? "كل قيمة بتطلبها input() في سطر منفصل" : "القيم اللي بيقراها cin (مفصولة بمسافات أو أسطر)"});
+  inp.value = S.input[lang] != null ? S.input[lang] : (L.examples[0].input || "");
+  inp.addEventListener("input", () => { S.input[lang] = inp.value; saveSoon(); });
+  outPre = el("pre", {class: "out", id: "out", "aria-live": "polite"});
+  hintBox = el("div", {id: "hint"});
+  runBtn = el("button", {type: "button", class: "btn run", id: "run", onclick: run}, "▶ تشغيل");
+  stopBtn = el("button", {type: "button", class: "btn stop", id: "stop", onclick: stop, disabled: true}, "■ إيقاف");
+  return el("div", null,
+    banner,
+    el("div", {class: "row", style: "margin-top:8px"}, sel),
+    el("div", {class: "term", style: "margin-top:10px"},
+      el("div", {class: "term-h"}, el("i", {style: "background:#ff5f56"}), el("i", {style: "background:#ffbd2e"}), el("i", {style: "background:#27c93f"}), el("span", {class: "fn"}, L.file)),
+      ed.node, keysBar(ed.ta)),
+    el("div", {class: "actions"}, runBtn, stopBtn,
+      el("button", {type: "button", class: "btn", onclick: () => { navigator.clipboard && navigator.clipboard.writeText(ed.ta.value).then(() => flash("اتنسخ الكود ✓")); }}, "📋 نسخ"),
+      el("button", {type: "button", class: "btn", onclick: () => { if (!confirmReset()) return; ed.ta.value = defaultCode(); ed.ta.dispatchEvent(new Event("input")); inp.value = LANGS[lang].examples[0].input || ""; inp.dispatchEvent(new Event("input")); clearOut(); }}, "⟲ من جديد")),
+    el("div", {class: "status", id: "status"}), el("div", {class: "bar", id: "bar", hidden: true}, el("i")),
+    downloadCard(),
+    el("div", {class: "io"},
+      el("div", {class: "term"}, el("div", {class: "term-h"}, el("span", {class: "fn"}, "stdin · ", el("span", {class: "ar"}, "المدخلات"))), inp),
+      el("div", {class: "term"}, el("div", {class: "term-h"}, el("span", {class: "fn"}, "output · ", el("span", {class: "ar"}, "الناتج"))), outPre)),
+    hintBox,
+    limits());
+}
+let resetArmed = 0;
+function confirmReset() { if (Date.now() - resetArmed < 3000) return true; resetArmed = Date.now(); flash("اضغط «من جديد» مرة تانية عشان تمسح الكود وترجع للمثال الأول"); return false; }
+function flash(t) { const s = $("#status"); if (s) { s.textContent = t; clearTimeout(flash.h); flash.h = setTimeout(() => { if (s.textContent === t) s.textContent = ""; }, 2600); } }
+let saveT = 0;
+function saveSoon() { clearTimeout(saveT); saveT = setTimeout(() => { store.set("b33-lab-code", S.code); store.set("b33-lab-input", S.input); }, 400); }
+function downloadCard() {
+  const box = el("div", {id: "dlcard"});
+  if (lang === "cpp" && !E.cc.ready) engineCached("cpp").then(ok => {
+    if (ok || E.cc.booting) return;
+    box.replaceChildren(el("div", {class: "dl"},
+      el("p", null, "⚙️ تشغيل C++ محتاج تنزيل المترجم ", el("b", null, "مرة واحدة بس"), " (حوالي 27 ميجا). بعدها بيشتغل بدون نت، حتى في التطبيق."),
+      el("button", {type: "button", class: "btn run", onclick: () => { box.replaceChildren(); warm("cpp"); }}, "⏬ نزّل المترجم الآن")));
+  });
+  return box;
+}
+function limits() {
+  return el("details", {class: "lim"}, el("summary", null, "ℹ️ المختبر بيدعم شنو؟"),
+    lang === "py"
+      ? el("ul", null, el("li", null, "بايثون 3 كاملة: المتغيرات، والشروط، والحلقات، والقوائم والقواميس، والدوال، والأصناف والوراثة، والملفات (مؤقتة داخل المختبر)، وtry/except، والمكتبات القياسية زي math وrandom وsqlite3."),
+          el("li", null, "مكتبات الرسم والواجهات (turtle وtkinter وmatplotlib وgraphics) ما مدعومة."),
+          el("li", null, "المدخلات بتتكتب قبل التشغيل في خانة «المدخلات»، كل قيمة في سطر."),
+          el("li", null, "لو البرنامج طوّل أكتر من 10 ثواني (مثلاً حلقة ما بتنتهي) بيقيف براه، وتقدر تضغط «إيقاف» في أي وقت."))
+      : el("ul", null, el("li", null, "مترجم C++ حقيقي (Clang، معيار C++17): المصفوفات، وstruct وclass، والمؤشرات وnew/delete، والملفات fstream (مؤقتة داخل المختبر)، وstring وvector وstack وqueue."),
+          el("li", null, "الكود المأخوذ من الأسئلة بيتلف جوه main تلقائياً، والمكتبات الأساسية بتتضاف براها لو ناقصة."),
+          el("li", null, "الاستثناءات try/catch/throw ما مدعومة، ومكتبة conio.h (getch وclrscr) قديمة وما موجودة."),
+          el("li", null, "المدخلات بتتكتب قبل التشغيل في خانة «المدخلات». لو البرنامج طوّل أكتر من 8 ثواني بيقيف براه.")));
+}
+function exercisesList() {
+  const L = LANGS[lang];
+  const solved = S.solved[lang] || {};
+  return el("div", null,
+    el("p", {style: "color:var(--t5);font-size:14px;margin:4px 0 10px"}, `تمارين قصيرة: اكتب الحل واضغط «تحقق»، والمختبر بيجرب حلك على كذا مدخل ويقول ليك صاح ولا لا. (${Object.keys(solved).length} من ${L.exercises.length} محلولة)`),
+    el("div", {class: "ex-list"}, L.exercises.map((x, i) => el("button", {type: "button", class: "ex", onclick: () => { exIndex = i; render(); }},
+      el("span", {class: "n"}, String(i + 1).padStart(2, "0")), el("span", {class: "t"}, x.title), el("span", {class: "s"}, solved[i] ? "✅" : "○")))));
+}
+function exerciseView(i) {
+  const L = LANGS[lang], x = L.exercises[i];
+  const key = lang + ":" + i;
+  const saved = store.get("b33-lab-ex", {});
+  ed = editor(saved[key] != null ? saved[key] : x.starter, val => { const s = store.get("b33-lab-ex", {}); s[key] = val; store.set("b33-lab-ex", s); });
+  outPre = el("pre", {class: "out", id: "out", "aria-live": "polite"});
+  hintBox = el("div", {id: "hint"});
+  const tests = el("div", {class: "tests", id: "tests"});
+  runBtn = el("button", {type: "button", class: "btn run", id: "run", onclick: () => check(i, tests)}, "✔ تحقق");
+  stopBtn = el("button", {type: "button", class: "btn stop", id: "stop", onclick: stop, disabled: true}, "■ إيقاف");
+  inp = null;
+  const t0 = x.tests[0];
+  return el("div", null,
+    el("button", {type: "button", class: "ib", onclick: () => { exIndex = -1; render(); }}, "→ كل التمارين"),
+    el("div", {class: "task"}, el("h3", null, `${i + 1}. ${x.title}`), el("p", null, x.statement),
+      el("div", {class: "eg"}, el("div", null, el("span", null, "مثال مدخلات"), el("pre", null, t0[0])), el("div", null, el("span", null, "الناتج المطلوب"), el("pre", null, t0[1])))),
+    el("div", {class: "term", style: "margin-top:10px"},
+      el("div", {class: "term-h"}, el("i", {style: "background:#ff5f56"}), el("i", {style: "background:#ffbd2e"}), el("i", {style: "background:#27c93f"}), el("span", {class: "fn"}, L.file)),
+      ed.node, keysBar(ed.ta)),
+    el("div", {class: "actions"}, runBtn, stopBtn,
+      el("button", {type: "button", class: "btn", onclick: () => { if (!confirmReset()) return; ed.ta.value = x.starter; ed.ta.dispatchEvent(new Event("input")); tests.replaceChildren(); clearOut(); }}, "⟲ من جديد")),
+    el("div", {class: "status", id: "status"}), el("div", {class: "bar", id: "bar", hidden: true}, el("i")),
+    downloadCard(),
+    tests,
+    el("div", {class: "term", style: "margin-top:10px"}, el("div", {class: "term-h"}, el("span", {class: "fn"}, "output · ", el("span", {class: "ar"}, "ناتج أول تجربة"))), outPre),
+    hintBox);
+}
+
+/* ---------------- running ---------------- */
+function clearOut() { if (outPre) outPre.replaceChildren(); if (hintBox) hintBox.replaceChildren(); }
+function write(kind, text) {
+  if (!outPre) return;
+  const last = outPre.lastChild;
+  if (last && last.nodeType === 1 && last.dataset.k === kind) last.textContent += text;
+  else outPre.append(kind === "out" ? Object.assign(el("span"), {textContent: text}) : el("span", {class: kind}, text));
+  outPre.lastChild.dataset.k = kind;
+  outPre.scrollTop = outPre.scrollHeight;
+}
+function hint(html, ok) { if (!hintBox) return; hintBox.replaceChildren(); if (html) { const d = el("div", {class: "hint" + (ok ? " ok" : "")}); d.innerHTML = html; hintBox.append(d); } }
+function setBusy(b) { busy = b; if (runBtn) runBtn.disabled = b; if (stopBtn) stopBtn.disabled = !b; const bar = $("#bar"); if (bar && !b) bar.hidden = true; }
+async function warm(l) {
+  const bar = $("#bar"); if (bar) bar.hidden = false;
+  progress = {};
+  try {
+    if (l === "py") await ensure("py");
+    else { await Promise.all([ensure("cc"), ensure("run")]); }
+    if ($("#bar")) $("#bar").hidden = true;
+    flash(l === "py" ? "✅ بايثون جاهز" : "✅ مترجم C++ جاهز، ويشتغل بدون نت من هسي");
+    return true;
+  } catch (e) {
+    kill(l === "py" ? "py" : "cc"); if (l !== "py") kill("run");
+    const st = $("#status"); if (st) st.textContent = navigator.onLine === false ? "⚠️ ما في نت: أول تشغيل محتاج نت لتنزيل المحرك، وبعدها بيشتغل بدون نت." : "⚠️ ما قدرنا نجهز المحرك: " + e.message;
+    if ($("#bar")) $("#bar").hidden = true;
+    return false;
+  }
+}
+/* run code once; resolves with {stdout, error, ...} */
+function execute(code, input, echo, onOut) {
+  return new Promise(async resolve => {
+    const st = $("#status");
+    if (lang === "py") {
+      if (!E.py.ready) { if (st) st.textContent = "⏳ بتجهيز بايثون…"; if (!(await warm("py"))) return resolve({fatal: true}); }
+      onLine = onOut;
+      onDone = m => { clearTimeout(runTimer); onLine = onDone = null; resolve(m); };
+      if (st) st.textContent = "▶ شغّال…";
+      E.py.w.postMessage({type: "run", code, input, echo});
+      runTimer = setTimeout(() => { kill("py"); onLine = onDone = null; resolve({timeout: true}); ensure("py").catch(() => {}); }, 10000);
+    } else {
+      if (!E.cc.ready || !E.run.ready) { if (st) st.textContent = "⏳ بتجهيز المترجم…"; if (!(await warm("cpp"))) return resolve({fatal: true}); }
+      const w = wrapCpp(code);
+      if (st) st.textContent = "🔧 بترجم الكود…";
+      onLine = null;
+      onDone = m => {
+        onDone = null;
+        if (m.type === "cerror") return resolve({compileError: cppLog(m.log, w.map), raw: m.log});
+        const warn = cppLog(m.log || "", w.map);
+        if (st) st.textContent = "▶ شغّال…";
+        onLine = onOut;
+        onDone = r => { clearTimeout(runTimer); onLine = onDone = null; r.warn = warn; r.compileMs = m.ms; resolve(r); };
+        E.run.w.postMessage({type: "run", wasm: m.wasm, input, echo: false}, [m.wasm]);
+        runTimer = setTimeout(() => { kill("run"); onLine = onDone = null; resolve({timeout: true, warn}); ensure("run").catch(() => {}); }, 8000);
+      };
+      E.cc.w.postMessage({type: "compile", code: w.code, id: Date.now()});
+    }
+  });
+}
+async function run() {
+  if (busy || !ed) return;
+  clearOut(); setBusy(true);
+  track("lab_run", {lang});
+  const r = await execute(ed.ta.value, inp ? inp.value : "", true, write);
+  setBusy(false);
+  report(r);
+}
+function report(r, quiet) {
+  const st = $("#status");
+  if (r.fatal) return;
+  if (r.timeout) { write("err", "\n⏱ وقفنا البرنامج لأنه طوّل شديد.\n"); hint("<b>البرنامج ما انتهى في الوقت المسموح:</b> غالباً في حلقة ما بتنتهي (شرط while ما بيتغير، أو العداد ما بيزيد)، أو البرنامج مستني مدخلات أكتر."); if (st) st.textContent = ""; return; }
+  if (r.compileError != null) {
+    write("err", r.compileError + "\n");
+    hint(cppHint(r.raw || r.compileError) || "<b>في خطأ في الكود منع الترجمة.</b> المترجم كتب رقم السطر وسبب الخطأ فوق (بالإنجليزي). ابدأ بأول خطأ، لأن الباقي غالباً نتيجة ليه.");
+    if (st) st.textContent = "❌ الترجمة فشلت";
+    return;
+  }
+  if (lang === "py") {
+    if (r.error) { write("err", (outPre && outPre.textContent && !outPre.textContent.endsWith("\n") ? "\n" : "") + r.error.text + "\n"); hint(pyHint(r.error, r.askedEmpty)); if (st) st.textContent = `❌ حصل خطأ (${r.error.type})`; }
+    else { if (st) st.textContent = `✅ انتهى التشغيل في ${r.ms} ms`; if (!quiet && outPre && !outPre.textContent) write("sys", "(البرنامج ما طبع أي حاجة)"); }
+  } else {
+    if (r.warn) { const w = el("span", {class: "sys"}, "⚠ " + r.warn + "\n\n"); if (outPre) outPre.prepend(w); }
+    const h = runHint(r);
+    if (h) hint(h);
+    else if (r.warn) hint(cppHint(r.warn));
+    if (r.trap || r.exception) { write("err", "\n⛔ " + (r.exception ? "exception thrown" : r.trap) + "\n"); if (st) st.textContent = "❌ البرنامج وقف بخطأ"; }
+    else { if (st) st.textContent = `✅ اترجم في ${(r.compileMs / 1000).toFixed(1)} ثانية واشتغل في ${r.ms} ms${r.code ? ` (exit ${r.code})` : ""}`; if (!quiet && outPre && !outPre.textContent.replace(/⚠[\s\S]*?\n\n/, "")) write("sys", "(البرنامج ما طبع أي حاجة)"); }
+  }
+}
+const norm = s => String(s).replace(/\r/g, "").split("\n").map(l => l.replace(/\s+$/, "")).join("\n").replace(/\n+$/, "");
+async function check(i, box) {
+  if (busy) return;
+  const x = LANGS[lang].exercises[i];
+  clearOut(); box.replaceChildren(); setBusy(true);
+  track("lab_check", {lang, n: i + 1});
+  let pass = 0;
+  for (let k = 0; k < x.tests.length; k++) {
+    const [input, want] = x.tests[k];
+    const r = await execute(ed.ta.value, input, false, k === 0 ? write : () => {});
+    if (r.fatal) { setBusy(false); return; }
+    if (r.compileError != null || r.timeout || (r.error && lang === "py") || r.trap || r.exception) { report(r); box.append(el("div", {class: "test fail"}, `تجربة ${k + 1}: ❌ ما اكتملت (شوف الخطأ تحت)`)); setBusy(false); return; }
+    const ok = norm(r.stdout) === norm(want);
+    if (ok) pass++;
+    box.append(el("div", {class: "test " + (ok ? "pass" : "fail")}, `تجربة ${k + 1}: ${ok ? "✅ صاح" : "❌ الناتج ما مطابق"}`,
+      ok ? null : el("div", {style: "display:grid;grid-template-columns:repeat(3,1fr);gap:6px"},
+        el("div", null, "المدخلات", el("pre", null, input)), el("div", null, "المطلوب", el("pre", null, want)), el("div", null, "ناتجك", el("pre", null, r.stdout || "(فاضي)")))));
+  }
+  setBusy(false);
+  const st = $("#status");
+  if (pass === x.tests.length) {
+    const s = S.solved[lang] || (S.solved[lang] = {}); s[i] = 1; store.set("b33-lab-solved", S.solved);
+    hint("<b>ممتاز! حلك صاح في كل التجارب 🎉</b>", true);
+    if (st) st.textContent = `✅ ${pass} من ${x.tests.length}`;
+  } else {
+    hint("<b>قريب!</b> قارن ناتجك بالمطلوب في التجربة الغلط: الفرق ممكن يكون في الأرقام، أو كلمة زيادة، أو ترتيب السطور. المسافات في آخر السطر ما بتفرق.");
+    if (st) st.textContent = `${pass} من ${x.tests.length} صاح`;
+  }
+}
+function stop() {
+  clearTimeout(runTimer);
+  if (lang === "py") { kill("py"); ensure("py").catch(() => {}); } else { kill("run"); ensure("run").catch(() => {}); if (onDone && !E.run.w) {} }
+  const d = onDone; onLine = onDone = null;
+  setBusy(false);
+  write("err", "\n■ وقفت البرنامج.\n");
+  const st = $("#status"); if (st) st.textContent = "";
+  if (lang === "cpp" && d) { kill("cc"); ensure("cc").catch(() => {}); }
+}
+
+/* ---------------- wiring ---------------- */
+let handoff = null;
+try { handoff = JSON.parse(localStorage.getItem("b33-lab-open") || "null"); localStorage.removeItem("b33-lab-open"); } catch (e) {}
+if (handoff && LANGS[handoff.lang] && typeof handoff.code === "string") {
+  lang = handoff.lang; S.code[lang] = handoff.code; S.input[lang] = handoff.input || ""; tab = "ed";
+} else {
+  handoff = null;
+  const h = location.hash.replace("#", "").split("/")[0];
+  if (h === "cpp" || h === "py") lang = h; else lang = store.get("b33-lab-lang", "py");
+}
+function switchLang(l) { if (busy || l === lang) return; lang = l; exIndex = -1; handoff = null; store.set("b33-lab-lang", l); progress = {}; render(); }
+$("#lang-py").onclick = () => switchLang("py");
+$("#lang-cpp").onclick = () => switchLang("cpp");
+$("#tab-ed").onclick = () => { if (busy) return; tab = "ed"; render(); };
+$("#tab-ex").onclick = () => { if (busy) return; tab = "ex"; exIndex = -1; render(); };
+if (EMBED) {
+  document.body.classList.add("embed");
+  const b = $("#back"); b.textContent = "✕ قفل"; b.href = "#";
+  b.onclick = e => { e.preventDefault(); try { window.parent.postMessage({b33lab: "close"}, location.origin); } catch (x) {} };
+} else if (document.referrer && new URL(document.referrer, location.href).origin === location.origin && history.length > 1) {
+  $("#back").onclick = e => { e.preventDefault(); history.back(); };
+}
+window.labBack = () => { if (busy) { stop(); return true; } if (tab === "ex" && exIndex >= 0) { exIndex = -1; render(); return true; } return false; };
+render();
+</script>
+</body>
+</html>

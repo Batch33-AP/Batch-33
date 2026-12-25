@@ -3,7 +3,7 @@
 <head><script>try{var t=localStorage.getItem("b33-theme");if(t&&t!=="dark"){document.documentElement.dataset.theme=t;document.addEventListener("DOMContentLoaded",function(){var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=getComputedStyle(document.body).backgroundColor})}}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://jpkroxvpeqkxbxzfapgy.supabase.co https://batch33-ap.github.io; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://jpkroxvpeqkxbxzfapgy.supabase.co https://batch33-ap.github.io; frame-src 'self'; base-uri 'none'; form-action 'none'">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-18QPC22JLC"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-18QPC22JLC",(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())?{page_location:"https://app.batch33/"+(location.pathname.split("/").pop()||"index.html")+location.hash}:{});</script>
 <meta name="referrer" content="no-referrer">
@@ -119,7 +119,7 @@ button.go{background:var(--t33);border-color:var(--t33);color:var(--t56);font-we
 .foot{font-size:.85rem;color:var(--t59);text-align:center;margin:0}
 body.dark :focus-visible{outline-color:var(--t47)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+.code-wrap{margin:0}.lab-try{display:inline-flex;align-items:center;gap:6px;margin:6px 0 2px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font:600 13px/1.4 inherit;cursor:pointer}.lab-try:hover{border-color:var(--main)}.lab-ov{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.55)}.lab-ov iframe{display:block;width:100%;height:100%;border:0}</style>
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -205,7 +205,7 @@ function grade(a) {
 /* ---------- DOM helpers ---------- */
 const PY_KW = new Set("False None True and as break case class continue def del elif else except finally for from global if import in is lambda match not or pass raise return try while with yield".split(" "));
 const PY_BI = new Set("print input len range int float str list tuple set dict type sum max min abs pow round sorted open super isinstance issubclass enumerate zip repr".split(" "));
-function codeBlock(src) {
+function codeBlockRaw(src) {
   const pre = el("pre", {class: "code", dir: "ltr", lang: "en", tabindex: "0", "aria-label": "الشفرة"});
   const re = /(#[^\n]*)|([rbfRBF]?(?:"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)/g;
   let last = 0, m;
@@ -217,6 +217,21 @@ function codeBlock(src) {
   }
   pre.append(src.slice(last));
   return pre;
+}
+const LAB_LANG = "cpp";
+function codeBlock(src) {
+  const pre = codeBlockRaw(src);
+  if (/____/.test(src)) return pre;
+  return el("div", {class: "code-wrap"}, pre,
+    el("button", {type: "button", class: "lab-try noprint", onclick: () => openLab(src)}, "🧪 جرّبه في المختبر"));
+}
+function openLab(src) {
+  try { localStorage.setItem("b33-lab-open", JSON.stringify({lang: LAB_LANG, code: src})); } catch (e) {}
+  const ov = el("div", {class: "lab-ov", role: "dialog", "aria-modal": "true", "aria-label": "مختبر الأكواد"},
+    el("iframe", {src: "lab.html#embed", title: "مختبر الأكواد"}));
+  const onMsg = e => { if (e.origin === location.origin && e.data && e.data.b33lab === "close") { ov.remove(); removeEventListener("message", onMsg); } };
+  addEventListener("message", onMsg);
+  document.body.append(ov);
 }
 const isCode = (q, o) => q.mono && !/[\u0600-\u06FF]/.test(q.options[o]);
 const optText = (q, o) => isCode(q, o) ? q.options[o] : rich(q.options[o]);
@@ -771,6 +786,7 @@ setTimeout(function(){fetch("https://jpkroxvpeqkxbxzfapgy.supabase.co/rest/v1/rp
 (function () {
   var C = window.Capacitor;
   if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;
+  if (window.parent !== window) return;                                   // the code lab inside a trainer: the page around it handles back
   var P = C.Plugins && C.Plugins.App;
   var listen = P && P.addListener ? function (fn) { return P.addListener("backButton", fn); }
              : C.addListener ? function (fn) { return C.addListener("App", "backButton", fn); } : null;
@@ -850,6 +866,7 @@ setTimeout(function(){fetch("https://jpkroxvpeqkxbxzfapgy.supabase.co/rest/v1/rp
       if (!arcadeHome && typeof window.home === "function") { window.home(); scrollTo(0, 0); return; }
       toHub("home"); return;
     }
+    if (page === "lab.html") { if (typeof window.labBack === "function" && window.labBack()) return; toHub("courses"); return; }
     if (/-summary\.html$/.test(page)) { toHub("courses"); return; }
     if (/-(trainer|bank)\.html$/.test(page)) {
       if (!screen || screen === "home" || screen === "welcome") { toHub("courses"); return; }

@@ -994,6 +994,7 @@ setTimeout(function(){fetch("https://jpkroxvpeqkxbxzfapgy.supabase.co/rest/v1/rp
 (function () {
   var C = window.Capacitor;
   if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;
+  if (window.parent !== window) return;                                   // the code lab inside a trainer: the page around it handles back
   var P = C.Plugins && C.Plugins.App;
   var listen = P && P.addListener ? function (fn) { return P.addListener("backButton", fn); }
              : C.addListener ? function (fn) { return C.addListener("App", "backButton", fn); } : null;
@@ -1073,6 +1074,7 @@ setTimeout(function(){fetch("https://jpkroxvpeqkxbxzfapgy.supabase.co/rest/v1/rp
       if (!arcadeHome && typeof window.home === "function") { window.home(); scrollTo(0, 0); return; }
       toHub("home"); return;
     }
+    if (page === "lab.html") { if (typeof window.labBack === "function" && window.labBack()) return; toHub("courses"); return; }
     if (/-summary\.html$/.test(page)) { toHub("courses"); return; }
     if (/-(trainer|bank)\.html$/.test(page)) {
       if (!screen || screen === "home" || screen === "welcome") { toHub("courses"); return; }
