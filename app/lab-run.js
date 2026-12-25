@@ -13,33 +13,51 @@ function emit(kind, text) {
   postMessage({type: "out", kind, text});
 }
 
-async function start({wasm, input, echo}) {
+async function start({wasm, input, echo, interactive, clockMs}) {
   outLen = 0;
   let collected = "", errText = "";
   const data = new TextEncoder().encode(input || "");
-  const file = new W.File(data);
-  const stdin = new W.OpenFile(file);
-  let askedEmpty = false, lastPos = 0n;
+  const stdin = new W.OpenFile(new W.File(data));
+  let askedEmpty = false, needInput = false;
   const read = stdin.fd_read.bind(stdin);
+  /* hand the program one line per read, so each value is echoed when the program asks for it,
+     like in a terminal */
   stdin.fd_read = function (size) {
-    const r = read(size);
-    if (r.data && r.data.length === 0) askedEmpty = true;
-    if (echo && r.data && r.data.length) emit("in", dec.decode(r.data));
+    const pos = Number(stdin.file_pos);
+    let n = size;
+    const nl = data.indexOf(10, pos);
+    if (nl >= 0) n = Math.min(size, nl - pos + 1);
+    const r = read(n);
+    if (r.data && r.data.length === 0) {
+      askedEmpty = true;
+      if (interactive) { needInput = true; postMessage({type: "need"}); throw new Error("b33-need-input"); }
+    } else if (echo && r.data) emit("in", dec.decode(r.data));
     return r;
   };
   const out = new W.ConsoleStdout(b => { const t = dec.decode(b, {stream: true}); if (!echo) collected += t; emit("out", t); });
   const err = new W.ConsoleStdout(b => { const t = dec.decode(b, {stream: true}); errText += t; if (!t.includes("[b33-exception]")) emit("err", t); });
   const wasi = new W.WASI(["main"], [], [stdin, out, err, new W.PreopenDirectory(".", new Map())], {debug: false});
+  const imports = Object.assign({}, wasi.wasiImport);
+  let inst = null;
+  if (clockMs) {
+    /* a fixed wall clock for one interactive run, so srand(time(0)) gives the same numbers on every replay */
+    const base = BigInt(Math.floor(clockMs)) * 1000000n, t0 = performance.now();
+    imports.clock_time_get = (id, precision, ptr) => {
+      if (id !== 0) return wasi.wasiImport.clock_time_get(id, precision, ptr);
+      new DataView(inst.exports.memory.buffer).setBigUint64(ptr, base + BigInt(Math.floor((performance.now() - t0) * 1e3)) * 1000n, true);
+      return 0;
+    };
+  }
   const t0 = performance.now();
   let code = 0, trap = null;
   try {
     const mod = await WebAssembly.compile(wasm);
-    const inst = await WebAssembly.instantiate(mod, {wasi_snapshot_preview1: wasi.wasiImport});
+    inst = await WebAssembly.instantiate(mod, {wasi_snapshot_preview1: imports});
     code = wasi.start(inst);
   } catch (e) {
-    trap = String(e && e.message || e);
+    trap = needInput ? null : String(e && e.message || e);
   }
-  postMessage({type: "done", ms: Math.round(performance.now() - t0), code, trap, exception: errText.includes("[b33-exception]"), askedEmpty: askedEmpty && data.length === 0, stdout: collected});
+  postMessage({type: "done", ms: Math.round(performance.now() - t0), code, trap, needInput, exception: errText.includes("[b33-exception]"), askedEmpty: askedEmpty && data.length === 0, stdout: collected});
 }
 
 onmessage = async e => {

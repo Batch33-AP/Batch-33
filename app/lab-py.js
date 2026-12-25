@@ -35,15 +35,19 @@ function cleanTraceback(msg) {
   return keep.join("\n").trim();
 }
 
-async function run({code, input, echo, files}) {
+async function run({code, input, echo, files, interactive, seed}) {
   outLen = 0;
-  let collected = "";
-  sink = (kind, text) => { if (!echo) collected += kind === "out" ? text : ""; emit(kind, text); };
+  let collected = "", needInput = false;
+  sink = (kind, text) => { if (needInput) return; if (!echo) collected += kind === "out" ? text : ""; emit(kind, text); };
   const lines = input === "" ? [] : String(input).replace(/\r/g, "").split("\n");
   if (lines.length && lines[lines.length - 1] === "") lines.pop();
   let askedEmpty = false;
   py.setStdin({stdin: () => {
-    if (!lines.length) { askedEmpty = true; return undefined; }
+    if (!lines.length) {
+      askedEmpty = true;
+      if (interactive && !needInput) { needInput = true; postMessage({type: "need"}); }
+      return undefined;
+    }
     const v = lines.shift();
     if (echo) emit("in", v + "\n");
     return v;
@@ -54,6 +58,8 @@ async function run({code, input, echo, files}) {
   let error = null;
   try {
     if (files) for (const [n, c] of Object.entries(files)) py.FS.writeFile(n, c);
+    /* the same random numbers on every replay of one interactive run */
+    if (seed != null) py.runPython(`import random as _b33r\n_b33r.seed(${Number(seed)})\ndel _b33r`, {globals: g});
     await py.runPythonAsync(code, {globals: g, filename: "main.py"});
   } catch (e) {
     error = {type: e.type || e.name || "Error", text: cleanTraceback(e.message || e)};
@@ -61,7 +67,7 @@ async function run({code, input, echo, files}) {
     try { g.destroy(); } catch (e) {}
   }
   sink = null;
-  postMessage({type: "done", ms: Math.round(performance.now() - t0), error, askedEmpty, stdout: collected});
+  postMessage({type: "done", ms: Math.round(performance.now() - t0), error: needInput ? null : error, askedEmpty, needInput, stdout: collected});
 }
 
 onmessage = async e => {
