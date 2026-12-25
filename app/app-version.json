@@ -1,7 +1,7 @@
 {
- "version": "20261225.2216",
+ "version": "20261225.2309",
  "files": 74,
- "bytes": 28858857,
+ "bytes": 28860072,
  "manifest": [
   {
    "file_name": "app-icon.png",
@@ -40,12 +40,12 @@
   },
   {
    "file_name": "bundle-version.json",
-   "file_hash": "267eebc84b86bf4e6f71c2e9e1354c76863c144dfcca1253dfba0525c31fe675",
+   "file_hash": "131f9478ab60add9bcccaf320de17d1b629adb5441d9287ac894e58574215b61",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/bundle-version.json"
   },
   {
    "file_name": "data-structures-bank.html",
-   "file_hash": "ea65893c7c72050567f3cb5929cfde83d3c79bcb4db971c63c61f28f1bbdd9b7",
+   "file_hash": "fe00227e75316dc04de9353e1eab35026002d13a5f3b6d882c3648750e1bb8b4",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/data-structures-bank.html"
   },
   {
@@ -65,7 +65,7 @@
   },
   {
    "file_name": "data-structures-trainer.html",
-   "file_hash": "e39eda108d85d1eabce832e0f0c21972e7faf1af9894207647f188bffce546b0",
+   "file_hash": "3c52604687867eabcb7e1e1f8346ecdb29f16ce4ba3ede08fbcf1c68984b7649",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/data-structures-trainer.html"
   },
   {
@@ -95,7 +95,7 @@
   },
   {
    "file_name": "index.html",
-   "file_hash": "80e4ac1db7ca44b21613a2a02023f58685f6179e9d150ef50f05b9834d5bf394",
+   "file_hash": "fadb9e950561a36c459591f2aadf3440a19c1527d0f586eee54c56cc37922383",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/index.html"
   },
   {
@@ -195,7 +195,7 @@
   },
   {
    "file_name": "lab.html",
-   "file_hash": "ba13672eecadc47b850bfd889efdbcacffddfbff6749a877de9f49389eb25138",
+   "file_hash": "62f5f1b7b23a940298a1ab6abb9e5d0d48d65f0a570c9b8a3827c9d8a9eeafd4",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/lab.html"
   },
   {
@@ -300,7 +300,7 @@
   },
   {
    "file_name": "programming-methods-bank.html",
-   "file_hash": "bd3f570a44fe4c3271dbdd304b85391e0b8878f16db5475fcc7ec7abf602c2c0",
+   "file_hash": "276c0f00926451c439c246deae195d0213e0a376297d7e5228de71ec51e74b8d",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/programming-methods-bank.html"
   },
   {
@@ -320,12 +320,12 @@
   },
   {
    "file_name": "programming-methods-trainer.html",
-   "file_hash": "c2db5288a697a5fa89299b4db1e1b29501746363105ab1a0e4dc9347d385a795",
+   "file_hash": "9f4467f49621d7572a81b688592f588a90e90a296a928414ba299d6f742c9246",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/programming-methods-trainer.html"
   },
   {
    "file_name": "python-bank.html",
-   "file_hash": "6c19ca38e0db9e5eb0c3a5026a03a4a9c7c69745aac5cf1c908d56c78a0c7cc3",
+   "file_hash": "2645d6d7c84ab0fe16d43e7abcdd4867698d799ad7390070afa5cd74aa62617f",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/python-bank.html"
   },
   {
@@ -345,7 +345,7 @@
   },
   {
    "file_name": "python-trainer.html",
-   "file_hash": "ecd98ff18744320a428b3b667e080183388569f46ab7f0ffcbcc3176aeb459ad",
+   "file_hash": "50350e384768e352a8cae7243d6a474692eeef66fe540f1802399e85c534f83c",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/python-trainer.html"
   },
   {

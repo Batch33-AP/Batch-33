@@ -70,6 +70,9 @@ pre.out .sys{color:var(--t5)}
 .tin-go{border:1px solid var(--t10);background:var(--t13);color:var(--t10);border-radius:6px;padding:0 8px;font:700 13px ui-monospace,Consolas,monospace;cursor:pointer}
 details.pre-in{margin-top:10px;font-size:13.5px;color:var(--t5)}
 details.pre-in summary{cursor:pointer}
+.chips{display:flex;gap:8px;margin-top:10px}
+.chip{flex:1;padding:9px 10px;border:1px solid var(--t5);border-radius:12px;background:transparent;color:var(--t5);font:700 14px Cairo,"Noto Sans Arabic",Tahoma,sans-serif;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--t10);color:var(--t10);background:var(--t13)}
 details.lim{margin-top:14px;font-size:13.5px;color:var(--t5)}
 details.lim summary{cursor:pointer;color:var(--t4);font-weight:700}
 details.lim li{margin:3px 0}
@@ -359,10 +362,15 @@ function render() {
   v.replaceChildren(tab === "ed" ? editorView() : exIndex >= 0 ? exerciseView(exIndex) : exercisesList());
   if (ed) ed.refresh();
 }
-function defaultCode() { const x = LANGS[lang].examples[0]; return x.code; }
+let course = store.get("b33-lab-course", {py: 0, cpp: 0});
+const cur = () => course[lang] || 0;
+/* each course keeps its own code: python course 1 (programming methods) saves under "pm" */
+const ck = () => lang === "py" && cur() === 1 ? "pm" : lang;
+function defaultCode() { const L = LANGS[lang]; const x = L.examples.find(e => e.course === cur()) || L.examples[0]; return x.code; }
+function setCourse(ci) { if (busy || ci === cur()) return; course[lang] = ci; store.set("b33-lab-course", course); handoff = null; render(); }
 function editorView() {
   const L = LANGS[lang];
-  const code = S.code[lang] != null ? S.code[lang] : defaultCode();
+  const code = S.code[ck()] != null ? S.code[ck()] : defaultCode();
   const banner = handoff && handoff.lang === lang ? el("div", {class: "banner"}, "📥 ده الكود من السؤال. عدّل فيه وشغّله، وشوف النتيجة بنفسك.") : null;
   const sel = el("select", {id: "examples", "aria-label": "الأمثلة", onchange: e => {
     const i = +e.target.value; if (i < 0) return;
@@ -371,13 +379,14 @@ function editorView() {
     inp.value = ""; inp.dispatchEvent(new Event("input"));
     clearOut(); e.target.value = "-1"; track("lab_example", {lang});
   }},
-    el("option", {value: "-1"}, `📚 أمثلة ${L.courses.map(c => c.name).join(" و")} حسب المحاضرة…`),
-    L.courses.map((c, ci) => c.lectures.map((t, li) => {
-      const items = L.examples.map((x, i) => [x, i]).filter(([x]) => x.course === ci && x.lecture === li + 1);
-      const pre = L.courses.length > 1 ? `${c.name} · ` : "";
-      return items.length ? el("optgroup", {label: `${pre}المحاضرة ${li + 1}: ${t}`}, items.map(([x, i]) => el("option", {value: String(i)}, x.title))) : null;
-    })));
-  ed = editor(code, val => { S.code[lang] = val; saveSoon(); if (session && !busy) { stop(); flash("الكود اتغيّر: اضغط «تشغيل» من جديد"); } });
+    el("option", {value: "-1"}, `📚 أمثلة ${L.courses[cur()].name} حسب المحاضرة…`),
+    L.courses[cur()].lectures.map((t, li) => {
+      const items = L.examples.map((x, i) => [x, i]).filter(([x]) => x.course === cur() && x.lecture === li + 1);
+      return items.length ? el("optgroup", {label: `المحاضرة ${li + 1}: ${t}`}, items.map(([x, i]) => el("option", {value: String(i)}, x.title))) : null;
+    }));
+  const chips = L.courses.length > 1 ? el("div", {class: "chips", role: "group", "aria-label": "المادة"},
+    L.courses.map((c, ci) => el("button", {type: "button", class: "chip", id: "course-" + ci, "aria-pressed": String(ci === cur()), onclick: () => setCourse(ci)}, c.name))) : null;
+  ed = editor(code, val => { S.code[ck()] = val; saveSoon(); if (session && !busy) { stop(); flash("الكود اتغيّر: اضغط «تشغيل» من جديد"); } });
   inp = el("textarea", {class: "inp", id: "input", spellcheck: "false", "aria-label": "المدخلات", placeholder: "كل قيمة في سطر. البرنامج بياخد منها الأول، ولو احتاج أكتر بيسألك"});
   inp.value = S.input[lang] != null ? S.input[lang] : "";
   inp.addEventListener("input", () => { S.input[lang] = inp.value; saveSoon(); });
@@ -387,6 +396,7 @@ function editorView() {
   stopBtn = el("button", {type: "button", class: "btn stop", id: "stop", onclick: stop, disabled: true}, "■ إيقاف");
   return el("div", null,
     banner,
+    chips,
     el("div", {class: "row", style: "margin-top:8px"}, sel),
     el("div", {class: "term", style: "margin-top:10px"},
       el("div", {class: "term-h"}, el("i", {style: "background:#ff5f56"}), el("i", {style: "background:#ffbd2e"}), el("i", {style: "background:#27c93f"}), el("span", {class: "fn"}, L.file)),
@@ -648,11 +658,16 @@ function stop() {
 let handoff = null;
 try { handoff = JSON.parse(localStorage.getItem("b33-lab-open") || "null"); localStorage.removeItem("b33-lab-open"); } catch (e) {}
 if (handoff && LANGS[handoff.lang] && typeof handoff.code === "string") {
-  lang = handoff.lang; S.code[lang] = handoff.code; S.input[lang] = handoff.input || ""; tab = "ed";
+  lang = handoff.lang;
+  if (typeof handoff.course === "number") course[lang] = handoff.course;
+  S.code[ck()] = handoff.code; S.input[lang] = handoff.input || ""; tab = "ed";
 } else {
   handoff = null;
   const h = location.hash.replace("#", "").split("/")[0];
-  if (h === "cpp" || h === "py") lang = h; else lang = store.get("b33-lab-lang", "py");
+  if (h === "cpp" || h === "py") lang = h;
+  else if (h === "pm") { lang = "py"; course.py = 1; }
+  else lang = store.get("b33-lab-lang", "py");
+  if (h === "py") course.py = 0;
 }
 function switchLang(l) { if (busy || l === lang) return; lang = l; exIndex = -1; handoff = null; store.set("b33-lab-lang", l); progress = {}; render(); }
 $("#lang-py").onclick = () => switchLang("py");

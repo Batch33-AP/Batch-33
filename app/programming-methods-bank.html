@@ -219,7 +219,7 @@ function codeBlock(src) {
     el("button", {type: "button", class: "lab-try noprint", onclick: () => openLab(src)}, "🧪 جرّبه في المختبر"));
 }
 function openLab(src) {
-  try { localStorage.setItem("b33-lab-open", JSON.stringify({lang: LAB_LANG, code: src})); } catch (e) {}
+  try { localStorage.setItem("b33-lab-open", JSON.stringify({lang: LAB_LANG, code: src, course: 1})); } catch (e) {}
   const ov = el("div", {class: "lab-ov", role: "dialog", "aria-modal": "true", "aria-label": "مختبر الأكواد"},
     el("iframe", {src: "lab.html#embed", title: "مختبر الأكواد"}));
   const onMsg = e => { if (e.origin === location.origin && e.data && e.data.b33lab === "close") { ov.remove(); removeEventListener("message", onMsg); } };
