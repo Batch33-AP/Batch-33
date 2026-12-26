@@ -545,7 +545,7 @@ function showExamQ() {
     el("details", null, el("summary", null, "الانتقال إلى سؤال"), el("div", {class: "grid"}, cells)),
     el("div", {class: "stack"}, btn("إنهاء الامتحان وتصحيحه", () => {
       const left = Z.answers.filter(v => v === null).length;
-      if (!left) finishExam(false); else ask(`لم تُجب عن ${left} سؤالاً وستُحسب خاطئة. هل تنهي الامتحان؟`, "نعم، أنهِ", () => finishExam(false));
+      if (!left) finishExam(false); else ask(`لم تُجب عن ${left} سؤالاً (رقم ${Z.answers.map((v, k) => v === null ? k + 1 : 0).filter(Boolean).join("، ")}) وستُحسب خاطئة. هل تنهي الامتحان؟`, "نعم، أنهِ", () => finishExam(false));
     }, {id: "finish", class: i === n - 1 ? "primary" : ""}), btn("الرئيسية (يبقى الامتحان محفوظاً)", showHome, {id: "home-btn"})));
   if (Z.deadline) {
     const tick = () => {

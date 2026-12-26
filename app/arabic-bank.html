@@ -404,6 +404,8 @@ function showConfirm() {
     el("h2", null, "تأكيد الإنهاء"),
     el("div", {class: "card"},
       el("p", {id: "left"}, left ? `عدد الأسئلة غير المجابة: ${left}. ستُحسب خاطئة.` : "أجبت عن جميع الأسئلة."),
+      left ? el("div", {class: "chips wrap", id: "left-list"}, el("span", {class: "mute small"}, "اضغط رقم السؤال لترجع ليه:"),
+        ...attempt.answers.map((v, k) => v === null ? btn(String(k + 1), () => { attempt.index = k; save(); showQuiz(); }, {"aria-label": `ارجع للسؤال ${k + 1}`}) : null).filter(Boolean)) : null,
       el("p", {class: "mute"}, "بعد التأكيد لا يمكن تعديل الإجابات.")),
     el("div", {class: "stack"},
       btn("تأكيد وعرض النتيجة", () => { const result = grade(attempt); clearSaved(); attempt = null; showResult(result); }, {class: "primary", id: "confirm"}),
