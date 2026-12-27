@@ -872,10 +872,12 @@ setTimeout(function(){fetch("https://jpkroxvpeqkxbxzfapgy.supabase.co/rest/v1/rp
   }
   function progress(pct) {
     var t = bar(); var m = document.createElement("span"); m.style.flex = "1";
-    m.textContent = "⬇ بنزّل تحديث جديد للتطبيق" + (pct > 0 ? " · " + Math.min(99, Math.round(pct)) + "%" : "…") + " تقدر تواصل عادي.";
+    try { if (pct > 0) sessionStorage.setItem("b33-upd-pct", String(pct)); } catch (e) {}
+    m.textContent = pct >= 70 ? "⬇ بجهّز التحديث، خلاص قرّب… تقدر تواصل عادي." : "⬇ بنزّل تحديث جديد للتطبيق" + (pct > 0 ? " · " + Math.min(99, Math.round(pct)) + "%" : "…") + " تقدر تواصل عادي.";
     t.append(m, closeBtn(t));
   }
   function ready(id) {
+    try { sessionStorage.removeItem("b33-upd-pct"); } catch (e) {}
     var t = bar(); var m = document.createElement("span"); m.style.flex = "1";
     m.textContent = "✓ التحديث جاهز. بيتطبق تلقائياً المرة الجاية، أو طبّقه الآن.";
     var b = document.createElement("button"); b.type = "button"; b.textContent = "تطبيق الآن";
@@ -885,7 +887,12 @@ setTimeout(function(){fetch("https://jpkroxvpeqkxbxzfapgy.supabase.co/rest/v1/rp
   }
   function failed(err) {
     try { localStorage.setItem("b33-upd-err", new Date().toISOString() + " " + String(err && (err.message || err)).slice(0, 200)); } catch (e) {}
-    var t = document.getElementById("b33-upd"); if (t) t.remove();
+    try { sessionStorage.removeItem("b33-upd-pct"); } catch (e) {}
+    var t = document.getElementById("b33-upd"); if (!t) return;
+    var m = document.createElement("span"); m.style.flex = "1";
+    m.textContent = "التحديث ما اكتمل بسبب النت. بنحاول تاني تلقائياً لما تفتح التطبيق، والتطبيق شغال عادي.";
+    t.replaceChildren(); t.append(m, closeBtn(t));
+    setTimeout(function () { t.remove(); }, 7000);
   }
   var busy = false, local = null;
   function localVersion() {
@@ -920,14 +927,24 @@ setTimeout(function(){fetch("https://jpkroxvpeqkxbxzfapgy.supabase.co/rest/v1/rp
           if (x.version === remote.version) same = x;
           else if (x.id !== "builtin" && newer(remote.version, x.version) && x.status !== "success") U("delete", {id: x.id}).catch(function () {});
         });
-        if (same && same.status === "success") return useBundle(same, remote.version);   // already downloaded earlier
-        if (same && (same.status === "downloading" || same.status === "pending")) {        // still downloading from another page
-          progress(0);
-          var P0 = C.Plugins && C.Plugins.CapacitorUpdater;
-          try { P0 && P0.addListener && P0.addListener("download", function (e) { if (e && e.percent >= 0) progress(e.percent); }); } catch (e) {}
-          try { P0 && P0.addListener && P0.addListener("downloadComplete", function (e) { if (e && e.bundle) useBundle(e.bundle, remote.version); }); } catch (e) {}
-          setTimeout(function () { busy = false; check(); }, 20000);
-          return;
+        /* "pending" = fully downloaded and waiting to be applied (the native side finished while the user was on another page) */
+        if (same && (same.status === "success" || same.status === "pending")) return useBundle(same, remote.version);
+        if (same && same.status === "downloading") {                                         // still downloading from another page
+          var KEY = "b33-upd-seen-" + remote.version, first = 0;
+          try { first = +localStorage.getItem(KEY) || 0; if (!first) { first = Date.now(); localStorage.setItem(KEY, String(first)); } } catch (e) {}
+          if (first && Date.now() - first > 4 * 60000) {                                    // stuck (app closed mid-download): start again
+            try { localStorage.removeItem(KEY); } catch (e) {}
+          } else {
+            if (!document.getElementById("b33-upd")) progress(+sessionStorage.getItem("b33-upd-pct") || 0);
+            if (!window.__b33updL) {
+              window.__b33updL = 1;
+              var P0 = C.Plugins && C.Plugins.CapacitorUpdater;
+              try { P0 && P0.addListener && P0.addListener("download", function (e) { if (e && e.percent >= 0) progress(e.percent); }); } catch (e) {}
+              try { P0 && P0.addListener && P0.addListener("downloadComplete", function (e) { if (e && e.bundle) useBundle(e.bundle, remote.version); }); } catch (e) {}
+            }
+            setTimeout(function () { busy = false; check(); }, 15000);
+            return "wait";
+          }
         }
         var drop = same ? U("delete", {id: same.id}).catch(function () {}) : Promise.resolve();
         return drop.then(function () {
