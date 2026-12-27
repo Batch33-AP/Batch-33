@@ -1,7 +1,7 @@
 {
- "version": "20261226.0804",
+ "version": "20261227.1619",
  "files": 74,
- "bytes": 28865831,
+ "bytes": 28872805,
  "manifest": [
   {
    "file_name": "app-icon.png",
@@ -40,7 +40,7 @@
   },
   {
    "file_name": "bundle-version.json",
-   "file_hash": "397313fd7d9608156f5f14e495241281d13d422cb79f629737b6eecd76fee2d5",
+   "file_hash": "40fb6c65e65c500ec509678b331b56705fd9457f489778d902713e84ae5ba21e",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/bundle-version.json"
   },
   {
@@ -275,7 +275,7 @@
   },
   {
    "file_name": "physics-bank.html",
-   "file_hash": "2909a007734c68caf07e1527000b77d5df47ad4f84c083d1563f0e913219430b",
+   "file_hash": "b238a6c02088a1b53022eb65275a5e7803a02907c58fcc4a3c45966c38800eed",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/physics-bank.html"
   },
   {
@@ -285,17 +285,17 @@
   },
   {
    "file_name": "physics-summary.html",
-   "file_hash": "4904033054db6e2a3f253c5042bdb3cd2a6622d67b3a1ee5ba19b718444cc778",
+   "file_hash": "0d537315700d052a1929a6b78249b7f3c5f18ba7a5daa484254a24eef0e74f87",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/physics-summary.html"
   },
   {
    "file_name": "physics-summary.pdf",
-   "file_hash": "4e300e9caf5d8f7cf0f53770865d6a778aa073cc8774b3d9dcb3a48d8a4deb0c",
+   "file_hash": "907f77d5714ec3ac7b7114eadc787a78356f1127608d98872f581172b3d00de2",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/physics-summary.pdf"
   },
   {
    "file_name": "physics-trainer.html",
-   "file_hash": "0e46d1549762b6dfa8f31b58b0013d8aab553b2310fa85c6a140fae1c7b2ac6d",
+   "file_hash": "02cc2b0164a09f325b2febd1f1ca55287f1f3e6c57cf873f416056d7998be667",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/physics-trainer.html"
   },
   {
