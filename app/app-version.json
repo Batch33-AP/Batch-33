@@ -1,7 +1,7 @@
 {
- "version": "20261229.0821",
+ "version": "20261230.0031",
  "files": 74,
- "bytes": 29620775,
+ "bytes": 29629269,
  "manifest": [
   {
    "file_name": "app-icon.png",
@@ -40,7 +40,7 @@
   },
   {
    "file_name": "bundle-version.json",
-   "file_hash": "ba34d93cfffa552a3ed7a1ab729680cd9084fd61cec2e17180c408ff2376e513",
+   "file_hash": "f94607e4292aee45846843a35bab4ccaf2eefe32fba13f5eece08c524b814600",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/bundle-version.json"
   },
   {
@@ -55,7 +55,7 @@
   },
   {
    "file_name": "data-structures-summary.html",
-   "file_hash": "568fbecf223ae56f6d2aa60a54309b3463a9ce13836b282b37258e1f65f8d845",
+   "file_hash": "9f873988f5499003cee67cc80e900c8a9c738c73f8c991f9596a565483e37b3b",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/data-structures-summary.html"
   },
   {
@@ -195,7 +195,7 @@
   },
   {
    "file_name": "lab.html",
-   "file_hash": "b1fce85c7f8234bc0a4972119f780c5ca7aa9e16adfc0ae87ec9515479b85cda",
+   "file_hash": "200086affc9e10217a3774f213b829c44072fd6456abcb8f71c6962a69f518b1",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/lab.html"
   },
   {
@@ -310,7 +310,7 @@
   },
   {
    "file_name": "programming-methods-summary.html",
-   "file_hash": "c51a66b1194218fbf4bb61483b04e844ee3b989087cbf6f459e39aacd023b68c",
+   "file_hash": "b5382a23af2869f9d5cf31a13365313ef9197fecc4e9b7d6b7b112b76e39a105",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/programming-methods-summary.html"
   },
   {
@@ -335,7 +335,7 @@
   },
   {
    "file_name": "python-summary.html",
-   "file_hash": "668060245d7f785844c54bd8260f6f6fa746335cd548940b87e7bb802b310560",
+   "file_hash": "bc52298a396fe09822cbd5a23c3af1bf2f86ce739841b26f8b0fbb3b5c4b88d7",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/python-summary.html"
   },
   {

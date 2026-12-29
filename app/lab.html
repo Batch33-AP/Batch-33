@@ -96,6 +96,26 @@ details.lim li{margin:3px 0}
 .test pre{margin:4px 0 0;font:12.5px ui-monospace,Consolas,monospace;direction:ltr;text-align:left;white-space:pre-wrap;background:var(--t32);padding:6px 8px;border-radius:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 body.embed .wrap{padding-top:8px}
+
+.ed-w{position:relative;flex:1;display:flex;min-width:0}
+.ed-w textarea.code{position:relative;z-index:1;background:transparent!important;color:transparent;-webkit-text-fill-color:transparent;caret-color:#3dd6c4}
+.ed-w textarea.code::selection{background:rgba(61,214,196,.3)}
+pre.hl{position:absolute;inset:0;margin:0;padding:10px;font:13px/1.55 ui-monospace,"Cascadia Mono",Consolas,monospace;white-space:pre;tab-size:4;overflow:hidden;pointer-events:none;color:var(--t4);border:0}
+.hl .k{color:#c792ea}.hl .s{color:#c3e88d}.hl .c{color:#7f8c98}.hl .n{color:#f78c6c}.hl .b{color:#82aaff}.hl .p{color:#ffcb6b}
+:root[data-theme=light] .hl .k,:root[data-theme=warm] .hl .k{color:#7c3aed}:root[data-theme=light] .hl .s,:root[data-theme=warm] .hl .s{color:#2f7d32}
+:root[data-theme=light] .hl .c,:root[data-theme=warm] .hl .c{color:#6b7780}:root[data-theme=light] .hl .n,:root[data-theme=warm] .hl .n{color:#c2410c}
+:root[data-theme=light] .hl .b,:root[data-theme=warm] .hl .b{color:#1d4ed8}:root[data-theme=light] .hl .p,:root[data-theme=warm] .hl .p{color:#a16207}
+.status{display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1px solid transparent;transition:background .2s,border-color .2s}
+.status.s-run,.status.s-ok,.status.s-err,.status.s-warn{padding:5px 12px;font-weight:600}
+.status.s-run{background:rgba(244,197,66,.14);border-color:rgba(244,197,66,.55);color:#f4c542}
+.status.s-ok{background:rgba(39,201,63,.14);border-color:rgba(39,201,63,.55);color:#3ddc6a}
+.status.s-err{background:rgba(255,95,86,.14);border-color:rgba(255,95,86,.6);color:#ff6b62}
+.status.s-warn{background:rgba(255,159,67,.14);border-color:rgba(255,159,67,.55);color:#ffa94d}
+:root[data-theme=light] .status.s-run,:root[data-theme=warm] .status.s-run{color:#8a6400}:root[data-theme=light] .status.s-ok,:root[data-theme=warm] .status.s-ok{color:#1b7a33}
+:root[data-theme=light] .status.s-err,:root[data-theme=warm] .status.s-err{color:#b42318}:root[data-theme=light] .status.s-warn,:root[data-theme=warm] .status.s-warn{color:#9a4d00}
+.term.t-ok{box-shadow:0 0 0 2px rgba(39,201,63,.45)}.term.t-err{box-shadow:0 0 0 2px rgba(255,95,86,.5)}.term.t-run{box-shadow:0 0 0 2px rgba(244,197,66,.45)}
+.lec-focus{margin-top:8px;padding:10px 12px;border-radius:12px;border:1px solid rgba(61,214,196,.4);background:rgba(61,214,196,.08)}
+.lec-focus b{display:block;margin-bottom:6px}.lec-focus .chips{display:flex;flex-wrap:wrap;gap:6px}
 </style>
 </head>
 <body>
@@ -142,7 +162,7 @@ const LANGS = {
   py: {name: "بايثون", file: "main.py", ext: "py", size: "7.5", examples: D.py.examples, exercises: D.py.exercises, courses: D.py.courses, files: ["pyodide/pyodide.mjs", "pyodide/pyodide.asm.mjs", "pyodide/pyodide.asm.wasm", "pyodide/python_stdlib.zip", "pyodide/pyodide-lock.json"]},
   cpp: {name: "C++", file: "main.cpp", ext: "cpp", size: "27", examples: D.cpp.examples, exercises: D.cpp.exercises, courses: D.cpp.courses, files: ["clang/bundle.js", "clang/llvm.core.wasm", "clang/llvm.core2.wasm", "clang/llvm.core3.wasm", "clang/llvm.core4.wasm", "clang/llvm-resources.tar", "wasi/wasi-shim.mjs"]}
 };
-let lang = "py", tab = "ed", exIndex = -1;
+let lang = "py", tab = "ed", exIndex = -1, lecFocus = 0;
 const S = {code: store.get("b33-lab-code", {}), input: store.get("b33-lab-input", {}), solved: store.get("b33-lab-solved", {})};
 
 /* ---------------- engines ---------------- */
@@ -311,13 +331,40 @@ function runHint(m) {
 }
 
 /* ---------------- editor ---------------- */
+const KW = {
+  py: "False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield".split(" "),
+  cpp: "auto bool break case catch char class const continue default delete do double else enum false float for friend if inline int long namespace new nullptr operator private protected public return short signed sizeof static struct switch template this throw true try typedef typename union unsigned using virtual void while".split(" ")};
+const BI = {py: "print input len range int str float list dict set tuple open type isinstance sum min max abs round sorted enumerate zip map filter super self".split(" "),
+  cpp: "cout cin endl std string vector main getline cerr ifstream ofstream fstream iostream NULL".split(" ")};
+const escH = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const HL_RE = {
+  py: /("""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?)|(#[^\n]*)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)/g,
+  cpp: /("(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?)|(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)|(^[ \t]*#[^\n]*)/gm};
+function highlight(src, l) {
+  const kw = new Set(KW[l]), bi = new Set(BI[l]), re = new RegExp(HL_RE[l].source, HL_RE[l].flags);
+  let out = "", last = 0, m;
+  while ((m = re.exec(src))) {
+    if (!m[0]) { re.lastIndex++; continue; }
+    out += escH(src.slice(last, m.index)); last = re.lastIndex;
+    const v = escH(m[0]);
+    if (m[1]) out += `<span class="s">${v}</span>`;
+    else if (m[2]) out += `<span class="c">${v}</span>`;
+    else if (m[3]) out += `<span class="n">${v}</span>`;
+    else if (m[4]) out += kw.has(m[0]) ? `<span class="k">${v}</span>` : bi.has(m[0]) ? `<span class="b">${v}</span>` : v;
+    else if (m[5]) out += `<span class="p">${v}</span>`;
+    else out += v;
+  }
+  return out + escH(src.slice(last)) + "\n";
+}
 function editor(code, onchange) {
   const gut = el("div", {class: "gut", "aria-hidden": "true"});
   const ta = el("textarea", {class: "code", id: "code", spellcheck: "false", autocapitalize: "off", autocomplete: "off", autocorrect: "off", wrap: "off", "aria-label": "الكود", dir: "ltr"});
   ta.value = code;
-  const nums = () => { const n = ta.value.split("\n").length; let s = ""; for (let i = 1; i <= n; i++) s += i + "\n"; gut.textContent = s; gut.scrollTop = ta.scrollTop; };
+  const hl = el("pre", {class: "hl", "aria-hidden": "true"});
+  const paint = () => { hl.innerHTML = highlight(ta.value, lang); hl.scrollTop = ta.scrollTop; hl.scrollLeft = ta.scrollLeft; };
+  const nums = () => { const n = ta.value.split("\n").length; let s = ""; for (let i = 1; i <= n; i++) s += i + "\n"; gut.textContent = s; gut.scrollTop = ta.scrollTop; paint(); };
   ta.addEventListener("input", () => { nums(); onchange(ta.value); });
-  ta.addEventListener("scroll", () => { gut.scrollTop = ta.scrollTop; });
+  ta.addEventListener("scroll", () => { gut.scrollTop = ta.scrollTop; hl.scrollTop = ta.scrollTop; hl.scrollLeft = ta.scrollLeft; });
   ta.addEventListener("keydown", e => {
     if (e.key === "Tab" && !e.ctrlKey && !e.altKey) { e.preventDefault(); insert(ta, "    "); }
     else if (e.key === "Enter" && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.isComposing) {
@@ -332,7 +379,7 @@ function editor(code, onchange) {
     } else if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); run(); }
   });
   nums();
-  return {node: el("div", {class: "ed"}, gut, ta), ta, refresh: nums};
+  return {node: el("div", {class: "ed"}, gut, el("div", {class: "ed-w"}, hl, ta)), ta, refresh: nums};
 }
 function insert(ta, text) {
   const s = ta.selectionStart, e = ta.selectionEnd;
@@ -367,7 +414,7 @@ const cur = () => course[lang] || 0;
 /* each course keeps its own code: python course 1 (programming methods) saves under "pm" */
 const ck = () => lang === "py" && cur() === 1 ? "pm" : lang;
 function defaultCode() { const L = LANGS[lang]; const x = L.examples.find(e => e.course === cur()) || L.examples[0]; return x.code; }
-function setCourse(ci) { if (busy || ci === cur()) return; course[lang] = ci; store.set("b33-lab-course", course); handoff = null; render(); }
+function setCourse(ci) { if (busy || ci === cur()) return; course[lang] = ci; lecFocus = 0; store.set("b33-lab-course", course); handoff = null; render(); }
 function editorView() {
   const L = LANGS[lang];
   const code = S.code[ck()] != null ? S.code[ck()] : defaultCode();
@@ -397,6 +444,7 @@ function editorView() {
   return el("div", null,
     banner,
     chips,
+    lectureFocus(L),
     el("div", {class: "row", style: "margin-top:8px"}, sel),
     el("div", {class: "term", style: "margin-top:10px"},
       el("div", {class: "term-h"}, el("i", {style: "background:#ff5f56"}), el("i", {style: "background:#ffbd2e"}), el("i", {style: "background:#27c93f"}), el("span", {class: "fn"}, L.file)),
@@ -411,6 +459,16 @@ function editorView() {
     el("details", {class: "pre-in", open: inp.value ? true : null}, el("summary", null, "📥 مدخلات جاهزة (اختياري): لو عايز تكتب كل القيم مرة واحدة قبل التشغيل"),
       el("div", {class: "term", style: "margin-top:8px"}, el("div", {class: "term-h"}, el("span", {class: "fn"}, "stdin · ", el("span", {class: "ar"}, "المدخلات"))), inp)),
     limits());
+}
+function lectureFocus(L) {
+  if (!lecFocus) return null;
+  const c = L.courses[cur()];
+  if (!c || !c.lectures[lecFocus - 1]) return null;
+  const items = L.examples.map((x, i) => [x, i]).filter(([x]) => (x.course || 0) === cur() && x.lecture === lecFocus);
+  return el("div", {class: "lec-focus", id: "lec-focus"}, el("b", null, `📘 أمثلة المحاضرة ${lecFocus}: ${c.lectures[lecFocus - 1]}`),
+    items.length ? el("div", {class: "chips"}, items.map(([x, i]) => el("button", {type: "button", class: "chip", onclick: () => {
+      if (busy) return; exIndex = i; ed.ta.value = x.code; ed.ta.dispatchEvent(new Event("input")); inp.value = x.input || ""; inp.dispatchEvent(new Event("input")); clearOut(); flash("اتفتح المثال: اضغط «تشغيل» ▶");
+    }}, "▶ " + x.title))) : el("span", {class: "mute small"}, "المحاضرة دي ما فيها أمثلة كود. اكتب كودك أو اختار من القائمة تحت."));
 }
 let resetArmed = 0;
 function confirmReset() { if (Date.now() - resetArmed < 3000) return true; resetArmed = Date.now(); flash("اضغط «من جديد» مرة تانية عشان تمسح الكود وترجع للمثال الأول"); return false; }
@@ -654,6 +712,16 @@ function stop() {
   if (lang === "cpp" && d) { kill("cc"); ensure("cc").catch(() => {}); }
 }
 
+/* status colours: yellow while working, green on success, red on error */
+function paintStatus() {
+  const s = document.getElementById("status"); if (!s) return;
+  const t = s.textContent.trim(), c = !t ? "" : /^✅/.test(t) ? "s-ok" : /^(❌|⛔)/.test(t) ? "s-err" : /^(⏳|▶|🔧|⏬|⌨)/.test(t) ? "s-run" : /^(⚠|\d)/.test(t) ? "s-warn" : "";
+  if (s.dataset.c === c) return;
+  s.classList.remove("s-ok", "s-err", "s-run", "s-warn"); if (c) s.classList.add(c); s.dataset.c = c;
+  const o = document.getElementById("out"), term = o && o.closest(".term");
+  if (term) { term.classList.remove("t-ok", "t-err", "t-run"); if (c && c !== "s-warn") term.classList.add("t" + c.slice(1)); }
+}
+new MutationObserver(paintStatus).observe(document.body, {subtree: true, childList: true, characterData: true});
 /* ---------------- wiring ---------------- */
 let handoff = null;
 try { handoff = JSON.parse(localStorage.getItem("b33-lab-open") || "null"); localStorage.removeItem("b33-lab-open"); } catch (e) {}
@@ -668,8 +736,14 @@ if (handoff && LANGS[handoff.lang] && typeof handoff.code === "string") {
   else if (h === "pm") { lang = "py"; course.py = 1; }
   else lang = store.get("b33-lab-lang", "py");
   if (h === "py") course.py = 0;
+  const lm = /^L(\d+)$/.exec(location.hash.replace("#", "").split("/")[1] || "");
+  if (lm && (h === "py" || h === "pm" || h === "cpp")) {
+    lecFocus = +lm[1]; tab = "ed";
+    const first = LANGS[lang].examples.find(x => (x.course || 0) === cur() && x.lecture === lecFocus);
+    if (first) { S.code[ck()] = first.code; S.input[lang] = first.input || ""; }
+  }
 }
-function switchLang(l) { if (busy || l === lang) return; lang = l; exIndex = -1; handoff = null; store.set("b33-lab-lang", l); progress = {}; render(); }
+function switchLang(l) { if (busy || l === lang) return; lang = l; lecFocus = 0; exIndex = -1; handoff = null; store.set("b33-lab-lang", l); progress = {}; render(); }
 $("#lang-py").onclick = () => switchLang("py");
 $("#lang-cpp").onclick = () => switchLang("cpp");
 $("#tab-ed").onclick = () => { if (busy) return; tab = "ed"; render(); };

@@ -105,6 +105,8 @@ td:first-child,th:first-child{text-align:start}
 .lec-f button{border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .lec-f button[aria-pressed="true"]{background:var(--t22);border-color:var(--t38);color:var(--t39)}
 .lec-f a{border:1px solid var(--main);background:transparent;color:var(--main)}
+.lec-f a.lab{border-color:#8b5cf6;color:#a78bfa;background:rgba(139,92,246,.08)}:root[data-theme=light] .lec-f a.lab,:root[data-theme=warm] .lec-f a.lab{color:#6d28d9}
+
 .end{margin:30px 0 0;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:center}
 .end .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .end .row a{flex:1 1 180px;min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid var(--main);text-decoration:none;font-weight:700}
@@ -237,6 +239,7 @@ function tocItem(L) {
   return el("li", null, el("a", {href: "#l" + L.n, class: doneSet.has(L.n) ? "done" : null, "data-n": L.n},
     el("span", {class: "n"}, String(L.n)), el("span", {class: "t"}, rich(L.title)), el("span", {class: "d"}, doneSet.has(L.n) ? "✓ تمت" : "")));
 }
+const LAB_SUM = {"python": ["py", [1,2,3,4,5,6]], "programming-methods": ["pm", [1,2,3,5,6,7,8,9,10,11]], "data-structures": ["cpp", [1,2,3,4,5,6,7,8,9,10]]};
 function lecture(L) {
   const mark = el("button", {type: "button", "aria-pressed": String(doneSet.has(L.n)), onclick: () => {
     doneSet.has(L.n) ? doneSet.delete(L.n) : doneSet.add(L.n); save();
@@ -247,7 +250,8 @@ function lecture(L) {
     el("div", {class: "lec-h"}, el("span", {class: "n"}, String(L.n)), el("div", null, el("h2", null, rich(L.title)), L.goal && el("p", null, rich(L.goal)))),
     L.blocks.map(block),
     L.keys && el("div", {class: "keys"}, el("h4", null, "🎯 أهم ما يُسأل عنه في هذه المحاضرة"), el("ol", null, L.keys.map(k => el("li", null, rich(k))))),
-    el("div", {class: "lec-f"}, mark, el("a", {href: D.slug + "-trainer.html"}, "اختبر نفسك في المدرب ←")));
+    el("div", {class: "lec-f"}, mark, el("a", {href: D.slug + "-trainer.html"}, "اختبر نفسك في المدرب ←"),
+      LAB_SUM[D.slug] && LAB_SUM[D.slug][1].includes(L.n) && el("a", {class: "lab", href: `lab.html#${LAB_SUM[D.slug][0]}/L${L.n}`}, "🧪 جرّب أمثلة المحاضرة دي في المختبر")));
 }
 const app = document.getElementById("app");
 const nBlocks = D.lectures.reduce((a, L) => a + L.blocks.length, 0);
