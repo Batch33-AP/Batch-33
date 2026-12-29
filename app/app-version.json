@@ -1,7 +1,7 @@
 {
- "version": "20261229.0818",
+ "version": "20261229.0821",
  "files": 74,
- "bytes": 29450954,
+ "bytes": 29620775,
  "manifest": [
   {
    "file_name": "app-icon.png",
@@ -40,7 +40,7 @@
   },
   {
    "file_name": "bundle-version.json",
-   "file_hash": "41174156ca600f53bc51c01540871ea705258afd3e9c5cddd9483d922120ffd7",
+   "file_hash": "ba34d93cfffa552a3ed7a1ab729680cd9084fd61cec2e17180c408ff2376e513",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/bundle-version.json"
   },
   {
@@ -130,7 +130,7 @@
   },
   {
    "file_name": "islamic-thought-reference.pdf",
-   "file_hash": "ae9304b46c6d9756d6c4a9390eda9f913a432050094ccecad972700bea79f551",
+   "file_hash": "85b4d62a5c4c6daefd9f3bd14c19c2e9005990b9cf19cdad5bcd80fa0fea5f0c",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/islamic-thought-reference.pdf"
   },
   {
@@ -205,7 +205,7 @@
   },
   {
    "file_name": "linear-algebra-reference.pdf",
-   "file_hash": "389dee77bd719c951d0934ebf8b9f5866ac1a485c6fee67bb9e2d634b6e1a1e4",
+   "file_hash": "bce5b43f7e9dc29fdb6246b443ebbdaf072841a2d219dbcb564a5f55eada63ae",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/linear-algebra-reference.pdf"
   },
   {
@@ -355,7 +355,7 @@
   },
   {
    "file_name": "statistics-reference.pdf",
-   "file_hash": "70c9e8d1d51d2f360ac3ea46c0c46bb9d88d7530e9c2b052e9a7fd6eb9aede5f",
+   "file_hash": "735b5205bb96eed259a6dcb3ea7123bc0cb198ca564efe91c4c195c57641b3b8",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/statistics-reference.pdf"
   },
   {
