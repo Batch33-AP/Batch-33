@@ -1,7 +1,7 @@
 {
- "version": "20261227.1927",
+ "version": "20261229.0818",
  "files": 74,
- "bytes": 28933411,
+ "bytes": 29450954,
  "manifest": [
   {
    "file_name": "app-icon.png",
@@ -40,7 +40,7 @@
   },
   {
    "file_name": "bundle-version.json",
-   "file_hash": "273afe67b44cab0ef6986d355bde18fa5ba57d1b6ad1f23c1f09589bdf3fb75b",
+   "file_hash": "41174156ca600f53bc51c01540871ea705258afd3e9c5cddd9483d922120ffd7",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/bundle-version.json"
   },
   {
@@ -125,7 +125,7 @@
   },
   {
    "file_name": "islamic-thought-bank.html",
-   "file_hash": "b72452a249e77c29c97ffb0ce16524063924e3a154d6cc7c530735144cfe9c3f",
+   "file_hash": "1f87f592d83853e9c2b90fe6b051e9568dbe15146c1648c5a31a4024a405116f",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/islamic-thought-bank.html"
   },
   {
@@ -135,17 +135,17 @@
   },
   {
    "file_name": "islamic-thought-summary.html",
-   "file_hash": "28ce25026415dc3b1d7cd88140b2c65f4b0d6c4e6b679c24053fff12e752aad2",
+   "file_hash": "3ed0af71cedeeafbd16abd8553b0336a70251589ccb0e131ab7a3f12f7b2d864",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/islamic-thought-summary.html"
   },
   {
    "file_name": "islamic-thought-summary.pdf",
-   "file_hash": "e2f0809fd9ab4df4545b22b5b97599e2a81174539147f1cb23cf07d4aba44bdd",
+   "file_hash": "857119850fef224f261413027d8ec65215d0833776a59c2a0fb069df087b824f",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/islamic-thought-summary.pdf"
   },
   {
    "file_name": "islamic-thought-trainer.html",
-   "file_hash": "eb381919528a7e8e260dd3fe55569d13d987646fb28d91e70ef4d764465d3380",
+   "file_hash": "8b6b8893d663222bb0c5981f9d0172dd9d0dc87117e0b622baa259774aec47bd",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/islamic-thought-trainer.html"
   },
   {
@@ -200,7 +200,7 @@
   },
   {
    "file_name": "linear-algebra-bank.html",
-   "file_hash": "4c74bd2c7a1206f176402a099bf7109a597aaefac9f279f02055be2ed28a5a0c",
+   "file_hash": "0415d9c91a1af2933dd5945c254bc76367879fbd03be8f04a77b9ff889f58b5f",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/linear-algebra-bank.html"
   },
   {
@@ -210,17 +210,17 @@
   },
   {
    "file_name": "linear-algebra-summary.html",
-   "file_hash": "e3765c13c28c818200f0f9cfe041f2515c8b44618403f612ab000ba1b1ca53da",
+   "file_hash": "b6f6db7117938c38bff87e744d3efd0e10953187e3d6c0d02bd50b3d4921d0d7",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/linear-algebra-summary.html"
   },
   {
    "file_name": "linear-algebra-summary.pdf",
-   "file_hash": "24496afbbb3772561aa06c141d10ebefcaa1407f929f0153326d1d150f344c84",
+   "file_hash": "aab7156f404bf65452c0c9c772a871541851c6acb53757e0a2e0945b53178cb2",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/linear-algebra-summary.pdf"
   },
   {
    "file_name": "linear-algebra-trainer.html",
-   "file_hash": "b68a2fecef47b1ffe040232e4eaefc1c3b52609cde5effdc1ddd3a876c65890c",
+   "file_hash": "14d427694fc2dccc18305def6a8e44427dd11e5b1b1d3993d103bfc2ccb1b981",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/linear-algebra-trainer.html"
   },
   {
@@ -350,7 +350,7 @@
   },
   {
    "file_name": "statistics-bank.html",
-   "file_hash": "4e29a5113d6cea64dab1ab7f74a1da998eef33e8cda1bdc813aaf46e69031dec",
+   "file_hash": "0b0d0d42dcc51746f7fd5d8eb46ae949f33287f3c74413f59ef296b82a2b28d2",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/statistics-bank.html"
   },
   {
@@ -360,17 +360,17 @@
   },
   {
    "file_name": "statistics-summary.html",
-   "file_hash": "1672c8ebadf74594f53c959fe61784a6c5be04512dc0e32eb683ab28de7b3e9f",
+   "file_hash": "6bc30b111005ccf760bc15262f326a8c3eb28a8ebeb550648b36ecc2b8dcaf05",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/statistics-summary.html"
   },
   {
    "file_name": "statistics-summary.pdf",
-   "file_hash": "3b44ac34a4974397f308b682484cfd740998513fa1b8f268ce0ed9c0cbefe957",
+   "file_hash": "35f8a9ad05ee6bbcef8500b1656e3a21c365821cbd2e921e66099d33b00e03e0",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/statistics-summary.pdf"
   },
   {
    "file_name": "statistics-trainer.html",
-   "file_hash": "30484e5bb8896534ddfc0d3b7093984c6bff21ea1eebc9b55a053a00862cccda",
+   "file_hash": "4aff2430a4013ffc8bca0013a32dd07a09884bf22e638886c4cff3b7d998d8e6",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/statistics-trainer.html"
   }
  ]
