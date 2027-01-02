@@ -961,6 +961,18 @@ else showWelcome();
 .b33fb-done{text-align:center;padding:18px 6px 6px}
 .b33fb-done b{display:block;font-size:2.2rem}
 body::after{content:"";display:block;height:64px}
+.b33fb-pill{position:fixed;left:12px;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:41;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid rgba(61,214,196,.7);background:rgba(8,40,40,.94);color:#8ff5e6;font:800 .86rem Cairo,"Noto Sans Arabic",sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3);animation:b33fbp 1.6s ease-in-out infinite}
+@keyframes b33fbp{50%{box-shadow:0 0 0 6px rgba(61,214,196,.18),0 6px 18px rgba(0,0,0,.3)}}
+body[data-b33fb=inline] .b33fb-pill{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.b33fb-my{display:block;width:100%;margin:0 0 12px;min-height:42px;border-radius:12px;border:1px dashed rgba(61,214,196,.6);background:rgba(61,214,196,.08);color:inherit;font:700 .88rem Cairo,"Noto Sans Arabic",sans-serif;cursor:pointer}
+.b33fb-th{margin:0 0 14px;padding:10px;border-radius:14px;border:1px solid rgba(127,140,152,.35);background:rgba(127,140,152,.06)}
+.b33fb-th-h{display:flex;justify-content:space-between;gap:8px;margin:0 0 8px;font-size:.8rem;opacity:.85}
+.b33fb-bub{margin:6px 0;padding:8px 11px;border-radius:12px;font-size:.92rem;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.b33fb-bub small{display:block;font-size:.72rem;font-weight:700;opacity:.75;margin-bottom:2px}
+.b33fb-bub.me{margin-left:18%;background:rgba(127,140,152,.14);border:1px solid rgba(127,140,152,.25)}
+.b33fb-bub.adm{margin-right:18%;background:rgba(61,214,196,.12);border:1px solid rgba(61,214,196,.45)}
+.b33fb-wait,.b33fb-empty{margin:6px 0 0;font-size:.84rem;opacity:.8}
+.b33fb-th textarea{margin-top:6px}
 </style>
 <script>
 (function () {
@@ -1006,6 +1018,7 @@ body::after{content:"";display:block;height:64px}
     var body = h("div", {class: "b33fb-in"}, [
       h("h3", {text: "راسل إدارة البرنامج الأكاديمي"}),
       h("p", {class: "s", text: "بلّغ عن خطأ، أو أرسل اقتراحاً أو تعليقاً. رسالتك بتوصل للإدارة مباشرة."}),
+      myBtn(),
       h("div", {class: "b33fb-k", role: "group", "aria-label": "نوع الرسالة"}, kbtns),
       q ? h("div", {class: "b33fb-q"}, [h("small", {text: "السؤال المعروض الآن (بيتم إرساله مع رسالتك)"}), document.createTextNode(q)]) : null,
       h("label", {for: "b33fb-text", text: "رسالتك"}), ta,
@@ -1024,19 +1037,104 @@ body::after{content:"";display:block;height:64px}
       if (Date.now() - last < 20000) { msg.className = "b33fb-msg err"; msg.textContent = "انتظر ثواني قليلة قبل إرسال رسالة جديدة."; return; }
       if (!navigator.onLine) { msg.className = "b33fb-msg err"; msg.textContent = "ما في اتصال بالإنترنت. أعد المحاولة لما يرجع النت."; return; }
       send.disabled = true; send.textContent = "جاري الإرسال..."; msg.textContent = "";
-      fetch(URL_, {method: "POST", headers: {"apikey": KEY, "Content-Type": "application/json", "Prefer": "return=minimal"},
-        body: JSON.stringify({kind: kind, page: pageName(), question: q || null, message: text, contact: contact.value.trim() || null, source: source()})})
+      sendFb({kind: kind, page: pageName(), question: q || null, message: text, contact: contact.value.trim() || null, source: source()})
         .then(function (r) {
           if (!r.ok) throw new Error(r.status);
           try { localStorage.setItem("b33-fb-last", String(Date.now())); } catch (e) {}
           try { window.gtag && gtag("event", "feedback_sent", {kind: kind}); } catch (e) {}
-          body.replaceChildren(h("div", {class: "b33fb-done"}, [h("b", {text: "🤍"}), h("h3", {text: "وصلت رسالتك، شكراً ليك"}), h("p", {class: "s", text: "الإدارة بتراجعها في أقرب وقت."})]),
+          body.replaceChildren(h("div", {class: "b33fb-done"}, [h("b", {text: "🤍"}), h("h3", {text: "وصلت رسالتك، شكراً ليك"}), h("p", {class: "s", text: "الإدارة بتراجعها في أقرب وقت. ولو ردّت عليك، بيظهر ليك تنبيه «📬 في رد جديد» هنا في المنصة."})]),
             h("div", {class: "b33fb-row"}, [h("button", {type: "button", class: "go", onclick: close, text: "تمام"})]));
         })
         .catch(function () { send.disabled = false; send.textContent = "إرسال"; msg.className = "b33fb-msg err"; msg.textContent = "ما قدرنا نرسل الرسالة. تأكد من النت وجرّب تاني."; });
     }
   }
-  window.B33FB = {open: open};
+  /* replies: each message keeps a random token on this device only; the admin's answers come back through it */
+  var RPC = "https://jpkroxvpeqkxbxzfapgy.supabase.co/rest/v1/rpc/";
+  var TKEY = "b33-fb-threads", SEEN = "b33-fb-seen", CACHE = "b33-fb-cache";
+  function jget(k, d, st) { try { var v = JSON.parse((st || localStorage).getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } }
+  function jset(k, v, st) { try { (st || localStorage).setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function newTok() { var a = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", s = "", r = new Uint8Array(32); try { crypto.getRandomValues(r); } catch (e) { for (var i = 0; i < 32; i++) r[i] = Math.random() * 256; } for (var j = 0; j < 32; j++) s += a[r[j] % 62]; return s; }
+  function rpc(fn, args) {
+    return fetch(RPC + fn, {method: "POST", headers: {"apikey": KEY, "Content-Type": "application/json"}, body: JSON.stringify(args)})
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text().then(function (t) { return t ? JSON.parse(t) : null; }); });
+  }
+  function tokens() { return jget(TKEY, []).filter(function (x) { return x && /^[A-Za-z0-9]{24,64}$/.test(x.t); }); }
+  function sendFb(row) {
+    var tok = newTok();
+    return rpc("fb_send", {p_kind: row.kind, p_page: row.page, p_question: row.question, p_message: row.message, p_contact: row.contact, p_source: row.source, p_token: tok})
+      .then(function () {
+        var l = tokens(); l.unshift({t: tok, at: Date.now()}); jset(TKEY, l.slice(0, 30));
+        try { sessionStorage.removeItem(CACHE); } catch (e) {}
+        return {ok: true};
+      }, function () {
+        return fetch(URL_, {method: "POST", headers: {"apikey": KEY, "Content-Type": "application/json", "Prefer": "return=minimal"}, body: JSON.stringify(row)});
+      });
+  }
+  function adminCount(th) { return (th.replies || []).filter(function (r) { return r.from_admin; }).length; }
+  function unseen(list) { var seen = jget(SEEN, {}); return (list || []).reduce(function (n, th) { return n + Math.max(0, adminCount(th) - (seen[th.token] || 0)); }, 0); }
+  function load(force) {
+    var toks = tokens().map(function (x) { return x.t; });
+    if (!toks.length) return Promise.resolve([]);
+    var c = jget(CACHE, null, sessionStorage);
+    if (!force && c && Date.now() - c.at < 120000) return Promise.resolve(c.list);
+    if (navigator.onLine === false) return Promise.resolve(c ? c.list : []);
+    return rpc("fb_threads", {p_tokens: toks}).then(function (list) { list = Array.isArray(list) ? list : []; jset(CACHE, {at: Date.now(), list: list}, sessionStorage); return list; }, function () { return c ? c.list : []; });
+  }
+  function pill(list) {
+    var n = unseen(list), p = document.getElementById("b33fb-pill");
+    if (!n) { if (p) p.remove(); return; }
+    if (!p) { p = h("button", {type: "button", id: "b33fb-pill", class: "b33fb-pill", onclick: function () { inbox(); }}); document.body.append(p); }
+    p.textContent = "📬 في رد جديد من الإدارة" + (n > 1 ? " (" + n + ")" : "");
+  }
+  var KIND_AR = {error: "خطأ في سؤال", suggestion: "اقتراح", comment: "تعليق"};
+  function when(iso) { try { return new Date(iso).toLocaleString("ar-u-nu-latn", {dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Khartoum"}); } catch (e) { return ""; } }
+  function inbox() {
+    if (document.querySelector(".b33fb-ov")) document.querySelector(".b33fb-ov").remove();
+    var ov, body = h("div", {class: "b33fb-in"}, [h("h3", {text: "📬 رسائلي"}), h("p", {class: "s", text: "بنجيب رسائلك وردود الإدارة..."})]);
+    function close() { ov.remove(); document.removeEventListener("keydown", esc); }
+    function esc(e) { if (e.key === "Escape") close(); }
+    var box = h("div", {class: "b33fb", role: "dialog", "aria-modal": "true", "aria-label": "رسائلي"}, [
+      h("div", {class: "b33fb-bar"}, [h("i", {style: "background:#ff5f57"}), h("i", {style: "background:#febc2e"}), h("i", {style: "background:#28c840"}), h("span", {text: "inbox.sh"})]), body]);
+    ov = h("div", {class: "b33fb-ov", onclick: function (e) { if (e.target === ov) close(); }}, [box]);
+    document.body.append(ov); document.addEventListener("keydown", esc);
+    function draw(list) {
+      var seen = jget(SEEN, {});
+      list.forEach(function (th) { seen[th.token] = adminCount(th); }); jset(SEEN, seen); pill(list);
+      var kids = [h("h3", {text: "📬 رسائلي"}), h("p", {class: "s", text: "رسائلك اللي أرسلتها من الجهاز ده، وردود الإدارة عليها."})];
+      if (!list.length) kids.push(h("p", {class: "b33fb-empty", text: navigator.onLine === false ? "ما في اتصال بالإنترنت. افتح رسائلك لما يرجع النت." : "ما في رسائل لسه."}));
+      list.forEach(function (th) {
+        var thread = h("div", {class: "b33fb-th"}, [
+          h("div", {class: "b33fb-th-h"}, [h("b", {text: KIND_AR[th.kind] || "رسالة"}), h("span", {text: when(th.created_at)})]),
+          h("div", {class: "b33fb-bub me"}, [h("small", {text: "رسالتك"}), document.createTextNode(th.message || "")])]);
+        (th.replies || []).forEach(function (r) {
+          thread.append(h("div", {class: "b33fb-bub " + (r.from_admin ? "adm" : "me")}, [h("small", {text: (r.from_admin ? "الإدارة" : "ردّك") + " · " + when(r.created_at)}), document.createTextNode(r.body)]));
+        });
+        if (adminCount(th)) {
+          var ta = h("textarea", {maxlength: "2000", rows: "2", placeholder: "اكتب ردك على الإدارة..."}), m = h("p", {class: "b33fb-msg", role: "status"});
+          var go = h("button", {type: "button", class: "go", text: "إرسال الرد", onclick: function () {
+            var t = ta.value.trim(); if (t.length < 1) { ta.focus(); return; }
+            go.disabled = true; go.textContent = "جاري الإرسال...";
+            rpc("fb_reply", {p_token: th.token, p_body: t}).then(function () {
+              th.replies = (th.replies || []).concat([{from_admin: false, body: t, created_at: new Date().toISOString()}]);
+              try { sessionStorage.removeItem(CACHE); } catch (e) {} draw(list);
+            }, function () { go.disabled = false; go.textContent = "إرسال الرد"; m.className = "b33fb-msg err"; m.textContent = "ما قدرنا نرسل الرد. تأكد من النت وجرّب تاني."; });
+          }});
+          thread.append(ta, m, h("div", {class: "b33fb-row"}, [go]));
+        } else thread.append(h("p", {class: "b33fb-wait", text: "⏳ الإدارة لسه ما ردّت، وبيظهر ليك تنبيه أول ما ترد."}));
+        kids.push(thread);
+      });
+      kids.push(h("div", {class: "b33fb-row"}, [h("button", {type: "button", class: "go", onclick: function () { close(); open({noQuestion: true}); }, text: "✉️ رسالة جديدة"}), h("button", {type: "button", onclick: close, text: "قفل"})]));
+      body.replaceChildren.apply(body, kids);
+    }
+    load(true).then(draw);
+  }
+  function myBtn() {
+    var n = tokens().length; if (!n) return null;
+    return h("button", {type: "button", class: "b33fb-my", onclick: function () { inbox(); }, text: "📬 رسائلي وردود الإدارة (" + n + ")"});
+  }
+  function boot() { if (tokens().length) setTimeout(function () { load(false).then(pill); }, 2500); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+  window.B33FB = {open: open, inbox: inbox};
   function fab() {
     if (document.body.dataset.b33fb === "inline") return;
     var b = h("button", {type: "button", class: "b33fb-fab", "aria-label": "بلّغ عن خطأ أو أرسل اقتراحاً", onclick: function () { open(); }}, [document.createTextNode("⚑ بلّغ / اقترح")]);

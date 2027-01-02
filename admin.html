@@ -61,6 +61,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--main)}
 .chips button{min-height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--t26);cursor:pointer;font-weight:700;font-size:.84rem}
 .chips button[aria-pressed="true"]{border-color:var(--main);background:var(--t33);color:var(--t15);box-shadow:0 0 0 1px var(--main) inset}
 /* list items */
+.fbr{margin:6px 0;padding:8px 11px;border-radius:11px;font-size:.9rem;line-height:1.7;white-space:pre-wrap;word-break:break-word}.fbr small{display:block;font-size:.72rem;font-weight:700;color:var(--mute)}
+.fbr.adm{margin-right:14%;border:1px solid var(--main);background:rgba(61,214,196,.08)}.fbr.std{margin-left:14%;border:1px solid var(--line);background:rgba(127,140,152,.1)}
+.fbr-in{width:100%;box-sizing:border-box;margin-top:6px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;padding:8px 10px}
 .item{border:1px solid var(--line);background:var(--t34);border-radius:12px;padding:12px;margin:0 0 10px}
 .item .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.76rem;color:var(--mute);margin:0 0 6px}
 .item p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -212,9 +215,30 @@ async function rpc(fn, args) {
   const t = await r.text(); return t ? JSON.parse(t) : null;
 }
 async function loadFb() {
-  if (S.demo) { S.fb = S.fb || DEMO_FB.map(x => Object.assign({}, x)); return; }
+  if (S.demo) { S.fb = S.fb || DEMO_FB.map(x => Object.assign({}, x)); S.fbr = S.fbr || {}; return; }
   if (!S.key) { S.fb = null; return; }
   try { S.fb = await rpc("admin_feedback_list", {}); } catch (e) { S.fb = "error"; }
+  try { const r = await rpc("admin_feedback_replies", {}); S.fbr = r.replies || {}; S.fbReach = new Set(r.reachable || []); } catch (e) { S.fbr = {}; S.fbReach = new Set(); }
+}
+async function replyFb(id, body) {
+  body = body.trim(); if (!body) return false;
+  try {
+    if (!S.demo) await rpc("admin_feedback_reply", {p_id: id, p_body: body});
+    (S.fbr[id] = S.fbr[id] || []).push({from_admin: true, body, created_at: new Date().toISOString()});
+    toast("اتبعت الرد للطالب ✓"); draw(); return true;
+  } catch (e) { toast("ما قدرنا نرسل الرد. جرّب تاني.", true); return false; }
+}
+function fbThread(x) {
+  const rs = (S.fbr || {})[x.id] || [], can = S.demo || (S.fbReach && S.fbReach.has(x.id));
+  const when = iso => new Date(iso).toLocaleString("ar-u-nu-latn", {dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Khartoum"});
+  const list = rs.map(r => el("div", {class: "fbr " + (r.from_admin ? "adm" : "std")}, el("small", null, (r.from_admin ? "ردّك" : "الطالب") + " · " + when(r.created_at)), r.body));
+  if (!can) return el("div", null, list, el("p", {class: "hint"}, "الرسالة دي اتبعتت من نسخة قديمة قبل ميزة الرد، فالرد ما بيوصل لصاحبها من هنا." + (x.contact ? " استخدم بيانات التواصل فوق." : "")));
+  const ta = el("textarea", {class: "fbr-in", rows: "3", maxlength: "2000", placeholder: "اكتب ردك للطالب... بيظهر ليه في المنصة أو التطبيق في نفس الجهاز اللي أرسل منه"});
+  const box = el("div", {class: "fbr-box", hidden: true}, ta, el("div", {class: "row", style: "margin-top:6px"},
+    el("button", {class: "btn sm pri", onclick: async e => { e.target.disabled = true; if (!await replyFb(x.id, ta.value)) e.target.disabled = false; }}, "إرسال الرد"),
+    el("button", {class: "btn sm", onclick: () => { box.hidden = true; }}, "إلغاء")));
+  const open = el("button", {class: "btn sm", onclick: () => { box.hidden = false; ta.focus(); }}, rs.length ? "💬 رد تاني" : "💬 رد");
+  return el("div", null, list, box, el("div", {class: "row", style: "margin-top:6px"}, open));
 }
 async function setFb(id, status) {
   try {
@@ -416,11 +440,13 @@ function fbTab() {
     el("div", {class: "chips", style: "margin:0 0 12px"}, chip("new", "جديد (" + all.filter(x => x.status === "new").length + ")"), chip("done", "تمت المعالجة"), chip("error", "أخطاء"), chip("suggestion", "اقتراحات"), chip("comment", "تعليقات"), chip("all", "الكل")),
     shown.length ? shown.map(x => el("div", {class: "item"},
       el("div", {class: "meta"}, el("span", {class: "tag " + x.kind}, KIND_AR[x.kind] || x.kind), el("span", {class: "tag " + x.status}, x.status === "new" ? "جديد" : "تمت"),
+        (() => { const rs = (S.fbr || {})[x.id] || []; const l = rs[rs.length - 1]; return l ? el("span", {class: "tag " + (l.from_admin ? "done" : "new")}, l.from_admin ? "💬 اتردّ عليها" : "💬 رد جديد من الطالب") : null; })(),
         el("span", {class: "ltr"}, new Date(x.created_at).toLocaleString("ar-u-nu-latn", {dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Khartoum"})),
         el("span", null, x.source === "app" ? "📱 التطبيق" : "🌐 المتصفح"), x.page ? el("span", {class: "ltr mono"}, x.page) : null),
       el("p", null, x.message),
       x.question ? el("div", {class: "q"}, x.question) : null,
       x.contact ? el("p", {class: "hint"}, "للتواصل: ", x.contact) : null,
+      fbThread(x),
       el("div", {class: "row", style: "margin-top:8px"},
         x.status === "new" ? el("button", {class: "btn sm", onclick: () => setFb(x.id, "done")}, "✓ تمت المعالجة") : el("button", {class: "btn sm", onclick: () => setFb(x.id, "new")}, "إرجاع لجديد"),
         el("button", {class: "btn sm dang", onclick: () => ask("حذف الرسالة نهائياً؟", "حذف", () => setFb(x.id, "delete"))}, "حذف"))))

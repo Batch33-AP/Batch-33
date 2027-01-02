@@ -1,7 +1,7 @@
 {
- "version": "20261230.1337",
+ "version": "20270102.1038",
  "files": 74,
- "bytes": 29634255,
+ "bytes": 29999695,
  "manifest": [
   {
    "file_name": "app-icon.png",
@@ -10,7 +10,7 @@
   },
   {
    "file_name": "arabic-bank.html",
-   "file_hash": "74f77b3d6eebf017847674517f9a3417ad09d844d09bc3390dde54b6c66ba2f4",
+   "file_hash": "6d7cb82b3e176fb163ba55d0a3cac673084dcd99af1e3b1dbe3c12e2012f8df1",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/arabic-bank.html"
   },
   {
@@ -20,7 +20,7 @@
   },
   {
    "file_name": "arabic-summary.html",
-   "file_hash": "c62a51cc0b10dcfb408f2bd1abfaf608f68d3eb48fd8d7e6afb5feabccd2621f",
+   "file_hash": "0a50c8ac9088964ec204b39a4afce53c46743e4ad72d9128ad2af46e6b0429db",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/arabic-summary.html"
   },
   {
@@ -30,7 +30,7 @@
   },
   {
    "file_name": "arabic-trainer.html",
-   "file_hash": "ddca25127d49c201b89210047245165ad73db16a3729b9a2b3379f199caa1287",
+   "file_hash": "1c06b28f3dcf84030e93371ce93ff59f1c3df2c67a418e3a586379edddc0300a",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/arabic-trainer.html"
   },
   {
@@ -40,12 +40,12 @@
   },
   {
    "file_name": "bundle-version.json",
-   "file_hash": "3d5a928e77112f5ce60f0112b3a7e2ae0fe9796113e2033b8b76b6e9679f8e75",
+   "file_hash": "9ba2b46f9eebc1422a983c61d2f91b472002c15349bc6349a7a7073ff1e675f8",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/bundle-version.json"
   },
   {
    "file_name": "data-structures-bank.html",
-   "file_hash": "4e0a08e3035774b72f272f657b18bb3564d59dff6bf90f7d99483a166f218b00",
+   "file_hash": "7f6d77abb0d5dad10115621a42f5ace9332fdec2403db89af5043515e02d1d18",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/data-structures-bank.html"
   },
   {
@@ -55,7 +55,7 @@
   },
   {
    "file_name": "data-structures-summary.html",
-   "file_hash": "172ff078fca8a397c74da246a3c00092051e6cbc32e4e936477e53092c9e54da",
+   "file_hash": "edd60fc97c30e80c1abbeeb0bb3848f988c830af1c9f6754128bc9b0383e5807",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/data-structures-summary.html"
   },
   {
@@ -65,12 +65,12 @@
   },
   {
    "file_name": "data-structures-trainer.html",
-   "file_hash": "3de104558795bc81e8d31ede5cf5b71f0e79a6f2a2520a6143b515c076573ff9",
+   "file_hash": "1e1c004fec87fd8315cc1aede0cf8312f0dd9232dda0d0198eb46c642390707e",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/data-structures-trainer.html"
   },
   {
    "file_name": "english-bank.html",
-   "file_hash": "18ad762b6be9aaec97036f43adb1a2176f6c321e2da9d84a1eac689c52f26637",
+   "file_hash": "d6083486cb87ea79c54cc115debcfa73d227620edd186374cd160d1143171d51",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/english-bank.html"
   },
   {
@@ -80,7 +80,7 @@
   },
   {
    "file_name": "english-summary.html",
-   "file_hash": "bc0d6b1dd50fd4b6e84f414f2aa45950aa1b96f615c80729d6a995c64164ffaf",
+   "file_hash": "a9c137074509d5f5976379c41e67aaa649ac5d2352b14f19fae12e034205d75f",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/english-summary.html"
   },
   {
@@ -90,17 +90,17 @@
   },
   {
    "file_name": "english-trainer.html",
-   "file_hash": "a04f99d2c95e1e290a556d47856abb2be1e6859a53350d6dd2486bceb2e7cd45",
+   "file_hash": "43d8c5eb8ffb10d6726a7306557c9ffbf0afe9e12c46d88340e1b26b173a0321",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/english-trainer.html"
   },
   {
    "file_name": "index.html",
-   "file_hash": "46af65169b8901f18a3f521706d2136834b9964636c591a457c894b2654ef548",
+   "file_hash": "e4d87fd4f41e677344d4c71ada914fbb81478480c64cc291003f61f27b0d6cdc",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/index.html"
   },
   {
    "file_name": "information-systems-bank.html",
-   "file_hash": "33108519cae580a27a4af265eeb6953ea35749b60354df802a414e16817a34d1",
+   "file_hash": "7b59c98b92ec36fd71217b00457e93d37471de1aaf03dc87cca6b1f84110294d",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/information-systems-bank.html"
   },
   {
@@ -110,7 +110,7 @@
   },
   {
    "file_name": "information-systems-summary.html",
-   "file_hash": "7110612ce2c893b63ed7e529a337cec11d2cd272bb92c17e2f57bde9180279e0",
+   "file_hash": "1fa57b195b39bc3afbea3bdf11d48d3643e50a660c3e17205adfce7aac7afe66",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/information-systems-summary.html"
   },
   {
@@ -120,12 +120,12 @@
   },
   {
    "file_name": "information-systems-trainer.html",
-   "file_hash": "26aeedca8974f921301719df369926e897cfff4afb22da2270f2c47d8c3453a0",
+   "file_hash": "fe9414beb581f955b61a9b8db2a25d47256489246376683159a1b53fa8d9e835",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/information-systems-trainer.html"
   },
   {
    "file_name": "islamic-thought-bank.html",
-   "file_hash": "bad01bebc3767a6a2dcda7b5666225018e888ed36642dc386b0100de041f8a3f",
+   "file_hash": "e02f0150f19f1b2c0c0da2e258aaaeb6fd388d934cd8572147ce90bbb6a1850c",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/islamic-thought-bank.html"
   },
   {
@@ -135,7 +135,7 @@
   },
   {
    "file_name": "islamic-thought-summary.html",
-   "file_hash": "b1e95f02862555c3def3bcccf27bf677862ed7bec8d278414344819f15c42331",
+   "file_hash": "1ccc31218fa60d9d7f140f93707ac2577f0ab149eda521a34ba0243b593e3883",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/islamic-thought-summary.html"
   },
   {
@@ -145,12 +145,12 @@
   },
   {
    "file_name": "islamic-thought-trainer.html",
-   "file_hash": "08ba6a2df54469d9fdc664b1e5a32a6cf45b2cc5082f475a2487390022fea9e2",
+   "file_hash": "474a6ce388242fbe6dc617365b7addfbee234f90b9c4cf9b52a3c5fd9602c13a",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/islamic-thought-trainer.html"
   },
   {
    "file_name": "it-principles-bank.html",
-   "file_hash": "ce270eb94a0c4669136b6657e978992c7d7f91dbd3f4279cd3117d8e1a916cb8",
+   "file_hash": "28f7cdfdad94344901f3e17fae054626e00cdab789d89c314df8492a95501792",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/it-principles-bank.html"
   },
   {
@@ -160,7 +160,7 @@
   },
   {
    "file_name": "it-principles-summary.html",
-   "file_hash": "0e276ce50e7ec9b301c34ff6c8f82d27866a5657cf3ee034f2c2f6ddfa23232c",
+   "file_hash": "c90895069055a3609ef48e5eaf42a2018993ecef4adb280deb5cc7395b631f80",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/it-principles-summary.html"
   },
   {
@@ -170,7 +170,7 @@
   },
   {
    "file_name": "it-principles-trainer.html",
-   "file_hash": "44c05ce19034ee51972540b8ccc6b12635fa7531b46b3e9a5792efdd5ad05c45",
+   "file_hash": "c53860e48e9cf632fce2dd6ba74e2c529fee8be8fdd408467e0348367fb75ab5",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/it-principles-trainer.html"
   },
   {
@@ -200,7 +200,7 @@
   },
   {
    "file_name": "linear-algebra-bank.html",
-   "file_hash": "d93b367c6934c75447ad93f01b2bb6c74288d88b45d8f6a653cb52687abc0f4e",
+   "file_hash": "d17e4c6b9f4290ecaf007fc747c6a4c5056815d0113c8b5f8879276390b9f47a",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/linear-algebra-bank.html"
   },
   {
@@ -210,7 +210,7 @@
   },
   {
    "file_name": "linear-algebra-summary.html",
-   "file_hash": "ffe19fd3270ca6055d5bfc6f9db79346ab0965630c8c3cb7fc5b11547b0334da",
+   "file_hash": "c1cd080d6c1fe150c5355370684ec7b4e13bcf76657e069da76fc49617f967a8",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/linear-algebra-summary.html"
   },
   {
@@ -220,12 +220,12 @@
   },
   {
    "file_name": "linear-algebra-trainer.html",
-   "file_hash": "f565dede8d4922b687d3976803e3c5985026f1a82e34c2448588d27e11e65567",
+   "file_hash": "4e09b2068211b9fe3eb17a0cf11ea19a81ca16cccd954b9b4c05d3fb0d864d92",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/linear-algebra-trainer.html"
   },
   {
    "file_name": "logic-bank.html",
-   "file_hash": "849b0935bbeaeaf3e8dac8a3640e2ec05ae231e55b1fb303ff0472c323f62d4e",
+   "file_hash": "4472a8a8ca5e60353c200ec0f3764e90b882d3da4d861b869ca743c13e09f731",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/logic-bank.html"
   },
   {
@@ -235,7 +235,7 @@
   },
   {
    "file_name": "logic-summary.html",
-   "file_hash": "50ffc35e7a54c629a3688df189e4e37f7f59bd3683ef9b4d0e1ff7f465d6e5be",
+   "file_hash": "96121e40ba2c57c5724616abfe8ea219708fe3a71c918da63986486be2d3c789",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/logic-summary.html"
   },
   {
@@ -245,12 +245,12 @@
   },
   {
    "file_name": "logic-trainer.html",
-   "file_hash": "3796204a3ae52cd5a0cf16a2ded022ba33d80d0bd9db22b1bf3d1dd097b9f581",
+   "file_hash": "65be7457756659d355dee2aa8787ada6109c210870941e19ea5d1059dfb37ef3",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/logic-trainer.html"
   },
   {
    "file_name": "management-bank.html",
-   "file_hash": "b3f888aeef2fdf7f8cbeda4783542a87352262f3916acc5a231d15709f2df8ee",
+   "file_hash": "baa5c0e72bf2fd9615f48135c9e261cb39a3cd09a7201a5ae3fc9e2bb139ffef",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/management-bank.html"
   },
   {
@@ -260,7 +260,7 @@
   },
   {
    "file_name": "management-summary.html",
-   "file_hash": "9bfbad4922a473e459411825d2f449f3dad0e3d022565705479b86b0a93a329e",
+   "file_hash": "d58a938353266bcf8461d9401630956d3b0ef15dc7d58e890e6ff43ddd9cd33f",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/management-summary.html"
   },
   {
@@ -270,12 +270,12 @@
   },
   {
    "file_name": "management-trainer.html",
-   "file_hash": "1091656836d88e122f1e9c7ae30653d0e880bf59dba30537d7adacd36722e9a4",
+   "file_hash": "a34aef685e5c3be79b83c7a344abe351e954000b79ac5f24fbc2a4cda50d563a",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/management-trainer.html"
   },
   {
    "file_name": "physics-bank.html",
-   "file_hash": "15738111386f36cba5014a8b17c89baf9459a758e2d2f14cb629e4e604871938",
+   "file_hash": "5a44978b54a60694ca35c65b98d26326fa87e64affb3da936e55a1a90577e266",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/physics-bank.html"
   },
   {
@@ -285,7 +285,7 @@
   },
   {
    "file_name": "physics-summary.html",
-   "file_hash": "f826427264c3abccfd15c5b37c4b1b24a97823b367e0d77566d6e71a66203c62",
+   "file_hash": "fed9810f9701d81605f4aeb498f49179985e806b68acc490b6e0e114ed9a6c40",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/physics-summary.html"
   },
   {
@@ -295,12 +295,12 @@
   },
   {
    "file_name": "physics-trainer.html",
-   "file_hash": "a4579861f6c262230912ac51c4311ec0da75bf31205b0583e70d5e78745e32b7",
+   "file_hash": "b638504fa4b044fde80203e493981ed08a12f42d2355ee6936f030c9998d5b83",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/physics-trainer.html"
   },
   {
    "file_name": "programming-methods-bank.html",
-   "file_hash": "4e443000ab15bf0656f25423b8939a909eee9a0330f5971ebf88fea6c0333d90",
+   "file_hash": "5382fb2abc98087b6c9c000a411d751d980218d0c7d977327ac994cff7d8f230",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/programming-methods-bank.html"
   },
   {
@@ -310,7 +310,7 @@
   },
   {
    "file_name": "programming-methods-summary.html",
-   "file_hash": "a2b9d9d66c3a3cd6e8af0759f6bd695e3071084478d76691ec82fa45ab6a28b4",
+   "file_hash": "c99add7c2e76ba8d8c577d35ca8ec335088281f9b49843bc7d9bdd97f5846329",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/programming-methods-summary.html"
   },
   {
@@ -320,12 +320,12 @@
   },
   {
    "file_name": "programming-methods-trainer.html",
-   "file_hash": "1e2cebcb4109500f87cb6dedbd1002adf82ed02870f61d683b4861ac3831761f",
+   "file_hash": "56ae526073246577e7af5cc5c3449ac29cf176b489fc5d1f1a8a282c50feb312",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/programming-methods-trainer.html"
   },
   {
    "file_name": "python-bank.html",
-   "file_hash": "97c59945787d254dec6a4984b426013d2c33187638f6af72a87e779706ed3950",
+   "file_hash": "97a1f02c2724314c83fe760529863320d50a4b80d98f7433ec221b420649a318",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/python-bank.html"
   },
   {
@@ -335,7 +335,7 @@
   },
   {
    "file_name": "python-summary.html",
-   "file_hash": "9cf79dc374f3ffa594693208d296225ba6670aa7dbe6a590cc03b35875bdb393",
+   "file_hash": "681d349c50bad51e592cb0185b62091a2a9221d1fd7490121ce5716a9d848aff",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/python-summary.html"
   },
   {
@@ -345,12 +345,12 @@
   },
   {
    "file_name": "python-trainer.html",
-   "file_hash": "faa168d5dd59b4a058701b1a8f45b2ca5476d0845f7f7269c164a8a6b1bd4edd",
+   "file_hash": "c271188223032caa5eeeb5793ef75f0149baa7401773b6ee295318d7ff64b308",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/python-trainer.html"
   },
   {
    "file_name": "statistics-bank.html",
-   "file_hash": "24dab7532d515b09316fe937e0061fe84dbc582dd6d10846ba49b734541d8e63",
+   "file_hash": "db185bb4550ca8ed782c9790629db17f771377ca22728b4d967b0699435ddd2a",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/statistics-bank.html"
   },
   {
@@ -360,7 +360,7 @@
   },
   {
    "file_name": "statistics-summary.html",
-   "file_hash": "c3b968fcde69607d51a7445617848b59ebc856e09bb0802af7fe2ba5053db022",
+   "file_hash": "eb4ea8be3d66fa340c154f5088e859b5bcd63243806dd72254d2ef20d6d80111",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/statistics-summary.html"
   },
   {
@@ -370,7 +370,7 @@
   },
   {
    "file_name": "statistics-trainer.html",
-   "file_hash": "24c8be31c9edede21b4e33b6c52ca3d9a7b338c5d9e12ced333d95a8ce7a1851",
+   "file_hash": "efcac60219dc4ac6a66ebba14d755c316564eddd4dd28c860d6ba16c16547421",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/statistics-trainer.html"
   }
  ]
