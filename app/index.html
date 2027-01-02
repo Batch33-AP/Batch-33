@@ -143,6 +143,40 @@ footer b{color:var(--ink)}
 @keyframes flip{0%{transform:translateY(-6px);opacity:.2}100%{transform:none;opacity:1}}
 .ring span{margin-top:4px;color:var(--mute);font-size:.82rem}
 .cd-sub{margin:10px 0 0;color:var(--mute);font-size:.84rem}
+.cd-next{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 0 10px}
+.cd-next:empty{display:none}
+.cd-next b{font-size:1.35rem;font-weight:900;color:var(--t17,var(--main))}
+.cd-go{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:99px;border:1px solid var(--main);color:var(--main);text-decoration:none;font-weight:800;font-size:.9rem}
+.cd-msg{display:flex;flex-direction:column;gap:4px;margin:0 0 12px;padding:10px 12px;border-radius:14px;font-size:.92rem;line-height:1.75}
+.cd-msg:empty{display:none}
+.cd-msg b{font-size:1.05rem}
+.cd-msg .dua{font-weight:800;color:var(--gold)}
+.cd.m-today{border-color:#ff9f43;background:radial-gradient(ellipse at 50% 0%,rgba(255,159,67,.28),var(--t58) 72%)}
+.cd.m-today .ring .arc{stroke:#ff9f43;filter:drop-shadow(0 0 5px rgba(255,159,67,.6))}
+.cd.m-today .cd-msg{background:rgba(255,159,67,.1);border:1px solid rgba(255,159,67,.45)}
+.cd.m-live{border-color:#ff6b62;background:radial-gradient(ellipse at 50% 0%,rgba(255,107,98,.22),var(--t58) 72%)}
+.cd.m-live .ring .arc{stroke:#ff6b62;filter:drop-shadow(0 0 5px rgba(255,107,98,.55))}
+.cd.m-live .cd-msg{background:rgba(255,107,98,.08);border:1px solid rgba(255,107,98,.4)}
+.cd.m-fin .cd-msg{background:rgba(61,214,196,.1);border:1px solid var(--main)}
+.cd.m-fin .cd-done{display:none}
+.cd-prog{margin:12px 0 0;font-size:.82rem;color:var(--mute)}
+.cd-prog .bar{display:flex;gap:4px;margin:0 0 6px;direction:rtl}
+.cd-prog .bar i{flex:1;height:7px;border-radius:99px;background:var(--line)}
+.cd-prog .bar i.on{background:#3ddc6a;box-shadow:0 0 6px rgba(61,220,106,.5)}
+.cd-prog .bar i.cur{background:var(--gold);animation:b33pulse 1.6s ease-in-out infinite}
+.xr.done{opacity:.8;border-color:rgba(61,220,106,.45);background:linear-gradient(0deg,rgba(61,220,106,.06),rgba(61,220,106,.06)),var(--card)}
+.xr.done .st.ok{color:#3ddc6a;font-weight:800}
+.xr.next{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold);animation:b33glow 2.2s ease-in-out infinite}
+.xr.next .mc i{border-color:var(--gold)}
+.xr.now{border-color:#ff6b62;box-shadow:0 0 0 1px #ff6b62}
+.xr.now .st.now{color:#ff8a80;font-weight:800}
+@keyframes b33pulse{50%{opacity:.45}}
+@keyframes b33glow{50%{box-shadow:0 0 0 1px var(--gold),0 0 14px rgba(244,197,66,.35)}}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;animation:b33fall linear forwards}
+@keyframes b33fall{to{top:110%;transform:translateX(30px) rotate(540deg);opacity:.2}}
+@media (prefers-reduced-motion:reduce){.xr.next,.cd-prog .bar i.cur{animation:none}.confetti{display:none}}
+
 .xl{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .xr{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .xr.next{border-color:var(--main);box-shadow:0 0 0 1px var(--t61)}
@@ -546,49 +580,72 @@ function examSection() {
     r.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="trk"/><circle cx="50" cy="50" r="44" class="arc" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><b class="num" id="cd-${k}">00</b><span>${label}</span>`;
     return r;
   });
-  const hT = el("h3", {id: "cd-title"}, "بداية الامتحانات إن شاء الله ", emo("🤍🚶‍♂️"));
-  const hD = el("p", {class: "cd-date", id: "cd-date"}, fmtLong(EXAM_START) + " · " + EXAM_ROUND);
-  const head = el("div", {class: "cd-head"}, hT, hD);
+  const hT = el("h3", {id: "cd-title"}), hD = el("p", {class: "cd-date", id: "cd-date"});
+  const hN = el("div", {class: "cd-next", id: "cd-next"}), msg = el("div", {class: "cd-msg", id: "cd-msg"}), prog = el("div", {class: "cd-prog", id: "cd-prog"});
+  const head = el("div", {class: "cd-head"}, hT, hD, hN);
   const list = el("div", {class: "xl", id: "exam-list"});
-  const ttab = (k, label) => el("button", {class: "tab", type: "button", "data-track": k, "aria-pressed": String(track === k), onclick: e => { track = k; set("b33-track", k); box.querySelectorAll("[data-track]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.track === k))); fill(); }}, label);
-  const fill = () => {
-    const today = new Date(); today.setHours(0, 0, 0, 0);
-    const rows = EXAMS.map(x => ({...x, c: x.all || x[track]})).filter(x => x.c);
-    let nextMarked = false;
-    list.replaceChildren(...rows.map((x, i) => {
-      const at = examAt(x), dt = new Date(at), nowT = Date.now();
-      const state = nowT >= at + EXAM_LEN ? "done" : nowT >= at ? "today" : "up";
-      const isNext = state !== "done" && !nextMarked; if (isNext) nextMarked = true;
+  const ttab = (k, label) => el("button", {class: "tab", type: "button", "data-track": k, "aria-pressed": String(track === k), onclick: e => { track = k; set("b33-track", k); box.querySelectorAll("[data-track]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.track === k))); key = ""; tick(); }}, label);
+  const rowsOf = () => EXAMS.map(x => ({...x, c: x.all || x[track], at: examAt(x)})).filter(x => x.c && !isNaN(x.at));
+  const stateOf = (x, now) => now >= x.at + EXAM_LEN ? "done" : now >= x.at ? "now" : "up";
+  const kday = t => new Date(t).toLocaleDateString("en-CA", {timeZone: "Africa/Khartoum"});
+  const clock = x => ({"08:00": "8 صباحاً", "11:00": "11 ظهراً", "14:00": "2 ظهراً"})[SESS_T(x.s)];
+  const fill = now => {
+    const rows = rowsOf(); let nextMarked = false;
+    list.replaceChildren(...rows.map(x => {
+      const state = stateOf(x, now), isNext = state !== "done" && !nextMarked; if (isNext) nextMarked = true;
       const c = COURSES[x.c[0]];
       return el("div", {class: "xr " + state + (isNext ? " next" : "")},
         el("div", {class: "xd"}, el("b", null, ltr(+x.d.slice(8) + "/" + +x.d.slice(5, 7))), el("span", null, x.day || dayName(x.d))),
-        el("div", {class: "xm"}, el("b", null, x.c[1]), el("span", null, x.s, x.all ? " · مشتركة" : "")),
-        el("div", {class: "xs"}, state === "done" ? el("span", {class: "st ok"}, "انتهت ✓") : state === "today" ? el("span", {class: "st now"}, "اليوم، بالتوفيق") : el("span", {class: "mc", "data-t": String(dt.getTime())}),
-          c && c.trainer ? el("a", {class: "xa", href: `${x.c[0]}-trainer.html`}, "تدرّب ←") : el("span", {class: "xa off"}, "قريباً")));
+        el("div", {class: "xm"}, el("b", null, x.c[1]), el("span", null, x.s + " · " + clock(x), x.all ? " · مشتركة" : "")),
+        el("div", {class: "xs"}, state === "done" ? el("span", {class: "st ok"}, "انتهت ✓") : state === "now" ? el("span", {class: "st now"}, "شغّال هسي، بالتوفيق 🤍") : el("span", {class: "mc", "data-t": String(x.at)}),
+          c && c.trainer && state !== "done" ? el("a", {class: "xa", href: `${x.c[0]}-trainer.html`}, "تدرّب ←") : c && c.trainer ? el("a", {class: "xa", href: `${x.c[0]}-trainer.html`}, "راجع ←") : el("span", {class: "xa off"}, "قريباً")));
     }));
+  };
+  const party = cd => {
+    if (get("b33-exams-party", "") === EXAM_ROUND) return; set("b33-exams-party", EXAM_ROUND);
+    const cols = ["#3dd6c4", "#f4c542", "#ff6b62", "#8b5cf6", "#3ddc6a", "#ffffff"];
+    const wrap = el("div", {class: "confetti", "aria-hidden": "true"});
+    for (let i = 0; i < 48; i++) { const s = el("i"); s.style.cssText = `left:${Math.random() * 100}%;background:${cols[i % cols.length]};animation-delay:${Math.random() * 1.2}s;animation-duration:${2.4 + Math.random() * 1.8}s;transform:rotate(${Math.random() * 360}deg)`; wrap.append(s); }
+    cd.append(wrap); setTimeout(() => wrap.remove(), 5200);
   };
   const box = el("section", {class: "sec exams", id: "exams"},
     el("div", {class: "sec-h"}, el("span", {class: "tag"}, "EXAMS"), el("h2", null, "موعد الامتحانات")),
-    el("div", {class: "cd", id: "cd"}, head, el("div", {class: "rings"}, rings), el("p", {class: "cd-done"}, "انتهت الامتحانات بحمد الله ", emo("🤍🎉")), el("p", {class: "cd-sub", id: "cd-sub"}, "")),
+    el("div", {class: "cd", id: "cd"}, head, msg, el("div", {class: "rings"}, rings), el("p", {class: "cd-done"}, "انتهت الامتحانات بحمد الله ", emo("🤍🎉")), el("p", {class: "cd-sub", id: "cd-sub"}, ""), prog),
     el("div", {class: "tabs"}, ttab("it", "تخصص الـ IT"), ttab("cs", "تخصص الـ CS & IS")),
     list);
-  fill();
-  const times = EXAMS.map(examAt).filter(n => !isNaN(n));
-  const start = times.length ? Math.min(...times) : new Date(EXAM_START).getTime(), end = times.length ? Math.max(...times) + EXAM_LEN : new Date(EXAM_END).getTime();
-  let phase = "";
+  let key = "", target = 0, from = 0, rowsDone = -1, wantParty = false;
   const tick = () => {
     if (!document.body.contains(box)) { clearInterval(tickId); return; }
-    const now = Date.now();
-    const ph = now < start ? "pre" : now < end ? "mid" : "fin";
-    if (ph !== phase) {
-      phase = ph; const cd = document.getElementById("cd");
-      cd.classList.toggle("end", ph !== "pre"); cd.classList.toggle("fin", ph === "fin");
-      if (ph === "pre") { hT.replaceChildren("بداية الامتحانات إن شاء الله ", emo("🤍🚶‍♂️")); hD.textContent = fmtLong(EXAM_START) + " · " + EXAM_ROUND; }
-      else { hT.replaceChildren(ph === "mid" ? "نهاية الامتحانات إن شاء الله " : EXAM_ROUND + " ", emo("🤍🚶‍♂️")); hD.textContent = fmtLong(EXAM_END) + " · آخر يوم في جدول الامتحانات"; }
-      fill();
+    const now = Date.now(), rows = rowsOf(), next = rows.find(x => stateOf(x, now) !== "done");
+    const done = rows.filter(x => stateOf(x, now) === "done").length;
+    const mode = !next ? "fin" : stateOf(next, now) === "now" ? "live" : kday(next.at) === kday(now) ? "today" : rows.length && now < rows[0].at ? "pre" : "mid";
+    const k = track + mode + (next ? next.d + next.s : "") + done;
+    if (k !== key) {
+      key = k; const cd = document.getElementById("cd");
+      cd.className = "cd m-" + mode + (mode !== "pre" ? " end" : "") + (mode === "fin" ? " fin" : "");
+      const prev = rows.filter(x => next && x.at < next.at).pop();
+      target = !next ? 0 : mode === "live" ? next.at + EXAM_LEN : next.at;
+      from = mode === "live" ? next.at : prev ? prev.at + EXAM_LEN : Date.parse("2026-12-01T00:00:00+02:00");
+      const c = next && COURSES[next.c[0]];
+      if (mode === "pre") { hT.replaceChildren("بداية الامتحانات إن شاء الله ", emo("🤍🚶‍♂️")); }
+      else if (mode === "mid") hT.replaceChildren(emo("⏳"), " امتحانك الجاي");
+      else if (mode === "today") hT.replaceChildren(emo("☀️"), " اليوم امتحان");
+      else if (mode === "live") hT.replaceChildren(emo("✍️"), " الامتحان شغّال هسي");
+      else hT.replaceChildren(EXAM_ROUND + " ", emo("🤍"));
+      hD.textContent = next ? fmtLong(next.d + "T12:00:00+02:00") + " · " + next.s + " · الساعة " + clock(next) : "انتهى جدول امتحانات " + (track === "cs" ? "تخصص CS & IS" : "تخصص IT");
+      hN.replaceChildren(...(next ? [el("b", null, next.c[1]), mode !== "live" && c && c.trainer ? el("a", {class: "cd-go", href: `${next.c[0]}-trainer.html`}, "تدرّب عليها هسي ←") : null].filter(Boolean) : []));
+      msg.replaceChildren(...(mode === "today" ? [el("b", null, "اليوم يومك يا بطل 🤍"), el("span", null, "ذاكرت وتعبت، وتعبك ما بيضيع بإذن الله. نام كويس، وافطر، وامشِ بدري."), el("span", {class: "dua"}, "«رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي»"), el("span", null, "باسم الله، وتوكّل على الله، وبالتوفيق ✨")]
+        : mode === "live" ? [el("b", null, "ربنا يوفقك ويسهّل عليك 🤍"), el("span", null, "اقرا السؤال كويس، وابدأ بالسهل، وارجع للصعب في الآخر.")]
+        : mode === "fin" ? [el("b", null, "مبروك يا أبطال، خلّصتوا كل امتحاناتكم 🎉"), el("span", null, "نسأل الله لنا ولكم التوفيق والنجاح، وإن شاء الله النتيجة تفرّحكم.")] : []));
+      const sub = document.getElementById("cd-sub");
+      sub.textContent = mode === "pre" ? "حتى أول امتحان في جدولك" : mode === "mid" ? "حتى امتحانك الجاي" : mode === "today" ? "حتى بداية الجلسة" : mode === "live" ? "حتى نهاية الجلسة تقريباً" : "";
+      prog.replaceChildren(el("div", {class: "bar"}, ...rows.map((x, i) => el("i", {class: i < done ? "on" : next && x === next ? "cur" : ""}))),
+        el("span", null, done ? `خلّصت ${done} من ${rows.length} امتحانات ✓` : `جدولك فيه ${rows.length} امتحانات، بالتوفيق 🤍`));
+      fill(now);
+      if (mode === "fin" && rows.length && now - Math.max(...rows.map(x => x.at)) - EXAM_LEN < 7 * DAY) wantParty = true;
+      rowsDone = done;
     }
-    const target = ph === "pre" ? start : end;
-    const from = ph === "pre" ? Date.parse("2026-12-01T00:00:00+02:00") : start;
+    if (wantParty) { const cd = document.getElementById("cd"), r = cd.getBoundingClientRect(); if (cd.offsetParent && r.bottom > 0 && r.top < innerHeight) { wantParty = false; party(cd); } }
     let ms = Math.max(0, target - now);
     const v = {d: Math.floor(ms / DAY), h: Math.floor(ms / 3600000) % 24, m: Math.floor(ms / 60000) % 60, s: Math.floor(ms / 1000) % 60};
     const max = {d: Math.max(1, Math.ceil((target - from) / DAY)), h: 24, m: 60, s: 60};
@@ -598,14 +655,11 @@ function examSection() {
       if (n.textContent !== txt) { n.textContent = txt; n.classList.remove("flip"); void n.offsetWidth; n.classList.add("flip"); }
       const arc = n.parentNode.querySelector(".arc"); arc.setAttribute("stroke-dashoffset", String(100 - Math.min(100, v[k] / max[k] * 100)));
     }
-    const sub = document.getElementById("cd-sub");
-    if (sub) sub.textContent = ph === "pre" ? "حتى أول امتحان في الجدول" : ph === "mid" ? "حتى آخر امتحان في الجدول. وفقكم الله، تابع مواعيد تخصصك بالأسفل." : "نسأل الله لنا ولكم التوفيق والنجاح.";
     box.querySelectorAll(".mc[data-t]").forEach(m => {
       const r = Math.max(0, +m.dataset.t - now);
       const parts = [[Math.floor(r / DAY), "ي"], [Math.floor(r / 3600000) % 24, "س"], [Math.floor(r / 60000) % 60, "د"], [Math.floor(r / 1000) % 60, "ث"]];
       const html = parts.map(([n, u]) => `<i>${String(n).padStart(2, "0")}<small>${u}</small></i>`).join("");
       if (m.innerHTML !== html) m.innerHTML = html;
-      if (r === 0) fill();
     });
   };
   clearInterval(tickId); setTimeout(tick, 0); tickId = setInterval(tick, 1000);
