@@ -209,7 +209,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .hello{margin:16px 0 0;font-size:1.05rem;color:var(--mute)}
 .hello b{color:var(--t17);font-size:1.25rem;display:block}
 .mini-cd{display:flex;align-items:center;gap:14px;width:100%;margin:14px 0 0;padding:14px 16px;border-radius:16px;border:1px solid var(--t29);background:linear-gradient(135deg,var(--t40),var(--t2));color:var(--ink);text-align:right;cursor:pointer}
-.mini-cd .n{font-family:var(--mono);font-size:2.2rem;font-weight:800;color:var(--neon);line-height:1;min-width:2ch;text-align:center;text-shadow:0 0 14px var(--t63)}
+.mini-cd .n{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;min-width:3.4rem;color:var(--neon);text-align:center}.mini-cd .n i{font-style:normal;font-family:var(--mono);font-size:2.2rem;font-weight:800;line-height:1;text-shadow:0 0 14px var(--t63)}.mini-cd .n small{margin-top:4px;font-size:.75rem;font-weight:700;color:var(--neon)}.mini-cd>div{flex:1 1 auto;min-width:0}
 .mini-cd b{display:block;font-size:1rem}
 .mini-cd span{color:var(--mute);font-size:.84rem}
 .mini-cd .go2{margin-inline-start:auto;color:var(--main);font-size:1.3rem}
@@ -571,7 +571,7 @@ const dayName = d => AR_FMT(d + "T12:00:00+02:00", {weekday: "long"});
 /* session start times: 1st 8:00, 2nd 11:00, 3rd 14:00 (Khartoum) */
 const SESS_T = s => /الثالثة/.test(s || "") ? "14:00" : /الثانية/.test(s || "") ? "11:00" : "08:00";
 const examAt = x => new Date(x.d + "T" + SESS_T(x.s) + ":00+02:00").getTime();
-const EXAM_LEN = 3 * 3600000;
+const EXAM_LEN = 2 * 3600000;
 function examSection() {
   const major = get("b33-major", "all");
   let track = get("b33-track", major === "cs" ? "cs" : "it");
@@ -636,7 +636,7 @@ function examSection() {
       hN.replaceChildren(...(next ? [el("b", null, next.c[1]), mode !== "live" && c && c.trainer ? el("a", {class: "cd-go", href: `${next.c[0]}-trainer.html`}, "تدرّب عليها هسي ←") : null].filter(Boolean) : []));
       msg.replaceChildren(...(mode === "today" ? [el("span", {class: "dua"}, "«رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي»"), el("span", null, "باسم الله، وتوكّل على الله، وبالتوفيق ", emo("🤍🚶‍♂️"))]
         : mode === "live" ? [el("b", null, "ربنا يوفقك ويسهّل عليك 🤍"), el("span", null, "اقرا السؤال كويس، وابدأ بالسهل، وارجع للصعب في الآخر.")]
-        : mode === "fin" ? [el("b", null, "مبروك يا أبطال، خلّصتوا كل امتحاناتكم 🎉"), el("span", null, "نسأل الله لنا ولكم التوفيق والنجاح، وإن شاء الله النتيجة تفرّحكم.")] : []));
+        : mode === "fin" ? [el("b", null, "الحمد لله على السلامة ", emo("🤍")), el("span", null, "نسأل الله لنا ولكم التوفيق والنجاح.")] : []));
       const sub = document.getElementById("cd-sub");
       sub.textContent = mode === "pre" ? "حتى أول امتحان في جدولك" : mode === "mid" ? "حتى امتحانك الجاي" : mode === "today" ? "حتى بداية الجلسة" : mode === "live" ? "حتى نهاية الجلسة تقريباً" : "";
       prog.replaceChildren(el("div", {class: "bar"}, ...rows.map((x, i) => el("i", {class: i < done ? "on" : next && x === next ? "cur" : ""}))),
@@ -897,15 +897,22 @@ function render(cur, nodes) {
   app.replaceChildren(...[topBar(cur), nodes, footer(), tabBar(cur)].flat(4).filter(Boolean));
 }
 function miniCountdown() {
-  const times = EXAMS.map(examAt).filter(n => !isNaN(n));
-  const s = times.length ? Math.min(...times) : new Date(EXAM_START).getTime(), e = times.length ? Math.max(...times) + EXAM_LEN : new Date(EXAM_END).getTime() + DAY, now = Date.now();
+  const track = get("b33-track", get("b33-major", "") === "cs" ? "cs" : "it");
+  const rows = EXAMS.map(x => ({...x, c: x.all || x[track], at: examAt(x)})).filter(x => x.c && !isNaN(x.at));
+  const now = Date.now(), first = rows.length ? rows[0].at : new Date(EXAM_START).getTime();
+  const next = rows.find(x => now < x.at + EXAM_LEN);
+  const clk = x => ({"08:00": "8 صباحاً", "11:00": "11 ظهراً", "14:00": "2 ظهراً"})[SESS_T(x.s)];
   const days = n => n === 1 ? "يوم واحد" : n === 2 ? "يومان" : n + " يوماً";
-  let n, title, sub;
-  if (now < s && s - now < DAY) { const hh = Math.floor((s - now) / 3600000), mm = Math.floor((s - now) / 60000) % 60; n = hh ? hh + "س" : mm + "د"; title = "باقي " + (hh ? hh + " ساعة" + (mm ? " و" + mm + " دقيقة" : "") : mm + " دقيقة") + " على أول امتحان"; const fx = EXAMS.find(x => examAt(x) === s) || {}; sub = (fx.s || "الجلسة الأولى") + " الساعة " + ({"08:00": "8 صباحاً", "11:00": "11 ظهراً", "14:00": "2 ظهراً"})[SESS_T(fx.s)] + " · اضغط لجدول تخصصك"; }
-  else if (now < s) { n = Math.ceil((s - now) / DAY); title = "باقي " + days(n) + " على الامتحانات"; sub = "تبدأ يوم " + fmtShort(EXAM_START) + " · اضغط لجدول تخصصك"; }
-  else if (now < e) { n = Math.ceil((e - now) / DAY); title = "باقي " + days(n) + " على نهاية الامتحانات"; sub = "بالتوفيق يا أبطال · اضغط لجدول اليوم"; }
-  else { n = "✓"; title = "انتهت الامتحانات بحمد الله"; sub = "نسأل الله التوفيق للجميع"; }
-  return el("button", {class: "mini-cd", type: "button", onclick: () => go("exams")}, el("span", {class: "n"}, String(n)), el("div", null, el("b", null, title), el("span", null, sub)), el("span", {class: "go2", "aria-hidden": "true"}, "‹"));
+  let n, u = "", title, sub;
+  if (!next) { n = "✓"; title = "انتهت الامتحانات، الحمد لله على السلامة"; sub = "نسأل الله التوفيق للجميع"; }
+  else {
+    const left = next.at - now, isFirst = next === rows[0] && now < first;
+    const what = isFirst ? "أول امتحان" : next.c[1];
+    if (left <= 0) { n = "✍️"; title = "امتحان " + next.c[1] + " شغّال هسي"; sub = "بالتوفيق 🤍 · اضغط لجدول تخصصك"; }
+    else if (left < DAY) { const hh = Math.floor(left / 3600000), mm = Math.floor(left / 60000) % 60; n = String(hh || mm); u = hh ? "ساعة" : "دقيقة"; title = "باقي " + (hh ? hh + " ساعة" + (mm ? " و" + mm + " دقيقة" : "") : mm + " دقيقة") + " على " + what; sub = next.s + " الساعة " + clk(next) + " · اضغط لجدول تخصصك"; }
+    else { const d = Math.ceil(left / DAY); n = String(d); u = d === 1 || d > 10 ? "يوم" : "أيام"; title = "باقي " + days(d) + " على " + what; sub = (isFirst ? "تبدأ يوم " : "يوم ") + fmtShort(next.d + "T12:00:00+02:00") + " · اضغط لجدول تخصصك"; }
+  }
+  return el("button", {class: "mini-cd", type: "button", onclick: () => go("exams")}, el("span", {class: "n"}, el("i", null, n), u ? el("small", null, u) : null), el("div", null, el("b", null, title), el("span", null, sub)), el("span", {class: "go2", "aria-hidden": "true"}, "‹"));
 }
 function showMain() {
   const last = get("b33-last", ""), lc = last && COURSES[last];
