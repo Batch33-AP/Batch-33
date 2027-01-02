@@ -1,7 +1,7 @@
 {
- "version": "20270102.1038",
+ "version": "20270102.1906",
  "files": 74,
- "bytes": 29999695,
+ "bytes": 29999697,
  "manifest": [
   {
    "file_name": "app-icon.png",
@@ -40,7 +40,7 @@
   },
   {
    "file_name": "bundle-version.json",
-   "file_hash": "9ba2b46f9eebc1422a983c61d2f91b472002c15349bc6349a7a7073ff1e675f8",
+   "file_hash": "0e0e20a0681147064dbe6e13bdd3b1bdd8f03f5dec197ca978210129cefd63bc",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/bundle-version.json"
   },
   {
@@ -95,7 +95,7 @@
   },
   {
    "file_name": "index.html",
-   "file_hash": "e4d87fd4f41e677344d4c71ada914fbb81478480c64cc291003f61f27b0d6cdc",
+   "file_hash": "820ffc6eff1a6ebcdf843e736614d270eacfa39402128982b646523b14efd53e",
    "download_url": "https://batch33-ap.github.io/Batch-33/app/index.html"
   },
   {
