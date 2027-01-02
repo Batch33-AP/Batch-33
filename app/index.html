@@ -534,6 +534,10 @@ const AR_FMT = (iso, o) => new Date(iso).toLocaleDateString("ar-u-nu-latn", Obje
 const fmtLong = iso => AR_FMT(iso, {weekday: "long", day: "numeric", month: "long", year: "numeric"}).replace(/،/g, "");
 const fmtShort = iso => AR_FMT(iso, {day: "numeric", month: "long", year: "numeric"});
 const dayName = d => AR_FMT(d + "T12:00:00+02:00", {weekday: "long"});
+/* session start times: 1st 8:00, 2nd 11:00, 3rd 14:00 (Khartoum) */
+const SESS_T = s => /الثالثة/.test(s || "") ? "14:00" : /الثانية/.test(s || "") ? "11:00" : "08:00";
+const examAt = x => new Date(x.d + "T" + SESS_T(x.s) + ":00+02:00").getTime();
+const EXAM_LEN = 3 * 3600000;
 function examSection() {
   const major = get("b33-major", "all");
   let track = get("b33-track", major === "cs" ? "cs" : "it");
@@ -552,8 +556,8 @@ function examSection() {
     const rows = EXAMS.map(x => ({...x, c: x.all || x[track]})).filter(x => x.c);
     let nextMarked = false;
     list.replaceChildren(...rows.map((x, i) => {
-      const dt = new Date(x.d + "T00:00:00+02:00"), dd = new Date(x.d + "T00:00:00"); const diff = Math.round((dd - today) / DAY);
-      const state = diff < 0 ? "done" : diff === 0 ? "today" : "up";
+      const at = examAt(x), dt = new Date(at), nowT = Date.now();
+      const state = nowT >= at + EXAM_LEN ? "done" : nowT >= at ? "today" : "up";
       const isNext = state !== "done" && !nextMarked; if (isNext) nextMarked = true;
       const c = COURSES[x.c[0]];
       return el("div", {class: "xr " + state + (isNext ? " next" : "")},
@@ -569,7 +573,8 @@ function examSection() {
     el("div", {class: "tabs"}, ttab("it", "تخصص الـ IT"), ttab("cs", "تخصص الـ CS & IS")),
     list);
   fill();
-  const start = new Date(EXAM_START).getTime(), end = new Date(EXAM_END).getTime();
+  const times = EXAMS.map(examAt).filter(n => !isNaN(n));
+  const start = times.length ? Math.min(...times) : new Date(EXAM_START).getTime(), end = times.length ? Math.max(...times) + EXAM_LEN : new Date(EXAM_END).getTime();
   let phase = "";
   const tick = () => {
     if (!document.body.contains(box)) { clearInterval(tickId); return; }
@@ -704,7 +709,7 @@ function applyCfg(c) {
   if (/^\d{4}-\d\d-\d\d$/.test(x.start || "")) EXAM_START = x.start + "T00:00:00+02:00";
   if (/^\d{4}-\d\d-\d\d$/.test(x.end || "")) EXAM_END = x.end + "T00:00:00+02:00";
   if (x.round) EXAM_ROUND = x.round;
-  if (Array.isArray(x.list) && x.list.length) EXAMS = x.list.filter(r => r && /^\d{4}-\d\d-\d\d$/.test(r.d || "")).sort((a, b) => a.d < b.d ? -1 : 1);
+  if (Array.isArray(x.list) && x.list.length) EXAMS = x.list.filter(r => r && /^\d{4}-\d\d-\d\d$/.test(r.d || "")).sort((a, b) => examAt(a) - examAt(b));
   const l = c.links || {};
   if (/^https:\/\//.test(l.telegram || "")) TG = l.telegram;
   if (l.telegramHandle) TG_HANDLE = l.telegramHandle;
@@ -838,10 +843,12 @@ function render(cur, nodes) {
   app.replaceChildren(...[topBar(cur), nodes, footer(), tabBar(cur)].flat(4).filter(Boolean));
 }
 function miniCountdown() {
-  const s = new Date(EXAM_START).getTime(), e = new Date(EXAM_END).getTime() + DAY, now = Date.now();
+  const times = EXAMS.map(examAt).filter(n => !isNaN(n));
+  const s = times.length ? Math.min(...times) : new Date(EXAM_START).getTime(), e = times.length ? Math.max(...times) + EXAM_LEN : new Date(EXAM_END).getTime() + DAY, now = Date.now();
   const days = n => n === 1 ? "يوم واحد" : n === 2 ? "يومان" : n + " يوماً";
   let n, title, sub;
-  if (now < s) { n = Math.ceil((s - now) / DAY); title = "باقي " + days(n) + " على الامتحانات"; sub = "تبدأ يوم " + fmtShort(EXAM_START) + " · اضغط لجدول تخصصك"; }
+  if (now < s && s - now < DAY) { const hh = Math.floor((s - now) / 3600000), mm = Math.floor((s - now) / 60000) % 60; n = hh ? hh + "س" : mm + "د"; title = "باقي " + (hh ? hh + " ساعة" + (mm ? " و" + mm + " دقيقة" : "") : mm + " دقيقة") + " على أول امتحان"; const fx = EXAMS.find(x => examAt(x) === s) || {}; sub = (fx.s || "الجلسة الأولى") + " الساعة " + ({"08:00": "8 صباحاً", "11:00": "11 ظهراً", "14:00": "2 ظهراً"})[SESS_T(fx.s)] + " · اضغط لجدول تخصصك"; }
+  else if (now < s) { n = Math.ceil((s - now) / DAY); title = "باقي " + days(n) + " على الامتحانات"; sub = "تبدأ يوم " + fmtShort(EXAM_START) + " · اضغط لجدول تخصصك"; }
   else if (now < e) { n = Math.ceil((e - now) / DAY); title = "باقي " + days(n) + " على نهاية الامتحانات"; sub = "بالتوفيق يا أبطال · اضغط لجدول اليوم"; }
   else { n = "✓"; title = "انتهت الامتحانات بحمد الله"; sub = "نسأل الله التوفيق للجميع"; }
   return el("button", {class: "mini-cd", type: "button", onclick: () => go("exams")}, el("span", {class: "n"}, String(n)), el("div", null, el("b", null, title), el("span", null, sub)), el("span", {class: "go2", "aria-hidden": "true"}, "‹"));
