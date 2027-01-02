@@ -634,7 +634,7 @@ function examSection() {
       else hT.replaceChildren(EXAM_ROUND + " ", emo("🤍"));
       hD.textContent = next ? fmtLong(next.d + "T12:00:00+02:00") + " · " + next.s + " · الساعة " + clock(next) : "انتهى جدول امتحانات " + (track === "cs" ? "تخصص CS & IS" : "تخصص IT");
       hN.replaceChildren(...(next ? [el("b", null, next.c[1]), mode !== "live" && c && c.trainer ? el("a", {class: "cd-go", href: `${next.c[0]}-trainer.html`}, "تدرّب عليها هسي ←") : null].filter(Boolean) : []));
-      msg.replaceChildren(...(mode === "today" ? [el("b", null, "اليوم يومك يا بطل 🤍"), el("span", null, "ذاكرت وتعبت، وتعبك ما بيضيع بإذن الله. نام كويس، وافطر، وامشِ بدري."), el("span", {class: "dua"}, "«رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي»"), el("span", null, "باسم الله، وتوكّل على الله، وبالتوفيق ✨")]
+      msg.replaceChildren(...(mode === "today" ? [el("span", {class: "dua"}, "«رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي»"), el("span", null, "باسم الله، وتوكّل على الله، وبالتوفيق ", emo("🤍🚶‍♂️"))]
         : mode === "live" ? [el("b", null, "ربنا يوفقك ويسهّل عليك 🤍"), el("span", null, "اقرا السؤال كويس، وابدأ بالسهل، وارجع للصعب في الآخر.")]
         : mode === "fin" ? [el("b", null, "مبروك يا أبطال، خلّصتوا كل امتحاناتكم 🎉"), el("span", null, "نسأل الله لنا ولكم التوفيق والنجاح، وإن شاء الله النتيجة تفرّحكم.")] : []));
       const sub = document.getElementById("cd-sub");
